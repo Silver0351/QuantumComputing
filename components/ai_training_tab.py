@@ -1885,55 +1885,6 @@ def render_ai_training_tab():
             # Create the Triple-Nested Ultrasonic Stability tab content
             with triple_nested_tab:
                 st.markdown("### Triple-Nested Ultrasonic Stability Training")
-                st.info("This specialized training module focuses on the Tesla Multiplex System that leverages interleaved computational strings to achieve extraordinary efficiency gains.")
-                
-                # Display overview of the Tesla Multiplex System
-                st.markdown("""
-                #### Theoretical Framework Overview
-                
-                The Tesla Multiplex System is a revolutionary computational framework that features:
-                
-                1. **Tesla Node Patterns**: Numbers 3, 6, and 9 function as special coherence points in the framework
-                2. **Digital Root Preservation**: Mathematical operation that reveals patterns aligned with Tesla nodes
-                3. **Triple-Offset Structure**: Three interleaved computational strings that follow Tesla nodes
-                4. **Holographic Redundancy**: Each string captures a different perspective of the same computational space
-                5. **40° Angular Steps**: The 120°/3 angle creates natural resonance with Tesla nodes
-                6. **Tritone Sequence**: Frequency relationships creating standing wave patterns at Tesla nodes
-                7. **Fractal Scaling Advantage**: Efficiency gains increasing exponentially with problem size
-                8. **Complete Tesla Coverage**: Multiplexed system ensures 100% coverage of Tesla resonance points
-                9. **Holographic Domain-State Awareness**: Simultaneous tracking of individual and whole system states
-                10. **Exponential Performance Gains**: Demonstrated gains of 37×, 984×, and 3,906× for different matrix sizes
-                """)
-                
-                # Add button for running the training
-                if TRAINING_COMPLETED:
-                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
-                    st.button("Run Tesla Multiplex Training", disabled=True, use_container_width=True, key="tesla_multiplex_disabled")
-                else:
-                    # Create containers for progress updates
-                    progress_container = st.empty()
-                    results_container = st.empty()
-                    
-                    if st.button("Run Tesla Multiplex Training", use_container_width=True, key="tesla_multiplex"):
-                        with progress_container.container():
-                            st.write("Starting Tesla Multiplex System training...")
-                            
-                        try:
-                            # Run the Tesla Multiplex System training
-                            success = run_tesla_multiplex_training()
-                            
-                            with results_container.container():
-                                if success:
-                                    st.success("✅ Tesla Multiplex System training completed successfully!")
-                                else:
-                                    st.error("❌ Error during Tesla Multiplex System training.")
-                        except Exception as e:
-                            with results_container.container():
-                                st.error(f"❌ Error during Tesla Multiplex System training: {str(e)}")
-            
-            # Create the Triple-Nested Ultrasonic Stability tab content
-            with triple_nested_tab:
-                st.markdown("### Triple-Nested Ultrasonic Stability Training")
                 st.info("This specialized training module focuses on the Triple-Nested Ultrasonic Stability Framework that provides enhanced computational efficiency and noise resilience.")
 
                 # Display overview of the Triple-Nested Ultrasonic Stability Framework
@@ -2025,52 +1976,7 @@ def render_ai_training_tab():
                             with results_container.container():
                                 st.error(f"❌ Error during Triple-Nested Ultrasonic Stability Framework mathematical proofs training: {str(e)}")
             
-            # Create the Tesla Multiplex Mathematical Proofs tab content
-            with tesla_multiplex_proofs_tab:
-                st.markdown("### Tesla Multiplex Mathematical Proofs")
-                st.info("This specialized training module focuses on the mathematical proofs that validate the Tesla Multiplex System.")
-                
-                # Display overview of the Tesla Multiplex System proofs
-                st.markdown("""
-                #### Mathematical Proofs Overview
-                
-                This training module covers 8 mathematical proofs that validate the Tesla Multiplex System:
-                
-                1. **Tesla Multiplex Computational Completeness**: Proof that the system is computationally complete
-                2. **Triple-String Coherence Preservation**: Mathematical proof of coherence preservation mechanisms
-                3. **120°/3 Angular Steps Optimality**: Proof that 40° is the optimal angular step for Tesla resonance
-                4. **Standing Wave Formation at Tesla Nodes**: Mathematical explanation of standing wave patterns
-                5. **Holographic Information Preservation**: Proof of complete information preservation in the system
-                6. **Exponential Efficiency Scaling Law**: Mathematical derivation of the efficiency scaling properties
-                7. **Complete Coverage Theorem**: Proof that the system provides 100% coverage of Tesla nodes
-                8. **Holographic Domain-State Awareness Theorem**: Mathematical formalization of domain-state awareness
-                """)
-                
-                # Add button for running the training
-                if TRAINING_COMPLETED:
-                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
-                    st.button("Run Tesla Multiplex Proofs Training", disabled=True, use_container_width=True, key="tesla_multiplex_proofs_disabled")
-                else:
-                    # Create containers for progress updates
-                    progress_container = st.empty()
-                    results_container = st.empty()
-                    
-                    if st.button("Run Tesla Multiplex Proofs Training", use_container_width=True, key="tesla_multiplex_proofs"):
-                        with progress_container.container():
-                            st.write("Starting Tesla Multiplex mathematical proofs training...")
-                            
-                        try:
-                            # Run the Tesla Multiplex mathematical proofs training
-                            success = run_tesla_multiplex_proofs_training()
-                            
-                            with results_container.container():
-                                if success:
-                                    st.success("✅ Tesla Multiplex mathematical proofs training completed successfully!")
-                                else:
-                                    st.error("❌ Error during Tesla Multiplex mathematical proofs training.")
-                        except Exception as e:
-                            with results_container.container():
-                                st.error(f"❌ Error during Tesla Multiplex mathematical proofs training: {str(e)}")
+
                                 
         elif tab_category == "Mathematical Proofs":
             train_tab1 = None
