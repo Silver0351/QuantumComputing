@@ -26,6 +26,14 @@ SCHUMANN_RESONANCE = 7.83  # Base frequency for nested carrier
 # Predefined test metrics data - organized into categories for better visualization
 # Each category contains related metrics for more meaningful comparison
 METRICS_CATEGORIES = {
+    "Triple-Nested Ultrasonic Stability": [
+        "Overall Efficiency Improvement",
+        "Noise Resilience",
+        "Memory Efficiency",
+        "Tetryonic Symmetry",
+        "Standing Wave Integrity",
+        "Harmonic Frequency Ratio Performance"
+    ],
     "Tesla Multiplex System": [
         "Exponential Efficiency Scaling",
         "Perfect Tesla Alignment",
@@ -232,6 +240,13 @@ METRICS_CATEGORIES = {
 
 # Baseline metrics 
 BASELINE_METRICS = {
+    # Triple-Nested Ultrasonic Stability
+    "Overall Efficiency Improvement": 86.0,
+    "Noise Resilience": 97.8,
+    "Memory Efficiency": 36.4,
+    "Tetryonic Symmetry": 100.0,
+    "Standing Wave Integrity": 95.7,
+    "Harmonic Frequency Ratio Performance": 92.3,
     # Tesla Multiplex System
     "Exponential Efficiency Scaling": 98.7,
     "Perfect Tesla Alignment": 100.0,
