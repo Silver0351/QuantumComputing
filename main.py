@@ -742,6 +742,9 @@ def main():
             if st.sidebar.button("🔯 Tesla's 369 Hexagram Integration", key="nav_tesla_369", use_container_width=True):
                 st.session_state.active_tab = "Tesla's 369 Hexagram Integration"
                 
+            if st.sidebar.button("⚡ Tesla Multiplex Findings", key="nav_tesla_multiplex", use_container_width=True):
+                st.session_state.active_tab = "Tesla Multiplex Findings"
+                
         with st.sidebar.expander("Harmonic Systems", expanded=False):
             if st.sidebar.button("📊 Harmonic Modulation Framework", key="nav_harmonic_framework", use_container_width=True):
                 st.session_state.active_tab = "Harmonic Modulation Framework"
@@ -1136,6 +1139,14 @@ def main():
                 render_tesla_pattern_benchmark()
             except Exception as e:
                 st.warning(f"Tesla Pattern Benchmark component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Tesla Multiplex Findings":
+            try:
+                tesla_multiplex_tab()
+            except Exception as e:
+                st.warning(f"Tesla Multiplex Findings component is not available: {str(e)}")
+                st.title("⚡ Tesla Multiplex Findings")
+                st.warning("Note: There was an error loading the Tesla Multiplex Findings component. Please check the logs for details.")
                 
         elif st.session_state.active_tab == "Quantum Gravity":
             try:
