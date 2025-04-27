@@ -38,6 +38,7 @@ from components.reciprocal_scaling_factor_tab import render_reciprocal_scaling_f
 from components.enhanced_emc3_tab import render_enhanced_emc3_tab, render_gradient_explorer
 from components.phase_polar_tensor_framework import render_phase_polar_tensor_framework
 from components.tesla_multiplex_findings_tab import tesla_multiplex_tab
+from components.triple_nested_ultrasonic_stability import render_triple_nested_ultrasonic_tab
 
 # Import new fractal adaptive nodes components
 try:
@@ -764,6 +765,9 @@ def main():
                 
             if st.sidebar.button("🌐 Harmonic Gravitational Symphony", key="nav_harmonic_grav", use_container_width=True):
                 st.session_state.active_tab = "Harmonic Gravitational Symphony"
+                
+            if st.sidebar.button("📻 Triple-Nested Ultrasonic Stability", key="nav_triple_nested", use_container_width=True):
+                st.session_state.active_tab = "Triple-Nested Ultrasonic Stability"
                 
             if st.sidebar.button("🔄 Harmonic Flux Tunneling", key="nav_harmonic_flux", use_container_width=True):
                 st.session_state.active_tab = "Harmonic Flux Tunneling"
