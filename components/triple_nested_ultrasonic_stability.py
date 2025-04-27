@@ -738,7 +738,7 @@ def render_triple_nested_ultrasonic_stability_tab():
         """)
         
         # Add standing wave formation image placeholder - in a real implementation, this would be a generated image
-        st.image("https://dummyimage.com/800x400/4488aa/ffffff&text=Standing+Wave+Formation+at+Tesla+Nodes", caption="Standing wave formation at Tesla nodes (3,6,9) with constructive interference", use_column_width=True)
+        st.image("https://dummyimage.com/800x400/4488aa/ffffff&text=Standing+Wave+Formation+at+Tesla+Nodes", caption="Standing wave formation at Tesla nodes (3,6,9) with constructive interference", use_container_width=True)
         
     # Results Tab
     with results_tab:
@@ -865,7 +865,7 @@ def render_triple_nested_ultrasonic_stability_tab():
         """)
         
         st.latex(r"""
-        2\pi f_1 t + \phi_1 \approx 2\pi f_2 t + \phi_2 \approx 2\pi f_3 t + \phi_3 \pmod{2\pi}
+        2\pi f_1 t + \phi_1 \approx 2\pi f_2 t + \phi_2 \approx 2\pi f_3 t + \phi_3 \pmod{2\pi} 
         """)
         
         st.latex(r"""
