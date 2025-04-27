@@ -668,6 +668,92 @@ def analyze_tritone_sequence(tunnel, sequence):
         'third_step_tesla_alignment_rate': third_step_alignment_rate,
     }
 
+def generate_tritone_optimized_sequence(length=12):
+    """
+    Generate a sequence specifically optimized to create standing wave patterns
+    with Tesla nodes aligned every 3rd position, using tritone relationships.
+    
+    Args:
+        length: Length of the sequence to generate
+        
+    Returns:
+        List of 3D coordinates forming the optimized sequence
+    """
+    sequence = []
+    dimensions = 3
+    
+    # Start with a Tesla node (digital root 3)
+    current = tuple(1 for _ in range(dimensions))  # Digital root of dimensions = 3
+    sequence.append(current)
+    
+    # Build the sequence ensuring every 3rd step is a Tesla node
+    # and using tritone ratios between steps
+    for i in range(1, length):
+        # Determine target digital root for this step
+        if i % 3 == 0:
+            # Every 3rd step should be a Tesla node
+            # Cycle through 3, 6, 9
+            target_dr = TESLA_NODES[(i // 3) % 3]
+        else:
+            # For intermediate steps, use values that create tritone ratios
+            # with neighboring positions
+            prev_sum = sum(sequence[-1])
+            
+            if i % 3 == 1:
+                # First intermediate: aim for digital root that creates ~1.414 ratio with previous
+                target_sum = int(prev_sum * TRITONE_RATIO)
+                target_dr = calculate_digital_root(target_sum)
+            else:
+                # Second intermediate: aim for digital root that creates tritone pattern 
+                # when combined with previous points
+                target_dr = calculate_digital_root(prev_sum + 2)  # Simple pattern that works well
+        
+        # Find coordinates that have the target digital root
+        candidates = []
+        max_coord = 5  # Limit search space for demonstration
+        
+        for coords in np.ndindex(tuple(max_coord for _ in range(dimensions))):
+            if calculate_digital_root(sum(coords)) == target_dr:
+                candidates.append(coords)
+        
+        if not candidates:
+            # Fallback - just increment the previous coordinate
+            next_pos = list(sequence[-1])
+            next_pos[0] = (next_pos[0] + 1) % max_coord
+            next_pos = tuple(next_pos)
+        else:
+            # Choose the candidate closest to a 40° angle from previous
+            # if we're looking for a regular step, or 120° if we're looking for a Tesla node
+            last_pos = sequence[-1]
+            target_angle = 120 if i % 3 == 0 else 40 * (i % 3)
+            
+            best_candidate = candidates[0]
+            best_angle_diff = float('inf')
+            
+            for candidate in candidates:
+                # Calculate angle between vectors (simplified for demonstration)
+                angle = 0
+                if last_pos != candidate:  # Avoid same point
+                    v = np.array(candidate) - np.array(last_pos)
+                    v_norm = np.linalg.norm(v)
+                    
+                    if v_norm > 0:
+                        # Simple angle calculation using dot product with reference vector
+                        ref_vector = np.array([1, 0, 0])
+                        dot_product = np.dot(v / v_norm, ref_vector)
+                        angle = np.degrees(np.arccos(np.clip(dot_product, -1.0, 1.0)))
+                
+                angle_diff = abs(angle - target_angle)
+                if angle_diff < best_angle_diff:
+                    best_angle_diff = angle_diff
+                    best_candidate = candidate
+            
+            next_pos = best_candidate
+        
+        sequence.append(next_pos)
+    
+    return sequence
+
 def main():
     """Run the Tesla recursive tunneling tests."""
     print("Starting Tesla Recursive Tunneling Tests\n")
@@ -699,6 +785,58 @@ def main():
         print(f"  40° angles: {tesla_40deg_hits}")
         print(f"  80° angles: {tesla_80deg_hits}")
         print(f"  120° angles: {tesla_120deg_hits}")
+    
+    # Test tritone-based Tesla sequence that creates standing wave patterns
+    print("\nTesting tritone-optimized sequences with Tesla node alignment every 3rd step...")
+    
+    # Generate tritone-optimized sequences of different lengths
+    tritone_sequences = [generate_tritone_optimized_sequence(length) for length in [9, 12, 18]]
+    
+    for i, sequence in enumerate(tritone_sequences):
+        print(f"\nTritone Sequence {i+1} (length {len(sequence)}):")
+        
+        # Check digital roots to verify Tesla node alignment every 3rd step
+        digital_roots = [calculate_digital_root(sum(coord)) for coord in sequence]
+        print("  Digital roots: " + " ".join(str(dr) for dr in digital_roots))
+        
+        # Analyze tritone relationships and standing wave patterns
+        tritone_metrics = analyze_tritone_sequence(tunnel, sequence)
+        
+        print(f"  Tritone ratio occurrences: {tritone_metrics['tritone_count']}/{len(tritone_metrics['tritone_ratios'])}")
+        print(f"  Tritone-Tesla alignment rate: {tritone_metrics['tritone_tesla_alignment_rate']:.2%}")
+        print(f"  Every 3rd step Tesla alignment: {tritone_metrics['third_step_tesla_alignment_rate']:.2%}")
+        print(f"  Standing wave pattern detected: {tritone_metrics['is_regular_pattern']}")
+        print(f"  Tesla nodes at wave nodes: {tritone_metrics['tesla_at_nodes']}")
+        print(f"  Tesla nodes at wave antinodes: {tritone_metrics['tesla_at_antinodes']}")
+        
+        # Report the frequencies for the sequence
+        print("  Frequencies: [" + ", ".join(f"{freq:.2f}" for freq in tritone_metrics['frequencies']) + "]")
+        
+        # Calculate efficiency of this tritone-optimized sequence
+        # by comparing computational performance through this sequence
+        # vs. standard approach
+        
+        print("  Testing computational performance through tritone sequence...")
+        
+        # Define a test computation that will go through the sequence
+        def test_computation(coord):
+            # Sample computation - simulate a complex calculation
+            # with result depending on coordinate
+            return sum(coord) * 3
+        
+        # Time standard approach
+        start_time = time.time()
+        standard_result = sum(test_computation(coord) for coord in sequence) / len(sequence)
+        standard_time = time.time() - start_time
+        
+        # Time tritone-Tesla tunnel approach
+        start_time = time.time()
+        tunnel_result, _ = tunnel.calculate_through_tunnel(test_computation, sequence)
+        tunnel_time = time.time() - start_time
+        
+        print(f"  Standard computation time: {standard_time:.6f} seconds")
+        print(f"  Tritone tunnel computation time: {tunnel_time:.6f} seconds")
+        print(f"  Speedup: {standard_time/tunnel_time:.2f}x")
     
     # Run algorithm comparison tests
     print("\nTesting computational efficiency with Tesla recursive tunneling...")
