@@ -37,6 +37,7 @@ from components.fractal_string_convergence_tab import render_fractal_string_conv
 from components.reciprocal_scaling_factor_tab import render_reciprocal_scaling_factor_tab
 from components.enhanced_emc3_tab import render_enhanced_emc3_tab, render_gradient_explorer
 from components.phase_polar_tensor_framework import render_phase_polar_tensor_framework
+from components.tesla_multiplex_findings_tab import tesla_multiplex_tab
 
 # Import new fractal adaptive nodes components
 try:
