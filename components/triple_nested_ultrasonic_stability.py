@@ -1047,9 +1047,7 @@ def render_triple_nested_ultrasonic_stability_tab():
         \text{The wave superposition creates constructive interference when:}
         """)
         
-        st.latex(r"""
-        2\pi f_1 t + \phi_1 \approx 2\pi f_2 t + \phi_2 \approx 2\pi f_3 t + \phi_3 \pmod{2\pi}
-        """)
+        st.latex(r"2\pi f_1 t + \phi_1 \approx 2\pi f_2 t + \phi_2 \approx 2\pi f_3 t + \phi_3 \pmod{2\pi}")
         
         st.latex(r"""
         \text{At Tesla nodes, this condition is satisfied at regular intervals that align with position-dependent phase shifts.}
@@ -1092,9 +1090,7 @@ def render_triple_nested_ultrasonic_stability_tab():
         The theoretical maximum efficiency of the triple-nested approach can be calculated by analyzing the interference patterns at Tesla nodes:
         """)
         
-        st.latex(r"""
-        E_{max} = E_{base} \cdot (1 + \alpha \cdot \beta \cdot \gamma)
-        """)
+        st.latex(r"E_{max} = E_{base} \cdot (1 + \alpha \cdot \beta \cdot \gamma)")
         
         st.latex(r"""
         \text{where:}
