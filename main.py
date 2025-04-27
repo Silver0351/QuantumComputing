@@ -1384,6 +1384,14 @@ def main():
             except Exception as e:
                 st.warning(f"Harmonic Gravitational Symphony component is not available: {str(e)}")
                 
+        elif st.session_state.active_tab == "Triple-Nested Ultrasonic Stability":
+            try:
+                render_triple_nested_ultrasonic_tab()
+            except Exception as e:
+                st.warning(f"Triple-Nested Ultrasonic Stability component is not available: {str(e)}")
+                st.title("📻 Triple-Nested Ultrasonic Stability")
+                st.info("This tab showcases the advanced stabilization techniques using three overlapping ultrasonic waves to dramatically enhance computational efficiency and noise resilience in the Tesla Multiplex system.")
+                
         elif st.session_state.active_tab == "Harmonic Flux Tunneling":
             try:
                 from components.harmonic_flux_tunneling import render_harmonic_flux_tunneling
