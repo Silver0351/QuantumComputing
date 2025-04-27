@@ -104,7 +104,7 @@ def render_phase_polar_tensor_framework():
             """)
         
         with col2:
-            st.image("https://i.imgur.com/JHf9vdO.png", 
+            st.image("assets/phase_polar_tensor_visualization.png", 
                      caption="Phase-Polar tensor visualization with coherence levels")
         
         st.markdown("---")
