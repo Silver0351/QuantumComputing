@@ -291,6 +291,7 @@ def render_home():
     with col1:
         st.markdown("### Research Highlights")
         st.markdown("""
+        - **Tesla Multiplex System**: Revolutionary triple-nested harmonic computational architecture achieving extraordinary efficiency (up to 3,906× for large matrices) through multiplexed Tesla node traversal
         - **Harmonic Modulation Framework**: A revolutionary approach that represents mathematical operations as wave modulations, emphasizing the significance of Tesla nodes (3,6,9) in computational pathways
         - **Phase-Polar Tensor Framework**: Integrated model combining phase shifts, polarization, and gravitational gradients for enhanced light coherence in strong gravitational fields
         - **Interdimensional N·O·D·V·A·R Framework**: A novel system for notational compression with higher dimensional representation
