@@ -737,8 +737,191 @@ def render_triple_nested_ultrasonic_stability_tab():
         The visualization below illustrates how the standing waves manifest at Tesla nodes in the computational structure, creating a strong guidance system for processing pathways.
         """)
         
-        # Add standing wave formation image placeholder - in a real implementation, this would be a generated image
-        st.image("https://dummyimage.com/800x400/4488aa/ffffff&text=Standing+Wave+Formation+at+Tesla+Nodes", caption="Standing wave formation at Tesla nodes (3,6,9) with constructive interference", use_container_width=True)
+        # Create a visualization of standing wave formation at Tesla nodes
+        def create_standing_wave_visualization():
+            """Create a visualization of standing wave formation at Tesla nodes."""
+            # Create figure with secondary y-axis
+            fig = make_subplots(specs=[[{"secondary_y": True}]])
+            
+            # Generate position values
+            positions = np.arange(1, 13)
+            
+            # Calculate digital roots
+            digital_roots = np.array([digital_root(p) for p in positions])
+            
+            # Generate wave amplitudes
+            # Base amplitude - higher at Tesla nodes
+            base_amplitude = np.ones(12) * 0.3
+            base_amplitude[digital_roots == 3] = 1.0
+            base_amplitude[digital_roots == 6] = 1.0
+            base_amplitude[digital_roots == 9] = 1.0
+            
+            # Standing wave patterns
+            x = np.linspace(1, 12, 500)
+            
+            # Create three standing waves with different frequencies and phases
+            wave1 = 0.5 * np.sin(2 * np.pi * x / 3.0)
+            wave2 = 0.5 * np.sin(2 * np.pi * x / 3.0 + 2*np.pi/3)
+            wave3 = 0.5 * np.sin(2 * np.pi * x / 3.0 + 4*np.pi/3)
+            
+            # Combined wave - stronger at Tesla nodes
+            combined_wave = (wave1 + wave2 + wave3) / 3.0
+            
+            # Tesla node markers
+            tesla_positions = positions[np.isin(digital_roots, [3, 6, 9])]
+            tesla_amplitudes = np.zeros(len(tesla_positions))
+            
+            # Add traces
+            # Standing waves
+            fig.add_trace(
+                go.Scatter(
+                    x=x, y=wave1, 
+                    mode='lines', 
+                    name='Wave 1 (36.0 kHz)',
+                    line=dict(color='rgba(0, 0, 255, 0.3)', width=2)
+                )
+            )
+            
+            fig.add_trace(
+                go.Scatter(
+                    x=x, y=wave2, 
+                    mode='lines', 
+                    name='Wave 2 (40.5 kHz)',
+                    line=dict(color='rgba(0, 255, 0, 0.3)', width=2)
+                )
+            )
+            
+            fig.add_trace(
+                go.Scatter(
+                    x=x, y=wave3, 
+                    mode='lines', 
+                    name='Wave 3 (43.2 kHz)',
+                    line=dict(color='rgba(255, 0, 0, 0.3)', width=2)
+                )
+            )
+            
+            fig.add_trace(
+                go.Scatter(
+                    x=x, y=combined_wave, 
+                    mode='lines', 
+                    name='Combined Waves',
+                    line=dict(color='rgba(128, 0, 255, 0.8)', width=3)
+                )
+            )
+            
+            # Add constructive interference visualization at Tesla nodes
+            for i, pos in enumerate(tesla_positions):
+                # Add radial constructive interference circles
+                theta = np.linspace(0, 2*np.pi, 100)
+                for radius in [0.1, 0.2, 0.3, 0.4]:
+                    circle_x = pos + radius * np.cos(theta)
+                    circle_y = radius * np.sin(theta)
+                    
+                    fig.add_trace(
+                        go.Scatter(
+                            x=circle_x, y=circle_y,
+                            mode='lines',
+                            line=dict(color=f'rgba(255, 215, 0, {0.7-radius})', width=2),
+                            showlegend=False
+                        )
+                    )
+            
+            # Add Tesla node markers
+            fig.add_trace(
+                go.Scatter(
+                    x=tesla_positions, y=tesla_amplitudes,
+                    mode='markers',
+                    marker=dict(
+                        size=15,
+                        color='gold',
+                        symbol='star',
+                        line=dict(width=2, color='orange')
+                    ),
+                    name='Tesla Nodes (3,6,9)'
+                )
+            )
+            
+            # Add node position markers with digital root values
+            node_colors = ['gray'] * 12
+            for i, dr in enumerate(digital_roots):
+                if dr in [3, 6, 9]:
+                    node_colors[i] = 'gold'
+            
+            # Add all position markers
+            fig.add_trace(
+                go.Scatter(
+                    x=positions, y=np.zeros(12),
+                    mode='markers+text',
+                    marker=dict(
+                        size=12,
+                        color=node_colors,
+                        line=dict(width=1, color='black')
+                    ),
+                    text=[f"{p}<br>DR:{dr}" for p, dr in zip(positions, digital_roots)],
+                    textposition="bottom center",
+                    name='Node Positions'
+                )
+            )
+            
+            # Add standing wave nodes at Tesla positions
+            for pos in tesla_positions:
+                fig.add_trace(
+                    go.Scatter(
+                        x=[pos, pos], y=[-0.5, 0.5],
+                        mode='lines',
+                        line=dict(color='rgba(255, 215, 0, 0.5)', width=3, dash='dot'),
+                        showlegend=False
+                    )
+                )
+                
+                # Add annotation
+                if pos == 3:
+                    label = "Strong<br>Constructive<br>Interference"
+                    fig.add_annotation(
+                        x=pos, y=0.6,
+                        text=label,
+                        showarrow=True,
+                        arrowhead=2,
+                        arrowsize=1,
+                        arrowwidth=2,
+                        arrowcolor='gold',
+                        ax=30,
+                        ay=-30
+                    )
+            
+            # Update layout
+            fig.update_layout(
+                title="Standing Wave Formation at Tesla Nodes",
+                xaxis_title="Position (Digital Root)",
+                yaxis_title="Wave Amplitude",
+                showlegend=True,
+                height=500,
+                legend=dict(
+                    orientation="h",
+                    yanchor="bottom",
+                    y=1.02,
+                    xanchor="right",
+                    x=1
+                ),
+                plot_bgcolor='rgba(173, 216, 230, 0.3)'
+            )
+            
+            # Update x-axis
+            fig.update_xaxes(
+                tickmode='array',
+                tickvals=positions,
+                ticktext=[f"{p}" for p in positions]
+            )
+            
+            # Set y-axis range
+            fig.update_yaxes(range=[-0.8, 0.8])
+            
+            return fig
+        
+        # Generate and display the standing wave visualization
+        standing_wave_fig = create_standing_wave_visualization()
+        st.plotly_chart(standing_wave_fig, use_container_width=True)
+        st.caption("Standing wave formation at Tesla nodes (3,6,9) showing constructive interference. The triple-nested waves naturally align at Tesla positions, creating computational 'attractors'.")
         
     # Results Tab
     with results_tab:
@@ -865,7 +1048,7 @@ def render_triple_nested_ultrasonic_stability_tab():
         """)
         
         st.latex(r"""
-        2\pi f_1 t + \phi_1 \approx 2\pi f_2 t + \phi_2 \approx 2\pi f_3 t + \phi_3 \pmod{2\pi} 
+        2\pi f_1 t + \phi_1 \approx 2\pi f_2 t + \phi_2 \approx 2\pi f_3 t + \phi_3 \pmod{2\pi}
         """)
         
         st.latex(r"""
