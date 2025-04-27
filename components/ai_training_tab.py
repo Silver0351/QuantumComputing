@@ -1515,9 +1515,8 @@ def render_ai_training_tab():
                 else:
                     # Active training mode
                     if st.button("Run Harmonic Proofs Training", use_container_width=True, key="harmonic_proofs_training"):
-                        # Run the training function - import from the auto_train_harmonic_framework.py module
-                        from auto_train_harmonic_framework import auto_train_harmonic_proofs
-                        success = auto_train_harmonic_proofs()
+                        # Run the training function
+                        success = run_harmonic_framework_proofs_training()
                         
                         if success:
                             st.success("✅ Harmonic Framework Mathematical Proofs training completed successfully!")
