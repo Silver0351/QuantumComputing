@@ -24,7 +24,7 @@ import base64
 import anthropic
 
 # Constant to indicate if training has been completed (for demo purposes)
-TRAINING_COMPLETED = True
+TRAINING_COMPLETED = False
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""
@@ -57,7 +57,9 @@ class TrainingRunner:
             "phase_polar_tensor": [],
             "phase_polar_proofs": [],
             "tesla_multiplex": [],
-            "tesla_multiplex_proofs": []
+            "tesla_multiplex_proofs": [],
+            "triple_nested_ultrasonic": [],
+            "triple_nested_ultrasonic_proofs": []
         }
         self.completed_iterations = {
             "standard": [],
@@ -74,7 +76,9 @@ class TrainingRunner:
             "phase_polar_tensor": [],
             "phase_polar_proofs": [],
             "tesla_multiplex": [],
-            "tesla_multiplex_proofs": []
+            "tesla_multiplex_proofs": [],
+            "triple_nested_ultrasonic": [],
+            "triple_nested_ultrasonic_proofs": []
         }
         
         # Load any saved progress
@@ -215,7 +219,9 @@ class TrainingRunner:
             12: "phase_polar_tensor",
             13: "phase_polar_proofs",
             14: "tesla_multiplex",
-            15: "tesla_multiplex_proofs"
+            15: "tesla_multiplex_proofs",
+            16: "triple_nested_ultrasonic",
+            17: "triple_nested_ultrasonic_proofs"
         }
         return set_map.get(set_number, "standard")
     
@@ -330,6 +336,14 @@ class TrainingRunner:
     def run_tesla_multiplex_proofs_iterations(self, progress_container):
         """Run all Tesla Multiplex mathematical proof iterations"""
         return self.run_all_iterations(progress_container, set_number=15, max_iterations=8)
+        
+    def run_triple_nested_ultrasonic_iterations(self, progress_container):
+        """Run all Triple-Nested Ultrasonic Stability Framework iterations"""
+        return self.run_all_iterations(progress_container, set_number=16, max_iterations=10)
+        
+    def run_triple_nested_ultrasonic_proofs_iterations(self, progress_container):
+        """Run all Triple-Nested Ultrasonic Stability Framework mathematical proof iterations"""
+        return self.run_all_iterations(progress_container, set_number=17, max_iterations=6)
 
 
 def patch_training_runner():
