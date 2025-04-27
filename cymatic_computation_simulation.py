@@ -411,46 +411,57 @@ def visualize_cymatic_pattern(pattern, title="Cymatic Pattern", show_tesla=False
     print("")  # Empty line for readability
 
 def visualize_performance_comparison(results, algorithm_name):
-    """Visualize performance comparison between traditional and dimensional approaches."""
-    plt.figure(figsize=(12, 10))
+    """Visualize performance comparison between traditional and dimensional approaches - headless mode."""
+    print(f"Performance comparison results for {algorithm_name}:")
     
-    # Performance comparison subplot
-    plt.subplot(2, 1, 1)
-    plt.plot(results['sizes'], results['traditional_steps'], 'b-', label='Traditional')
-    plt.plot(results['sizes'], results['dimensional_steps'], 'g-', label='Dimensional')
-    plt.xlabel('Problem Size')
-    plt.ylabel('Computational Steps')
-    plt.title(f'Performance Comparison for {algorithm_name}')
-    plt.legend()
-    plt.grid(True)
+    # Calculate average steps
+    avg_trad = np.mean(results['traditional_steps'])
+    avg_dim = np.mean(results['dimensional_steps'])
     
-    # Efficiency gain subplot
-    plt.subplot(2, 1, 2)
+    print(f"  Average traditional steps: {avg_trad:.2f}")
+    print(f"  Average dimensional steps: {avg_dim:.2f}")
+    print(f"  Overall improvement ratio: {avg_trad/avg_dim:.2f}x")
     
-    # Color points based on Tesla alignment
-    tesla_mask = np.array(results['tesla_alignment'])
-    non_tesla_mask = ~tesla_mask
+    # Split by Tesla alignment
+    tesla_indices = [i for i, aligned in enumerate(results['tesla_alignment']) if aligned]
+    non_tesla_indices = [i for i, aligned in enumerate(results['tesla_alignment']) if not aligned]
     
-    # Plot points
-    plt.scatter(
-        np.array(results['sizes'])[tesla_mask], 
-        np.array(results['efficiency_gain'])[tesla_mask],
-        color='red', label='Tesla Aligned', s=60
-    )
-    plt.scatter(
-        np.array(results['sizes'])[non_tesla_mask], 
-        np.array(results['efficiency_gain'])[non_tesla_mask],
-        color='blue', label='Non-Tesla', s=40
-    )
+    # Calculate Tesla vs non-Tesla stats
+    if tesla_indices:
+        tesla_trad = [results['traditional_steps'][i] for i in tesla_indices]
+        tesla_dim = [results['dimensional_steps'][i] for i in tesla_indices]
+        tesla_gain = [results['efficiency_gain'][i] for i in tesla_indices]
+        
+        print(f"  Tesla-aligned cases ({len(tesla_indices)}):")
+        print(f"    Average traditional steps: {np.mean(tesla_trad):.2f}")
+        print(f"    Average dimensional steps: {np.mean(tesla_dim):.2f}")
+        print(f"    Average efficiency gain: {np.mean(tesla_gain):.2%}")
+        print(f"    Min/Max efficiency gain: {min(tesla_gain):.2%}/{max(tesla_gain):.2%}")
     
-    plt.xlabel('Problem Size')
-    plt.ylabel('Efficiency Gain (1 - dimensional/traditional)')
-    plt.title(f'Efficiency Gain for {algorithm_name}')
-    plt.legend()
-    plt.grid(True)
+    if non_tesla_indices:
+        non_tesla_trad = [results['traditional_steps'][i] for i in non_tesla_indices]
+        non_tesla_dim = [results['dimensional_steps'][i] for i in non_tesla_indices]
+        non_tesla_gain = [results['efficiency_gain'][i] for i in non_tesla_indices]
+        
+        print(f"  Non-Tesla cases ({len(non_tesla_indices)}):")
+        print(f"    Average traditional steps: {np.mean(non_tesla_trad):.2f}")
+        print(f"    Average dimensional steps: {np.mean(non_tesla_dim):.2f}")
+        print(f"    Average efficiency gain: {np.mean(non_tesla_gain):.2%}")
+        print(f"    Min/Max efficiency gain: {min(non_tesla_gain):.2%}/{max(non_tesla_gain):.2%}")
     
-    plt.tight_layout()
-    plt.show()
+    # Print 5 most significant efficiency gains
+    if results['efficiency_gain']:
+        gains = [(i, g) for i, g in enumerate(results['efficiency_gain'])]
+        top_gains = sorted(gains, key=lambda x: x[1], reverse=True)[:5]
+        
+        print(f"  Top efficiency gains:")
+        for idx, gain in top_gains:
+            size = results['sizes'][idx]
+            is_tesla = results['tesla_alignment'][idx]
+            tesla_str = "Tesla-aligned" if is_tesla else "non-Tesla"
+            print(f"    Size {size} ({tesla_str}): {gain:.2%}")
+    
+    print("")  # Empty line for readability
 
 def save_results_to_csv(results, algorithm_name):
     """Save performance results to a CSV file."""
