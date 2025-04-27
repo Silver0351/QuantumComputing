@@ -2453,7 +2453,7 @@ def render_digital_root_functions_section(harmonic_rep, modulation_ops):
             # Create a placeholder for the simulation results
             sim_placeholder = st.empty()
             
-            # Simple simulation of a flux network with perfect symmetry nodes
+            # Import libraries inside the function to avoid variable scope issues
             import numpy as np
             import plotly.graph_objects as go
             from plotly.subplots import make_subplots
