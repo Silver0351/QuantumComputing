@@ -1555,6 +1555,7 @@ def render_ai_training_tab():
             "Harmonic Framework",
             "Phase-Polar Framework",
             "Tesla Multiplex",
+            "Triple-Nested Ultrasonic Stability",
             "Mathematical Proofs"
         ])
         
@@ -1860,15 +1861,30 @@ def render_ai_training_tab():
                 "Tesla Multiplex Mathematical Proofs"
             ])
             
+        elif tab_category == "Triple-Nested Ultrasonic Stability":
+            train_tab1 = None
+            train_tab2 = None
+            train_tab3 = None
+            train_tab4 = None
+            train_tab5 = None
+            train_tab6 = None
+            train_tab7 = None
+            train_tab8 = None
+            train_tab9 = None
+            train_tab10 = None
+            train_tab11 = None
+            train_tab12 = None
+            train_tab13 = None
+            
             # Create dedicated tabs for the Triple-Nested Ultrasonic Stability training
             triple_nested_tab, triple_nested_proofs_tab = st.tabs([
                 "Triple-Nested Ultrasonic Stability Training",
                 "Triple-Nested Ultrasonic Mathematical Proofs"
             ])
             
-            # Create the Tesla Multiplex System Training tab content
-            with tesla_multiplex_tab:
-                st.markdown("### Tesla Multiplex System Training")
+            # Create the Triple-Nested Ultrasonic Stability tab content
+            with triple_nested_tab:
+                st.markdown("### Triple-Nested Ultrasonic Stability Training")
                 st.info("This specialized training module focuses on the Tesla Multiplex System that leverages interleaved computational strings to achieve extraordinary efficiency gains.")
                 
                 # Display overview of the Tesla Multiplex System
