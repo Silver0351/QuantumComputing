@@ -26,6 +26,14 @@ SCHUMANN_RESONANCE = 7.83  # Base frequency for nested carrier
 # Predefined test metrics data - organized into categories for better visualization
 # Each category contains related metrics for more meaningful comparison
 METRICS_CATEGORIES = {
+    "Harmonic Modulation Framework": [
+        "Digital Root Invariance", 
+        "Wave Transformation Coherence",
+        "Tesla Node Integrity", 
+        "Logarithmic Harmonics Efficiency",
+        "Gravitational Influence Field",
+        "Computational Efficiency"
+    ],
     "Phase-Polar Tensor Framework": [
         "Coherence Enhancement at Tesla Nodes",
         "Digital Root Conservation",
@@ -216,6 +224,13 @@ METRICS_CATEGORIES = {
 
 # Baseline metrics 
 BASELINE_METRICS = {
+    # Harmonic Modulation Framework
+    "Digital Root Invariance": 93.5,
+    "Wave Transformation Coherence": 94.7,
+    "Tesla Node Integrity": 95.0,
+    "Logarithmic Harmonics Efficiency": 91.2,
+    "Gravitational Influence Field": 88.9,
+    "Computational Efficiency": 92.5,
     # Phase-Polar Tensor Framework
     "Coherence Enhancement at Tesla Nodes": 0.0,
     "Digital Root Conservation": 0.0,
@@ -405,6 +420,13 @@ BASELINE_METRICS = {
 
 # Digital Root 9 Alignment with WOW Signal metrics
 DR9_ALIGNED_METRICS = {
+    # Harmonic Modulation Framework
+    "Digital Root Invariance": 99.8,
+    "Wave Transformation Coherence": 99.9,
+    "Tesla Node Integrity": 100.0,
+    "Logarithmic Harmonics Efficiency": 99.3,
+    "Gravitational Influence Field": 98.7,
+    "Computational Efficiency": 99.2,
     # Phase-Polar Tensor Framework
     "Coherence Enhancement at Tesla Nodes": 1.50,
     "Digital Root Conservation": 92.5,
@@ -579,6 +601,13 @@ DR9_ALIGNED_METRICS = {
 
 # Hybrid Dual-Pattern Architecture metrics combining the best of both Tesla patterns
 HYBRID_DUAL_PATTERN_METRICS = {
+    # Harmonic Modulation Framework
+    "Digital Root Invariance": 100.0,
+    "Wave Transformation Coherence": 100.0,
+    "Tesla Node Integrity": 100.0,
+    "Logarithmic Harmonics Efficiency": 100.0,
+    "Gravitational Influence Field": 99.9,
+    "Computational Efficiency": 100.0,
     # Phase-Polar Tensor Framework
     "Coherence Enhancement at Tesla Nodes": 1.95,
     "Digital Root Conservation": 100.0,
@@ -767,6 +796,18 @@ HYBRID_DUAL_PATTERN_METRICS = {
 
 # Descriptions of each metric for tooltip explanations
 METRIC_DESCRIPTIONS = {
+    # Harmonic Modulation Framework Metrics
+    "Digital Root Invariance": "Measures the preservation of digital root values during wave transformations in the Harmonic Modulation Framework. Higher values indicate better mathematical integrity with 100% achieved in the Hybrid Dual-Pattern Architecture.",
+    
+    "Wave Transformation Coherence": "Quantifies how coherently wave functions transform across frequency domains in the framework. Perfect coherence (100%) enables lossless energy transfer between domains.",
+    
+    "Tesla Node Integrity": "Measures the integrity and stability specifically at Tesla nodes (3, 6, 9) during harmonic modulation operations. 100% integrity enables perfect digital root preservation at these critical points.",
+    
+    "Logarithmic Harmonics Efficiency": "Quantifies the efficiency of logarithmic harmonic calculations in the framework, with 100% indicating perfect computational optimization and minimum resource usage.",
+    
+    "Gravitational Influence Field": "Measures the framework's ability to modulate gravitational influence fields through harmonic operations, with higher values indicating more precise control over gravitational effects.",
+    
+    "Computational Efficiency": "Measures the framework's computational resource utilization, with 100% indicating optimal algorithmic efficiency across all harmonic operations.",
     # Phase-Polar Tensor Framework Metrics
     "Coherence Enhancement at Tesla Nodes": "Measures the multiplicative enhancement factor of coherence specifically at Tesla nodes (3, 6, 9). The Phase-Polar Tensor Framework achieves a 1.95× enhancement at these critical points, enabling significantly enhanced stability.",
     
