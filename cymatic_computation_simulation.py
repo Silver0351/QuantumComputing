@@ -249,6 +249,7 @@ def test_digital_root(n, use_dimensional=False):
     else:
         # Traditional algorithm
         num_str = str(n)
+        result = n  # Initialize result
         while len(num_str) > 1:
             result = sum(int(digit) for digit in num_str)
             num_str = str(result)
