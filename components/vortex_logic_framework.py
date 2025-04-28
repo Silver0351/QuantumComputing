@@ -26,6 +26,7 @@ import pandas as pd
 from matplotlib.lines import Line2D
 from mpl_toolkits.mplot3d import Axes3D
 import io
+from components.polar_spin_logic_tuning import render_polar_spin_logic_tuning
 
 # Constants for the vortex logic system
 DIGITAL_ROOTS = {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9}
@@ -111,14 +112,15 @@ def vortex_logic_framework_tab():
     """)
     
     # Create tabs for different components of the framework
-    tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs([
         "🧩 Framework Overview", 
         "📊 Geodesic Pathways", 
         "🔄 Recursive Processing", 
         "📈 Differential Response", 
         "🗺️ Digital Root Map",
         "🧮 Vortex Math Operations",
-        "🔀 Probabilistic Computing"
+        "🔀 Probabilistic Computing",
+        "🧲 Polar Spin Logic Tuning"
     ])
     
     with tab1:
@@ -141,6 +143,9 @@ def vortex_logic_framework_tab():
         
     with tab7:
         render_probabilistic_computing()
+        
+    with tab8:
+        render_polar_spin_logic_tuning()
 
 def render_framework_overview():
     """Render the overview of the Vortex Logic Framework."""
