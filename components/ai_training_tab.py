@@ -1630,7 +1630,11 @@ def render_ai_training_tab():
     """Render the AI Training interface"""
     try:
         st.markdown("## AI Training Module")
-        st.info("This module allows training the AI to better understand our specialized domain concepts.")
+        
+        # Display prominent notice about training being disabled
+        st.warning("⚠️ Training functionality has been disabled for deployment. This module is in read-only mode for demonstration purposes only.")
+        
+        st.info("This module allows viewing AI training results for our specialized domain concepts.")
         
         # Apply training fixes if needed
         apply_training_fixes()
