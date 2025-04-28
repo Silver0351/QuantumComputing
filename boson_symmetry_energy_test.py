@@ -889,7 +889,7 @@ class BosonOscillationSimulator:
         
         # Set overall title
         best_result = optimization_results['best_result']
-        if best_result:
+        if best_result is not None:
             best_nodes_str = ', '.join(str(n) for n in best_result['primary_nodes'])
             title = f"Voltage Node Tandem Coupling Optimization\nBest Configuration: [{best_nodes_str}], Error: {best_result['calculation_error']:.4f}"
             fig.suptitle(title, fontsize=14)
@@ -903,7 +903,7 @@ class BosonOscillationSimulator:
         plt.close()
         
         # Also visualize the best result
-        if best_result:
+        if best_result is not None:
             self.visualize_oscillations(
                 best_result,
                 title=f"Best Voltage Coupling Configuration",
@@ -956,7 +956,7 @@ def main():
     optimization_results = simulator.optimize_voltage_coupling()
     
     # Print optimization results
-    if optimization_results['best_result']:
+    if 'best_result' in optimization_results and optimization_results['best_result'] is not None:
         best = optimization_results['best_result']
         nodes_str = ', '.join(str(n) for n in best['primary_nodes'])
         tesla_count = sum(1 for n in best['primary_nodes'] if n in [3, 6, 9])
