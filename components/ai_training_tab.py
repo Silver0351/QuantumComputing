@@ -1576,6 +1576,126 @@ def run_tesla_multiplex_proofs_training():
     except Exception as e:
         st.error(f"Error during Tesla Multiplex mathematical proofs training: {e}")
         return False
+        
+def run_solid_state_wave_calculus_training():
+    """Run training on the Solid-State Wave Calculus Framework"""
+    st.write("Running training on the Solid-State Wave Calculus Framework...")
+    
+    try:
+        runner = TrainingRunner()
+        with st.spinner("Running Solid-State Wave Calculus training..."):
+            results = runner.run_solid_state_wave_calculus_iterations(st.empty())
+            
+        st.success(f"Solid-State Wave Calculus training completed with {len(results)} iterations!")
+        return True
+    except Exception as e:
+        st.error(f"Error during Solid-State Wave Calculus training: {e}")
+        return False
+        
+def run_solid_state_wave_calculus_proofs_training():
+    """Run training on the Solid-State Wave Calculus mathematical proofs"""
+    st.write("Running training on the Solid-State Wave Calculus mathematical proofs...")
+    
+    try:
+        runner = TrainingRunner()
+        with st.spinner("Running Solid-State Wave Calculus proofs training..."):
+            results = runner.run_solid_state_wave_calculus_proofs_iterations(st.empty())
+            
+        st.success(f"Solid-State Wave Calculus proofs training completed with {len(results)} iterations!")
+        return True
+    except Exception as e:
+        st.error(f"Error during Solid-State Wave Calculus proofs training: {e}")
+        return False
+        
+def run_polar_spin_node_training():
+    """Run training on the Polar Spin Node Theory"""
+    st.write("Running training on the Polar Spin Node Theory...")
+    
+    try:
+        runner = TrainingRunner()
+        with st.spinner("Running Polar Spin Node Theory training..."):
+            results = runner.run_polar_spin_node_iterations(st.empty())
+            
+        st.success(f"Polar Spin Node Theory training completed with {len(results)} iterations!")
+        return True
+    except Exception as e:
+        st.error(f"Error during Polar Spin Node Theory training: {e}")
+        return False
+        
+def run_polar_spin_node_proofs_training():
+    """Run training on the Polar Spin Node Theory mathematical proofs"""
+    st.write("Running training on the Polar Spin Node Theory mathematical proofs...")
+    
+    try:
+        runner = TrainingRunner()
+        with st.spinner("Running Polar Spin Node Theory proofs training..."):
+            results = runner.run_polar_spin_node_proofs_iterations(st.empty())
+            
+        st.success(f"Polar Spin Node Theory proofs training completed with {len(results)} iterations!")
+        return True
+    except Exception as e:
+        st.error(f"Error during Polar Spin Node Theory proofs training: {e}")
+        return False
+        
+def run_boson_symmetry_training():
+    """Run training on the Boson Symmetry Energy Theory"""
+    st.write("Running training on the Boson Symmetry Energy Theory...")
+    
+    try:
+        runner = TrainingRunner()
+        with st.spinner("Running Boson Symmetry Energy Theory training..."):
+            results = runner.run_boson_symmetry_iterations(st.empty())
+            
+        st.success(f"Boson Symmetry Energy Theory training completed with {len(results)} iterations!")
+        return True
+    except Exception as e:
+        st.error(f"Error during Boson Symmetry Energy Theory training: {e}")
+        return False
+        
+def run_boson_symmetry_proofs_training():
+    """Run training on the Boson Symmetry Energy Theory mathematical proofs"""
+    st.write("Running training on the Boson Symmetry Energy Theory mathematical proofs...")
+    
+    try:
+        runner = TrainingRunner()
+        with st.spinner("Running Boson Symmetry Energy Theory proofs training..."):
+            results = runner.run_boson_symmetry_proofs_iterations(st.empty())
+            
+        st.success(f"Boson Symmetry Energy Theory proofs training completed with {len(results)} iterations!")
+        return True
+    except Exception as e:
+        st.error(f"Error during Boson Symmetry Energy Theory proofs training: {e}")
+        return False
+        
+def run_vortex_logic_framework_training():
+    """Run training on the Vortex Logic Framework"""
+    st.write("Running training on the Vortex Logic Framework...")
+    
+    try:
+        runner = TrainingRunner()
+        with st.spinner("Running Vortex Logic Framework training..."):
+            results = runner.run_vortex_logic_framework_iterations(st.empty())
+            
+        st.success(f"Vortex Logic Framework training completed with {len(results)} iterations!")
+        return True
+    except Exception as e:
+        st.error(f"Error during Vortex Logic Framework training: {e}")
+        return False
+        
+def run_vortex_logic_framework_proofs_training():
+    """Run training on the Vortex Logic Framework mathematical proofs"""
+    st.write("Running training on the Vortex Logic Framework mathematical proofs...")
+    
+    try:
+        runner = TrainingRunner()
+        with st.spinner("Running Vortex Logic Framework proofs training..."):
+            results = runner.run_vortex_logic_framework_proofs_iterations(st.empty())
+            
+        st.success(f"Vortex Logic Framework proofs training completed with {len(results)} iterations!")
+        return True
+    except Exception as e:
+        st.error(f"Error during Vortex Logic Framework proofs training: {e}")
+        return False
 
 def render_ai_training_tab():
     """Render the AI Training interface"""
@@ -1618,6 +1738,10 @@ def render_ai_training_tab():
             "Phase-Polar Framework",
             "Tesla Multiplex",
             "Triple-Nested Ultrasonic Stability",
+            "Solid-State Wave Calculus",
+            "Polar Spin Node Theory",
+            "Boson Symmetry Energy",
+            "Vortex Logic Framework",
             "Mathematical Proofs"
         ])
         
