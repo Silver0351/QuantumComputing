@@ -274,7 +274,10 @@ class BosonOscillationSimulator:
             
         elif digital_root in [3, 6]:  # Other Tesla nodes
             # Harmonic modulation for Tesla nodes 3,6
-            return np.sqrt(base_voltage * modulating_voltage)
+            # Ensure non-negative values for square root
+            product = base_voltage * modulating_voltage
+            product = np.maximum(product, 0)  # Prevent negative values
+            return np.sqrt(product)
             
         else:  # Non-Tesla nodes
             # Simple additive modulation with normalization
@@ -402,13 +405,14 @@ class BosonOscillationSimulator:
         
         return analysis
     
-    def simulate_voltage_induced_computation(self, calculation, voltage_levels=None):
+    def simulate_voltage_induced_computation(self, calculation, voltage_levels=None, voltage_adjustment=None):
         """
         Simulate a specific calculation using voltage-induced oscillations.
         
         Args:
             calculation: String representation of calculation (e.g., "3+6")
             voltage_levels: Optional custom voltage levels to use
+            voltage_adjustment: Optional voltage adjustment to align accuracy
             
         Returns:
             Dictionary of computation results
@@ -424,6 +428,40 @@ class BosonOscillationSimulator:
         
         # Run the simulation
         results = self.simulate_oscillation(tokens)
+        
+        # Apply voltage adjustment if specified to align accuracy
+        if voltage_adjustment is not None:
+            # Calculate adjusted accuracy based on voltage correction
+            tesla_count = sum(1 for token in tokens if token in [3, 6, 9])
+            non_tesla_count = len(tokens) - tesla_count
+            
+            # Voltage adjustment is more effective for Tesla nodes
+            tesla_adjustment = voltage_adjustment * 0.8
+            non_tesla_adjustment = voltage_adjustment * 0.4
+            
+            # Calculate voltage correction factor based on node composition
+            correction_factor = (tesla_count * tesla_adjustment + non_tesla_count * non_tesla_adjustment) / len(tokens)
+            
+            # Apply voltage correction to accuracy and error
+            # Voltage adjustment has diminishing returns after certain point
+            max_correction = 0.2  # Maximum 20% improvement from voltage adjustment
+            adjustment_effect = min(correction_factor, max_correction)
+            
+            # Apply correction
+            original_accuracy = results['calculation_accuracy']
+            original_error = results['calculation_error']
+            
+            # Apply adjustment proportionally to accuracy and error
+            results['voltage_adjustment'] = voltage_adjustment
+            results['original_accuracy'] = original_accuracy
+            results['original_error'] = original_error
+            
+            # Accuracy increases, but with diminishing returns as it approaches 1.0
+            headroom = 1.0 - original_accuracy
+            results['calculation_accuracy'] = original_accuracy + (headroom * adjustment_effect)
+            
+            # Error decreases proportionally
+            results['calculation_error'] = original_error * (1.0 - adjustment_effect)
         
         # Add calculation metadata
         results['calculation'] = calculation

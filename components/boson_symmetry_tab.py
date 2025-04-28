@@ -388,6 +388,22 @@ def display_voltage_induced_calculation(simulator):
             calculation = custom_calc
         else:
             calculation = selected_calc
+        
+        # Add voltage adjustment slider to align accuracy
+        st.markdown("#### Voltage Adjustment")
+        st.markdown("""
+        Voltage adjustment can be used to align accuracy in bosonic calculations 
+        by compensating for node-specific energy states. Tesla nodes (3,6,9) respond 
+        more effectively to voltage adjustments than non-Tesla nodes.
+        """)
+        voltage_adjustment = st.slider(
+            "Applied Voltage (0-1):", 
+            min_value=0.0, 
+            max_value=1.0, 
+            value=0.5, 
+            step=0.05,
+            help="Adjust applied voltage to align calculation accuracy"
+        )
     
     with col2:
         st.markdown("#### Examples:")
@@ -400,11 +416,25 @@ def display_voltage_induced_calculation(simulator):
     # Run the selected calculation
     if run_simulation or 'last_calculation' not in st.session_state:
         with st.spinner(f"Simulating calculation: {calculation}..."):
-            result = simulator.simulate_voltage_induced_computation(calculation)
+            result = simulator.simulate_voltage_induced_computation(
+                calculation, 
+                voltage_adjustment=voltage_adjustment
+            )
             st.session_state.last_calculation = calculation
+            st.session_state.last_voltage = voltage_adjustment
             st.session_state.last_result = result
     else:
-        result = st.session_state.last_result
+        # Check if voltage has changed since last run
+        if 'last_voltage' in st.session_state and st.session_state.last_voltage != voltage_adjustment:
+            with st.spinner(f"Adjusting voltage for: {st.session_state.last_calculation}..."):
+                result = simulator.simulate_voltage_induced_computation(
+                    st.session_state.last_calculation, 
+                    voltage_adjustment=voltage_adjustment
+                )
+                st.session_state.last_voltage = voltage_adjustment
+                st.session_state.last_result = result
+        else:
+            result = st.session_state.last_result
     
     # Display results
     if result:
@@ -456,36 +486,89 @@ def display_voltage_induced_calculation(simulator):
         # Display metrics
         st.subheader("Computation Metrics")
         
-        metrics_col1, metrics_col2, metrics_col3, metrics_col4 = st.columns(4)
-        
-        with metrics_col1:
-            st.metric(
-                "Energy Consumption",
-                f"{result.get('energy_consumption', 0):.4f}",
-                delta=None
-            )
-        
-        with metrics_col2:
-            st.metric(
-                "Calculation Accuracy",
-                f"{result.get('calculation_accuracy', 0):.4f}",
-                delta=None
-            )
-        
-        with metrics_col3:
-            st.metric(
-                "Oscillation Symmetry",
-                f"{result.get('oscillation_symmetry', 0):.4f}",
-                delta=None
-            )
-        
-        with metrics_col4:
-            st.metric(
-                "Calculation Error",
-                f"{result.get('calculation_error', 0):.4f}",
-                delta=None,
-                delta_color="inverse"
-            )
+        # Check if voltage adjustment was applied
+        if 'voltage_adjustment' in result and 'original_accuracy' in result:
+            # Show metrics with before/after voltage adjustment
+            metrics_col1, metrics_col2, metrics_col3, metrics_col4 = st.columns(4)
+            
+            with metrics_col1:
+                st.metric(
+                    "Energy Consumption",
+                    f"{result.get('energy_consumption', 0):.4f}",
+                    delta=None
+                )
+            
+            # Calculate the delta for accuracy
+            accuracy_delta = result.get('calculation_accuracy', 0) - result.get('original_accuracy', 0)
+            
+            with metrics_col2:
+                st.metric(
+                    "Calculation Accuracy",
+                    f"{result.get('calculation_accuracy', 0):.4f}",
+                    delta=f"{accuracy_delta:.4f}",
+                    delta_color="normal"
+                )
+            
+            with metrics_col3:
+                st.metric(
+                    "Oscillation Symmetry",
+                    f"{result.get('oscillation_symmetry', 0):.4f}",
+                    delta=None
+                )
+            
+            # Calculate the delta for error
+            error_delta = result.get('calculation_error', 0) - result.get('original_error', 0)
+            
+            with metrics_col4:
+                st.metric(
+                    "Calculation Error",
+                    f"{result.get('calculation_error', 0):.4f}",
+                    delta=f"{error_delta:.4f}",
+                    delta_color="inverse"
+                )
+                
+            # Add information about voltage adjustment
+            st.info(f"""
+            **Voltage Adjustment Applied:** {result.get('voltage_adjustment', 0):.2f}
+            
+            Original accuracy: {result.get('original_accuracy', 0):.4f} → Adjusted accuracy: {result.get('calculation_accuracy', 0):.4f}
+            Original error: {result.get('original_error', 0):.4f} → Adjusted error: {result.get('calculation_error', 0):.4f}
+            
+            The voltage adjustment is more effective for Tesla nodes (3,6,9) which naturally align with optimal oscillation patterns.
+            """)
+            
+        else:
+            # Show standard metrics without voltage adjustment comparison
+            metrics_col1, metrics_col2, metrics_col3, metrics_col4 = st.columns(4)
+            
+            with metrics_col1:
+                st.metric(
+                    "Energy Consumption",
+                    f"{result.get('energy_consumption', 0):.4f}",
+                    delta=None
+                )
+            
+            with metrics_col2:
+                st.metric(
+                    "Calculation Accuracy",
+                    f"{result.get('calculation_accuracy', 0):.4f}",
+                    delta=None
+                )
+            
+            with metrics_col3:
+                st.metric(
+                    "Oscillation Symmetry",
+                    f"{result.get('oscillation_symmetry', 0):.4f}",
+                    delta=None
+                )
+            
+            with metrics_col4:
+                st.metric(
+                    "Calculation Error",
+                    f"{result.get('calculation_error', 0):.4f}",
+                    delta=None,
+                    delta_color="inverse"
+                )
         
         # Analysis of the calculation
         st.subheader("Analysis")
