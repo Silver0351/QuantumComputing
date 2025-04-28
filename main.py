@@ -614,7 +614,12 @@ def main():
         if st.sidebar.button("🎓 Quantum Tutor", key="nav_quantum_tutor_top", use_container_width=True,
                            help="Learn about our system through interactive lessons with adaptive explanations"):
             st.session_state.active_tab = "Quantum Tutor"
-        
+            
+        # Adding our standalone Vortex Logic Training
+        if st.sidebar.button("🔄 Vortex Logic Training", key="nav_vortex_logic_standalone", use_container_width=True,
+                           help="Access the standalone Vortex Logic Framework Training"):
+            st.session_state.active_tab = "Vortex Logic Training"
+            
         st.sidebar.markdown("---")
 
         # Main navigation section
@@ -1005,6 +1010,28 @@ def main():
             except Exception as e:
                 st.error(f"Error loading Quantum Tutor: {str(e)}")
                 st.info("The Quantum Tutor provides interactive explanations of our 231 training concepts with adaptive learning paths.")
+        
+        # Standalone Vortex Logic Training tab
+        elif st.session_state.active_tab == "Vortex Logic Training":
+            try:
+                # Run our standalone vortex logic training module
+                run_vortex_logic_training()
+            except Exception as e:
+                st.error(f"Error in Vortex Logic Training: {str(e)}")
+                st.info("The Vortex Logic Framework Training provides detailed visualizations of Tesla and non-Tesla node performance within the framework.")
+                
+            # Help box in the sidebar
+            with st.sidebar:
+                st.info("""
+                🔄 **Vortex Logic Framework Training Help**
+                
+                This standalone training module focuses on the Vortex Logic Framework:
+                
+                - Run the training to see visualizations of Tesla vs. non-Tesla node performance
+                - Explore the Sierpinski-stabilized linear logic concepts
+                - View accuracy comparisons between different node types
+                - Understand how the Digital Root system maps to logical operations
+                """)
                 
         elif st.session_state.active_tab == "Harmonic Modulation Framework":
             try:
