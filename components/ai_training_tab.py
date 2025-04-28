@@ -1745,6 +1745,19 @@ def render_ai_training_tab():
             "Mathematical Proofs"
         ])
         
+        # Import our new training tabs rendering functions
+        try:
+            from components.new_training_tabs import (
+                render_solid_state_wave_calculus_tabs,
+                render_polar_spin_node_tabs,
+                render_boson_symmetry_tabs,
+                render_vortex_logic_framework_tabs
+            )
+            new_tabs_available = True
+        except ImportError:
+            print("Warning: new_training_tabs module not available")
+            new_tabs_available = False
+        
         # Dynamically show tabs based on selected category
         if tab_category == "Core Frameworks":
             train_tab1, train_tab2, train_tab3, train_tab4 = st.tabs([
@@ -2162,8 +2175,89 @@ def render_ai_training_tab():
                             with results_container.container():
                                 st.error(f"❌ Error during Triple-Nested Ultrasonic Stability Framework mathematical proofs training: {str(e)}")
             
-
-                                
+        elif tab_category == "Solid-State Wave Calculus":
+            train_tab1 = None
+            train_tab2 = None
+            train_tab3 = None
+            train_tab4 = None
+            train_tab5 = None
+            train_tab6 = None
+            train_tab7 = None
+            train_tab8 = None
+            train_tab9 = None
+            train_tab10 = None
+            train_tab11 = None
+            train_tab12 = None
+            train_tab13 = None
+            
+            # If we have the new training tabs module, use it
+            if new_tabs_available:
+                render_solid_state_wave_calculus_tabs()
+            else:
+                st.error("Solid-State Wave Calculus training tabs not available")
+                
+        elif tab_category == "Polar Spin Node Theory":
+            train_tab1 = None
+            train_tab2 = None
+            train_tab3 = None
+            train_tab4 = None
+            train_tab5 = None
+            train_tab6 = None
+            train_tab7 = None
+            train_tab8 = None
+            train_tab9 = None
+            train_tab10 = None
+            train_tab11 = None
+            train_tab12 = None
+            train_tab13 = None
+            
+            # If we have the new training tabs module, use it
+            if new_tabs_available:
+                render_polar_spin_node_tabs()
+            else:
+                st.error("Polar Spin Node Theory training tabs not available")
+                
+        elif tab_category == "Boson Symmetry Energy":
+            train_tab1 = None
+            train_tab2 = None
+            train_tab3 = None
+            train_tab4 = None
+            train_tab5 = None
+            train_tab6 = None
+            train_tab7 = None
+            train_tab8 = None
+            train_tab9 = None
+            train_tab10 = None
+            train_tab11 = None
+            train_tab12 = None
+            train_tab13 = None
+            
+            # If we have the new training tabs module, use it
+            if new_tabs_available:
+                render_boson_symmetry_tabs()
+            else:
+                st.error("Boson Symmetry Energy training tabs not available")
+                
+        elif tab_category == "Vortex Logic Framework":
+            train_tab1 = None
+            train_tab2 = None
+            train_tab3 = None
+            train_tab4 = None
+            train_tab5 = None
+            train_tab6 = None
+            train_tab7 = None
+            train_tab8 = None
+            train_tab9 = None
+            train_tab10 = None
+            train_tab11 = None
+            train_tab12 = None
+            train_tab13 = None
+            
+            # If we have the new training tabs module, use it
+            if new_tabs_available:
+                render_vortex_logic_framework_tabs()
+            else:
+                st.error("Vortex Logic Framework training tabs not available")
         elif tab_category == "Mathematical Proofs":
             train_tab1 = None
             train_tab2 = None
