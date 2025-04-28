@@ -23,6 +23,23 @@ import io
 import base64
 import anthropic
 
+# Import training functions from the training_functions module
+try:
+    from components.training_functions import (
+        run_solid_state_wave_calculus_training,
+        run_solid_state_wave_calculus_proofs_training,
+        run_polar_spin_node_training,
+        run_polar_spin_node_proofs_training,
+        run_boson_symmetry_training,
+        run_boson_symmetry_proofs_training,
+        run_vortex_logic_framework_training,
+        run_vortex_logic_framework_proofs_training
+    )
+    training_functions_available = True
+except ImportError:
+    print("Warning: training_functions module not available. Using fallback implementations.")
+    training_functions_available = False
+
 # Constant to indicate if training has been completed (set to False to enable training)
 TRAINING_COMPLETED = False
 
