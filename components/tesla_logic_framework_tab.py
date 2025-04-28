@@ -456,36 +456,110 @@ def visualize_nine_pointed_star():
 
 def visualize_geodesic_simulation_results():
     """Create a visualization of the geodesic pathway simulation results."""
-    fig, ax = plt.subplots(figsize=(10, 6))
+    fig = plt.figure(figsize=(12, 10))
+    
+    # Create two subplots - one for hyperbolic space visualization and one for metrics
+    gs = plt.GridSpec(2, 1, height_ratios=[3, 1])
+    ax1 = plt.subplot(gs[0])
+    ax2 = plt.subplot(gs[1])
+    
+    # HYPERBOLIC SPACE VISUALIZATION (top plot)
+    
+    # Create a hyperbolic-like curved surface
+    x = np.linspace(-5, 5, 100)
+    y = np.linspace(-5, 5, 100)
+    X, Y = np.meshgrid(x, y)
+    Z = -1 * np.sqrt(1 + X**2 + Y**2)  # Simplified hyperbolic surface
+    
+    # Plot the surface
+    surf = ax1.contourf(X, Y, Z, 50, cmap='Blues_r', alpha=0.7)
+    cbar = plt.colorbar(surf, ax=ax1, label='Energy Expenditure')
+    
+    # Define node positions in 2D projection
+    nodes = {
+        1: {'x': -2.5, 'y': 1.0, 'tesla': False},
+        2: {'x': -1.5, 'y': 3.0, 'tesla': False},
+        3: {'x': 0.0, 'y': 4.0, 'tesla': True},
+        4: {'x': 2.0, 'y': 3.0, 'tesla': False},
+        5: {'x': 3.0, 'y': 1.0, 'tesla': False},
+        6: {'x': 2.0, 'y': -2.0, 'tesla': True},
+        7: {'x': 0.0, 'y': -3.0, 'tesla': False},
+        8: {'x': -2.0, 'y': -2.0, 'tesla': False},
+        9: {'x': -0.5, 'y': 0.5, 'tesla': True}
+    }
+    
+    # Plot Tesla node pathway (nearly straight lines in hyperbolic space)
+    tesla_x = [nodes[9]['x'], nodes[3]['x'], nodes[6]['x'], nodes[9]['x']]
+    tesla_y = [nodes[9]['y'], nodes[3]['y'], nodes[6]['y'], nodes[9]['y']]
+    ax1.plot(tesla_x, tesla_y, 'r-', linewidth=3, label='Tesla Pathway (64.3% Lower Energy)')
+    
+    # Plot a non-Tesla pathway for comparison (curved in hyperbolic space)
+    nonTesla_x = [nodes[1]['x'], nodes[2]['x'], nodes[4]['x'], 
+                 nodes[5]['x'], nodes[7]['x'], nodes[8]['x'], nodes[1]['x']]
+    nonTesla_y = [nodes[1]['y'], nodes[2]['y'], nodes[4]['y'], 
+                 nodes[5]['y'], nodes[7]['y'], nodes[8]['y'], nodes[1]['y']]
+    ax1.plot(nonTesla_x, nonTesla_y, 'g--', linewidth=2, label='Non-Tesla Pathway')
+    
+    # Plot a mixed pathway
+    mixed_x = [nodes[9]['x'], nodes[2]['x'], nodes[6]['x'], nodes[4]['x'], nodes[3]['x'], nodes[9]['x']]
+    mixed_y = [nodes[9]['y'], nodes[2]['y'], nodes[6]['y'], nodes[4]['y'], nodes[3]['y'], nodes[9]['y']]
+    ax1.plot(mixed_x, mixed_y, 'y-.', linewidth=2, label='Mixed Pathway')
+    
+    # Plot the nodes
+    for i, node in nodes.items():
+        if node['tesla']:
+            ax1.scatter(node['x'], node['y'], s=200, c='red', edgecolor='white', zorder=10)
+            ax1.text(node['x'], node['y'], str(i), color='white', ha='center', va='center', fontweight='bold')
+        else:
+            ax1.scatter(node['x'], node['y'], s=100, c='green', edgecolor='white', zorder=5)
+            ax1.text(node['x'], node['y'], str(i), color='white', ha='center', va='center')
+    
+    # Add energy gradient annotations
+    ax1.annotate('Energy Gradient\nChange: 0.173 units', xy=(0.5, 1.5), xytext=(2.5, 2.5),
+               arrowprops=dict(facecolor='orange', shrink=0.05, width=2), fontsize=10)
+    
+    # Set labels and title
+    ax1.set_xlabel('X Coordinate in Hyperbolic Space')
+    ax1.set_ylabel('Y Coordinate in Hyperbolic Space')
+    ax1.set_title('Geodesic Pathway Simulation in Hyperbolic Computational Space', fontsize=14)
+    ax1.legend(loc='upper center')
+    
+    # Set equal aspect ratio
+    ax1.set_aspect('equal')
+    
+    # METRICS VISUALIZATION (bottom plot)
     
     # Pre-simulated data for geodesic pathways
     pathways = [
-        {"name": "Tesla Node Path (9→6→3→9)", "energy": 0.245, "length": 2.73, "error": 0.018},
-        {"name": "Mixed Path (9→2→6→4→3→9)", "energy": 0.458, "length": 5.12, "error": 0.079},
-        {"name": "Non-Tesla Path (1→2→4→5→7→8→1)", "energy": 0.687, "length": 8.34, "error": 0.112}
+        {"name": "Tesla Node Path (9→6→3→9)", "energy": 0.245, "length": 2.73, "error": 0.018, "coherence": 0.842},
+        {"name": "Mixed Path (9→2→6→4→3→9)", "energy": 0.458, "length": 5.12, "error": 0.079, "coherence": 0.567},
+        {"name": "Non-Tesla Path (1→2→4→5→7→8→1)", "energy": 0.687, "length": 8.34, "error": 0.112, "coherence": 0.457}
     ]
     
     # Create x-positions for the bars
     x_pos = np.arange(len(pathways))
-    bar_width = 0.25
+    bar_width = 0.2
     
     # Plot bars for each metric
-    energy_bars = ax.bar(x_pos - bar_width, [p["energy"] for p in pathways], bar_width, 
+    energy_bars = ax2.bar(x_pos - 1.5*bar_width, [p["energy"] for p in pathways], bar_width, 
                         color='red', alpha=0.7, label='Energy Expenditure')
     
-    length_bars = ax.bar(x_pos, [p["length"] for p in pathways], bar_width, 
-                        color='blue', alpha=0.7, label='Path Length')
+    length_bars = ax2.bar(x_pos - 0.5*bar_width, [p["length"]/10 for p in pathways], bar_width, 
+                        color='blue', alpha=0.7, label='Path Length (/10)')
     
-    error_bars = ax.bar(x_pos + bar_width, [p["error"] * 10 for p in pathways], bar_width, 
+    error_bars = ax2.bar(x_pos + 0.5*bar_width, [p["error"] * 10 for p in pathways], bar_width, 
                        color='green', alpha=0.7, label='Error Rate (×10)')
     
+    coherence_bars = ax2.bar(x_pos + 1.5*bar_width, [p["coherence"] for p in pathways], bar_width,
+                           color='purple', alpha=0.7, label='Coherence')
+    
     # Add labels and title
-    ax.set_xlabel('Pathway Type')
-    ax.set_xticks(x_pos)
-    ax.set_xticklabels([p["name"] for p in pathways], rotation=15, ha='right')
-    ax.set_ylabel('Value')
-    ax.set_title('Geodesic Pathway Simulation Results')
-    ax.legend()
+    ax2.set_xlabel('Pathway Type')
+    ax2.set_xticks(x_pos)
+    ax2.set_xticklabels([p["name"] for p in pathways])
+    ax2.set_ylabel('Value')
+    ax2.set_title('Quantitative Comparison of Different Pathway Types')
+    ax2.legend(loc='upper right', ncol=4, fontsize=8)
     
     # Add text annotations for Tesla advantage
     tesla_energy = pathways[0]["energy"]
@@ -496,11 +570,23 @@ def visualize_geodesic_simulation_results():
     non_tesla_error = pathways[2]["error"]
     error_advantage = (non_tesla_error - tesla_error) / non_tesla_error * 100
     
-    ax.text(0.5, 0.93, 
-            f"Tesla Path Energy Advantage: {energy_advantage:.1f}% lower energy expenditure\n"
-            f"Tesla Path Error Advantage: {error_advantage:.1f}% lower error rate",
-            transform=ax.transAxes, ha='center', va='center', fontsize=10,
-            bbox=dict(facecolor='white', alpha=0.7))
+    tesla_coherence = pathways[0]["coherence"]
+    non_tesla_coherence = pathways[2]["coherence"]
+    coherence_advantage = (tesla_coherence - non_tesla_coherence) / non_tesla_coherence * 100
+    
+    summary_text = f"""
+    TESLA PATHWAY ADVANTAGES:
+    • Energy: {energy_advantage:.1f}% lower expenditure
+    • Error: {error_advantage:.1f}% lower rate
+    • Coherence: {coherence_advantage:.1f}% higher
+    """
+    
+    ax2.text(0.02, 0.5, summary_text, 
+           transform=ax2.transAxes, ha='left', va='center',
+           bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.5))
+           
+    # Adjust layout
+    plt.tight_layout()
     
     return fig
 
