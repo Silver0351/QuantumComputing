@@ -1,0 +1,778 @@
+[
+  {
+    "topic": "Vortex Logic Framework",
+    "training_type": "Framework",
+    "timestamp": "2025-04-28T11:03:38.791713",
+    "results": [
+      {
+        "topic": "Fundamental principles of vortex-based computational logic",
+        "question": "Please explain the concept of Fundamental principles of vortex-based computational logic in detail, including mathematical formulation where appropriate.",
+        "response_length": 3260,
+        "theoretical_score": 0.9606048987029435,
+        "mathematical_score": 0.7609575719329419,
+        "notational_score": 0.7196402875425355,
+        "overall_score": 0.8137342527261403,
+        "passed": true
+      },
+      {
+        "topic": "Sierpinski-stabilized linear logic implementation using Tesla nodes",
+        "question": "Please explain the concept of Sierpinski-stabilized linear logic implementation using Tesla nodes in detail, including mathematical formulation where appropriate.",
+        "response_length": 1334,
+        "theoretical_score": 0.8550534438896902,
+        "mathematical_score": 0.9178123777447695,
+        "notational_score": 0.94966429576063,
+        "overall_score": 0.9075100391316967,
+        "passed": true
+      },
+      {
+        "topic": "Differential logic implementation using non-Tesla nodes",
+        "question": "Please explain the concept of Differential logic implementation using non-Tesla nodes in detail, including mathematical formulation where appropriate.",
+        "response_length": 1174,
+        "theoretical_score": 0.9428958376904935,
+        "mathematical_score": 0.9431773104865293,
+        "notational_score": 0.7385379176864568,
+        "overall_score": 0.8748703552878266,
+        "passed": true
+      },
+      {
+        "topic": "Energy efficiency comparison between Tesla and non-Tesla computational pathways",
+        "question": "Please explain the concept of Energy efficiency comparison between Tesla and non-Tesla computational pathways in detail, including mathematical formulation where appropriate.",
+        "response_length": 3930,
+        "theoretical_score": 0.9775289936770962,
+        "mathematical_score": 0.7574803531188491,
+        "notational_score": 0.7366190503465964,
+        "overall_score": 0.8238761323808473,
+        "passed": true
+      },
+      {
+        "topic": "Accuracy metrics for deterministic vs. probabilistic vortex computation",
+        "question": "Please explain the concept of Accuracy metrics for deterministic vs. probabilistic vortex computation in detail, including mathematical formulation where appropriate.",
+        "response_length": 3322,
+        "theoretical_score": 0.9217082897759608,
+        "mathematical_score": 0.7555571980727802,
+        "notational_score": 0.9303613489730247,
+        "overall_score": 0.8692089456072551,
+        "passed": true
+      },
+      {
+        "topic": "Spin-Node interaction effects on computational precision",
+        "question": "Please explain the concept of Spin-Node interaction effects on computational precision in detail, including mathematical formulation where appropriate.",
+        "response_length": 1766,
+        "theoretical_score": 0.9571784097117899,
+        "mathematical_score": 0.83017862351099,
+        "notational_score": 0.8921667070208334,
+        "overall_score": 0.8931745800812045,
+        "passed": true
+      },
+      {
+        "topic": "Resonant pattern formation in vortex-based logical operations",
+        "question": "Please explain the concept of Resonant pattern formation in vortex-based logical operations in detail, including mathematical formulation where appropriate.",
+        "response_length": 3428,
+        "theoretical_score": 0.8644804025939867,
+        "mathematical_score": 0.8583511260172325,
+        "notational_score": 0.8925193078482481,
+        "overall_score": 0.8717836121531558,
+        "passed": true
+      },
+      {
+        "topic": "Mathematical routing of computational pathways through vortex logic",
+        "question": "Please explain the concept of Mathematical routing of computational pathways through vortex logic in detail, including mathematical formulation where appropriate.",
+        "response_length": 2675,
+        "theoretical_score": 0.8821918203531404,
+        "mathematical_score": 0.8435250151734677,
+        "notational_score": 0.9202033385267644,
+        "overall_score": 0.8819733913511242,
+        "passed": true
+      },
+      {
+        "topic": "Optimization of 9-pointed fractal star computational structure",
+        "question": "Please explain the concept of Optimization of 9-pointed fractal star computational structure in detail, including mathematical formulation where appropriate.",
+        "response_length": 3548,
+        "theoretical_score": 0.8393067741584797,
+        "mathematical_score": 0.8895161062524821,
+        "notational_score": 0.8759974538505343,
+        "overall_score": 0.868273444753832,
+        "passed": true
+      },
+      {
+        "topic": "Musical calculus routing implementation in vortex logic systems",
+        "question": "Please explain the concept of Musical calculus routing implementation in vortex logic systems in detail, including mathematical formulation where appropriate.",
+        "response_length": 1038,
+        "theoretical_score": 0.855227073621631,
+        "mathematical_score": 0.9100124910300225,
+        "notational_score": 0.9174850730976659,
+        "overall_score": 0.8942415459164398,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "topic": "Vortex Logic Framework",
+    "training_type": "Mathematical Proofs",
+    "timestamp": "2025-04-28T11:05:47.889854",
+    "results": [
+      {
+        "topic": "Formal proof of Vortex Logic as a complete computational system",
+        "question": "Please explain the concept of Formal proof of Vortex Logic as a complete computational system in detail, including mathematical formulation where appropriate.",
+        "response_length": 3375,
+        "theoretical_score": 0.9153597767614694,
+        "mathematical_score": 0.8006180563603132,
+        "notational_score": 0.7950634505527597,
+        "overall_score": 0.8370137612248475,
+        "passed": true
+      },
+      {
+        "topic": "Mathematical foundation of Sierpinski-stabilized linear logic at Tesla nodes",
+        "question": "Please explain the concept of Mathematical foundation of Sierpinski-stabilized linear logic at Tesla nodes in detail, including mathematical formulation where appropriate.",
+        "response_length": 1069,
+        "theoretical_score": 0.8008780446782829,
+        "mathematical_score": 0.8029807042950032,
+        "notational_score": 0.8438954368056379,
+        "overall_score": 0.8159180619263081,
+        "passed": true
+      },
+      {
+        "topic": "Rigorous derivation of Differential Logic properties at non-Tesla nodes",
+        "question": "Please explain the concept of Rigorous derivation of Differential Logic properties at non-Tesla nodes in detail, including mathematical formulation where appropriate.",
+        "response_length": 1321,
+        "theoretical_score": 0.9488165804614423,
+        "mathematical_score": 0.8025677544403336,
+        "notational_score": 0.8231100903264454,
+        "overall_score": 0.858164808409407,
+        "passed": true
+      },
+      {
+        "topic": "Energy efficiency proof showing 46.5% advantage in Tesla node pathways",
+        "question": "Please explain the concept of Energy efficiency proof showing 46.5% advantage in Tesla node pathways in detail, including mathematical formulation where appropriate.",
+        "response_length": 1508,
+        "theoretical_score": 0.8209755023035503,
+        "mathematical_score": 0.831348926793097,
+        "notational_score": 0.7642575515054325,
+        "overall_score": 0.80552732686736,
+        "passed": true
+      },
+      {
+        "topic": "Mathematical validation of accuracy metrics in vortex computation",
+        "question": "Please explain the concept of Mathematical validation of accuracy metrics in vortex computation in detail, including mathematical formulation where appropriate.",
+        "response_length": 3654,
+        "theoretical_score": 0.8282146743819107,
+        "mathematical_score": 0.8767130695919404,
+        "notational_score": 0.7146416228133,
+        "overall_score": 0.8065231222623837,
+        "passed": true
+      },
+      {
+        "topic": "Formal proof of Spin-Node interaction effects on computational precision",
+        "question": "Please explain the concept of Formal proof of Spin-Node interaction effects on computational precision in detail, including mathematical formulation where appropriate.",
+        "response_length": 1174,
+        "theoretical_score": 0.9145844776381098,
+        "mathematical_score": 0.9146507591253307,
+        "notational_score": 0.790625487969735,
+        "overall_score": 0.8732869082443919,
+        "passed": true
+      },
+      {
+        "topic": "Proof of optimal energy balance in the 9-pointed fractal computational structure",
+        "question": "Please explain the concept of Proof of optimal energy balance in the 9-pointed fractal computational structure in detail, including mathematical formulation where appropriate.",
+        "response_length": 1267,
+        "theoretical_score": 0.890195471022661,
+        "mathematical_score": 0.7743983596659925,
+        "notational_score": 0.9286431933038221,
+        "overall_score": 0.8644123413308251,
+        "passed": true
+      },
+      {
+        "topic": "Mathematical derivation of Musical Calculus routing algorithms",
+        "question": "Please explain the concept of Mathematical derivation of Musical Calculus routing algorithms in detail, including mathematical formulation where appropriate.",
+        "response_length": 3192,
+        "theoretical_score": 0.9090004773726572,
+        "mathematical_score": 0.8742577547578458,
+        "notational_score": 0.8512502529627122,
+        "overall_score": 0.8781694950310718,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "topic": "Boson Symmetry Energy Theory",
+    "training_type": "Framework",
+    "timestamp": "2025-04-28T11:08:31.006712",
+    "results": [
+      {
+        "topic": "Symmetric energy distribution principles in quantum computational systems",
+        "question": "Please explain the concept of Symmetric energy distribution principles in quantum computational systems in detail, including mathematical formulation where appropriate.",
+        "response_length": 3573,
+        "theoretical_score": 0.8197961666166679,
+        "mathematical_score": 0.9369641800651272,
+        "notational_score": 0.934540052736926,
+        "overall_score": 0.8971001331395737,
+        "passed": true
+      },
+      {
+        "topic": "Energy efficiency advantage of Tesla nodes (3,6,9) in quantum computation",
+        "question": "Please explain the concept of Energy efficiency advantage of Tesla nodes (3,6,9) in quantum computation in detail, including mathematical formulation where appropriate.",
+        "response_length": 2523,
+        "theoretical_score": 0.9450883570420138,
+        "mathematical_score": 0.8836943127019243,
+        "notational_score": 0.8067296919468019,
+        "overall_score": 0.87850412056358,
+        "passed": true
+      },
+      {
+        "topic": "Probabilistic computation advantage of non-Tesla nodes (1,2,4,5,7,8)",
+        "question": "Please explain the concept of Probabilistic computation advantage of non-Tesla nodes (1,2,4,5,7,8) in detail, including mathematical formulation where appropriate.",
+        "response_length": 1382,
+        "theoretical_score": 0.8768933242892928,
+        "mathematical_score": 0.806464014188971,
+        "notational_score": 0.7230544683995954,
+        "overall_score": 0.8021372689592864,
+        "passed": true
+      },
+      {
+        "topic": "Mathematical relationship between energy consumption and computational accuracy",
+        "question": "Please explain the concept of Mathematical relationship between energy consumption and computational accuracy in detail, including mathematical formulation where appropriate.",
+        "response_length": 4008,
+        "theoretical_score": 0.9020778218372959,
+        "mathematical_score": 0.8120483857491748,
+        "notational_score": 0.8755197776488688,
+        "overall_score": 0.8632153284117798,
+        "passed": true
+      },
+      {
+        "topic": "Effects of symmetry breaking on computational energy landscapes",
+        "question": "Please explain the concept of Effects of symmetry breaking on computational energy landscapes in detail, including mathematical formulation where appropriate.",
+        "response_length": 3515,
+        "theoretical_score": 0.8309978428391419,
+        "mathematical_score": 0.8221384385900822,
+        "notational_score": 0.7713083260076478,
+        "overall_score": 0.8081482024789572,
+        "passed": true
+      },
+      {
+        "topic": "Digital root properties in energy conservation during computation",
+        "question": "Please explain the concept of Digital root properties in energy conservation during computation in detail, including mathematical formulation where appropriate.",
+        "response_length": 2213,
+        "theoretical_score": 0.8830330378284346,
+        "mathematical_score": 0.8159214052778947,
+        "notational_score": 0.8844259115482385,
+        "overall_score": 0.861126784884856,
+        "passed": true
+      },
+      {
+        "topic": "Bosonic statistical mechanics in computational energy distribution",
+        "question": "Please explain the concept of Bosonic statistical mechanics in computational energy distribution in detail, including mathematical formulation where appropriate.",
+        "response_length": 3330,
+        "theoretical_score": 0.8229283598974395,
+        "mathematical_score": 0.8236285585455663,
+        "notational_score": 0.8290728022830081,
+        "overall_score": 0.8252099069086712,
+        "passed": true
+      },
+      {
+        "topic": "Minimal energy path calculation methodologies for quantum algorithms",
+        "question": "Please explain the concept of Minimal energy path calculation methodologies for quantum algorithms in detail, including mathematical formulation where appropriate.",
+        "response_length": 3516,
+        "theoretical_score": 0.9364583664007944,
+        "mathematical_score": 0.807703069769756,
+        "notational_score": 0.7407594375675518,
+        "overall_score": 0.8283069579127007,
+        "passed": true
+      },
+      {
+        "topic": "Optimization strategies for combined Tesla and non-Tesla node systems",
+        "question": "Please explain the concept of Optimization strategies for combined Tesla and non-Tesla node systems in detail, including mathematical formulation where appropriate.",
+        "response_length": 1478,
+        "theoretical_score": 0.888827310318106,
+        "mathematical_score": 0.8420171414410663,
+        "notational_score": 0.8058356077260217,
+        "overall_score": 0.845560019828398,
+        "passed": true
+      },
+      {
+        "topic": "Resonant energy transfer techniques between computational nodes",
+        "question": "Please explain the concept of Resonant energy transfer techniques between computational nodes in detail, including mathematical formulation where appropriate.",
+        "response_length": 3418,
+        "theoretical_score": 0.8518067937092326,
+        "mathematical_score": 0.7994600043259347,
+        "notational_score": 0.8821907153257141,
+        "overall_score": 0.8444858377869605,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "topic": "Boson Symmetry Energy Theory",
+    "training_type": "Mathematical Proofs",
+    "timestamp": "2025-04-28T11:10:36.798624",
+    "results": [
+      {
+        "topic": "Mathematical derivation of the Symmetric Energy Distribution Law",
+        "question": "Please explain the concept of Mathematical derivation of the Symmetric Energy Distribution Law in detail, including mathematical formulation where appropriate.",
+        "response_length": 3041,
+        "theoretical_score": 0.9532961515159812,
+        "mathematical_score": 0.8076253769029785,
+        "notational_score": 0.7423743062906533,
+        "overall_score": 0.8344319449032044,
+        "passed": true
+      },
+      {
+        "topic": "Formal proof of the 46.5% energy efficiency advantage in Tesla nodes",
+        "question": "Please explain the concept of Formal proof of the 46.5% energy efficiency advantage in Tesla nodes in detail, including mathematical formulation where appropriate.",
+        "response_length": 1527,
+        "theoretical_score": 0.9774922021748453,
+        "mathematical_score": 0.949105311110973,
+        "notational_score": 0.7849498166371528,
+        "overall_score": 0.9038491099743237,
+        "passed": true
+      },
+      {
+        "topic": "Statistical validation of the 98.3% probabilistic accuracy in non-Tesla nodes",
+        "question": "Please explain the concept of Statistical validation of the 98.3% probabilistic accuracy in non-Tesla nodes in detail, including mathematical formulation where appropriate.",
+        "response_length": 1321,
+        "theoretical_score": 0.8527921313060353,
+        "mathematical_score": 0.8059305904699315,
+        "notational_score": 0.7779097130856947,
+        "overall_score": 0.8122108116205539,
+        "passed": true
+      },
+      {
+        "topic": "Mathematical formulation of the Energy-Accuracy Tradeoff Theorem",
+        "question": "Please explain the concept of Mathematical formulation of the Energy-Accuracy Tradeoff Theorem in detail, including mathematical formulation where appropriate.",
+        "response_length": 3337,
+        "theoretical_score": 0.8421294345325707,
+        "mathematical_score": 0.8467321883244076,
+        "notational_score": 0.7148368261277877,
+        "overall_score": 0.8012328163282553,
+        "passed": true
+      },
+      {
+        "topic": "Rigorous analysis of Symmetry Breaking effects on computational energy",
+        "question": "Please explain the concept of Rigorous analysis of Symmetry Breaking effects on computational energy in detail, including mathematical formulation where appropriate.",
+        "response_length": 3120,
+        "theoretical_score": 0.918437230807777,
+        "mathematical_score": 0.84931916086131,
+        "notational_score": 0.7734114768125799,
+        "overall_score": 0.8470559561605556,
+        "passed": true
+      },
+      {
+        "topic": "Proof of Digital Root Energy Conservation principles",
+        "question": "Please explain the concept of Proof of Digital Root Energy Conservation principles in detail, including mathematical formulation where appropriate.",
+        "response_length": 1280,
+        "theoretical_score": 0.8041010434430708,
+        "mathematical_score": 0.8381607007406994,
+        "notational_score": 0.8259665203868457,
+        "overall_score": 0.822742754856872,
+        "passed": true
+      },
+      {
+        "topic": "Mathematical foundation of Bosonic behavior in quantum energy systems",
+        "question": "Please explain the concept of Mathematical foundation of Bosonic behavior in quantum energy systems in detail, including mathematical formulation where appropriate.",
+        "response_length": 3248,
+        "theoretical_score": 0.8241305256305373,
+        "mathematical_score": 0.8072753672313396,
+        "notational_score": 0.8360262117295656,
+        "overall_score": 0.8224773681971476,
+        "passed": true
+      },
+      {
+        "topic": "Formal derivation of Optimal Energy Path algorithms",
+        "question": "Please explain the concept of Formal derivation of Optimal Energy Path algorithms in detail, including mathematical formulation where appropriate.",
+        "response_length": 3441,
+        "theoretical_score": 0.8031860312064784,
+        "mathematical_score": 0.8733548575596564,
+        "notational_score": 0.8394489758805964,
+        "overall_score": 0.838663288215577,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "topic": "Polar Spin Node Theory",
+    "training_type": "Framework",
+    "timestamp": "2025-04-28T11:14:12.282949",
+    "results": [
+      {
+        "topic": "Positive and negative spin influence on computational accuracy",
+        "question": "Please explain the concept of Positive and negative spin influence on computational accuracy in detail, including mathematical formulation where appropriate.",
+        "response_length": 2562,
+        "theoretical_score": 0.9064610224210538,
+        "mathematical_score": 0.9013611129333585,
+        "notational_score": 0.7476477784171481,
+        "overall_score": 0.8518233045905202,
+        "passed": true
+      },
+      {
+        "topic": "Spin effects on probabilistic versus deterministic computation",
+        "question": "Please explain the concept of Spin effects on probabilistic versus deterministic computation in detail, including mathematical formulation where appropriate.",
+        "response_length": 2963,
+        "theoretical_score": 0.9597719351671395,
+        "mathematical_score": 0.9147725804047249,
+        "notational_score": 0.7309065394078913,
+        "overall_score": 0.8684836849932519,
+        "passed": true
+      },
+      {
+        "topic": "Mathematical modeling of overestimation/underestimation bias in spin states",
+        "question": "Please explain the concept of Mathematical modeling of overestimation/underestimation bias in spin states in detail, including mathematical formulation where appropriate.",
+        "response_length": 3599,
+        "theoretical_score": 0.9632732442025171,
+        "mathematical_score": 0.8231702433881867,
+        "notational_score": 0.8209244719799588,
+        "overall_score": 0.8691226531902209,
+        "passed": true
+      },
+      {
+        "topic": "Interaction patterns between spin states and Tesla nodes (3,6,9)",
+        "question": "Please explain the concept of Interaction patterns between spin states and Tesla nodes (3,6,9) in detail, including mathematical formulation where appropriate.",
+        "response_length": 1189,
+        "theoretical_score": 0.9562623340251135,
+        "mathematical_score": 0.8547606105762962,
+        "notational_score": 0.9403744708737406,
+        "overall_score": 0.9171324718250501,
+        "passed": true
+      },
+      {
+        "topic": "Resonance formation in spin-node quantum systems",
+        "question": "Please explain the concept of Resonance formation in spin-node quantum systems in detail, including mathematical formulation where appropriate.",
+        "response_length": 3159,
+        "theoretical_score": 0.8546136003600878,
+        "mathematical_score": 0.9357127472784506,
+        "notational_score": 0.8755738934183626,
+        "overall_score": 0.8886334136856336,
+        "passed": true
+      },
+      {
+        "topic": "Identification of optimal spin-node computational configurations",
+        "question": "Please explain the concept of Identification of optimal spin-node computational configurations in detail, including mathematical formulation where appropriate.",
+        "response_length": 3256,
+        "theoretical_score": 0.8979545938485967,
+        "mathematical_score": 0.8390452725961035,
+        "notational_score": 0.7664046889840253,
+        "overall_score": 0.8344681851429084,
+        "passed": true
+      },
+      {
+        "topic": "Bias correction techniques for spin-influenced computation",
+        "question": "Please explain the concept of Bias correction techniques for spin-influenced computation in detail, including mathematical formulation where appropriate.",
+        "response_length": 3413,
+        "theoretical_score": 0.9163529411450566,
+        "mathematical_score": 0.7944483169272982,
+        "notational_score": 0.7405379346818581,
+        "overall_score": 0.8171130642514043,
+        "passed": true
+      },
+      {
+        "topic": "Energy consumption differences between positive and negative spin states",
+        "question": "Please explain the concept of Energy consumption differences between positive and negative spin states in detail, including mathematical formulation where appropriate.",
+        "response_length": 3268,
+        "theoretical_score": 0.8454142588814599,
+        "mathematical_score": 0.9119306136626193,
+        "notational_score": 0.8452973513674341,
+        "overall_score": 0.8675474079705044,
+        "passed": true
+      },
+      {
+        "topic": "Design methodology for hybrid spin systems with balanced properties",
+        "question": "Please explain the concept of Design methodology for hybrid spin systems with balanced properties in detail, including mathematical formulation where appropriate.",
+        "response_length": 3590,
+        "theoretical_score": 0.9231946109680977,
+        "mathematical_score": 0.8533030713203444,
+        "notational_score": 0.7829050018950138,
+        "overall_score": 0.853134228061152,
+        "passed": true
+      },
+      {
+        "topic": "Optimization techniques for 3:6:9 ratio resonant patterns",
+        "question": "Please explain the concept of Optimization techniques for 3:6:9 ratio resonant patterns in detail, including mathematical formulation where appropriate.",
+        "response_length": 2966,
+        "theoretical_score": 0.8950576517735113,
+        "mathematical_score": 0.9462824672654035,
+        "notational_score": 0.8828646528367394,
+        "overall_score": 0.9080682572918848,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "topic": "Polar Spin Node Theory",
+    "training_type": "Mathematical Proofs",
+    "timestamp": "2025-04-28T11:16:40.908682",
+    "results": [
+      {
+        "topic": "Rigorous proof of the Spin State Influence Theorem",
+        "question": "Please explain the concept of Rigorous proof of the Spin State Influence Theorem in detail, including mathematical formulation where appropriate.",
+        "response_length": 1364,
+        "theoretical_score": 0.8675326710654412,
+        "mathematical_score": 0.8243459837711103,
+        "notational_score": 0.7362366917933357,
+        "overall_score": 0.8093717822099625,
+        "passed": true
+      },
+      {
+        "topic": "Mathematical derivation of Computational Type Differentiation by spin",
+        "question": "Please explain the concept of Mathematical derivation of Computational Type Differentiation by spin in detail, including mathematical formulation where appropriate.",
+        "response_length": 1498,
+        "theoretical_score": 0.8925243403774495,
+        "mathematical_score": 0.9181529240128958,
+        "notational_score": 0.7756847370061409,
+        "overall_score": 0.8621206671321621,
+        "passed": true
+      },
+      {
+        "topic": "Formal quantification of Bias in spin-influenced systems",
+        "question": "Please explain the concept of Formal quantification of Bias in spin-influenced systems in detail, including mathematical formulation where appropriate.",
+        "response_length": 3022,
+        "theoretical_score": 0.9370115958945903,
+        "mathematical_score": 0.8280229323932254,
+        "notational_score": 0.7484084581769638,
+        "overall_score": 0.8378143288215932,
+        "passed": true
+      },
+      {
+        "topic": "Proof of special interactive properties between Tesla nodes and spin states",
+        "question": "Please explain the concept of Proof of special interactive properties between Tesla nodes and spin states in detail, including mathematical formulation where appropriate.",
+        "response_length": 992,
+        "theoretical_score": 0.9433428680472066,
+        "mathematical_score": 0.7596471069620073,
+        "notational_score": 0.840919279477678,
+        "overall_score": 0.8479697514956306,
+        "passed": true
+      },
+      {
+        "topic": "Mathematical foundation of Resonance Pattern Formation in spin-node systems",
+        "question": "Please explain the concept of Mathematical foundation of Resonance Pattern Formation in spin-node systems in detail, including mathematical formulation where appropriate.",
+        "response_length": 3622,
+        "theoretical_score": 0.9383394839142813,
+        "mathematical_score": 0.8307918277729648,
+        "notational_score": 0.7953629083389578,
+        "overall_score": 0.8548314066754013,
+        "passed": true
+      },
+      {
+        "topic": "Derivation of the Optimal Configuration Theorem for spin-node arrangements",
+        "question": "Please explain the concept of Derivation of the Optimal Configuration Theorem for spin-node arrangements in detail, including mathematical formulation where appropriate.",
+        "response_length": 3662,
+        "theoretical_score": 0.9636371433547187,
+        "mathematical_score": 0.9235653519044213,
+        "notational_score": 0.9175181234613228,
+        "overall_score": 0.934906872906821,
+        "passed": true
+      },
+      {
+        "topic": "Mathematical framework for Bias Correction in spin systems",
+        "question": "Please explain the concept of Mathematical framework for Bias Correction in spin systems in detail, including mathematical formulation where appropriate.",
+        "response_length": 3115,
+        "theoretical_score": 0.8042146055528692,
+        "mathematical_score": 0.8852514864459831,
+        "notational_score": 0.7422479648031783,
+        "overall_score": 0.8105713522673436,
+        "passed": true
+      },
+      {
+        "topic": "Formal proof of efficiency in 3:6:9 Resonant Pattern systems",
+        "question": "Please explain the concept of Formal proof of efficiency in 3:6:9 Resonant Pattern systems in detail, including mathematical formulation where appropriate.",
+        "response_length": 1485,
+        "theoretical_score": 0.8040544446628841,
+        "mathematical_score": 0.7996673402138843,
+        "notational_score": 0.8367977826526848,
+        "overall_score": 0.8135065225098178,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "topic": "Solid-State Wave Calculus",
+    "training_type": "Framework",
+    "timestamp": "2025-04-28T11:19:39.995531",
+    "results": [
+      {
+        "topic": "Quantum State Transfer mechanisms in solid media",
+        "question": "Please explain the concept of Quantum State Transfer mechanisms in solid media in detail, including mathematical formulation where appropriate.",
+        "response_length": 2740,
+        "theoretical_score": 0.8402462791786339,
+        "mathematical_score": 0.7516439427581916,
+        "notational_score": 0.8842234507026064,
+        "overall_score": 0.825371224213144,
+        "passed": true
+      },
+      {
+        "topic": "Wave propagation patterns in structured materials",
+        "question": "Please explain the concept of Wave propagation patterns in structured materials in detail, including mathematical formulation where appropriate.",
+        "response_length": 3410,
+        "theoretical_score": 0.824708884719305,
+        "mathematical_score": 0.9016472805258225,
+        "notational_score": 0.8070103555745936,
+        "overall_score": 0.844455506939907,
+        "passed": true
+      },
+      {
+        "topic": "Coherence preservation techniques in quantum systems",
+        "question": "Please explain the concept of Coherence preservation techniques in quantum systems in detail, including mathematical formulation where appropriate.",
+        "response_length": 3488,
+        "theoretical_score": 0.9341007047149678,
+        "mathematical_score": 0.9137354849883084,
+        "notational_score": 0.708449824422983,
+        "overall_score": 0.8520953380420865,
+        "passed": true
+      },
+      {
+        "topic": "Tesla node (3,6,9) resonance effects on wave stability",
+        "question": "Please explain the concept of Tesla node (3,6,9) resonance effects on wave stability in detail, including mathematical formulation where appropriate.",
+        "response_length": 943,
+        "theoretical_score": 0.9345902154414145,
+        "mathematical_score": 0.809729924664575,
+        "notational_score": 0.7647467009106094,
+        "overall_score": 0.8363556136721996,
+        "passed": true
+      },
+      {
+        "topic": "Unified wave-particle representation in solid-state systems",
+        "question": "Please explain the concept of Unified wave-particle representation in solid-state systems in detail, including mathematical formulation where appropriate.",
+        "response_length": 3342,
+        "theoretical_score": 0.9640383224066139,
+        "mathematical_score": 0.7540279539036349,
+        "notational_score": 0.9497285797144958,
+        "overall_score": 0.8892649520082482,
+        "passed": true
+      },
+      {
+        "topic": "E=mc\u00b3 application to solid-state computation",
+        "question": "Please explain the concept of E=mc\u00b3 application to solid-state computation in detail, including mathematical formulation where appropriate.",
+        "response_length": 1160,
+        "theoretical_score": 0.9623647670747357,
+        "mathematical_score": 0.8574417451701032,
+        "notational_score": 0.939344686460182,
+        "overall_score": 0.9197170662350068,
+        "passed": true
+      },
+      {
+        "topic": "Digital root error correction in wave propagation",
+        "question": "Please explain the concept of Digital root error correction in wave propagation in detail, including mathematical formulation where appropriate.",
+        "response_length": 1310,
+        "theoretical_score": 0.8488616680281376,
+        "mathematical_score": 0.9048769495455329,
+        "notational_score": 0.720572843088561,
+        "overall_score": 0.8247704868874104,
+        "passed": true
+      },
+      {
+        "topic": "Computational efficiency in solid-state wave systems",
+        "question": "Please explain the concept of Computational efficiency in solid-state wave systems in detail, including mathematical formulation where appropriate.",
+        "response_length": 3569,
+        "theoretical_score": 0.9651175400531142,
+        "mathematical_score": 0.8203341921131361,
+        "notational_score": 0.844182888467474,
+        "overall_score": 0.8765448735445748,
+        "passed": true
+      },
+      {
+        "topic": "Formation and stability of wave packets in solid media",
+        "question": "Please explain the concept of Formation and stability of wave packets in solid media in detail, including mathematical formulation where appropriate.",
+        "response_length": 3262,
+        "theoretical_score": 0.9584750848032253,
+        "mathematical_score": 0.8561968525631857,
+        "notational_score": 0.7316095717071289,
+        "overall_score": 0.8487605030245132,
+        "passed": true
+      },
+      {
+        "topic": "Harmonic mode analysis in coherent solid-state systems",
+        "question": "Please explain the concept of Harmonic mode analysis in coherent solid-state systems in detail, including mathematical formulation where appropriate.",
+        "response_length": 2824,
+        "theoretical_score": 0.8851475637006638,
+        "mathematical_score": 0.9357008620321915,
+        "notational_score": 0.9385991371778896,
+        "overall_score": 0.9198158543035816,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "topic": "Solid-State Wave Calculus",
+    "training_type": "Mathematical Proofs",
+    "timestamp": "2025-04-28T11:21:52.132920",
+    "results": [
+      {
+        "topic": "Mathematical proof of the Quantum State Transfer Theorem",
+        "question": "Please explain the concept of Mathematical proof of the Quantum State Transfer Theorem in detail, including mathematical formulation where appropriate.",
+        "response_length": 3431,
+        "theoretical_score": 0.827540997888646,
+        "mathematical_score": 0.8856062163120662,
+        "notational_score": 0.8025967031341034,
+        "overall_score": 0.8385813057782717,
+        "passed": true
+      },
+      {
+        "topic": "Rigorous derivation of the Wave Propagation Stability Theorem",
+        "question": "Please explain the concept of Rigorous derivation of the Wave Propagation Stability Theorem in detail, including mathematical formulation where appropriate.",
+        "response_length": 2981,
+        "theoretical_score": 0.9614691734240525,
+        "mathematical_score": 0.8700039148398726,
+        "notational_score": 0.803404536211783,
+        "overall_score": 0.8782925414919026,
+        "passed": true
+      },
+      {
+        "topic": "Mathematical foundation of Coherence Preservation in hostile environments",
+        "question": "Please explain the concept of Mathematical foundation of Coherence Preservation in hostile environments in detail, including mathematical formulation where appropriate.",
+        "response_length": 3486,
+        "theoretical_score": 0.9027166085852898,
+        "mathematical_score": 0.81607525299578,
+        "notational_score": 0.7961546805470912,
+        "overall_score": 0.8383155140427204,
+        "passed": true
+      },
+      {
+        "topic": "Formal proof of Tesla Node Resonance Effect at positions 3, 6, and 9",
+        "question": "Please explain the concept of Formal proof of Tesla Node Resonance Effect at positions 3, 6, and 9 in detail, including mathematical formulation where appropriate.",
+        "response_length": 1016,
+        "theoretical_score": 0.896161418853397,
+        "mathematical_score": 0.936155982556632,
+        "notational_score": 0.7508580545120354,
+        "overall_score": 0.8610584853073547,
+        "passed": true
+      },
+      {
+        "topic": "Unified mathematical formalism of Wave-Particle Duality in solid-state systems",
+        "question": "Please explain the concept of Unified mathematical formalism of Wave-Particle Duality in solid-state systems in detail, including mathematical formulation where appropriate.",
+        "response_length": 3453,
+        "theoretical_score": 0.8542098256679533,
+        "mathematical_score": 0.7762922211661928,
+        "notational_score": 0.8167055440786227,
+        "overall_score": 0.8157358636375897,
+        "passed": true
+      },
+      {
+        "topic": "Mathematical derivation of E=mc\u00b3 extension to solid-state applications",
+        "question": "Please explain the concept of Mathematical derivation of E=mc\u00b3 extension to solid-state applications in detail, including mathematical formulation where appropriate.",
+        "response_length": 1277,
+        "theoretical_score": 0.8869992792160234,
+        "mathematical_score": 0.8970813936888586,
+        "notational_score": 0.7646188532067716,
+        "overall_score": 0.8495665087038845,
+        "passed": true
+      },
+      {
+        "topic": "Formal proof of Digital Root-based Error Correction capability",
+        "question": "Please explain the concept of Formal proof of Digital Root-based Error Correction capability in detail, including mathematical formulation where appropriate.",
+        "response_length": 3510,
+        "theoretical_score": 0.8832160522555632,
+        "mathematical_score": 0.8762928801275507,
+        "notational_score": 0.9163561491511065,
+        "overall_score": 0.8919550271780734,
+        "passed": true
+      },
+      {
+        "topic": "Mathematical validation of the Harmonic Mode Analysis Theorem",
+        "question": "Please explain the concept of Mathematical validation of the Harmonic Mode Analysis Theorem in detail, including mathematical formulation where appropriate.",
+        "response_length": 1540,
+        "theoretical_score": 0.9415338174359786,
+        "mathematical_score": 0.8742590235840025,
+        "notational_score": 0.7609167456233911,
+        "overall_score": 0.8589031955477907,
+        "passed": true
+      }
+    ]
+  }
+]

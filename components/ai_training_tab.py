@@ -40,8 +40,8 @@ training_functions_available = False
 print("Training functions have been removed as requested.")
 print("New training functions have been imported.")
 
-# Constant to indicate if training has been completed (set to False to enable training)
-TRAINING_COMPLETED = False  # Training is enabled
+# Constant to indicate if training has been completed (set to True to disable training)
+TRAINING_COMPLETED = True  # Training is disabled
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""
