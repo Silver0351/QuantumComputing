@@ -26,11 +26,22 @@ import anthropic
 # Import training functions from the training_functions module
 # The specific training functions for new components have been removed as requested
 import components.training_functions
+from components.new_training_functions import (
+    run_solid_state_wave_calculus_training_new,
+    run_solid_state_wave_calculus_proofs_training_new,
+    run_polar_spin_node_training_new,
+    run_polar_spin_node_proofs_training_new,
+    run_boson_symmetry_training_new,
+    run_boson_symmetry_proofs_training_new,
+    run_vortex_logic_framework_training_new,
+    run_vortex_logic_framework_proofs_training_new
+)
 training_functions_available = False
 print("Training functions have been removed as requested.")
+print("New training functions have been imported.")
 
 # Constant to indicate if training has been completed (set to False to enable training)
-TRAINING_COMPLETED = False
+TRAINING_COMPLETED = False  # Training is enabled
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""
@@ -1584,44 +1595,36 @@ def run_tesla_multiplex_proofs_training():
         return False
         
 def run_solid_state_wave_calculus_training():
-    """Run training on the Solid-State Wave Calculus Framework - Disabled"""
-    st.error("Solid-State Wave Calculus training has been disabled as requested.")
-    return False
+    """Run training on the Solid-State Wave Calculus Framework"""
+    return run_solid_state_wave_calculus_training_new()
         
 def run_solid_state_wave_calculus_proofs_training():
-    """Run training on the Solid-State Wave Calculus mathematical proofs - Disabled"""
-    st.error("Solid-State Wave Calculus mathematical proofs training has been disabled as requested.")
-    return False
+    """Run training on the Solid-State Wave Calculus mathematical proofs"""
+    return run_solid_state_wave_calculus_proofs_training_new()
         
 def run_polar_spin_node_training():
-    """Run training on the Polar Spin Node Theory - Disabled"""
-    st.error("Polar Spin Node Theory training has been disabled as requested.")
-    return False
+    """Run training on the Polar Spin Node Theory"""
+    return run_polar_spin_node_training_new()
         
 def run_polar_spin_node_proofs_training():
-    """Run training on the Polar Spin Node Theory mathematical proofs - Disabled"""
-    st.error("Polar Spin Node Theory mathematical proofs training has been disabled as requested.")
-    return False
+    """Run training on the Polar Spin Node Theory mathematical proofs"""
+    return run_polar_spin_node_proofs_training_new()
         
 def run_boson_symmetry_training():
-    """Run training on the Boson Symmetry Energy Theory - Disabled"""
-    st.error("Boson Symmetry Energy Theory training has been disabled as requested.")
-    return False
+    """Run training on the Boson Symmetry Energy Theory"""
+    return run_boson_symmetry_training_new()
         
 def run_boson_symmetry_proofs_training():
-    """Run training on the Boson Symmetry Energy Theory mathematical proofs - Disabled"""
-    st.error("Boson Symmetry Energy Theory mathematical proofs training has been disabled as requested.")
-    return False
+    """Run training on the Boson Symmetry Energy Theory mathematical proofs"""
+    return run_boson_symmetry_proofs_training_new()
         
 def run_vortex_logic_framework_training():
-    """Run training on the Vortex Logic Framework - Disabled"""
-    st.error("Vortex Logic Framework training has been disabled as requested.")
-    return False
+    """Run training on the Vortex Logic Framework"""
+    return run_vortex_logic_framework_training_new()
         
 def run_vortex_logic_framework_proofs_training():
-    """Run training on the Vortex Logic Framework mathematical proofs - Disabled"""
-    st.error("Vortex Logic Framework mathematical proofs training has been disabled as requested.")
-    return False
+    """Run training on the Vortex Logic Framework mathematical proofs"""
+    return run_vortex_logic_framework_proofs_training_new()
 
 def render_ai_training_tab():
     """Render the AI Training interface"""

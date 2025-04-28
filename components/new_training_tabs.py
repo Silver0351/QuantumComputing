@@ -30,7 +30,7 @@ from components.ai_training_tab import (
 )
 
 # Set this to False to enable training mode
-TRAINING_COMPLETED = False
+TRAINING_COMPLETED = False  # Training is enabled
 
 def render_solid_state_wave_calculus_tabs():
     """Render the Solid-State Wave Calculus training tabs"""
