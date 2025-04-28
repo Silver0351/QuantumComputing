@@ -68,17 +68,21 @@ class PolarSpinNodeSimulator:
         
         # Theoretical polarization effects on calculation
         # This represents how polarization alignment affects calculation accuracy
-        self.polarization_effect = {
-            # (spin, quadrant): effect_multiplier
-            (1, 1): 1.2,    # Positive spin in first quadrant amplifies overestimation
-            (1, 2): 1.1,    # Positive spin in second quadrant amplifies overestimation
-            (0, 1): 1.0,    # Neutral spin has no polarization effect
-            (0, 2): 1.0,    # Neutral spin has no polarization effect
-            (0, 3): 1.0,    # Neutral spin has no polarization effect
-            (0, 4): 1.0,    # Neutral spin has no polarization effect
-            (-1, 3): 1.1,   # Negative spin in third quadrant amplifies underestimation
-            (-1, 4): 1.2,   # Negative spin in fourth quadrant amplifies underestimation
-        }
+        self.polarization_effect = {}
+        
+        # Positive spin effects
+        self.polarization_effect[(1, 1)] = 1.2  # Positive spin in first quadrant amplifies overestimation
+        self.polarization_effect[(1, 2)] = 1.1  # Positive spin in second quadrant amplifies overestimation
+        
+        # Neutral spin effects (no polarization effect)
+        self.polarization_effect[(0, 1)] = 1.0
+        self.polarization_effect[(0, 2)] = 1.0
+        self.polarization_effect[(0, 3)] = 1.0
+        self.polarization_effect[(0, 4)] = 1.0
+        
+        # Negative spin effects
+        self.polarization_effect[(-1, 3)] = 1.1  # Negative spin in third quadrant amplifies underestimation
+        self.polarization_effect[(-1, 4)] = 1.2  # Negative spin in fourth quadrant amplifies underestimation
     
     def _digital_root(self, n):
         """Calculate the digital root of a number."""
@@ -126,8 +130,11 @@ class PolarSpinNodeSimulator:
             # Negative spin amplifies bias in opposite direction
             # Neutral spin doesn't change bias
             if spin != 0:
-                polarization_multiplier = self.polarization_effect.get((spin, quadrant), 1.0)
-                base_bias *= polarization_multiplier
+                # Safe key lookup
+                key = (spin, quadrant)
+                if key in self.polarization_effect:
+                    polarization_multiplier = self.polarization_effect[key]
+                    base_bias *= polarization_multiplier
             
         return base_bias
     
