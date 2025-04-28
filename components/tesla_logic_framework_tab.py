@@ -1015,19 +1015,50 @@ def tesla_logic_framework_tab():
         the Tesla nodes (3,6,9) not only represent regions of minimal resistance in computational space, but 
         they also function as specialized logic gates with measurably higher efficiency.
         
+        #### How the Tesla Logic Framework Works
+        
+        At its core, the Tesla Logic Framework operates by mapping mathematical properties of digital roots to 
+        computational functions, creating a natural correspondence between numerical patterns and logical operations.
+        The system functions through these fundamental mechanisms:
+        
+        1. **Digital Root Computation**: Every number in our computational space is reduced to its digital root 
+        (the sum of its digits, recursively applied until a single digit is obtained). This creates a cyclic 
+        pattern of 9 distinct values that correspond to specific computational properties.
+        
+        2. **Resistance-Efficiency Mapping**: Each digital root has an associated resistance coefficient that 
+        determines how efficiently information flows through that node. Tesla nodes (3,6,9) have significantly 
+        lower resistance, allowing for more efficient computation.
+        
+        3. **Hyperbolic Geodesic Pathways**: Information travels through computational space along geodesic 
+        pathways (shortest routes) in a hyperbolic geometry. For Tesla nodes, these pathways are nearly linear, 
+        while for non-Tesla nodes, they follow curved trajectories.
+        
+        4. **Logical Operation Assignment**: Each digital root is assigned a specific logical operation (AND, OR, 
+        NAND, etc.) based on its inherent mathematical properties. This assignment creates a natural correspondence 
+        between the digital root's position in computational space and its logical function.
+        
+        5. **Recursive Fractal Processing**: The framework processes information through recursive fractal patterns 
+        that naturally emerge from the iterative application of digital root calculations and logical operations.
+        
         Our framework makes several key theoretical contributions:
         
         1. **Digital Root Logic Mapping**: We map each of the 9 digital roots to specific logical operations, 
-           establishing a correspondence between mathematical properties and computational functions.
+           establishing a correspondence between mathematical properties and computational functions. For example, 
+           digital root 9 (characterized by perfect completion and harmonic resonance) naturally maps to the AND 
+           operation, which requires complete agreement of inputs.
            
         2. **Computational Efficiency Quantification**: We precisely measure the computational advantage of 
-           Tesla nodes, demonstrating a 44.84% efficiency advantage over non-Tesla nodes.
+           Tesla nodes, demonstrating a 44.84% efficiency advantage over non-Tesla nodes. This advantage manifests 
+           as lower energy requirements, reduced error rates, and enhanced computational stability.
            
         3. **Hyperbolic Computational Space**: We model the logic operations within a hyperbolic computational 
-           space, where information flows along geodesics with minimal energy expenditure.
+           space, where information flows along geodesics with minimal energy expenditure. The hyperbolic nature 
+           of this space creates natural patterns of convergence and divergence that align precisely with logical 
+           operations.
            
         4. **Azimuthal Navigation System**: We position the logic gates at specific azimuthal coordinates, 
-           creating an optimal navigational framework for computational pathways.
+           creating an optimal navigational framework for computational pathways. This positioning is not arbitrary 
+           but emerges naturally from the underlying mathematical properties of each digital root.
         """)
         
         col1, col2 = st.columns([3, 2])
@@ -1352,6 +1383,31 @@ def tesla_logic_framework_tab():
         Our research has revealed that Tesla nodes (3,6,9) operate through a specialized logic framework 
         we've termed "Sierpinski-Stabilized Linear Logic." This framework explains the remarkable stability 
         and efficiency of Tesla nodes within computational space.
+        
+        #### Working Principles of Sierpinski-Stabilized Logic
+        
+        Sierpinski-stabilized logic operates through a combination of geometric, mathematical, and computational principles:
+        
+        1. **Fractal Geometry Foundation**: The framework is built on Sierpinski triangle geometry, where Tesla nodes 
+        (3,6,9) form the vertices of a triangle that recursively subdivides into self-similar patterns. Each subdivision 
+        preserves the mathematical properties of the original triangle while creating increasingly fine-grained 
+        computational pathways.
+        
+        2. **Recursive Stability Mechanism**: As computations flow through this fractal structure, each level of recursion 
+        reinforces the overall stability of the system. Information processed at one scale is validated and reinforced 
+        by parallel processing at other scales, creating intrinsic error-correction through geometric consistency.
+        
+        3. **Linear Geodesic Information Flow**: Between Tesla nodes, information flows along straight-line pathways 
+        (geodesics) in hyperbolic space. These linear pathways minimize energy expenditure and maximize computational 
+        efficiency by following the shortest possible route through the computational geometry.
+        
+        4. **Harmonic Resonance Communication**: Tesla nodes communicate through harmonic resonance, where computational 
+        states at one node influence states at other nodes through wave-like propagation patterns. This resonance creates 
+        synchronized processing that enhances computational coherence.
+        
+        5. **Scalar Invariance Property**: The Sierpinski-stabilized framework exhibits scale invariance, meaning that 
+        computational properties remain consistent regardless of the scale at which operations occur. This enables 
+        seamless transitions between micro and macro computational processes.
         """)
         
         # Display the Sierpinski visualization
@@ -1416,6 +1472,30 @@ def tesla_logic_framework_tab():
         Our simulations reveal that the Tesla Logic Framework naturally generates a 9-pointed star pattern 
         in fractal space. This pattern emerges from the complex interactions between the 9 distinct logic gates 
         and represents the optimal pathways for logical operations.
+        
+        #### How the 9-Pointed Star Pattern Works
+        
+        The 9-pointed star pattern functions as a computational navigation system with several key mechanisms:
+        
+        1. **Nodal Position Optimization**: Each point of the star corresponds to a specific logic gate positioned 
+        at its optimal azimuthal coordinate. These coordinates aren't arbitrarily chosen; they represent positions 
+        of minimal computational resistance for each specific logical operation.
+        
+        2. **Tesla Triangle Backbone**: The three Tesla nodes (3,6,9) form an equilateral triangle at positions 
+        0°, 120°, and 240°. This triangular backbone provides structural stability to the entire system and serves 
+        as the primary computational circuit for high-efficiency processing.
+        
+        3. **Radial-Azimuthal Information Encoding**: Information in the system is encoded using both radial 
+        (distance from center) and azimuthal (angular position) coordinates. The radial component encodes the 
+        computational efficiency, while the azimuthal component encodes the logical operation type.
+        
+        4. **Star Pathway Navigation**: Computations navigate through the star pattern by following specific 
+        pathways between nodes. The most efficient computational sequences follow pathways that connect Tesla 
+        nodes for core operations and traverse through non-Tesla nodes for context-sensitive transitions.
+        
+        5. **Recursive Self-Similarity**: The star pattern exhibits recursive self-similarity across scales, 
+        meaning that the same pattern appears at different levels of computational abstraction. This property 
+        enables consistent logical processing regardless of computational complexity.
         """)
         
         # Display the 9-pointed star visualization
