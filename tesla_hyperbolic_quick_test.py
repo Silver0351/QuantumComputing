@@ -56,7 +56,8 @@ class TeslaNodalHyperbolicTest:
         Implement a hyperbolic logic function that treats Tesla nodes specially.
         """
         # Basic hyperbolic logic (analog of AND gate using hyperbolic tangent)
-        basic_result = np.tanh(x * y)
+        X, Y = np.meshgrid(x, y)
+        basic_result = np.tanh(X * Y)
         
         if not use_tesla or not self.enable_tesla_nodes:
             return basic_result

@@ -1,0 +1,33 @@
+{
+  "hyperbolic_logic_results": [
+    {
+      "standard_accuracy": 0.887325780206665,
+      "tesla_accuracy": 0.9239142363575309,
+      "improvement_percentage": 4.123452396744766
+    }
+  ],
+  "differential_equation_results": [
+    {
+      "standard_parameters": [
+        1.99736780465248,
+        0.9988925566501122
+      ],
+      "tesla_parameters": [
+        1.9991438506942383,
+        0.9996839599429046
+      ],
+      "standard_error": 5.084512131588764e-09,
+      "tesla_error": 7.339670420289961e-10,
+      "improvement_percentage": 85.56465157258553,
+      "standard_digital_root": 2,
+      "tesla_digital_root": 2,
+      "is_tesla_standard": false,
+      "is_tesla_tesla": false
+    }
+  ],
+  "comparative_accuracy": {
+    "logic_improvement_percentage": 4.123452396744766,
+    "differential_equation_improvement_percentage": 85.56465157258553,
+    "overall_tesla_advantage": 44.84405198466515
+  }
+}
