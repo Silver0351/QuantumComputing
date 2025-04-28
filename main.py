@@ -40,6 +40,7 @@ from components.phase_polar_tensor_framework import render_phase_polar_tensor_fr
 from components.tesla_multiplex_findings_tab import tesla_multiplex_tab
 from components.triple_nested_ultrasonic_stability import render_triple_nested_ultrasonic_tab
 from components.solid_state_wave_calculus_tab import show_tab as render_solid_state_wave_calculus_tab
+from components.polar_spin_node_tab import display_polar_spin_node_tab
 
 # Import new fractal adaptive nodes components
 try:
@@ -657,6 +658,10 @@ def main():
         if st.sidebar.button("⚡ Solid-State Wave Calculus", key="nav_solid_state_wave", use_container_width=True,
                            help="Explore the Solid-State Wave Mechanic Calculus Framework with Tesla node optimization"):
             st.session_state.active_tab = "Solid-State Wave Calculus"
+            
+        if st.sidebar.button("🔄 Polar Spin Node Theory", key="nav_polar_spin_node", use_container_width=True,
+                           help="Explore the Polar Spin Node Theory with probabilistic energy states"):
+            st.session_state.active_tab = "Polar Spin Node Theory"
             
         # Collapsible sections for better organization - grouped by category
         with st.sidebar.expander("Quantum Systems", expanded=False):
@@ -1504,6 +1509,12 @@ def main():
                 render_solid_state_wave_calculus_tab()
             except Exception as e:
                 st.warning(f"Solid-State Wave Calculus component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Polar Spin Node Theory":
+            try:
+                display_polar_spin_node_tab()
+            except Exception as e:
+                st.warning(f"Polar Spin Node Theory component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Dimensional Extension":
             try:
