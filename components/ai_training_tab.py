@@ -1604,64 +1604,24 @@ def run_polar_spin_node_proofs_training():
     return False
         
 def run_boson_symmetry_training():
-    """Run training on the Boson Symmetry Energy Theory"""
-    st.write("Running training on the Boson Symmetry Energy Theory...")
-    
-    try:
-        runner = TrainingRunner()
-        with st.spinner("Running Boson Symmetry Energy Theory training..."):
-            results = runner.run_boson_symmetry_iterations(st.empty())
-            
-        st.success(f"Boson Symmetry Energy Theory training completed with {len(results)} iterations!")
-        return True
-    except Exception as e:
-        st.error(f"Error during Boson Symmetry Energy Theory training: {e}")
-        return False
+    """Run training on the Boson Symmetry Energy Theory - Disabled"""
+    st.error("Boson Symmetry Energy Theory training has been disabled as requested.")
+    return False
         
 def run_boson_symmetry_proofs_training():
-    """Run training on the Boson Symmetry Energy Theory mathematical proofs"""
-    st.write("Running training on the Boson Symmetry Energy Theory mathematical proofs...")
-    
-    try:
-        runner = TrainingRunner()
-        with st.spinner("Running Boson Symmetry Energy Theory proofs training..."):
-            results = runner.run_boson_symmetry_proofs_iterations(st.empty())
-            
-        st.success(f"Boson Symmetry Energy Theory proofs training completed with {len(results)} iterations!")
-        return True
-    except Exception as e:
-        st.error(f"Error during Boson Symmetry Energy Theory proofs training: {e}")
-        return False
+    """Run training on the Boson Symmetry Energy Theory mathematical proofs - Disabled"""
+    st.error("Boson Symmetry Energy Theory mathematical proofs training has been disabled as requested.")
+    return False
         
 def run_vortex_logic_framework_training():
-    """Run training on the Vortex Logic Framework"""
-    st.write("Running training on the Vortex Logic Framework...")
-    
-    try:
-        runner = TrainingRunner()
-        with st.spinner("Running Vortex Logic Framework training..."):
-            results = runner.run_vortex_logic_framework_iterations(st.empty())
-            
-        st.success(f"Vortex Logic Framework training completed with {len(results)} iterations!")
-        return True
-    except Exception as e:
-        st.error(f"Error during Vortex Logic Framework training: {e}")
-        return False
+    """Run training on the Vortex Logic Framework - Disabled"""
+    st.error("Vortex Logic Framework training has been disabled as requested.")
+    return False
         
 def run_vortex_logic_framework_proofs_training():
-    """Run training on the Vortex Logic Framework mathematical proofs"""
-    st.write("Running training on the Vortex Logic Framework mathematical proofs...")
-    
-    try:
-        runner = TrainingRunner()
-        with st.spinner("Running Vortex Logic Framework proofs training..."):
-            results = runner.run_vortex_logic_framework_proofs_iterations(st.empty())
-            
-        st.success(f"Vortex Logic Framework proofs training completed with {len(results)} iterations!")
-        return True
-    except Exception as e:
-        st.error(f"Error during Vortex Logic Framework proofs training: {e}")
-        return False
+    """Run training on the Vortex Logic Framework mathematical proofs - Disabled"""
+    st.error("Vortex Logic Framework mathematical proofs training has been disabled as requested.")
+    return False
 
 def render_ai_training_tab():
     """Render the AI Training interface"""
