@@ -335,7 +335,7 @@ def display_tesla_vs_non_tesla_analysis(simulator):
     
     # Tesla sequence
     with cols[0]:
-        if 'best_tesla_sequence' in analysis and analysis['best_tesla_sequence']:
+        if 'best_tesla_sequence' in analysis and analysis['best_tesla_sequence'] is not None:
             seq = analysis['best_tesla_sequence'].get('sequence', [])
             st.metric(
                 "Best Tesla Sequence", 
@@ -345,7 +345,7 @@ def display_tesla_vs_non_tesla_analysis(simulator):
     
     # Non-Tesla sequence
     with cols[1]:
-        if 'best_non_tesla_sequence' in analysis and analysis['best_non_tesla_sequence']:
+        if 'best_non_tesla_sequence' in analysis and analysis['best_non_tesla_sequence'] is not None:
             seq = analysis['best_non_tesla_sequence'].get('sequence', [])
             st.metric(
                 "Best Non-Tesla Sequence", 
@@ -355,7 +355,7 @@ def display_tesla_vs_non_tesla_analysis(simulator):
     
     # Mixed sequence
     with cols[2]:
-        if 'best_mixed_sequence' in analysis and analysis['best_mixed_sequence']:
+        if 'best_mixed_sequence' in analysis and analysis['best_mixed_sequence'] is not None:
             seq = analysis['best_mixed_sequence'].get('sequence', [])
             st.metric(
                 "Best Mixed Sequence", 
@@ -684,12 +684,12 @@ def display_voltage_coupling_optimization(simulator):
     if optimization_results is not None and isinstance(optimization_results, dict) and 'group_metrics' in optimization_results:
         group_metrics = optimization_results['group_metrics']
         
-        if group_metrics:
+        if group_metrics is not None and len(group_metrics) > 0:
             # Create a DataFrame for plotting
             tesla_counts = sorted(group_metrics.keys())
             metrics_df = pd.DataFrame(index=tesla_counts)
             
-            if tesla_counts:
+            if tesla_counts is not None and len(tesla_counts) > 0:
                 # Add metrics to the DataFrame
                 metrics_df['Calculation Error'] = [group_metrics[tc].get('avg_calculation_error', 0) for tc in tesla_counts]
                 metrics_df['Calculation Accuracy'] = [group_metrics[tc].get('avg_calculation_accuracy', 0) for tc in tesla_counts]
