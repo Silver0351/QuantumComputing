@@ -59,7 +59,17 @@ class TrainingRunner:
             "tesla_multiplex": [],
             "tesla_multiplex_proofs": [],
             "triple_nested_ultrasonic": [],
-            "triple_nested_ultrasonic_proofs": []
+            "triple_nested_ultrasonic_proofs": [],
+            # New tabs added
+            "solid_state_wave_calculus": [],
+            "polar_spin_node": [],
+            "boson_symmetry": [],
+            "vortex_logic_framework": [],
+            # New proof categories
+            "solid_state_wave_calculus_proofs": [],
+            "polar_spin_node_proofs": [],
+            "boson_symmetry_proofs": [],
+            "vortex_logic_framework_proofs": []
         }
         self.completed_iterations = {
             "standard": [],
@@ -78,7 +88,17 @@ class TrainingRunner:
             "tesla_multiplex": [],
             "tesla_multiplex_proofs": [],
             "triple_nested_ultrasonic": [],
-            "triple_nested_ultrasonic_proofs": []
+            "triple_nested_ultrasonic_proofs": [],
+            # New tabs added
+            "solid_state_wave_calculus": [],
+            "polar_spin_node": [],
+            "boson_symmetry": [],
+            "vortex_logic_framework": [],
+            # New proof categories
+            "solid_state_wave_calculus_proofs": [],
+            "polar_spin_node_proofs": [],
+            "boson_symmetry_proofs": [],
+            "vortex_logic_framework_proofs": []
         }
         
         # Load any saved progress
@@ -221,7 +241,17 @@ class TrainingRunner:
             14: "tesla_multiplex",
             15: "tesla_multiplex_proofs",
             16: "triple_nested_ultrasonic",
-            17: "triple_nested_ultrasonic_proofs"
+            17: "triple_nested_ultrasonic_proofs",
+            # New tabs
+            18: "solid_state_wave_calculus",
+            19: "polar_spin_node",
+            20: "boson_symmetry",
+            21: "vortex_logic_framework",
+            # New proof categories
+            22: "solid_state_wave_calculus_proofs",
+            23: "polar_spin_node_proofs",
+            24: "boson_symmetry_proofs",
+            25: "vortex_logic_framework_proofs"
         }
         return set_map.get(set_number, "standard")
     
@@ -344,6 +374,38 @@ class TrainingRunner:
     def run_triple_nested_ultrasonic_proofs_iterations(self, progress_container):
         """Run all Triple-Nested Ultrasonic Stability Framework mathematical proof iterations"""
         return self.run_all_iterations(progress_container, set_number=17, max_iterations=6)
+        
+    def run_solid_state_wave_calculus_iterations(self, progress_container):
+        """Run all Solid-State Wave Calculus Framework iterations"""
+        return self.run_all_iterations(progress_container, set_number=18, max_iterations=10)
+        
+    def run_solid_state_wave_calculus_proofs_iterations(self, progress_container):
+        """Run all Solid-State Wave Calculus Framework mathematical proof iterations"""
+        return self.run_all_iterations(progress_container, set_number=22, max_iterations=8)
+        
+    def run_polar_spin_node_iterations(self, progress_container):
+        """Run all Polar Spin Node Theory iterations"""
+        return self.run_all_iterations(progress_container, set_number=19, max_iterations=10)
+        
+    def run_polar_spin_node_proofs_iterations(self, progress_container):
+        """Run all Polar Spin Node Theory mathematical proof iterations"""
+        return self.run_all_iterations(progress_container, set_number=23, max_iterations=8)
+        
+    def run_boson_symmetry_iterations(self, progress_container):
+        """Run all Boson Symmetry Energy Theory iterations"""
+        return self.run_all_iterations(progress_container, set_number=20, max_iterations=12)
+        
+    def run_boson_symmetry_proofs_iterations(self, progress_container):
+        """Run all Boson Symmetry Energy Theory mathematical proof iterations"""
+        return self.run_all_iterations(progress_container, set_number=24, max_iterations=8)
+        
+    def run_vortex_logic_framework_iterations(self, progress_container):
+        """Run all Vortex Logic Framework iterations"""
+        return self.run_all_iterations(progress_container, set_number=21, max_iterations=12)
+        
+    def run_vortex_logic_framework_proofs_iterations(self, progress_container):
+        """Run all Vortex Logic Framework mathematical proof iterations"""
+        return self.run_all_iterations(progress_container, set_number=25, max_iterations=8)
 
 
 def patch_training_runner():
