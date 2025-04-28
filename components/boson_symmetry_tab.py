@@ -437,7 +437,7 @@ def display_voltage_induced_calculation(simulator):
             result = st.session_state.last_result
     
     # Display results
-    if result:
+    if result is not None and isinstance(result, dict):
         # Create columns for results
         col1, col2 = st.columns(2)
         
@@ -614,7 +614,7 @@ def display_voltage_coupling_optimization(simulator):
         optimization_results = st.session_state.optimization_results
     
     # Display best configuration
-    if optimization_results and 'best_result' in optimization_results and optimization_results['best_result']:
+    if optimization_results is not None and isinstance(optimization_results, dict) and 'best_result' in optimization_results and optimization_results['best_result'] is not None:
         best_result = optimization_results['best_result']
         
         st.subheader("Best Node Configuration")
@@ -681,7 +681,7 @@ def display_voltage_coupling_optimization(simulator):
     # Display optimization trends
     st.subheader("Optimization Trends")
     
-    if 'group_metrics' in optimization_results:
+    if optimization_results is not None and isinstance(optimization_results, dict) and 'group_metrics' in optimization_results:
         group_metrics = optimization_results['group_metrics']
         
         if group_metrics:
