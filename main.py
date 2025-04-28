@@ -39,6 +39,7 @@ from components.enhanced_emc3_tab import render_enhanced_emc3_tab, render_gradie
 from components.phase_polar_tensor_framework import render_phase_polar_tensor_framework
 from components.tesla_multiplex_findings_tab import tesla_multiplex_tab
 from components.triple_nested_ultrasonic_stability import render_triple_nested_ultrasonic_tab
+from components.solid_state_wave_calculus_tab import show_tab as render_solid_state_wave_calculus_tab
 
 # Import new fractal adaptive nodes components
 try:
@@ -652,6 +653,10 @@ def main():
         if st.sidebar.button("🔷 E=mc³ Volumetric Fractal Flux", key="nav_volumetric_flux", use_container_width=True,
                            help="Explore the volumetric energy concept with Tesla pattern specialization"):
             st.session_state.active_tab = "Volumetric Fractal Flux"
+            
+        if st.sidebar.button("⚡ Solid-State Wave Calculus", key="nav_solid_state_wave", use_container_width=True,
+                           help="Explore the Solid-State Wave Mechanic Calculus Framework with Tesla node optimization"):
+            st.session_state.active_tab = "Solid-State Wave Calculus"
             
         # Collapsible sections for better organization - grouped by category
         with st.sidebar.expander("Quantum Systems", expanded=False):
