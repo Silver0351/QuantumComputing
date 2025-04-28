@@ -23,9 +23,9 @@ st.set_page_config(
 
 # Import component modules
 from components.system_verification import render_system_verification
-from components.solid_state_wave_calculus_tab import render_solid_state_wave_calculus_tab
-from components.polar_spin_node_tab import render_polar_spin_node_tab
-from components.boson_symmetry_tab import render_boson_symmetry_tab
+from components.solid_state_wave_calculus_tab import show_tab
+from components.polar_spin_node_tab import display_polar_spin_node_tab
+from components.boson_symmetry_tab import display_boson_symmetry_tab
 from components.tesla_vortex_logic_tab import render_tesla_vortex_tab
 
 # Create result folders
@@ -97,15 +97,15 @@ elif menu == "System Verification":
 
 # Solid State Wave Calculus tab
 elif menu == "Solid State Wave Calculus":
-    render_solid_state_wave_calculus_tab()
+    show_tab()
 
 # Polar Spin Node Analysis tab
 elif menu == "Polar Spin Node Analysis":
-    render_polar_spin_node_tab()
+    display_polar_spin_node_tab()
 
 # Boson Symmetry Analysis tab 
 elif menu == "Boson Symmetry Analysis":
-    render_boson_symmetry_tab()
+    display_boson_symmetry_tab()
 
 # Tesla Vortex Logic Framework tab
 elif menu == "Tesla Vortex Logic Framework":
