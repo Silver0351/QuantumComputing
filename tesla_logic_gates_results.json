@@ -1,0 +1,19 @@
+{
+  "gate_characteristics": {
+    "overall_improvement": {
+      "1": NaN,
+      "2": Infinity,
+      "3": NaN,
+      "4": -Infinity,
+      "5": -Infinity,
+      "6": NaN,
+      "7": -Infinity,
+      "8": -Infinity,
+      "9": NaN
+    },
+    "unique_functions": {
+      "1": {
+        "primary_operation": "AND",
+        "improvement": Infinity,
+        "truth_table": {
+          
