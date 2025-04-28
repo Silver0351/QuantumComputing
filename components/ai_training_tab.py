@@ -23,8 +23,8 @@ import io
 import base64
 import anthropic
 
-# Constant to indicate if training has been completed (for demo purposes)
-TRAINING_COMPLETED = True
+# Constant to indicate if training has been completed (set to False to enable training)
+TRAINING_COMPLETED = False
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""
