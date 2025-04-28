@@ -44,6 +44,7 @@ from components.triple_nested_ultrasonic_stability import render_triple_nested_u
 from components.solid_state_wave_calculus_tab import show_tab as render_solid_state_wave_calculus_tab
 from components.polar_spin_node_tab import display_polar_spin_node_tab
 from components.boson_symmetry_tab import display_boson_symmetry_tab
+from components.triple_aligned_logic_tab import render_triple_aligned_logic_tab
 
 # Import new fractal adaptive nodes components
 try:
@@ -724,6 +725,10 @@ def main():
         if st.sidebar.button("🔬 Boson Symmetry Energy", key="nav_boson_symmetry", use_container_width=True,
                            help="Explore Boson Symmetry Energy Theory with voltage modulation"):
             st.session_state.active_tab = "Boson Symmetry Energy"
+            
+        if st.sidebar.button("🔱 Triple Aligned Logic", key="nav_triple_aligned_logic", use_container_width=True,
+                           help="Explore the Triple Aligned Logic framework with optimized wave patterns"):
+            st.session_state.active_tab = "Triple Aligned Logic"
             
         # Collapsible sections for better organization - grouped by category
         with st.sidebar.expander("Quantum Systems", expanded=False):
@@ -1598,6 +1603,12 @@ def main():
             except Exception as e:
                 if "truth value of an array with more than one element is ambiguous" not in str(e):
                     st.warning(f"Boson Symmetry Energy component is not available: {str(e)}")
+                    
+        elif st.session_state.active_tab == "Triple Aligned Logic":
+            try:
+                render_triple_aligned_logic_tab()
+            except Exception as e:
+                st.warning(f"Triple Aligned Logic component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Dimensional Extension":
             try:
