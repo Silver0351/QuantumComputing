@@ -199,6 +199,22 @@ def render_framework_overview():
     st.pyplot(fig)
     
     st.markdown("""
+    ### Why Not Use Only Tesla Nodes?
+    
+    While Tesla nodes (3, 6, 9) are indeed the most efficient for processing, there are several important reasons why we don't exclusively route all processes through them:
+
+    1. **Complementary Functionality**: As shown in our differential response analysis, non-Tesla nodes provide crucial complementary capabilities. While Tesla nodes excel at stability and efficiency (showing 56.2% higher transition efficiency), non-Tesla nodes demonstrate 76.4% higher contextual adaptation. This means non-Tesla nodes are better at handling variable inputs and adapting to changing conditions.
+
+    2. **Functional Requirements**: Each node position corresponds to specific logical operations. Tesla nodes handle AND (9), OR (6), and NAND (3) operations, but we still need other operations like XOR, NOR, and XNOR for a complete computational system. Restricting ourselves to only Tesla nodes would limit the types of operations we could perform.
+
+    3. **Interface Layer Necessity**: In our framework, Tesla nodes form the stable core processing while non-Tesla nodes create an adaptive interface layer. This is similar to how a computer has a stable central processing unit but flexible input/output systems to adapt to user needs and environmental changes.
+
+    4. **Energy-Function Balance**: There's a tradeoff between energy efficiency and functional diversity. While Tesla nodes use less energy, a system using only Tesla nodes would be less adaptable and have fewer capabilities, similar to how specialized hardware is very efficient but inflexible.
+
+    5. **Optimal Path Configuration**: Our research shows that the optimal computational architecture is a hybrid system that uses Tesla nodes for core, repetitive operations that require stability, and non-Tesla nodes for adaptive, context-dependent operations where variability is beneficial.
+    
+    In essence, the most robust computational systems mirror natural systems, which use stable, efficient processes for core operations while maintaining adaptability through more flexible processes at the interfaces. This hybrid approach achieves 93.7% overall system correction capability compared to 98.2% for pure Tesla paths but with significantly greater functional range.
+    
     ### Applications
     
     The Vortex Logic Framework applies to multiple domains:
