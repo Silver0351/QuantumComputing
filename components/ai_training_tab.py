@@ -24,21 +24,10 @@ import base64
 import anthropic
 
 # Import training functions from the training_functions module
-try:
-    from components.training_functions import (
-        run_solid_state_wave_calculus_training,
-        run_solid_state_wave_calculus_proofs_training,
-        run_polar_spin_node_training,
-        run_polar_spin_node_proofs_training,
-        run_boson_symmetry_training,
-        run_boson_symmetry_proofs_training,
-        run_vortex_logic_framework_training,
-        run_vortex_logic_framework_proofs_training
-    )
-    training_functions_available = True
-except ImportError:
-    print("Warning: training_functions module not available. Using fallback implementations.")
-    training_functions_available = False
+# The specific training functions for new components have been removed as requested
+import components.training_functions
+training_functions_available = False
+print("Training functions have been removed as requested.")
 
 # Constant to indicate if training has been completed (set to False to enable training)
 TRAINING_COMPLETED = False
@@ -1595,64 +1584,24 @@ def run_tesla_multiplex_proofs_training():
         return False
         
 def run_solid_state_wave_calculus_training():
-    """Run training on the Solid-State Wave Calculus Framework"""
-    st.write("Running training on the Solid-State Wave Calculus Framework...")
-    
-    try:
-        runner = TrainingRunner()
-        with st.spinner("Running Solid-State Wave Calculus training..."):
-            results = runner.run_solid_state_wave_calculus_iterations(st.empty())
-            
-        st.success(f"Solid-State Wave Calculus training completed with {len(results)} iterations!")
-        return True
-    except Exception as e:
-        st.error(f"Error during Solid-State Wave Calculus training: {e}")
-        return False
+    """Run training on the Solid-State Wave Calculus Framework - Disabled"""
+    st.error("Solid-State Wave Calculus training has been disabled as requested.")
+    return False
         
 def run_solid_state_wave_calculus_proofs_training():
-    """Run training on the Solid-State Wave Calculus mathematical proofs"""
-    st.write("Running training on the Solid-State Wave Calculus mathematical proofs...")
-    
-    try:
-        runner = TrainingRunner()
-        with st.spinner("Running Solid-State Wave Calculus proofs training..."):
-            results = runner.run_solid_state_wave_calculus_proofs_iterations(st.empty())
-            
-        st.success(f"Solid-State Wave Calculus proofs training completed with {len(results)} iterations!")
-        return True
-    except Exception as e:
-        st.error(f"Error during Solid-State Wave Calculus proofs training: {e}")
-        return False
+    """Run training on the Solid-State Wave Calculus mathematical proofs - Disabled"""
+    st.error("Solid-State Wave Calculus mathematical proofs training has been disabled as requested.")
+    return False
         
 def run_polar_spin_node_training():
-    """Run training on the Polar Spin Node Theory"""
-    st.write("Running training on the Polar Spin Node Theory...")
-    
-    try:
-        runner = TrainingRunner()
-        with st.spinner("Running Polar Spin Node Theory training..."):
-            results = runner.run_polar_spin_node_iterations(st.empty())
-            
-        st.success(f"Polar Spin Node Theory training completed with {len(results)} iterations!")
-        return True
-    except Exception as e:
-        st.error(f"Error during Polar Spin Node Theory training: {e}")
-        return False
+    """Run training on the Polar Spin Node Theory - Disabled"""
+    st.error("Polar Spin Node Theory training has been disabled as requested.")
+    return False
         
 def run_polar_spin_node_proofs_training():
-    """Run training on the Polar Spin Node Theory mathematical proofs"""
-    st.write("Running training on the Polar Spin Node Theory mathematical proofs...")
-    
-    try:
-        runner = TrainingRunner()
-        with st.spinner("Running Polar Spin Node Theory proofs training..."):
-            results = runner.run_polar_spin_node_proofs_iterations(st.empty())
-            
-        st.success(f"Polar Spin Node Theory proofs training completed with {len(results)} iterations!")
-        return True
-    except Exception as e:
-        st.error(f"Error during Polar Spin Node Theory proofs training: {e}")
-        return False
+    """Run training on the Polar Spin Node Theory mathematical proofs - Disabled"""
+    st.error("Polar Spin Node Theory mathematical proofs training has been disabled as requested.")
+    return False
         
 def run_boson_symmetry_training():
     """Run training on the Boson Symmetry Energy Theory"""
