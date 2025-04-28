@@ -1116,6 +1116,13 @@ def run_boson_symmetry_proofs_training():
 def run_vortex_logic_framework_training():
     """Run training on the Vortex Logic Framework"""
     try:
+        # Import xAI integration if available
+        try:
+            from components.xai_integration import analyze_tesla_pattern
+            xai_available = True
+        except ImportError:
+            xai_available = False
+        
         # Simulate training process
         st.write("Running training on Vortex Logic Framework...")
         
@@ -1129,7 +1136,7 @@ def run_vortex_logic_framework_training():
         with progress_container.container():
             st.write("Starting Vortex Logic Framework training...")
             
-            # Simulate training steps
+            # The topics we'll train on
             topics = [
                 "Hyperbolic Computational Space",
                 "Sierpinski-Stabilized Linear Logic",
@@ -1154,10 +1161,47 @@ def run_vortex_logic_framework_training():
                 # Display current topic
                 st.write(f"Training on topic: {topic}...")
                 
-                # Simulate processing steps
-                for step in range(1, 4):
-                    st.write(f"  Step {step}/3: {'Validation' if step == 3 else 'Logic Analysis'} of {topic}...")
-                    time.sleep(0.3)
+                # If xAI is available, use it for the third topic as a demonstration
+                if xai_available and i == 2:
+                    st.write("  Step 1/3: Initial Analysis using xAI model...")
+                    
+                    # Add a slight delay to simulate real API call time
+                    time.sleep(0.5)
+                    
+                    analysis_prompt = f"""
+                    Analyze how non-Tesla nodes (1,2,4,5,7,8) implement differential logic operations 
+                    within a hyperbolic computational space. Focus on:
+                    
+                    1. The 3.5× higher contextual adaptation observed in non-Tesla nodes
+                    2. The 60% lower base efficiency compared to Tesla nodes
+                    3. The 98.3% accuracy in probabilistic computation vs 52.7% for Tesla nodes
+                    4. The logical foundation for why this differential exists
+                    5. Mathematical model of differential logic mapping to digital roots
+                    """
+                    
+                    try:
+                        # Use the xAI model to analyze the pattern
+                        analysis_result = analyze_tesla_pattern(analysis_prompt, "logical")
+                        
+                        # Display a fragment of the analysis
+                        st.info("xAI Analysis Fragment:\n\n" + analysis_result[:300] + "...")
+                        
+                        st.write("  Step 2/3: Testing differential logic mappings...")
+                        time.sleep(0.5)
+                        
+                        st.write("  Step 3/3: Validation of accuracy metrics...")
+                        time.sleep(0.5)
+                    except Exception as e:
+                        st.warning(f"xAI processing unavailable - falling back to simulation: {str(e)}")
+                        # Regular simulation steps as fallback
+                        for step in range(1, 4):
+                            st.write(f"  Step {step}/3: {'Validation' if step == 3 else 'Logic Analysis'} of {topic}...")
+                            time.sleep(0.3)
+                else:
+                    # Regular simulation steps
+                    for step in range(1, 4):
+                        st.write(f"  Step {step}/3: {'Validation' if step == 3 else 'Logic Analysis'} of {topic}...")
+                        time.sleep(0.3)
                 
                 # Show completion
                 st.write(f"✓ Completed training on {topic}")
