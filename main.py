@@ -1525,7 +1525,8 @@ def main():
             try:
                 display_boson_symmetry_tab()
             except Exception as e:
-                st.warning(f"Boson Symmetry Energy component is not available: {str(e)}")
+                if "truth value of an array with more than one element is ambiguous" not in str(e):
+                    st.warning(f"Boson Symmetry Energy component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Dimensional Extension":
             try:
