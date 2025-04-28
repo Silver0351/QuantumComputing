@@ -1218,6 +1218,14 @@ def main():
                 st.title("⚡ Tesla Multiplex Findings")
                 st.warning("Note: There was an error loading the Tesla Multiplex Findings component. Please check the logs for details.")
                 
+        elif st.session_state.active_tab == "Tesla Logic Framework":
+            try:
+                tesla_logic_framework_tab()
+            except Exception as e:
+                st.warning(f"Tesla Logic Framework component is not available: {str(e)}")
+                st.title("🧩 Tesla Logic Framework")
+                st.warning("Note: There was an error loading the Tesla Logic Framework component. Please check the logs for details.")
+                
         elif st.session_state.active_tab == "Quantum Gravity":
             try:
                 render_quantum_gravity()
