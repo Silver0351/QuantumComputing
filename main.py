@@ -38,6 +38,7 @@ from components.reciprocal_scaling_factor_tab import render_reciprocal_scaling_f
 from components.enhanced_emc3_tab import render_enhanced_emc3_tab, render_gradient_explorer
 from components.phase_polar_tensor_framework import render_phase_polar_tensor_framework
 from components.tesla_multiplex_findings_tab import tesla_multiplex_tab
+from components.vortex_logic_framework import vortex_logic_framework_tab
 from components.triple_nested_ultrasonic_stability import render_triple_nested_ultrasonic_tab
 from components.solid_state_wave_calculus_tab import show_tab as render_solid_state_wave_calculus_tab
 from components.polar_spin_node_tab import display_polar_spin_node_tab
@@ -808,6 +809,9 @@ def main():
             if st.sidebar.button("⚡ Tesla Multiplex Findings", key="nav_tesla_multiplex", use_container_width=True):
                 st.session_state.active_tab = "Tesla Multiplex Findings"
                 
+            if st.sidebar.button("🌀 Vortex Logic Framework", key="nav_vortex_logic", use_container_width=True):
+                st.session_state.active_tab = "Vortex Logic Framework"
+                
 
                 
         with st.sidebar.expander("Harmonic Systems", expanded=False):
@@ -1215,7 +1219,14 @@ def main():
                 st.warning(f"Tesla Multiplex Findings component is not available: {str(e)}")
                 st.title("⚡ Tesla Multiplex Findings")
                 st.warning("Note: There was an error loading the Tesla Multiplex Findings component. Please check the logs for details.")
-                
+        
+        elif st.session_state.active_tab == "Vortex Logic Framework":
+            try:
+                vortex_logic_framework_tab()
+            except Exception as e:
+                st.warning(f"Vortex Logic Framework component is not available: {str(e)}")
+                st.title("🌀 Vortex Logic Framework")
+                st.warning("Note: There was an error loading the Vortex Logic Framework component. Please check the logs for details.")
 
         elif st.session_state.active_tab == "Quantum Gravity":
             try:
