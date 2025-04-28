@@ -748,3 +748,6 @@ def register():
         "title": "Solid-State Wave Calculus",
         "function": show_tab
     }
+    
+# Alias for compatibility with main app naming convention
+render_solid_state_wave_calculus_tab = show_tab

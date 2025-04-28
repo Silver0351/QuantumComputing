@@ -1499,6 +1499,12 @@ def main():
             except Exception as e:
                 st.warning(f"E=mc³ Volumetric Fractal Flux component is not available: {str(e)}")
                 
+        elif st.session_state.active_tab == "Solid-State Wave Calculus":
+            try:
+                render_solid_state_wave_calculus_tab()
+            except Exception as e:
+                st.warning(f"Solid-State Wave Calculus component is not available: {str(e)}")
+                
         elif st.session_state.active_tab == "Dimensional Extension":
             try:
                 render_dimensional_extension_tab()
