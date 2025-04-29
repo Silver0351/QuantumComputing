@@ -1,0 +1,9 @@
+            # Note: Triple Aligned Logic Framework tab content is already defined above
+            # This section is commented out to prevent the triple_aligned_tab variable error
+            """
+            with triple_aligned_tab:
+                st.markdown("### Triple Aligned Logic Framework Training")
+                st.info("This specialized training module focuses on the Triple Aligned Logic Framework that provides enhanced computational efficiency through Tesla node alignment.")
+            """
+                
+                # Display overview of the Triple Aligned Logic Framework

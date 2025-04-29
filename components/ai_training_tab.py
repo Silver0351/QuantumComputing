@@ -460,9 +460,13 @@ class TrainingRunner:
         """Run all Biochemical Logic Framework mathematical proof iterations"""
         return self.run_all_iterations(progress_container, set_number=29, max_iterations=8)
         
-# Helper functions for running biochemical logic training outside the class
+# Helper functions for running training outside the class
 def run_biochemical_logic_iterations(progress_container):
-    """Run all Biochemical Logic Framework training iterations"""
+    """Run all Biochemical Logic Framework training iterations
+    
+    This standalone function is called from the UI and uses the TrainingRunner class method
+    with the same name. Keeping both to maintain compatibility.
+    """
     runner = TrainingRunner()
     return runner.run_biochemical_logic_iterations(progress_container)
     
@@ -2481,25 +2485,27 @@ def render_ai_training_tab():
                                 st.error(f"❌ Error during Biochemical Logic Framework mathematical proofs training: {str(e)}")
                 
             
-            # Create the Triple Aligned Logic Framework Training tab content
-            with triple_aligned_tab:
-                st.markdown("### Triple Aligned Logic Framework Training")
-                st.info("This specialized training module focuses on the Triple Aligned Logic Framework that provides enhanced computational efficiency through Tesla node alignment.")
-                
-                # Display overview of the Triple Aligned Logic Framework
-                st.markdown("""
-                #### Theoretical Framework Overview
-                
-                The Triple Aligned Logic Framework features:
-                
-                1. **Triple-Aligned Logic Core Principles**: Fundamental principles of triple-aligned wave modulation
-                2. **Digital Root Maintenance**: Preservation of digital root values through various transformations
-                3. **Tesla Node Anchoring**: Special properties of Tesla nodes (3, 6, 9) serving as computational anchors
-                4. **120° Phase-Lock Stability**: Optimal phase difference for triple-carrier computational stability
-                5. **Triple-Carrier Wave Mechanisms**: How three interlinked waves produce enhanced computational effects
-                6. **Deterministic-Probabilistic Harmonic Balance**: Optimal 25:75 balance for energy efficiency
-                7. **Energy Optimization at Tesla Nodes**: Lower energy requirements (18%) at Tesla node positions
-                8. **Variable Length Encoding**: Higher compression efficiency (46.5%) at Tesla nodes
+            # Note: Triple Aligned Logic Framework tab content is already defined above
+            # This section is commented out to prevent the triple_aligned_tab variable error
+            if False:  # Never executes, but maintains proper structure
+                with triple_aligned_tab:
+                    st.markdown("### Triple Aligned Logic Framework Training")
+                    st.info("This specialized training module focuses on the Triple Aligned Logic Framework that provides enhanced computational efficiency through Tesla node alignment.")
+                    
+                    # Display overview of the Triple Aligned Logic Framework
+                    st.markdown("""
+                    #### Theoretical Framework Overview
+                    
+                    The Triple Aligned Logic Framework features:
+                    
+                    1. **Triple-Aligned Logic Core Principles**: Fundamental principles of triple-aligned wave modulation
+                    2. **Digital Root Maintenance**: Preservation of digital root values through various transformations
+                    3. **Tesla Node Anchoring**: Special properties of Tesla nodes (3, 6, 9) serving as computational anchors
+                    4. **120° Phase-Lock Stability**: Optimal phase difference for triple-carrier computational stability
+                    5. **Triple-Carrier Wave Mechanisms**: How three interlinked waves produce enhanced computational effects
+                    6. **Deterministic-Probabilistic Harmonic Balance**: Optimal 25:75 balance for energy efficiency
+                    7. **Energy Optimization at Tesla Nodes**: Lower energy requirements (18%) at Tesla node positions
+                    8. **Variable Length Encoding**: Higher compression efficiency (46.5%) at Tesla nodes
                 """)
                 
                 # Add button for running the training
