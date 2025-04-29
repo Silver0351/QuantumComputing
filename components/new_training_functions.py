@@ -23,6 +23,9 @@ from datetime import datetime
 import anthropic
 from anthropic import Anthropic
 
+# Import OpenAI API for compatibility with xAI's API
+from openai import OpenAI
+
 # Define constants
 SAVE_DIR = "training_data"
 TRAINING_SETS_FILE = os.path.join(SAVE_DIR, "training_sets.json")
@@ -42,6 +45,25 @@ def get_anthropic_client():
         return client
     except Exception as e:
         st.error(f"Error initializing Anthropic client: {str(e)}")
+        return None
+
+# Initialize the xAI client for Grok interactions
+def get_xai_client():
+    """Get an initialized xAI client using OpenAI's compatibility layer."""
+    try:
+        api_key = os.environ.get("XAI_API_KEY")
+        if not api_key:
+            st.error("xAI API key not found in environment variables.")
+            return None
+            
+        # Initialize the OpenAI client with xAI's endpoint
+        client = OpenAI(
+            base_url="https://api.x.ai/v1",
+            api_key=api_key
+        )
+        return client
+    except Exception as e:
+        st.error(f"Error initializing xAI client: {str(e)}")
         return None
 
 def save_training_results(topic, training_type, iteration_results):
@@ -180,6 +202,31 @@ def generate_training_set(topic, is_proofs=False):
             "Mathematical derivation of Musical Calculus routing algorithms"
         ]
     
+    elif topic == "triple_aligned_logic":
+        base_topics = [
+            "Fundamental principles of Triple Aligned Logic Framework",
+            "DR9 (Digital Root 9) modified system for Tesla node computation",
+            "Variable length encoding theory optimized for Tesla nodes (3,6,9)",
+            "Digital root preservation techniques in compression cycles",
+            "Triple-nested wave system architecture and configuration",
+            "Waveform optimization using Tesla-Optimized Triple Resonance",
+            "Energy efficiency advantages of 25:75 deterministic:probabilistic ratios",
+            "Triple-carrier ultrasonic stabilization and decoherence resistance",
+            "Integration of DR9 principles at the harmonic level in computation",
+            "Computational tunneling and success rate enhancement methodologies"
+        ]
+        
+        proof_topics = [
+            "Mathematical proof of DR9 preservation through all transformations",
+            "Rigorous derivation of 46.5% higher compression efficiency at Tesla nodes",
+            "Formal proof of digital root preservation in compression/decompression cycles",
+            "Mathematical analysis of optimal wave configurations for Tesla vs. non-Tesla nodes",
+            "Proof of energy efficiency gains with 25:75 deterministic:probabilistic ratios",
+            "Statistical validation of 91.7% computational tunneling success rate",
+            "Theoretical foundation of harmonic-level DR9 principles integration",
+            "Formal proof of self-reinforcing harmonic framework stability"
+        ]
+        
     topics_to_use = proof_topics if is_proofs else base_topics
     
     # Cap at the appropriate number of iterations
@@ -224,7 +271,7 @@ def process_ai_response(topic, question, response):
         "passed": passed
     }
 
-def run_training_iteration(client, topic, training_item, progress_container):
+def run_training_iteration(client, topic, training_item, progress_container, use_xai=False):
     """Run a single training iteration with the AI model."""
     iteration = training_item["iteration"]
     question = training_item["question"]
@@ -253,21 +300,32 @@ def run_training_iteration(client, topic, training_item, progress_container):
     
     progress_bar.progress(0.3)
     
-    # If we have a valid Anthropic client, make the API call
+    # If we have a valid client, make the API call
     if client:
         try:
             # Simulate a delay for the API call
             time.sleep(1)
             
-            # Make the actual API call to Claude
-            response = client.messages.create(
-                model="claude-3-5-sonnet-20241022",
-                max_tokens=1500,
-                messages=[
-                    {"role": "user", "content": prompt}
-                ]
-            )
-            ai_response = response.content[0].text
+            if use_xai:
+                # Make the actual API call to xAI's Grok model
+                response = client.chat.completions.create(
+                    model="grok-2-1212",  # Using the text-only Grok-2 model 
+                    messages=[
+                        {"role": "user", "content": prompt}
+                    ],
+                    max_tokens=1500
+                )
+                ai_response = response.choices[0].message.content
+            else:
+                # Make the actual API call to Claude
+                response = client.messages.create(
+                    model="claude-3-5-sonnet-20241022",
+                    max_tokens=1500,
+                    messages=[
+                        {"role": "user", "content": prompt}
+                    ]
+                )
+                ai_response = response.content[0].text
             
             progress_bar.progress(0.7)
             
@@ -293,7 +351,8 @@ def run_training_iteration(client, topic, training_item, progress_container):
             }
     else:
         # If no client, simulate results
-        progress_container.warning("No valid Anthropic client. Simulating results.")
+        api_type = "xAI (Grok)" if use_xai else "Anthropic (Claude)"
+        progress_container.warning(f"No valid {api_type} client. Simulating results.")
         time.sleep(1)
         
         # Simulate a response
@@ -309,7 +368,7 @@ def run_training_iteration(client, topic, training_item, progress_container):
         
         return results
 
-def run_full_training(topic, is_proofs=False, progress_container=None):
+def run_full_training(topic, is_proofs=False, progress_container=None, use_xai=False):
     """Run a full training sequence on the specified topic."""
     if progress_container is None:
         progress_container = st.empty()
@@ -323,18 +382,27 @@ def run_full_training(topic, is_proofs=False, progress_container=None):
         display_name = "Boson Symmetry Energy Theory"
     elif topic == "vortex_logic_framework":
         display_name = "Vortex Logic Framework"
+    elif topic == "triple_aligned_logic":
+        display_name = "Triple Aligned Logic Framework"
     else:
         display_name = topic.replace("_", " ").title()
     
     training_type = "Mathematical Proofs" if is_proofs else "Framework"
     
-    progress_container.write(f"Initializing {display_name} {training_type} Training...")
+    api_name = "xAI (Grok)" if use_xai else "Anthropic (Claude)"
+    progress_container.write(f"Initializing {display_name} {training_type} Training using {api_name}...")
     
-    # Get an Anthropic client
-    client = get_anthropic_client()
-    if not client:
-        progress_container.error("Could not initialize Anthropic client. Training cannot proceed.")
-        return False
+    # Get the appropriate client
+    if use_xai:
+        client = get_xai_client()
+        if not client:
+            progress_container.error("Could not initialize xAI client. Training cannot proceed.")
+            return False
+    else:
+        client = get_anthropic_client()
+        if not client:
+            progress_container.error("Could not initialize Anthropic client. Training cannot proceed.")
+            return False
     
     # Generate the training set
     training_set = generate_training_set(topic, is_proofs)
@@ -344,7 +412,7 @@ def run_full_training(topic, is_proofs=False, progress_container=None):
     
     # Run each training iteration
     for training_item in training_set:
-        result = run_training_iteration(client, topic, training_item, progress_container)
+        result = run_training_iteration(client, topic, training_item, progress_container, use_xai)
         all_results.append(result)
     
     # Calculate overall statistics
@@ -361,6 +429,42 @@ def run_full_training(topic, is_proofs=False, progress_container=None):
     return all_results
 
 # Main training functions that will be called from ai_training_tab.py
+
+def run_triple_aligned_logic_training_new():
+    """Run training on the Triple Aligned Logic Framework using xAI/Grok."""
+    st.write("Running training on the Triple Aligned Logic Framework...")
+    
+    try:
+        with st.spinner("Running Triple Aligned Logic Framework training using Grok..."):
+            results = run_full_training("triple_aligned_logic", False, st.empty(), use_xai=True)
+            
+        if results:
+            st.success(f"Triple Aligned Logic Framework training completed with {len(results)} iterations!")
+            return True
+        else:
+            st.error("Error during Triple Aligned Logic Framework training.")
+            return False
+    except Exception as e:
+        st.error(f"Error during Triple Aligned Logic Framework training: {e}")
+        return False
+
+def run_triple_aligned_logic_proofs_training_new():
+    """Run training on the Triple Aligned Logic Framework mathematical proofs using xAI/Grok."""
+    st.write("Running training on the Triple Aligned Logic Framework mathematical proofs...")
+    
+    try:
+        with st.spinner("Running Triple Aligned Logic Framework mathematical proofs training using Grok..."):
+            results = run_full_training("triple_aligned_logic", True, st.empty(), use_xai=True)
+            
+        if results:
+            st.success(f"Triple Aligned Logic Framework mathematical proofs training completed with {len(results)} iterations!")
+            return True
+        else:
+            st.error("Error during Triple Aligned Logic Framework mathematical proofs training.")
+            return False
+    except Exception as e:
+        st.error(f"Error during Triple Aligned Logic Framework mathematical proofs training: {e}")
+        return False
 
 def run_solid_state_wave_calculus_training_new():
     """Run training on the Solid-State Wave Calculus Framework."""

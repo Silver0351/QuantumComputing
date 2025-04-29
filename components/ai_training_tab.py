@@ -274,7 +274,10 @@ class TrainingRunner:
             22: "solid_state_wave_calculus_proofs",
             23: "polar_spin_node_proofs",
             24: "boson_symmetry_proofs",
-            25: "vortex_logic_framework_proofs"
+            25: "vortex_logic_framework_proofs",
+            # Triple Aligned Logic
+            26: "triple_aligned_logic",
+            27: "triple_aligned_logic_proofs"
         }
         return set_map.get(set_number, "standard")
     
@@ -429,6 +432,14 @@ class TrainingRunner:
     def run_vortex_logic_framework_proofs_iterations(self, progress_container):
         """Run all Vortex Logic Framework mathematical proof iterations"""
         return self.run_all_iterations(progress_container, set_number=25, max_iterations=8)
+        
+    def run_triple_aligned_logic_iterations(self, progress_container):
+        """Run all Triple Aligned Logic Framework iterations"""
+        return self.run_all_iterations(progress_container, set_number=26, max_iterations=10)
+        
+    def run_triple_aligned_logic_proofs_iterations(self, progress_container):
+        """Run all Triple Aligned Logic Framework mathematical proof iterations"""
+        return self.run_all_iterations(progress_container, set_number=27, max_iterations=8)
 
 
 def patch_training_runner():
