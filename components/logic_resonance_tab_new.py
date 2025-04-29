@@ -13,6 +13,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import plotly.graph_objects as go
 import plotly.express as px
+from plotly.subplots import make_subplots
 from scipy.optimize import curve_fit
 
 def render():
@@ -254,7 +255,7 @@ def show_tesla_nodes_section():
         "Digital Root": digital_roots,
         "Frequency": frequencies,
         "Percentage": percentages,
-        "Is Tesla Node": digital_roots.astype(int).isin([3, 6, 9])
+        "Is Tesla Node": [int(dr) in [3, 6, 9] for dr in digital_roots]
     })
     
     # Create bar chart
@@ -836,7 +837,7 @@ def show_dimensional_boundary_section():
     })
     
     # Add a column to identify Tesla nodes
-    crossing_df["Is Tesla Node"] = crossing_df["Digital Root"].isin([3.0, 6.0, 9.0])
+    crossing_df["Is Tesla Node"] = [dr in [3.0, 6.0, 9.0] for dr in crossing_df["Digital Root"]]
     
     # Create a bar chart of crossing probabilities
     fig = px.bar(
