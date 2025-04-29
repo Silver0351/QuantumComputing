@@ -198,7 +198,11 @@ def show_hyperbolic_resonance_section():
     
     # Fit curve to data
     popt, pcov = curve_fit(hyperbolic_func, x_measured, y_measured, p0=initial_guess)
-    a_fit, k_fit, b_fit = popt.astype(float)  # Ensure float type
+    
+    # Extract parameters as explicit floats to avoid type casting issues
+    a_fit = float(popt[0])
+    k_fit = float(popt[1])
+    b_fit = float(popt[2])
     
     # Generate fitted curve
     x_fit = np.linspace(0, 9, 1000)
@@ -414,8 +418,8 @@ def show_tesla_node_distribution_section():
         total = np.sum(frequencies)
         percentages = 100 * frequencies / total
         
-        # Create boolean mask for Tesla nodes
-        is_tesla = np.array([dr in [3, 6, 9] for dr in digital_roots])
+        # Create boolean mask for Tesla nodes - explicitly convert to float for consistent typing
+        is_tesla = np.array([float(dr) in [3.0, 6.0, 9.0] for dr in digital_roots])
         
         # Create a DataFrame with explicit types
         data = {
@@ -818,9 +822,9 @@ def show_mathematical_framework_section():
         for i in range(X.shape[0]):
             for j in range(X.shape[1]):
                 # Calculate digital roots of coordinates
-                # Use astype() instead of int() to properly handle NumPy type conversion
-                dr_x = 1 + ((X[i,j].astype(int) - 1) % 9)
-                dr_y = 1 + ((Y[i,j].astype(int) - 1) % 9)
+                # Ensure all operations remain floating point to avoid int-float casting issues
+                dr_x = 1.0 + ((np.floor(X[i,j]) - 1.0) % 9.0)
+                dr_y = 1.0 + ((np.floor(Y[i,j]) - 1.0) % 9.0)
                 
                 # Calculate distance to nearest Tesla node for each
                 dist_x = min(abs(dr_x - 3), abs(dr_x - 6), abs(dr_x - 9))
@@ -861,8 +865,8 @@ def show_mathematical_framework_section():
             marker=dict(
                 symbol='arrow',
                 size=8,
-                angle=(np.arctan2(Ey[::skip, ::skip].flatten(), Ex[::skip, ::skip].flatten()) * 180 / np.pi).astype(float),
-                color=np.sqrt(Ex[::skip, ::skip].flatten()**2 + Ey[::skip, ::skip].flatten()**2).astype(float),
+                angle=np.arctan2(Ey[::skip, ::skip].flatten(), Ex[::skip, ::skip].flatten()) * 180.0 / np.pi,
+                color=np.sqrt(Ex[::skip, ::skip].flatten()**2 + Ey[::skip, ::skip].flatten()**2),
                 colorscale='Plasma',
                 colorbar=dict(title='Gradient Magnitude')
             ),
