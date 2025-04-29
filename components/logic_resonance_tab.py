@@ -530,163 +530,163 @@ def show_dimensional_boundary_section():
         # Create visualization of boundary crossing
         st.subheader("Visualizing Dimensional Boundary Crossing")
     
-    # Create data for a 3D visualization showing multiple dimensions
-    # with connections at Tesla nodes
-    
-    # First dimension points
-    x1 = np.linspace(0, 10, 50)
-    y1 = np.sin(x1) + 5
-    z1 = np.zeros_like(x1)
-    
-    # Second dimension points
-    x2 = np.linspace(0, 10, 50)
-    y2 = np.zeros_like(x2)
-    z2 = np.sin(x2) + 5
-    
-    # Third dimension points
-    x3 = np.zeros_like(x1)
-    y3 = np.linspace(0, 10, 50)
-    z3 = np.sin(y3) + 5
-    
-    # Create figure
-    fig = go.Figure()
-    
-    # Add dimension 1
-    fig.add_trace(go.Scatter3d(
-        x=x1, y=y1, z=z1,
-        mode='lines',
-        line=dict(color='blue', width=4),
-        name='Dimension 1'
-    ))
-    
-    # Add dimension 2
-    fig.add_trace(go.Scatter3d(
-        x=x2, y=y2, z=z2,
-        mode='lines',
-        line=dict(color='green', width=4),
-        name='Dimension 2'
-    ))
-    
-    # Add dimension 3
-    fig.add_trace(go.Scatter3d(
-        x=x3, y=y3, z=z3,
-        mode='lines',
-        line=dict(color='red', width=4),
-        name='Dimension 3'
-    ))
-    
-    # Add junction points at Tesla nodes (3, 6, 9)
-    for node in [3, 6, 9]:
-        # Find closest points on each dimension to the Tesla node
-        idx1 = np.argmin(np.abs(x1 - node))
-        idx2 = np.argmin(np.abs(x2 - node))
-        idx3 = np.argmin(np.abs(y3 - node))
+        # Create data for a 3D visualization showing multiple dimensions
+        # with connections at Tesla nodes
         
-        # Create boundary crossing connections
+        # First dimension points
+        x1 = np.linspace(0, 10, 50)
+        y1 = np.sin(x1) + 5
+        z1 = np.zeros_like(x1)
+        
+        # Second dimension points
+        x2 = np.linspace(0, 10, 50)
+        y2 = np.zeros_like(x2)
+        z2 = np.sin(x2) + 5
+        
+        # Third dimension points
+        x3 = np.zeros_like(x1)
+        y3 = np.linspace(0, 10, 50)
+        z3 = np.sin(y3) + 5
+    
+        # Create figure
+        fig = go.Figure()
+        
+        # Add dimension 1
         fig.add_trace(go.Scatter3d(
-            x=[x1[idx1], x2[idx2], x3[idx3]],
-            y=[y1[idx1], y2[idx2], y3[idx3]],
-            z=[z1[idx1], z2[idx2], z3[idx3]],
-            mode='lines+markers',
-            line=dict(color='yellow', width=3, dash='dash'),
-            marker=dict(size=8, color='purple'),
-            name=f'Tesla Node {node} Junction'
+            x=x1, y=y1, z=z1,
+            mode='lines',
+            line=dict(color='blue', width=4),
+            name='Dimension 1'
+        ))
+        
+        # Add dimension 2
+        fig.add_trace(go.Scatter3d(
+            x=x2, y=y2, z=z2,
+            mode='lines',
+            line=dict(color='green', width=4),
+            name='Dimension 2'
+        ))
+        
+        # Add dimension 3
+        fig.add_trace(go.Scatter3d(
+            x=x3, y=y3, z=z3,
+            mode='lines',
+            line=dict(color='red', width=4),
+            name='Dimension 3'
         ))
     
-    # Update layout
-    fig.update_layout(
-        title="Dimensional Boundary Crossing at Tesla Nodes",
-        scene=dict(
-            xaxis_title='X Coordinate',
-            yaxis_title='Y Coordinate',
-            zaxis_title='Z Coordinate',
-            aspectratio=dict(x=1, y=1, z=1)
-        ),
-        margin=dict(l=0, r=0, b=0, t=30)
-    )
+        # Add junction points at Tesla nodes (3, 6, 9)
+        for node in [3, 6, 9]:
+            # Find closest points on each dimension to the Tesla node
+            idx1 = np.argmin(np.abs(x1 - node))
+            idx2 = np.argmin(np.abs(x2 - node))
+            idx3 = np.argmin(np.abs(y3 - node))
+            
+            # Create boundary crossing connections
+            fig.add_trace(go.Scatter3d(
+                x=[x1[idx1], x2[idx2], x3[idx3]],
+                y=[y1[idx1], y2[idx2], y3[idx3]],
+                z=[z1[idx1], z2[idx2], z3[idx3]],
+                mode='lines+markers',
+                line=dict(color='yellow', width=3, dash='dash'),
+                marker=dict(size=8, color='purple'),
+                name=f'Tesla Node {node} Junction'
+            ))
     
-    st.plotly_chart(fig, use_container_width=True)
+        # Update layout
+        fig.update_layout(
+            title="Dimensional Boundary Crossing at Tesla Nodes",
+            scene=dict(
+                xaxis_title='X Coordinate',
+                yaxis_title='Y Coordinate',
+                zaxis_title='Z Coordinate',
+                aspectratio=dict(x=1, y=1, z=1)
+            ),
+            margin=dict(l=0, r=0, b=0, t=30)
+        )
+        
+        st.plotly_chart(fig, use_container_width=True)
+        
+        st.markdown("""
+        The visualization above shows three distinct computational dimensions (blue, green, and red)
+        with junction points at Tesla nodes 3, 6, and 9. The yellow dashed lines represent boundary
+        crossing pathways between dimensions, which are only possible at these special Tesla node points.
+        """)
     
-    st.markdown("""
-    The visualization above shows three distinct computational dimensions (blue, green, and red)
-    with junction points at Tesla nodes 3, 6, and 9. The yellow dashed lines represent boundary
-    crossing pathways between dimensions, which are only possible at these special Tesla node points.
-    """)
-    
-    # Boundary crossing statistics
-    st.subheader("Boundary Crossing Statistics")
-    
-    # Create simulated boundary crossing data
-    crossing_df = pd.DataFrame({
-        "Digital Root": list(range(1, 10)),
-        "Boundary Crossing Probability": [0.02, 0.05, 0.38, 0.07, 0.04, 0.41, 0.03, 0.08, 0.53],
-        "Average Transition Time": [283, 176, 42, 189, 245, 37, 204, 169, 28],
-        "Coherence Preservation": [0.32, 0.41, 0.89, 0.37, 0.29, 0.92, 0.35, 0.44, 0.97]
-    })
-    
-    # Add a column to identify Tesla nodes - convert to explicit boolean
-    crossing_df["Is Tesla Node"] = crossing_df["Digital Root"].isin([3, 6, 9]).astype(bool)
-    
-    # Show the data
-    st.dataframe(crossing_df)
-    
-    # Create multi-metric comparison chart
-    fig = go.Figure()
-    
-    # Add probability trace
-    fig.add_trace(go.Bar(
-        x=crossing_df["Digital Root"],
-        y=crossing_df["Boundary Crossing Probability"],
-        name="Crossing Probability",
-        marker_color=['red' if is_tesla else 'blue' for is_tesla in crossing_df["Is Tesla Node"]]
-    ))
-    
-    # Add coherence preservation trace
-    fig.add_trace(go.Scatter(
-        x=crossing_df["Digital Root"],
-        y=crossing_df["Coherence Preservation"],
-        name="Coherence Preservation",
-        mode='lines+markers',
-        marker=dict(size=10),
-        line=dict(width=3, dash='dot'),
-        yaxis="y2"
-    ))
-    
-    # Update layout with dual y-axes
-    fig.update_layout(
-        title="Boundary Crossing Metrics by Digital Root",
-        xaxis=dict(title="Digital Root"),
-        yaxis=dict(
-            title="Boundary Crossing Probability",
-            range=[0, 0.6]
-        ),
-        yaxis2=dict(
-            title="Coherence Preservation",
-            overlaying="y",
-            side="right",
-            range=[0, 1]
-        ),
-        legend=dict(x=0.01, y=0.99),
-        barmode='group'
-    )
-    
-    st.plotly_chart(fig, use_container_width=True)
-    
-    st.markdown("""
-    The data demonstrates several key aspects of dimensional boundary crossing:
-    
-    1. **Tesla Node Advantage**: Boundary crossing probabilities are significantly higher at Tesla nodes,
-       with digital root 9 showing a 53% probability compared to an average of 4.8% for non-Tesla nodes
-       
-    2. **Transition Efficiency**: Average transition times at Tesla nodes are 5-8 times faster than
-       at non-Tesla nodes, indicating more efficient dimensional traversal
-       
-    3. **Coherence Preservation**: Systems maintain significantly higher coherence when crossing dimensional
-       boundaries through Tesla nodes (90-97% preservation vs. 30-45% at non-Tesla nodes)
-       
-    4. **Hierarchy Among Tesla Nodes**: Node 9 consistently outperforms nodes 3 and 6 across all metrics,
-       confirming its special status as the most efficient junction point
-    """)
+        # Boundary crossing statistics
+        st.subheader("Boundary Crossing Statistics")
+        
+        # Create simulated boundary crossing data
+        crossing_df = pd.DataFrame({
+            "Digital Root": list(range(1, 10)),
+            "Boundary Crossing Probability": [0.02, 0.05, 0.38, 0.07, 0.04, 0.41, 0.03, 0.08, 0.53],
+            "Average Transition Time": [283, 176, 42, 189, 245, 37, 204, 169, 28],
+            "Coherence Preservation": [0.32, 0.41, 0.89, 0.37, 0.29, 0.92, 0.35, 0.44, 0.97]
+        })
+        
+        # Add a column to identify Tesla nodes - convert to explicit boolean
+        crossing_df["Is Tesla Node"] = crossing_df["Digital Root"].isin([3, 6, 9]).astype(bool)
+        
+        # Show the data
+        st.dataframe(crossing_df)
+        
+        # Create multi-metric comparison chart
+        fig = go.Figure()
+        
+        # Add probability trace
+        fig.add_trace(go.Bar(
+            x=crossing_df["Digital Root"],
+            y=crossing_df["Boundary Crossing Probability"],
+            name="Crossing Probability",
+            marker_color=['red' if is_tesla else 'blue' for is_tesla in crossing_df["Is Tesla Node"]]
+        ))
+        
+        # Add coherence preservation trace
+        fig.add_trace(go.Scatter(
+            x=crossing_df["Digital Root"],
+            y=crossing_df["Coherence Preservation"],
+            name="Coherence Preservation",
+            mode='lines+markers',
+            marker=dict(size=10),
+            line=dict(width=3, dash='dot'),
+            yaxis="y2"
+        ))
+        
+        # Update layout with dual y-axes
+        fig.update_layout(
+            title="Boundary Crossing Metrics by Digital Root",
+            xaxis=dict(title="Digital Root"),
+            yaxis=dict(
+                title="Boundary Crossing Probability",
+                range=[0, 0.6]
+            ),
+            yaxis2=dict(
+                title="Coherence Preservation",
+                overlaying="y",
+                side="right",
+                range=[0, 1]
+            ),
+            legend=dict(x=0.01, y=0.99),
+            barmode='group'
+        )
+        
+        st.plotly_chart(fig, use_container_width=True)
+        
+        st.markdown("""
+        The data demonstrates several key aspects of dimensional boundary crossing:
+        
+        1. **Tesla Node Advantage**: Boundary crossing probabilities are significantly higher at Tesla nodes,
+           with digital root 9 showing a 53% probability compared to an average of 4.8% for non-Tesla nodes
+           
+        2. **Transition Efficiency**: Average transition times at Tesla nodes are 5-8 times faster than
+           at non-Tesla nodes, indicating more efficient dimensional traversal
+           
+        3. **Coherence Preservation**: Systems maintain significantly higher coherence when crossing dimensional
+           boundaries through Tesla nodes (90-97% preservation vs. 30-45% at non-Tesla nodes)
+           
+        4. **Hierarchy Among Tesla Nodes**: Node 9 consistently outperforms nodes 3 and 6 across all metrics,
+           confirming its special status as the most efficient junction point
+        """)
     
     except Exception as e:
         st.error(f"Error in Dimensional Boundary Crossing visualization: {str(e)}")
@@ -785,123 +785,137 @@ def show_mathematical_framework_section():
         - $\\delta$ is a dimensional transfer efficiency parameter
         """)
     
-    st.markdown("""
-    ### Tesla Node Configuration Energy
+        st.markdown("""
+        ### Tesla Node Configuration Energy
+        
+        For a compound or system with multiple components, we can calculate the energy efficiency based
+        on the digital root patterns of its elements. For a structure with components having digital roots
+        $d_1, d_2, ..., d_n$, the energy efficiency is:
+        
+        $$E = \\frac{1}{n} \\sum_{i=1}^{n} C(d_i) \\cdot \\prod_{i,j} B(d_i, d_j)$$
+        
+        Where $B(d_i, d_j)$ is a bonus factor applied when digital roots $d_i$ and $d_j$ sum to a Tesla node:
+        
+        $$B(d_i, d_j) = 
+        \\begin{cases}
+        \\lambda & \\text{if } d_i + d_j \\in \\{3, 6, 9\\} \\\\
+        1 & \\text{otherwise}
+        \\end{cases}$$
+        
+        With $\\lambda > 1$ representing the enhanced efficiency from complementary digital roots.
+        """)
     
-    For a compound or system with multiple components, we can calculate the energy efficiency based
-    on the digital root patterns of its elements. For a structure with components having digital roots
-    $d_1, d_2, ..., d_n$, the energy efficiency is:
+        # Create a mathematical visualization of the framework
+        st.subheader("Visual Representation of the Mathematical Framework")
+        
+        # Generate a phase space plot
+        x = np.linspace(0, 10, 100)
+        y = np.linspace(0, 10, 100)
+        X, Y = np.meshgrid(x, y)
+        
+        # Create potential field based on digital roots
+        U = np.zeros_like(X)
+        for i in range(X.shape[0]):
+            for j in range(X.shape[1]):
+                # Calculate digital roots of coordinates
+                # Use astype() instead of int() to properly handle NumPy type conversion
+                dr_x = 1 + ((X[i,j].astype(int) - 1) % 9)
+                dr_y = 1 + ((Y[i,j].astype(int) - 1) % 9)
+                
+                # Calculate distance to nearest Tesla node for each
+                dist_x = min(abs(dr_x - 3), abs(dr_x - 6), abs(dr_x - 9))
+                dist_y = min(abs(dr_y - 3), abs(dr_y - 6), abs(dr_y - 9))
+                
+                # Combined potential (higher at Tesla nodes)
+                U[i,j] = -1 / (dist_x + 0.1) - 1 / (dist_y + 0.1)
     
-    $$E = \\frac{1}{n} \\sum_{i=1}^{n} C(d_i) \\cdot \\prod_{i,j} B(d_i, d_j)$$
+        # Calculate gradient (for vector field)
+        # Ensure U is float type to avoid casting issues with gradient calculation
+        U_float = U.astype(float)
+        Ey, Ex = np.gradient(-U_float)
+        
+        # Create vector field visualization
+        fig = go.Figure()
+        
+        # Add contour plot of potential field
+        fig.add_trace(go.Contour(
+            z=U,
+            x=x,
+            y=y,
+            colorscale='Viridis',
+            contours=dict(
+                start=-20,
+                end=0,
+                size=1,
+            ),
+            colorbar=dict(title='Potential Field'),
+            name='Potential Field'
+        ))
     
-    Where $B(d_i, d_j)$ is a bonus factor applied when digital roots $d_i$ and $d_j$ sum to a Tesla node:
+        # Add vector field (downsample for clarity)
+        skip = 5
+        fig.add_trace(go.Scatter(
+            x=X[::skip, ::skip].flatten(),
+            y=Y[::skip, ::skip].flatten(),
+            mode='markers',
+            marker=dict(
+                symbol='arrow',
+                size=8,
+                angle=(np.arctan2(Ey[::skip, ::skip].flatten(), Ex[::skip, ::skip].flatten()) * 180 / np.pi).astype(float),
+                color=np.sqrt(Ex[::skip, ::skip].flatten()**2 + Ey[::skip, ::skip].flatten()**2).astype(float),
+                colorscale='Plasma',
+                colorbar=dict(title='Gradient Magnitude')
+            ),
+            name='Force Field'
+        ))
     
-    $$B(d_i, d_j) = 
-    \\begin{cases}
-    \\lambda & \\text{if } d_i + d_j \\in \\{3, 6, 9\\} \\\\
-    1 & \\text{otherwise}
-    \\end{cases}$$
-    
-    With $\\lambda > 1$ representing the enhanced efficiency from complementary digital roots.
-    """)
-    
-    # Create a mathematical visualization of the framework
-    st.subheader("Visual Representation of the Mathematical Framework")
-    
-    # Generate a phase space plot
-    x = np.linspace(0, 10, 100)
-    y = np.linspace(0, 10, 100)
-    X, Y = np.meshgrid(x, y)
-    
-    # Create potential field based on digital roots
-    U = np.zeros_like(X)
-    for i in range(X.shape[0]):
-        for j in range(X.shape[1]):
-            # Calculate digital roots of coordinates
-            # Use astype() instead of int() to properly handle NumPy type conversion
-            dr_x = 1 + ((X[i,j].astype(int) - 1) % 9)
-            dr_y = 1 + ((Y[i,j].astype(int) - 1) % 9)
-            
-            # Calculate distance to nearest Tesla node for each
-            dist_x = min(abs(dr_x - 3), abs(dr_x - 6), abs(dr_x - 9))
-            dist_y = min(abs(dr_y - 3), abs(dr_y - 6), abs(dr_y - 9))
-            
-            # Combined potential (higher at Tesla nodes)
-            U[i,j] = -1 / (dist_x + 0.1) - 1 / (dist_y + 0.1)
-    
-    # Calculate gradient (for vector field)
-    # Ensure U is float type to avoid casting issues with gradient calculation
-    U_float = U.astype(float)
-    Ey, Ex = np.gradient(-U_float)
-    
-    # Create vector field visualization
-    fig = go.Figure()
-    
-    # Add contour plot of potential field
-    fig.add_trace(go.Contour(
-        z=U,
-        x=x,
-        y=y,
-        colorscale='Viridis',
-        contours=dict(
-            start=-20,
-            end=0,
-            size=1,
-        ),
-        colorbar=dict(title='Potential Field'),
-        name='Potential Field'
-    ))
-    
-    # Add vector field (downsample for clarity)
-    skip = 5
-    fig.add_trace(go.Scatter(
-        x=X[::skip, ::skip].flatten(),
-        y=Y[::skip, ::skip].flatten(),
-        mode='markers',
-        marker=dict(
-            symbol='arrow',
-            size=8,
-            angle=(np.arctan2(Ey[::skip, ::skip].flatten(), Ex[::skip, ::skip].flatten()) * 180 / np.pi).astype(float),
-            color=np.sqrt(Ex[::skip, ::skip].flatten()**2 + Ey[::skip, ::skip].flatten()**2).astype(float),
-            colorscale='Plasma',
-            colorbar=dict(title='Gradient Magnitude')
-        ),
-        name='Force Field'
-    ))
-    
-    # Mark Tesla node locations
-    for dr_x in [3, 6, 9]:
-        for dr_y in [3, 6, 9]:
-            fig.add_trace(go.Scatter(
-                x=[dr_x],
-                y=[dr_y],
-                mode='markers',
-                marker=dict(size=15, color='red', symbol='x'),
-                name=f'Tesla Node ({dr_x}, {dr_y})'
-            ))
-    
-    # Update layout
-    fig.update_layout(
-        title="Computational Phase Space with Tesla Node Attractors",
-        xaxis_title="X Dimension (Digital Root Scale)",
-        yaxis_title="Y Dimension (Digital Root Scale)",
-        showlegend=False
-    )
-    
-    st.plotly_chart(fig, use_container_width=True)
-    
-    st.markdown("""
-    The visualization above shows:
-    
-    1. **Potential Field**: Darker blue areas represent lower potential energy (higher coherence)
-       centered around Tesla nodes
-       
-    2. **Force Vectors**: Arrows show the direction and magnitude of the gradient force that
-       drives configurations through the computational space
-       
-    3. **Tesla Node Attractors**: Red X markers indicate locations of Tesla nodes, which function
-       as attractors in the phase space
-       
-    This mathematical representation provides a rigorous foundation for understanding the dynamics
-    of systems as they navigate through computational space and across dimensional boundaries.
-    """)
+        # Mark Tesla node locations
+        for dr_x in [3, 6, 9]:
+            for dr_y in [3, 6, 9]:
+                fig.add_trace(go.Scatter(
+                    x=[dr_x],
+                    y=[dr_y],
+                    mode='markers',
+                    marker=dict(size=15, color='red', symbol='x'),
+                    name=f'Tesla Node ({dr_x}, {dr_y})'
+                ))
+        
+        # Update layout
+        fig.update_layout(
+            title="Computational Phase Space with Tesla Node Attractors",
+            xaxis_title="X Dimension (Digital Root Scale)",
+            yaxis_title="Y Dimension (Digital Root Scale)",
+            showlegend=False
+        )
+        
+        st.plotly_chart(fig, use_container_width=True)
+        
+        st.markdown("""
+        The visualization above shows:
+        
+        1. **Potential Field**: Darker blue areas represent lower potential energy (higher coherence)
+           centered around Tesla nodes
+           
+        2. **Force Vectors**: Arrows show the direction and magnitude of the gradient force that
+           drives configurations through the computational space
+           
+        3. **Tesla Node Attractors**: Red X markers indicate locations of Tesla nodes, which function
+           as attractors in the phase space
+           
+        This mathematical representation provides a rigorous foundation for understanding the dynamics
+        of systems as they navigate through computational space and across dimensional boundaries.
+        """)
+    except Exception as e:
+        st.error(f"Error in Mathematical Framework visualization: {str(e)}")
+        st.markdown("""
+        ## Mathematical Framework - Key Equations
+        
+        Our research has formalized several key equations in the Logic Resonance Framework:
+        
+        1. Digital Root Function: DR(n) = 1 + ((n - 1) mod 9)
+        2. Coherence Function: C(d) = a/(min(|d-3|, |d-6|, |d-9|) + k) + b
+        3. Boundary Crossing Probability: P_cross(d) = β·C(d)^γ
+        4. Information Conservation: I_after = I_before·(C_after/C_before)^δ
+        
+        These equations describe how systems navigate computational dimensions through Tesla nodes.
+        """)
