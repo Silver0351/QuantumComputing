@@ -34,7 +34,9 @@ from components.new_training_functions import (
     run_boson_symmetry_training_new,
     run_boson_symmetry_proofs_training_new,
     run_vortex_logic_framework_training_new,
-    run_vortex_logic_framework_proofs_training_new
+    run_vortex_logic_framework_proofs_training_new,
+    run_triple_aligned_logic_training_new,
+    run_triple_aligned_logic_proofs_training_new
 )
 training_functions_available = False
 print("Training functions have been removed as requested.")
