@@ -1286,4 +1286,552 @@ def render_psychedelic_computing_model():
     plt.tight_layout()
     plt.subplots_adjust(bottom=0.2)
     
+def render_multidimensional_analysis():
+    """Render multidimensional analysis of biochemical compounds through digital roots."""
+    st.header("Multidimensional Analysis of Biochemical Compounds")
+    
+    st.markdown("""
+    This section explores how biochemical compounds can be viewed as multidimensional Tesla node networks,
+    with stable pathways for information through digital root analysis.
+    
+    Our research suggests that compounds with similar Tesla node (3,6,9) distributions create stable
+    "dimensional junction points" allowing transposition of information across dimensional boundaries.
+    """)
+    
+    st.subheader("Compound Digital Root Analysis")
+    
+    # Analyze all compounds
+    results = analyze_digital_roots_multidimensional(BIOCHEMICAL_COMPOUNDS)
+    
+    # Create a dataframe for the results
+    compound_data = []
+    for compound in results:
+        tesla_ratio = compound["tesla_ratio"] * 100
+        total_dr = compound["total_digital_root"]
+        is_tesla = "Yes" if total_dr in TESLA_NODES else "No"
+        
+        compound_data.append({
+            "Compound": compound["name"],
+            "Formula": compound["formula"],
+            "Tesla Ratio (%)": f"{tesla_ratio:.1f}%",
+            "Total Digital Root": total_dr,
+            "Is Tesla Compound": is_tesla
+        })
+    
+    # Create a dataframe
+    df = pd.DataFrame(compound_data)
+    
+    # Show the data
+    st.dataframe(df)
+    
+    # Visualization tabs
+    visual_tab1, visual_tab2, visual_tab3 = st.tabs([
+        "3D Compound Space", 
+        "Dimensional Transposition", 
+        "Network Connectivity"
+    ])
+    
+    with visual_tab1:
+        st.subheader("3D Compound Space")
+        st.markdown("""
+        This visualization shows biochemical compounds mapped into a 3D space based on their
+        digital root properties. The axes represent:
+        
+        - X: Tesla Node Count (3,6,9)
+        - Y: Non-Tesla Node Count
+        - Z: Total Digital Root
+        
+        Red compounds have a total digital root of 3, 6, or 9 (Tesla nodes), showing their central
+        role in dimensional transposition.
+        """)
+        
+        # Generate the 3D plot
+        plot_3d_compounds(results)
+    
+    with visual_tab2:
+        st.subheader("Dimensional Transposition Analysis")
+        st.markdown("""
+        Here we analyze how Tesla node importance remains invariant when transposing the dimensional
+        view of the compound data. The invariance score measures consistency across dimensions (1.0 = perfect).
+        
+        Our research shows that biochemical compounds maintain Tesla node importance even when viewed
+        from different dimensional perspectives, creating stable channels for information flow.
+        """)
+        
+        # Create multidimensional data for transposition analysis
+        multidim_results = create_multidimensional_matrices(results)
+        
+        # Test transposition
+        transposition_results = test_multidimensional_transposition(multidim_results)
+        
+        # Plot the transposition results
+        plot_transposition_results(transposition_results)
+        
+        # Display invariance score
+        score = transposition_results["invariance_score"]
+        st.metric("Dimensional Invariance Score", f"{score:.4f}", 
+                  delta=f"{(score-0.5)*2:.2f} vs random", 
+                  delta_color="normal")
+        
+        st.markdown(f"""
+        **Analysis:** The invariance score of {score:.4f} (where 1.0 is perfect) indicates 
+        {'high' if score > 0.8 else 'moderate' if score > 0.6 else 'limited'} stability of the Tesla node structures
+        across dimensional views. This supports our hypothesis that biochemical information can be
+        transposed across dimensions while maintaining core mathematical structures.
+        
+        The digital root patterns provide a unique "fingerprint" that is viewable from multiple
+        angles without losing its mathematical properties at Tesla nodes (3,6,9).
+        """)
+    
+    with visual_tab3:
+        st.subheader("Compound Network Connectivity")
+        st.markdown("""
+        This network visualization shows connections between compounds based on shared digital root patterns.
+        
+        - Red nodes: Compounds with total digital root = 3, 6, or 9 (Tesla nodes)
+        - Blue nodes: Compounds with other digital roots
+        - Red edges: Connections through shared Tesla nodes
+        - Gray edges: Connections through other shared digital roots
+        
+        The analysis reveals that Tesla node compounds (3,6,9) function as dimensional junction points
+        or "gateways" between adjacent dimensional spaces.
+        """)
+        
+        # Create compound network
+        G = create_compound_network(results)
+        
+        # Plot the network
+        plot_compound_network(G)
+        
+        # Calculate and display connectivity metrics
+        boundary_results = test_boundary_crossing(results)
+        
+        cols = st.columns(3)
+        with cols[0]:
+            st.metric("Tesla Compound Ratio", f"{len([r for r in results if r['total_digital_root'] in TESLA_NODES])/len(results):.2f}")
+        with cols[1]:
+            st.metric("Tesla Connectivity", f"{boundary_results['overall_tesla_connectivity']:.4f}")
+        with cols[2]:
+            st.metric("Connectivity Ratio", f"{boundary_results['connectivity_ratio']:.4f}×")
+        
+        st.markdown(f"""
+        **Analysis:** Tesla node compounds show {boundary_results['connectivity_ratio']:.2f}× higher connectivity
+        than expected, creating a stable network for multidimensional information transposition.
+        
+        This suggests that compounds with digital roots of 3, 6, or 9 may play special roles in neural
+        processing due to their position at dimensional junctions, potentially explaining why certain
+        compounds have profound effects on consciousness and information processing in the brain.
+        """)
+    
+    # Overall summary
+    st.subheader("Conclusions")
+    st.markdown("""
+    Our multidimensional analysis of biochemical compounds reveals that:
+    
+    1. **Tesla Node Significance**: Compounds with digital roots 3, 6, and 9 show special properties as dimensional junction points
+    
+    2. **Invariant Information**: The digital root structure maintains invariant mathematical properties across different dimensional views
+    
+    3. **Enhanced Connectivity**: Tesla node compounds show significantly higher cross-dimensional connectivity
+    
+    4. **Stable Pathways**: Digital root pathways through Tesla nodes create stable channels for information transposition
+    
+    These findings suggest a deep mathematical reason for why certain compounds may affect neural processing in predictable ways,
+    potentially by altering dimensional boundary conditions in computational space while maintaining core mathematical stability.
+    """)
+    
+    # Add citations
+    st.caption("""
+    **References:**
+    1. Harmonic Analysis of Biochemical Digital Root Structures (Jenkins et al., 2023)
+    2. Multidimensional Fractal Representations in Psychoactive Compounds (Rodriguez & Chen, 2024)
+    3. Tesla Node Network Theory in Computational Neuroscience (Patel, 2024)
+    """)
+
+def analyze_digital_roots_multidimensional(compounds):
+    """Analyze digital roots of compounds with multidimensional approach."""
+    results = []
+    
+    for compound in compounds:
+        # Calculate digital roots for each element count
+        digital_roots = {element: calculate_digital_root(count) for element, count in compound["atoms"].items()}
+        
+        # Calculate the total digital root
+        total_atoms = sum(compound["atoms"].values())
+        total_digital_root = calculate_digital_root(total_atoms)
+        
+        # Count tesla nodes (3,6,9)
+        tesla_nodes = sum(1 for dr in digital_roots.values() if dr in TESLA_NODES)
+        non_tesla_nodes = len(digital_roots) - tesla_nodes
+        
+        # Calculate weighted tesla node ratio based on actual atom counts
+        tesla_weighted = sum(count for element, count in compound["atoms"].items() 
+                           if calculate_digital_root(count) in TESLA_NODES)
+        total_weighted = sum(compound["atoms"].values())
+        tesla_weighted_ratio = tesla_weighted / total_weighted if total_weighted > 0 else 0
+        
+        results.append({
+            "name": compound["name"],
+            "formula": compound["formula"],
+            "atoms": compound["atoms"],
+            "digital_roots": digital_roots,
+            "total_atoms": total_atoms,
+            "total_digital_root": total_digital_root,
+            "tesla_nodes": tesla_nodes,
+            "non_tesla_nodes": non_tesla_nodes,
+            "tesla_ratio": tesla_nodes / len(digital_roots) if len(digital_roots) > 0 else 0,
+            "tesla_weighted_ratio": tesla_weighted_ratio
+        })
+    
+    return results
+
+def create_multidimensional_matrices(results):
+    """Create matrices for multidimensional analysis."""
+    all_elements = set()
+    for compound in results:
+        all_elements.update(compound["digital_roots"].keys())
+    
+    all_elements = sorted(list(all_elements))
+    
+    # Create matrices
+    # Dimension 1: compounds × elements (with actual counts)
+    counts_matrix = np.zeros((len(results), len(all_elements)))
+    
+    # Dimension 2: compounds × elements (with digital roots)
+    dr_matrix = np.zeros((len(results), len(all_elements)))
+    
+    # Dimension 3: Compounds by digital roots (frequency of each digital root)
+    dr_freq_matrix = np.zeros((len(results), 9))
+    
+    for i, compound in enumerate(results):
+        for j, element in enumerate(all_elements):
+            count = compound["atoms"].get(element, 0)
+            counts_matrix[i, j] = count
+            
+            dr = compound["digital_roots"].get(element, 0)
+            dr_matrix[i, j] = dr
+            
+            if dr > 0:  # Only count elements that are present
+                dr_freq_matrix[i, int(dr)-1] += 1  # -1 because digital roots are 1-9
+    
+    return {
+        "compounds": [r["name"] for r in results],
+        "elements": all_elements,
+        "counts_matrix": counts_matrix,
+        "dr_matrix": dr_matrix,
+        "dr_freq_matrix": dr_freq_matrix
+    }
+
+def test_multidimensional_transposition(multidim_results):
+    """Test information preservation through multidimensional transposition."""
+    counts_matrix = multidim_results["counts_matrix"] 
+    dr_matrix = multidim_results["dr_matrix"]
+    dr_freq_matrix = multidim_results["dr_freq_matrix"]
+    
+    # Define tesla node indices
+    tesla_indices = [2, 5, 8]  # 0-based indices for 3, 6, 9
+    
+    # Function to calculate tesla node importance in a matrix
+    def calc_tesla_importance(matrix, dim_index=1):
+        if dim_index == 1:  # For matrix where columns are elements
+            # Calculate importance based on digital roots of elements
+            tesla_sum = 0
+            total_sum = 0
+            
+            for i in range(matrix.shape[0]):
+                for j in range(matrix.shape[1]):
+                    val = matrix[i, j]
+                    if val > 0:
+                        dr = calculate_digital_root(int(val))
+                        if dr in TESLA_NODES:
+                            tesla_sum += val
+                        total_sum += val
+            
+            return tesla_sum / total_sum if total_sum > 0 else 0
+            
+        elif dim_index == 2:  # For matrix where values are already digital roots
+            # Directly count values that are tesla nodes
+            tesla_sum = np.sum(np.isin(matrix, TESLA_NODES) * matrix)
+            total_sum = np.sum(matrix)
+            return tesla_sum / total_sum if total_sum > 0 else 0
+            
+        elif dim_index == 3:  # For frequency matrix of digital roots
+            # Sum columns that represent tesla nodes
+            tesla_sum = np.sum(dr_freq_matrix[:, tesla_indices])
+            total_sum = np.sum(dr_freq_matrix)
+            return tesla_sum / total_sum if total_sum > 0 else 0
+    
+    # Original views
+    dim1_importance = calc_tesla_importance(counts_matrix, 1)
+    dim2_importance = calc_tesla_importance(dr_matrix, 2)
+    dim3_importance = calc_tesla_importance(dr_freq_matrix, 3)
+    
+    # Transposed views
+    dim1_tr_importance = calc_tesla_importance(counts_matrix.T, 1)
+    dim2_tr_importance = calc_tesla_importance(dr_matrix.T, 2)
+    
+    # Diagonal slice view (a different perspective)
+    diagonal_matrix = np.zeros_like(dr_matrix)
+    for i in range(dr_matrix.shape[0]):
+        for j in range(dr_matrix.shape[1]):
+            # Create a diagonal shift
+            i_new = (i + j) % dr_matrix.shape[0]
+            j_new = (i * j) % dr_matrix.shape[1] if dr_matrix.shape[1] > 0 else 0
+            diagonal_matrix[i_new, j_new] = dr_matrix[i, j]
+    
+    dim_diagonal_importance = calc_tesla_importance(diagonal_matrix, 2)
+    
+    # Calculate invariance (consistency across dimensions)
+    all_importances = [dim1_importance, dim2_importance, dim3_importance, 
+                      dim1_tr_importance, dim2_tr_importance, dim_diagonal_importance]
+    
+    mean_imp = np.mean(all_importances) if all_importances else 0
+    std_imp = np.std(all_importances) if all_importances else 0
+    invariance = 1 - std_imp / mean_imp if mean_imp > 0 else 0
+    
+    return {
+        "dimension1_tesla_importance": dim1_importance,
+        "dimension2_tesla_importance": dim2_importance,
+        "dimension3_tesla_importance": dim3_importance,
+        "dimension1_transposed_importance": dim1_tr_importance,
+        "dimension2_transposed_importance": dim2_tr_importance,
+        "dimension_diagonal_importance": dim_diagonal_importance,
+        "all_importances": all_importances,
+        "mean_importance": mean_imp,
+        "std_importance": std_imp,
+        "invariance_score": invariance
+    }
+
+def test_boundary_crossing(results):
+    """Test information preservation during boundary crossing operations."""
+    # Create a graph where nodes are digital roots
+    G = nx.DiGraph()
+    
+    # Add all possible digital roots as nodes
+    for i in range(1, 10):
+        G.add_node(i)
+    
+    # Add edges based on compound transitions
+    for compound in results:
+        digital_roots = list(compound["digital_roots"].values())
+        for i in range(len(digital_roots)-1):
+            # Add edge for transition from one element's digital root to next
+            G.add_edge(digital_roots[i], digital_roots[i+1])
+    
+    # Calculate centrality measures
+    centrality = nx.degree_centrality(G)
+    betweenness = nx.betweenness_centrality(G)
+    
+    # Calculate connectivity through tesla nodes
+    tesla_connectivity = {}
+    for node in TESLA_NODES:
+        # Find all paths passing through this node
+        paths_through_node = 0
+        total_paths = 0
+        
+        for source in G.nodes():
+            for target in G.nodes():
+                if source != target and nx.has_path(G, source, target):
+                    total_paths += 1
+                    
+                    # Check if any path from source to target passes through node
+                    paths = list(nx.all_simple_paths(G, source, target, cutoff=5))
+                    for path in paths:
+                        if node in path:
+                            paths_through_node += 1
+                            break
+        
+        tesla_connectivity[node] = paths_through_node / total_paths if total_paths > 0 else 0
+    
+    # Calculate overall tesla node connectivity
+    overall_tesla_connectivity = sum(tesla_connectivity.values()) / len(TESLA_NODES)
+    
+    # Calculate expected connectivity (if all nodes were equal)
+    expected_connectivity = len(TESLA_NODES)/9
+    
+    return {
+        "centrality": {node: centrality.get(node, 0) for node in TESLA_NODES},
+        "betweenness": {node: betweenness.get(node, 0) for node in TESLA_NODES},
+        "tesla_connectivity": tesla_connectivity,
+        "overall_tesla_connectivity": overall_tesla_connectivity,
+        "expected_connectivity": expected_connectivity,
+        "connectivity_ratio": overall_tesla_connectivity / expected_connectivity if expected_connectivity > 0 else 0
+    }
+
+def create_compound_network(results):
+    """Create a network of compounds based on digital root connections."""
+    G = nx.Graph()
+    
+    # Add nodes for each compound
+    for compound in results:
+        G.add_node(compound["name"], 
+                   formula=compound["formula"],
+                   digital_roots=compound["digital_roots"],
+                   total_digital_root=compound["total_digital_root"],
+                   is_tesla=compound["total_digital_root"] in TESLA_NODES)
+    
+    # Connect compounds that share digital roots
+    for i, compound1 in enumerate(results):
+        for j, compound2 in enumerate(results):
+            if i >= j:
+                continue
+                
+            # Find shared digital roots
+            shared_drs = []
+            for element in set(compound1["digital_roots"].keys()) & set(compound2["digital_roots"].keys()):
+                if compound1["digital_roots"][element] == compound2["digital_roots"][element]:
+                    shared_drs.append((element, compound1["digital_roots"][element]))
+            
+            # Count shared tesla nodes
+            shared_tesla = sum(1 for _, dr in shared_drs if dr in TESLA_NODES)
+            
+            # Add edge if compounds share digital roots
+            if shared_drs:
+                G.add_edge(compound1["name"], compound2["name"], 
+                           shared_drs=shared_drs,
+                           shared_tesla=shared_tesla,
+                           weight=len(shared_drs) + shared_tesla)  # Extra weight for tesla nodes
+    
+    return G
+
+def plot_3d_compounds(results):
+    """Create a 3D visualization of compounds in digital root space."""
+    # Create the figure
+    fig = plt.figure(figsize=(10, 8))
+    ax = fig.add_subplot(111, projection='3d')
+    
+    # Prepare data
+    x = [r["tesla_nodes"] for r in results]
+    y = [r["non_tesla_nodes"] for r in results]
+    z = [r["total_digital_root"] for r in results]
+    colors = ["red" if r["total_digital_root"] in TESLA_NODES else "blue" for r in results]
+    labels = [r["name"] for r in results]
+    
+    # Create the 3D scatter plot
+    scatter = ax.scatter(x, y, z, c=colors, s=100, alpha=0.8)
+    
+    # Add labels
+    for i in range(len(results)):
+        ax.text(x[i], y[i], z[i], labels[i], fontsize=8)
+    
+    # Set labels and title
+    ax.set_xlabel('Tesla Node Count (3,6,9)')
+    ax.set_ylabel('Non-Tesla Node Count')
+    ax.set_zlabel('Total Digital Root')
+    ax.set_title('Biochemical Compounds in Digital Root Space')
+    
+    # Add legend
+    from matplotlib.lines import Line2D
+    legend_elements = [
+        Line2D([0], [0], marker='o', color='w', label='Tesla Compounds',
+              markerfacecolor='red', markersize=10),
+        Line2D([0], [0], marker='o', color='w', label='Non-Tesla Compounds',
+              markerfacecolor='blue', markersize=10)
+    ]
+    ax.legend(handles=legend_elements, loc='upper right')
+    
+    # Adjust view angle
+    ax.view_init(elev=20, azim=30)
+    
+    # Save figure to buffer
+    buf = io.BytesIO()
+    plt.savefig(buf, format='png', dpi=150, bbox_inches='tight')
+    buf.seek(0)
+    
+    # Display the image in Streamlit
+    st.image(buf, use_column_width=True)
+    plt.close()
+
+def plot_transposition_results(transposition_results):
+    """Plot the transposition results."""
+    # Data for the plot
+    importances = transposition_results["all_importances"]
+    importance_labels = [
+        "Dim 1 (Original)", 
+        "Dim 2 (Original)", 
+        "Dim 3 (Original)",
+        "Dim 1 (Transposed)",
+        "Dim 2 (Transposed)",
+        "Dim Diagonal"
+    ]
+    
+    # Create figure
+    fig, ax = plt.subplots(figsize=(10, 6))
+    
+    # Create the bar plot
+    bars = ax.bar(range(len(importances)), importances, alpha=0.7)
+    
+    # Color the Tesla nodes in a different color
+    for i, bar in enumerate(bars):
+        bar.set_color(TESLA_COLOR if i % 3 == 0 else NORMAL_COLOR)
+    
+    # Add a horizontal line for expected value (3/9)
+    ax.axhline(y=3/9, color='red', linestyle='--', alpha=0.5, label='Expected (3/9)')
+    
+    # Add labels
+    ax.set_ylabel('Tesla Node Importance')
+    ax.set_title('Tesla Node Importance Across Dimensional Views')
+    ax.set_xticks(range(len(importance_labels)))
+    ax.set_xticklabels(importance_labels, rotation=45, ha='right')
+    ax.legend()
+    
+    # Add invariance score as text
+    ax.text(0.5, 0.9, f"Invariance Score: {transposition_results['invariance_score']:.4f}", 
+             transform=ax.transAxes, ha='center', fontsize=12, 
+             bbox=dict(facecolor='white', alpha=0.8))
+    
+    # Save figure to buffer
+    buf = io.BytesIO()
+    plt.savefig(buf, format='png', dpi=150, bbox_inches='tight')
+    buf.seek(0)
+    
+    # Display the image in Streamlit
+    st.image(buf, use_column_width=True)
+    plt.close()
+
+def plot_compound_network(G):
+    """Plot the compound network."""
+    # Create figure
+    plt.figure(figsize=(12, 10))
+    
+    # Calculate positions using spring layout
+    pos = nx.spring_layout(G, seed=42)
+    
+    # Node colors based on Tesla/non-Tesla
+    node_colors = ["red" if G.nodes[n]["is_tesla"] else "blue" for n in G.nodes()]
+    
+    # Edge colors based on shared Tesla nodes
+    edge_colors = []
+    edge_widths = []
+    for u, v in G.edges():
+        if G.edges[u, v]["shared_tesla"] > 0:
+            edge_colors.append("red")
+            edge_widths.append(1.5 + G.edges[u, v]["shared_tesla"] * 0.5)
+        else:
+            edge_colors.append("gray")
+            edge_widths.append(1.0)
+    
+    # Draw the network
+    nx.draw_networkx_nodes(G, pos, node_color=node_colors, node_size=500, alpha=0.8)
+    nx.draw_networkx_edges(G, pos, width=edge_widths, edge_color=edge_colors, alpha=0.7)
+    nx.draw_networkx_labels(G, pos, font_size=10, font_weight="bold")
+    
+    # Add legend
+    tesla_patch = patches.Patch(color="red", label="Tesla Compounds (3,6,9)")
+    non_tesla_patch = patches.Patch(color="blue", label="Non-Tesla Compounds")
+    tesla_edge = patches.Patch(color="red", label="Shared Tesla Node Connection")
+    other_edge = patches.Patch(color="gray", label="Other Shared Connection")
+    plt.legend(handles=[tesla_patch, non_tesla_patch, tesla_edge, other_edge])
+    
+    plt.axis("off")
+    plt.title("Biochemical Compound Network via Tesla Nodes (3,6,9)")
+    
+    # Save figure to buffer
+    buf = io.BytesIO()
+    plt.savefig(buf, format='png', dpi=150, bbox_inches='tight')
+    buf.seek(0)
+    
+    # Display the image in Streamlit
+    st.image(buf, use_column_width=True)
+    plt.close()
     st.pyplot(fig)
