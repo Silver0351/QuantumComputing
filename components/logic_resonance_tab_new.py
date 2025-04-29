@@ -878,13 +878,14 @@ def show_dimensional_boundary_section():
         opacity=0.7
     ))
     
-    # Add transition time points and line
+    # Create an updated version that uses correct Plotly syntax for secondary y-axes
     fig.add_trace(go.Scatter(
         x=crossing_df["Digital Root"],
         y=crossing_df["Average Transition Time"] / time_max * prob_max,
         mode="lines+markers",
         name="Transition Time (scaled)",
-        yaxis="y2",  # Specify this trace to use the second y-axis
+        # Using string "y2" for the attribute name in modern Plotly
+        yaxis="y2",
         line=dict(color="green", width=2),
         marker=dict(size=8)
     ))
@@ -895,24 +896,24 @@ def show_dimensional_boundary_section():
         y=crossing_df["Coherence Preservation"] / coher_max * prob_max,
         mode="lines+markers",
         name="Coherence Preservation (scaled)",
-        yaxis="y3",  # Specify this trace to use the third y-axis
+        # Using string "y3" for the attribute name in modern Plotly
+        yaxis="y3",
         line=dict(color="purple", width=2),
         marker=dict(size=8)
     ))
     
     # Update layout with multiple axes
+    # Removed any potential problematic tick properties
     fig.update_layout(
         title="Dimensional Boundary Crossing Metrics by Digital Root",
         xaxis=dict(title="Digital Root"),
         yaxis=dict(
-            title="Boundary Crossing Probability",
+            title=dict(text="Boundary Crossing Probability", font=dict(color="blue")),
             range=[0, prob_max],
-            titlefont=dict(color="blue"),
             tickfont=dict(color="blue")
         ),
         yaxis2=dict(
-            title="Transition Time (ms)",
-            titlefont=dict(color="green"),
+            title=dict(text="Transition Time (ms)", font=dict(color="green")),
             tickfont=dict(color="green"),
             anchor="free",
             overlaying="y",
@@ -921,8 +922,7 @@ def show_dimensional_boundary_section():
             range=[0, time_max]
         ),
         yaxis3=dict(
-            title="Coherence Preservation",
-            titlefont=dict(color="purple"),
+            title=dict(text="Coherence Preservation", font=dict(color="purple")),
             tickfont=dict(color="purple"),
             anchor="free",
             overlaying="y",
@@ -1099,7 +1099,7 @@ def show_mathematical_framework_section():
             end=0,
             size=1,
         ),
-        colorbar=dict(title="Potential Field"),
+        colorbar=dict(title=dict(text="Potential Field")),
         name="Potential Field"
     ))
     
@@ -1115,7 +1115,7 @@ def show_mathematical_framework_section():
             angle=np.arctan2(Ey[::skip, ::skip].flatten(), Ex[::skip, ::skip].flatten()) * 180.0 / np.pi,
             color=np.sqrt(Ex[::skip, ::skip].flatten()**2 + Ey[::skip, ::skip].flatten()**2),
             colorscale="Plasma",
-            colorbar=dict(title="Gradient Magnitude")
+            colorbar=dict(title=dict(text="Gradient Magnitude"))
         ),
         name="Force Field"
     ))
