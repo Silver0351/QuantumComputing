@@ -784,6 +784,10 @@ def main():
                            help="Explore the Butterfly Effect analysis of TV static patterns using our Fractal-9 framework"):
             st.session_state.active_tab = "The Butterfly Effect"
             
+        if st.sidebar.button("🧬 Biochemical Logic", key="nav_biochemical_logic", use_container_width=True,
+                           help="Explore the relationship between biochemical processes and computational logic"):
+            st.session_state.active_tab = "Biochemical Logic"
+            
         # Collapsible sections for better organization - grouped by category
         with st.sidebar.expander("Quantum Systems", expanded=False):
             if st.sidebar.button("📚 Quantum Tutorial", key="nav_quantum_tutorial", use_container_width=True):
@@ -1675,6 +1679,12 @@ def main():
                 render_butterfly_effect_tab()
             except Exception as e:
                 st.warning(f"Butterfly Effect component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Biochemical Logic":
+            try:
+                create_biochemical_logic_tab()
+            except Exception as e:
+                st.warning(f"Biochemical Logic component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Dimensional Extension":
             try:
