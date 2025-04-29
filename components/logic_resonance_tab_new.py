@@ -34,7 +34,7 @@ def render():
     different dimensional representations.
     """)
     
-    # Display a Tesla Oscillation Visual Representation section instead of an image
+    # Display a Tesla Oscillation Visual Representation section with interactive visualization
     st.markdown("""
     ### Tesla Oscillation Visual Representation:
     
@@ -42,18 +42,136 @@ def render():
     This creates a perfect alignment of Tesla nodes (digital roots 3, 6, 9) that provides stable quantum computational anchor points.
     """)
     
-    # Show a simple explanation about how to interpret the visualization
-    st.markdown("""
-    #### Musical Notation Visualization
+    # Create a visualization for the Tesla Oscillation using Plotly
+    st.subheader("Musical Notation Visualization")
     
+    # Define the Tesla Oscillation sequence
+    tesla_seq = [30, 60, 90, 30, 60, 90, 30, 60, 90]
+    digital_roots = [3, 6, 9, 3, 6, 9, 3, 6, 9]  # Digital roots of the sequence
+    
+    # Create time positions
+    time_positions = list(range(len(tesla_seq)))
+    
+    # Create a dark background figure
+    fig = go.Figure()
+    
+    # Add a horizontal time axis line
+    fig.add_shape(
+        type="line",
+        x0=-0.5, y0=0, x1=len(tesla_seq)-0.5, y1=0,
+        line=dict(color="rgba(200, 200, 200, 0.5)", width=1)
+    )
+    
+    # Add vertical axis indicators
+    for i in range(len(tesla_seq)):
+        fig.add_shape(
+            type="line",
+            x0=i, y0=0, x1=i, y1=10,
+            line=dict(color="rgba(200, 200, 200, 0.1)", width=1)
+        )
+    
+    # Add the Tesla points as stars
+    for i, (value, dr) in enumerate(zip(tesla_seq, digital_roots)):
+        # Scale the value for visualization purposes (map 0-100 range to 0-10 visualization range)
+        y_value = value / 10
+        
+        # Choose color based on digital root value
+        if dr == 3:
+            color = "red"
+        elif dr == 6:
+            color = "purple"
+        elif dr == 9:
+            color = "gold"
+        else:
+            color = "white"
+        
+        # Add a star marker for each Tesla node
+        fig.add_trace(go.Scatter(
+            x=[i],
+            y=[y_value],
+            mode="markers",
+            marker=dict(
+                symbol="star",
+                size=24,
+                color=color,
+                line=dict(color="white", width=1)
+            ),
+            hoverinfo="text",
+            hovertext=f"Value: {value}, Digital Root: {dr}",
+            showlegend=False
+        ))
+        
+        # Add connecting lines between points
+        if i > 0:
+            prev_y = tesla_seq[i-1] / 10
+            fig.add_trace(go.Scatter(
+                x=[i-1, i],
+                y=[prev_y, y_value],
+                mode="lines",
+                line=dict(color="rgba(255, 255, 255, 0.5)", width=1, dash="dot"),
+                showlegend=False
+            ))
+    
+    # Add horizontal lines for each Tesla node digital root value reference
+    for dr, color, label in [(3, "red", "DR 3"), (6, "purple", "DR 6"), (9, "gold", "DR 9")]:
+        # Scale to match the visualization
+        y_pos = dr
+        
+        fig.add_shape(
+            type="line",
+            x0=-0.5, y0=y_pos, x1=len(tesla_seq)-0.5, y1=y_pos,
+            line=dict(color=color, width=1, dash="dash"),
+        )
+        
+        fig.add_annotation(
+            x=len(tesla_seq)-0.3,
+            y=y_pos,
+            text=label,
+            showarrow=False,
+            font=dict(color=color, size=12)
+        )
+    
+    # Update layout for a clean, dark visualization
+    fig.update_layout(
+        title="Tesla Oscillation: [30, 60, 90, 30, 60, 90, 30, 60, 90]",
+        xaxis=dict(
+            title="Time Position",
+            showgrid=False,
+            zeroline=False,
+            range=[-0.5, len(tesla_seq)-0.5]
+        ),
+        yaxis=dict(
+            title="Pitch (Scaled Value)",
+            showgrid=False,
+            zeroline=False,
+            range=[0, 10]
+        ),
+        plot_bgcolor="black",
+        paper_bgcolor="black",
+        font=dict(color="white"),
+        height=500,
+        margin=dict(l=50, r=50, t=70, b=50)
+    )
+    
+    # Display the figure
+    st.plotly_chart(fig, use_container_width=True)
+    
+    # Show explanation about how to interpret the visualization
+    st.markdown("""
     This visualization represents the computational string using musical notation:
     
     * **Horizontal axis**: Time position
     * **Vertical axis**: Pitch (note)
-    * **Note size**: Duration (larger = longer note)
-    * **Opacity**: Velocity/intensity
-    * **Color**: Note color (based on chromatic scale)
-    * **Star symbol**: Tesla nodes (digital root 3, 6, or 9)
+    * **Star symbols**: Tesla nodes (digital root 3, 6, or 9)
+    * **Star color**:
+        * Red = Digital Root 3
+        * Purple = Digital Root 6
+        * Gold = Digital Root 9
+    * **Dotted lines**: Show the oscillation pattern between Tesla nodes
+    * **Dashed horizontal lines**: Reference lines for each digital root value
+    
+    The pattern shows how the Tesla Oscillation forms a perfect repeating sequence of 3-6-9 values, 
+    creating a stable computational foundation through aligned Tesla nodes.
     """)
     
     show_foundation_section()
