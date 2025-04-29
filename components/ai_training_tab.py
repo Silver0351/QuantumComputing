@@ -1645,6 +1645,14 @@ def run_vortex_logic_framework_proofs_training():
     """Run training on the Vortex Logic Framework mathematical proofs"""
     return run_vortex_logic_framework_proofs_training_new()
 
+def run_triple_aligned_logic_training():
+    """Run training on the Triple Aligned Logic Framework"""
+    return run_triple_aligned_logic_training_new()
+
+def run_triple_aligned_logic_proofs_training():
+    """Run training on the Triple Aligned Logic Framework mathematical proofs"""
+    return run_triple_aligned_logic_proofs_training_new()
+
 def render_ai_training_tab():
     """Render the AI Training interface"""
     try:
@@ -1694,6 +1702,7 @@ def render_ai_training_tab():
             "Polar Spin Node Theory",
             "Boson Symmetry Energy",
             "Vortex Logic Framework",
+            "Triple Aligned Logic Framework",
             "Mathematical Proofs"
         ])
         
@@ -2210,6 +2219,120 @@ def render_ai_training_tab():
                 render_vortex_logic_framework_tabs()
             else:
                 st.error("Vortex Logic Framework training tabs not available")
+                
+        elif tab_category == "Triple Aligned Logic Framework":
+            train_tab1 = None
+            train_tab2 = None
+            train_tab3 = None
+            train_tab4 = None
+            train_tab5 = None
+            train_tab6 = None
+            train_tab7 = None
+            train_tab8 = None
+            train_tab9 = None
+            train_tab10 = None
+            train_tab11 = None
+            train_tab12 = None
+            train_tab13 = None
+            
+            # Create dedicated tabs for the Triple Aligned Logic Framework training
+            triple_aligned_tab, triple_aligned_proofs_tab = st.tabs([
+                "Triple Aligned Logic Framework Training",
+                "Triple Aligned Logic Framework Mathematical Proofs"
+            ])
+            
+            # Create the Triple Aligned Logic Framework Training tab content
+            with triple_aligned_tab:
+                st.markdown("### Triple Aligned Logic Framework Training")
+                st.info("This specialized training module focuses on the Triple Aligned Logic Framework that provides enhanced computational efficiency through Tesla node alignment.")
+                
+                # Display overview of the Triple Aligned Logic Framework
+                st.markdown("""
+                #### Theoretical Framework Overview
+                
+                The Triple Aligned Logic Framework features:
+                
+                1. **Triple-Aligned Logic Core Principles**: Fundamental principles of triple-aligned wave modulation
+                2. **Digital Root Maintenance**: Preservation of digital root values through various transformations
+                3. **Tesla Node Anchoring**: Special properties of Tesla nodes (3, 6, 9) serving as computational anchors
+                4. **120° Phase-Lock Stability**: Optimal phase difference for triple-carrier computational stability
+                5. **Triple-Carrier Wave Mechanisms**: How three interlinked waves produce enhanced computational effects
+                6. **Deterministic-Probabilistic Harmonic Balance**: Optimal 25:75 balance for energy efficiency
+                7. **Energy Optimization at Tesla Nodes**: Lower energy requirements (18%) at Tesla node positions
+                8. **Variable Length Encoding**: Higher compression efficiency (46.5%) at Tesla nodes
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Triple Aligned Logic Training", disabled=True, use_container_width=True, key="triple_aligned_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Triple Aligned Logic Training", use_container_width=True, key="triple_aligned"):
+                        with progress_container.container():
+                            st.write("Starting Triple Aligned Logic Framework training...")
+                            
+                        try:
+                            # Run the Triple Aligned Logic Framework training
+                            success = run_triple_aligned_logic_training()
+                            
+                            with results_container.container():
+                                if success:
+                                    st.success("✅ Triple Aligned Logic Framework training completed successfully!")
+                                else:
+                                    st.error("❌ Error during Triple Aligned Logic Framework training.")
+                        except Exception as e:
+                            with results_container.container():
+                                st.error(f"❌ Error during Triple Aligned Logic Framework training: {str(e)}")
+            
+            # Create the Triple Aligned Logic Framework Mathematical Proofs tab content
+            with triple_aligned_proofs_tab:
+                st.markdown("### Triple Aligned Logic Framework Mathematical Proofs")
+                st.info("This specialized training module focuses on the mathematical proofs that validate the Triple Aligned Logic Framework.")
+                
+                # Display overview of the Triple Aligned Logic Framework proofs
+                st.markdown("""
+                #### Mathematical Proofs Overview
+                
+                This training module covers 7 mathematical proofs that validate the Triple Aligned Logic Framework:
+                
+                1. **Digital Root Preservation in Triple-Aligned Logic**: Mathematical proof of digital root preservation
+                2. **Tesla Node Energy Optimization Theorem**: Formal proof of 18% energy optimization at Tesla nodes
+                3. **Variable Length Encoding Efficiency**: Mathematical validation of 46.5% higher compression at Tesla nodes
+                4. **120° Phase-Lock Stability Theorem**: Proof that 120° is the optimal phase difference
+                5. **Triple-Carrier Wave Conservation Law**: Mathematical basis for the triple-wave system stability
+                6. **Deterministic-Probabilistic Balance Optimization**: Proof of optimal 25:75 ratio
+                7. **Information Density Enhancement via Triple Alignment**: Mathematical basis for density improvements
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Triple Aligned Logic Proofs Training", disabled=True, use_container_width=True, key="triple_aligned_proofs_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Triple Aligned Logic Proofs Training", use_container_width=True, key="triple_aligned_proofs"):
+                        with progress_container.container():
+                            st.write("Starting Triple Aligned Logic Framework mathematical proofs training...")
+                            
+                        try:
+                            # Run the Triple Aligned Logic Framework mathematical proofs training
+                            success = run_triple_aligned_logic_proofs_training()
+                            
+                            with results_container.container():
+                                if success:
+                                    st.success("✅ Triple Aligned Logic Framework mathematical proofs training completed successfully!")
+                                else:
+                                    st.error("❌ Error during Triple Aligned Logic Framework mathematical proofs training.")
+                        except Exception as e:
+                            with results_container.container():
+                                st.error(f"❌ Error during Triple Aligned Logic Framework mathematical proofs training: {str(e)}")
         elif tab_category == "Mathematical Proofs":
             train_tab1 = None
             train_tab2 = None
