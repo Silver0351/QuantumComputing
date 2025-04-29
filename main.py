@@ -61,6 +61,8 @@ from components.triple_aligned_logic_tab import render_triple_aligned_logic_tab
 from components.multidimensional_boundary_crossing import render_multidimensional_boundary_crossing
 from components.butterfly_effect_tab import render_butterfly_effect_tab
 from components.biochemical_logic_tab import create_biochemical_logic_tab
+from components.logic_resonance_tab import render as render_logic_resonance_tab
+from components.nuclear_energy_tab import render as render_nuclear_energy_tab
 
 # Import new fractal adaptive nodes components
 try:
@@ -787,6 +789,14 @@ def main():
         if st.sidebar.button("🧬 Biochemical Logic", key="nav_biochemical_logic", use_container_width=True,
                            help="Explore the relationship between biochemical processes and computational logic"):
             st.session_state.active_tab = "Biochemical Logic"
+            
+        if st.sidebar.button("🧠 Logic Resonance Mapping", key="nav_logic_resonance", use_container_width=True,
+                           help="Explore hyperbolic resonance at Tesla nodes and dimensional boundary crossing"):
+            st.session_state.active_tab = "Logic Resonance Mapping"
+            
+        if st.sidebar.button("⚛️ Nuclear Energy Analysis", key="nav_nuclear_energy", use_container_width=True,
+                           help="Explore nuclear energy through digital root analysis and Tesla node theory"):
+            st.session_state.active_tab = "Nuclear Energy Analysis"
             
         # Collapsible sections for better organization - grouped by category
         with st.sidebar.expander("Quantum Systems", expanded=False):
@@ -1685,6 +1695,18 @@ def main():
                 create_biochemical_logic_tab()
             except Exception as e:
                 st.warning(f"Biochemical Logic component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Logic Resonance Mapping":
+            try:
+                render_logic_resonance_tab()
+            except Exception as e:
+                st.warning(f"Logic Resonance Mapping component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Nuclear Energy Analysis":
+            try:
+                render_nuclear_energy_tab()
+            except Exception as e:
+                st.warning(f"Nuclear Energy Analysis component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Dimensional Extension":
             try:
