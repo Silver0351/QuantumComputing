@@ -1183,7 +1183,17 @@ def show_ultrasonic_enhancement_section():
     # Create data for 3D scatter plot showing Tesla node junctions
     tesla_x = [3, 3, 3, 6, 6, 6, 9, 9, 9]
     tesla_y = [3, 6, 9, 3, 6, 9, 3, 6, 9]
-    tesla_z = [z[np.abs(x_grid - tx).argmin(), np.abs(y_grid - ty).argmin()] for tx, ty in zip(tesla_x, tesla_y)]
+    
+    # Find closest indices in x_grid and y_grid for each Tesla node coordinate
+    tesla_z = []
+    for tx, ty in zip(tesla_x, tesla_y):
+        # Find closest x index (clamp to valid range)
+        x_idx = min(np.abs(x - tx).argmin(), len(x) - 1)
+        # Find closest y index (clamp to valid range)
+        y_idx = min(np.abs(y - ty).argmin(), len(y) - 1) 
+        # Get z value at that position
+        tesla_z.append(z[y_idx, x_idx])
+    
     tesla_sizes = [s * 10 for s in tesla_z]  # Scale sizes for visibility
     
     # Add 3D scatter plot for Tesla nodes
