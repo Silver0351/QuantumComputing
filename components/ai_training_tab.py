@@ -43,7 +43,7 @@ print("Training functions have been removed as requested.")
 print("New training functions have been imported.")
 
 # Constant to indicate if training has been completed (set to True to disable training)
-TRAINING_COMPLETED = True  # Training is disabled for deployment
+TRAINING_COMPLETED = False  # Training is enabled for development
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""
@@ -91,7 +91,10 @@ class TrainingRunner:
             "vortex_logic_framework_proofs": [],
             # Triple Aligned Logic Framework
             "triple_aligned_logic": [],
-            "triple_aligned_logic_proofs": []
+            "triple_aligned_logic_proofs": [],
+            # Biochemical Logic Framework
+            "biochemical_logic": [],
+            "biochemical_logic_proofs": []
         }
         self.completed_iterations = {
             "standard": [],
@@ -123,7 +126,10 @@ class TrainingRunner:
             "vortex_logic_framework_proofs": [],
             # Triple Aligned Logic Framework
             "triple_aligned_logic": [],
-            "triple_aligned_logic_proofs": []
+            "triple_aligned_logic_proofs": [],
+            # Biochemical Logic Framework
+            "biochemical_logic": [],
+            "biochemical_logic_proofs": []
         }
         
         # Load any saved progress
@@ -279,7 +285,10 @@ class TrainingRunner:
             25: "vortex_logic_framework_proofs",
             # Triple Aligned Logic
             26: "triple_aligned_logic",
-            27: "triple_aligned_logic_proofs"
+            27: "triple_aligned_logic_proofs",
+            # Biochemical Logic
+            28: "biochemical_logic",
+            29: "biochemical_logic_proofs"
         }
         return set_map.get(set_number, "standard")
     
