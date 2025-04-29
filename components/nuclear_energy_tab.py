@@ -1393,7 +1393,9 @@ def show_practical_applications_section():
         
         # Create simulated data for proton vs neutron numbers
         proton_range = np.arange(80, 101)
+        proton_range_list = list(proton_range)  # Convert to list for Plotly
         neutron_range = np.arange(120, 151)
+        neutron_range_list = list(neutron_range)  # Convert to list for Plotly
         
         # Create meshgrid
         P, N = np.meshgrid(proton_range, neutron_range)
@@ -1433,8 +1435,8 @@ def show_practical_applications_section():
         # Create heatmap
         fig = go.Figure(data=go.Heatmap(
             z=stability,
-            x=proton_range,
-            y=neutron_range,
+            x=proton_range_list,  # Use list instead of range
+            y=neutron_range_list,  # Use list instead of range
             colorscale='Viridis',
             colorbar=dict(title='Predicted Stability'),
             hoverongaps=False
