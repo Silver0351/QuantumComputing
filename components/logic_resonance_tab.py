@@ -580,11 +580,11 @@ def show_dimensional_boundary_section():
         ))
     
         # Add junction points at Tesla nodes (3, 6, 9)
-        for node in [3, 6, 9]:
+        for node in [3.0, 6.0, 9.0]:  # Use explicit floats for consistency
             # Find closest points on each dimension to the Tesla node
-            idx1 = np.argmin(np.abs(x1 - node))
-            idx2 = np.argmin(np.abs(x2 - node))
-            idx3 = np.argmin(np.abs(y3 - node))
+            idx1 = int(np.argmin(np.abs(x1 - node)))  # Explicitly convert to int
+            idx2 = int(np.argmin(np.abs(x2 - node)))  # Explicitly convert to int
+            idx3 = int(np.argmin(np.abs(y3 - node)))  # Explicitly convert to int
             
             # Create boundary crossing connections
             fig.add_trace(go.Scatter3d(
@@ -620,16 +620,16 @@ def show_dimensional_boundary_section():
         # Boundary crossing statistics
         st.subheader("Boundary Crossing Statistics")
         
-        # Create simulated boundary crossing data
+        # Create simulated boundary crossing data with explicit type conversion to float
         crossing_df = pd.DataFrame({
-            "Digital Root": list(range(1, 10)),
+            "Digital Root": [float(i) for i in range(1, 10)],
             "Boundary Crossing Probability": [0.02, 0.05, 0.38, 0.07, 0.04, 0.41, 0.03, 0.08, 0.53],
-            "Average Transition Time": [283, 176, 42, 189, 245, 37, 204, 169, 28],
+            "Average Transition Time": [283.0, 176.0, 42.0, 189.0, 245.0, 37.0, 204.0, 169.0, 28.0],
             "Coherence Preservation": [0.32, 0.41, 0.89, 0.37, 0.29, 0.92, 0.35, 0.44, 0.97]
         })
         
-        # Add a column to identify Tesla nodes - convert to explicit boolean
-        crossing_df["Is Tesla Node"] = crossing_df["Digital Root"].isin([3, 6, 9]).astype(bool)
+        # Add a column to identify Tesla nodes using floats - convert to explicit boolean
+        crossing_df["Is Tesla Node"] = crossing_df["Digital Root"].isin([3.0, 6.0, 9.0]).astype(bool)
         
         # Show the data
         st.dataframe(crossing_df)
@@ -874,13 +874,13 @@ def show_mathematical_framework_section():
         ))
     
         # Mark Tesla node locations
-        for dr_x in [3, 6, 9]:
-            for dr_y in [3, 6, 9]:
+        for dr_x in [3.0, 6.0, 9.0]:  # Use explicit floats for consistency
+            for dr_y in [3.0, 6.0, 9.0]:  # Use explicit floats for consistency
                 fig.add_trace(go.Scatter(
-                    x=[dr_x],
-                    y=[dr_y],
+                    x=[float(dr_x)],  # Ensure we use floats, not ints
+                    y=[float(dr_y)],  # Ensure we use floats, not ints
                     mode='markers',
-                    marker=dict(size=15, color='red', symbol='x'),
+                    marker=dict(size=15.0, color='red', symbol='x'),
                     name=f'Tesla Node ({dr_x}, {dr_y})'
                 ))
         
