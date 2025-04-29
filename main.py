@@ -1656,6 +1656,12 @@ def main():
             except Exception as e:
                 st.warning(f"Triple Aligned Logic component is not available: {str(e)}")
                 
+        elif st.session_state.active_tab == "Multidimensional Boundary Crossing":
+            try:
+                render_multidimensional_boundary_crossing()
+            except Exception as e:
+                st.warning(f"Multidimensional Boundary Crossing component is not available: {str(e)}")
+                
         elif st.session_state.active_tab == "Dimensional Extension":
             try:
                 render_dimensional_extension_tab()
