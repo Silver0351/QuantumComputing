@@ -91,10 +91,7 @@ class TrainingRunner:
             "vortex_logic_framework_proofs": [],
             # Triple Aligned Logic Framework
             "triple_aligned_logic": [],
-            "triple_aligned_logic_proofs": [],
-            # Biochemical Logic Framework
-            "biochemical_logic": [],
-            "biochemical_logic_proofs": []
+            "triple_aligned_logic_proofs": []
         }
         self.completed_iterations = {
             "standard": [],
@@ -126,10 +123,7 @@ class TrainingRunner:
             "vortex_logic_framework_proofs": [],
             # Triple Aligned Logic Framework
             "triple_aligned_logic": [],
-            "triple_aligned_logic_proofs": [],
-            # Biochemical Logic Framework
-            "biochemical_logic": [],
-            "biochemical_logic_proofs": []
+            "triple_aligned_logic_proofs": []
         }
         
         # Load any saved progress
@@ -285,10 +279,7 @@ class TrainingRunner:
             25: "vortex_logic_framework_proofs",
             # Triple Aligned Logic
             26: "triple_aligned_logic",
-            27: "triple_aligned_logic_proofs",
-            # Biochemical Logic
-            28: "biochemical_logic",
-            29: "biochemical_logic_proofs"
+            27: "triple_aligned_logic_proofs"
         }
         return set_map.get(set_number, "standard")
     
@@ -451,29 +442,6 @@ class TrainingRunner:
     def run_triple_aligned_logic_proofs_iterations(self, progress_container):
         """Run all Triple Aligned Logic Framework mathematical proof iterations"""
         return self.run_all_iterations(progress_container, set_number=27, max_iterations=8)
-        
-    def run_biochemical_logic_iterations(self, progress_container):
-        """Run all Biochemical Logic Framework iterations"""
-        return self.run_all_iterations(progress_container, set_number=28, max_iterations=10)
-        
-    def run_biochemical_logic_proofs_iterations(self, progress_container):
-        """Run all Biochemical Logic Framework mathematical proof iterations"""
-        return self.run_all_iterations(progress_container, set_number=29, max_iterations=8)
-        
-# Helper functions for running training outside the class
-def run_biochemical_logic_iterations(progress_container):
-    """Run all Biochemical Logic Framework training iterations
-    
-    This standalone function is called from the UI and uses the TrainingRunner class method
-    with the same name. Keeping both to maintain compatibility.
-    """
-    runner = TrainingRunner()
-    return runner.run_biochemical_logic_iterations(progress_container)
-    
-def run_biochemical_logic_proofs_iterations(progress_container):
-    """Run all Biochemical Logic Framework mathematical proof iterations"""
-    runner = TrainingRunner()
-    return runner.run_biochemical_logic_proofs_iterations(progress_container)
 
 
 def patch_training_runner():
