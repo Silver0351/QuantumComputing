@@ -58,6 +58,7 @@ from components.solid_state_wave_calculus_tab import show_tab as render_solid_st
 from components.polar_spin_node_tab import display_polar_spin_node_tab
 from components.boson_symmetry_tab import display_boson_symmetry_tab
 from components.triple_aligned_logic_tab import render_triple_aligned_logic_tab
+from components.multidimensional_boundary_crossing import render_multidimensional_boundary_crossing
 
 # Import new fractal adaptive nodes components
 try:
@@ -770,6 +771,10 @@ def main():
         if st.sidebar.button("🔱 Triple Aligned Logic", key="nav_triple_aligned_logic", use_container_width=True,
                            help="Explore the Triple Aligned Logic framework with optimized wave patterns"):
             st.session_state.active_tab = "Triple Aligned Logic"
+            
+        if st.sidebar.button("🌌 Multidimensional Boundary Crossing", key="nav_multidim_boundary", use_container_width=True,
+                           help="Explore the Multidimensional Boundary Crossing framework with Unified Field Computational Environment"):
+            st.session_state.active_tab = "Multidimensional Boundary Crossing"
             
         # Collapsible sections for better organization - grouped by category
         with st.sidebar.expander("Quantum Systems", expanded=False):
