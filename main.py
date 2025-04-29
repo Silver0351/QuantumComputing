@@ -22,14 +22,14 @@ try:
 except Exception as e:
     print(f"Warning: Could not apply training fixes: {e}")
 
-# Initialize background training to enhance AI understanding in the background
+# Background training is disabled for deployment
 try:
     from components.background_training_integration import initialize_background_training
-    # Initialize background training with Anthropic and xAI APIs
-    # This runs in a separate thread and doesn't block the main application
-    background_training_initialized = initialize_background_training(enable=True)
+    # Background training with xAI (Grok) API is disabled for deployment
+    # When enabled, this would run in a separate thread without blocking the main application
+    background_training_initialized = initialize_background_training(enable=False)
     if background_training_initialized:
-        print("Successfully initialized background AI training")
+        print("Background AI training is disabled for deployment")
     else:
         print("Background AI training initialization skipped or failed")
 except Exception as e:
