@@ -194,11 +194,11 @@ def show_hyperbolic_resonance_section():
         return a / (np.abs(x - 9) + k) + b
     
     # Use reasonable initial guesses
-    initial_guess = [10, 0.1, 0]
+    initial_guess = [10.0, 0.1, 0.0]  # Explicitly use floats
     
     # Fit curve to data
     popt, pcov = curve_fit(hyperbolic_func, x_measured, y_measured, p0=initial_guess)
-    a_fit, k_fit, b_fit = popt
+    a_fit, k_fit, b_fit = popt.astype(float)  # Ensure float type
     
     # Generate fitted curve
     x_fit = np.linspace(0, 9, 1000)
@@ -789,7 +789,9 @@ def show_mathematical_framework_section():
             U[i,j] = -1 / (dist_x + 0.1) - 1 / (dist_y + 0.1)
     
     # Calculate gradient (for vector field)
-    Ey, Ex = np.gradient(-U)
+    # Ensure U is float type to avoid casting issues with gradient calculation
+    U_float = U.astype(float)
+    Ey, Ex = np.gradient(-U_float)
     
     # Create vector field visualization
     fig = go.Figure()
@@ -818,8 +820,8 @@ def show_mathematical_framework_section():
         marker=dict(
             symbol='arrow',
             size=8,
-            angle=np.arctan2(Ey[::skip, ::skip].flatten(), Ex[::skip, ::skip].flatten()) * 180 / np.pi,
-            color=np.sqrt(Ex[::skip, ::skip].flatten()**2 + Ey[::skip, ::skip].flatten()**2),
+            angle=(np.arctan2(Ey[::skip, ::skip].flatten(), Ex[::skip, ::skip].flatten()) * 180 / np.pi).astype(float),
+            color=np.sqrt(Ex[::skip, ::skip].flatten()**2 + Ey[::skip, ::skip].flatten()**2).astype(float),
             colorscale='Plasma',
             colorbar=dict(title='Gradient Magnitude')
         ),
