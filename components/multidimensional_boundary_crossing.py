@@ -105,6 +105,27 @@ def render_theoretical_framework():
         """)
         
         st.markdown("""
+        ### Unified Field Computational Environment
+        
+        This framework represents a unified field theory for computational information processing that bridges multiple aspects:
+        
+        - **Energy-Information Equivalence**: Establishes direct mathematical relationships between energy states and 
+        information processing capability, extending Einstein's energy-mass equivalence to information theory.
+        
+        - **Scale Invariance**: The fractal-9 recursive architecture creates self-similar patterns at multiple scales, 
+        enabling computations that maintain coherence across micro and macro domains.
+        
+        - **Deterministic-Probabilistic Integration**: Successfully bridges deterministic operations (at Tesla nodes) 
+        and probabilistic operations (at intermediate positions), unifying both aspects of computational behavior.
+        
+        - **Coherent Chaos Management**: Transforms apparently chaotic behavior into structured computational pathways, 
+        providing a mathematical foundation for understanding how order emerges from chaos.
+        
+        - **Multi-dimensional Coherence**: Maintains computational integrity across dimensional boundaries, allowing the 
+        system to leverage dimensional transitions as computational resources rather than obstacles.
+        """)
+        
+        st.markdown("""
         ### Mathematical Foundation
         
         The system is built on several key mathematical principles:
