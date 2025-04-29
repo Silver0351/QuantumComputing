@@ -35,8 +35,23 @@ def render():
     """)
     
     # Display a high-level overview illustration
-    st.image("https://via.placeholder.com/800x400?text=Logic+Resonance+Conceptual+Overview", 
-             caption="Conceptual illustration of Logic Resonance across computational space")
+    try:
+        # Try to use an existing Tesla oscillation visualization image
+        st.image("assets/tesla_oscillation_viz.png", 
+                caption="Conceptual illustration of Logic Resonance across computational space")
+    except:
+        # Fallback to another suitable Tesla image if the first one isn't found
+        try:
+            st.image("assets/tesla_oscillation_detailed.png", 
+                    caption="Conceptual illustration of Logic Resonance across computational space")
+        except:
+            # Final fallback to another suitable Tesla image
+            try:
+                st.image("tesla_nodes_evolution.png", 
+                        caption="Conceptual illustration of Logic Resonance across computational space")
+            except:
+                # If no images are found, display an informative message
+                st.info("Conceptual illustration of Logic Resonance across computational space (Image not available)")
     
     show_foundation_section()
     show_tesla_nodes_section()
