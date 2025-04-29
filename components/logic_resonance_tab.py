@@ -777,8 +777,9 @@ def show_mathematical_framework_section():
     for i in range(X.shape[0]):
         for j in range(X.shape[1]):
             # Calculate digital roots of coordinates
-            dr_x = 1 + ((int(X[i,j]) - 1) % 9)
-            dr_y = 1 + ((int(Y[i,j]) - 1) % 9)
+            # Use astype() instead of int() to properly handle NumPy type conversion
+            dr_x = 1 + ((X[i,j].astype(int) - 1) % 9)
+            dr_y = 1 + ((Y[i,j].astype(int) - 1) % 9)
             
             # Calculate distance to nearest Tesla node for each
             dist_x = min(abs(dr_x - 3), abs(dr_x - 6), abs(dr_x - 9))
