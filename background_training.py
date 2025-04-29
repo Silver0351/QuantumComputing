@@ -125,7 +125,57 @@ def generate_training_set(topic, is_proofs=False):
     training_set = []
     
     # Generate appropriate training questions based on topic
-    if topic == "solid_state_wave_calculus":
+    if topic == "multidimensional_boundary_crossing":
+        base_topics = [
+            "Fundamental principles of Multidimensional Boundary Crossing Framework",
+            "Golden ratio (φ:1) geometric configuration for computational optimization",
+            "Dimensional boundary traversal methodology and mechanics",
+            "Unified field theory for computational information processing",
+            "Tesla node (3,6,9) significance in multidimensional transitions",
+            "Deterministic-probabilistic integration through boundary mechanics",
+            "Temporal tunneling operations for dimensional traversal",
+            "Exponential computational space expansion with mathematical integrity",
+            "Phase-shift controlled dimensional navigation",
+            "Information preservation during cross-dimensional transitions"
+        ]
+        
+        proof_topics = [
+            "Mathematical foundation of golden ratio optimization in boundary traversal",
+            "Formal proof of 14.7% higher prediction accuracy with golden ratio configuration",
+            "Rigorous derivation of 92.0% overall performance score metrics",
+            "Mathematical proof of information preservation during dimensional transitions",
+            "Formal derivation of optimal phase-shift angles for dimensional navigation",
+            "Theoretical foundation of deterministic-probabilistic integration mechanics",
+            "Mathematical proof of exponential computational space expansion properties",
+            "Formal analysis of temporal coherence enhancement through boundary mechanics"
+        ]
+        
+    elif topic == "butterfly_effect":
+        base_topics = [
+            "Fundamental principles of the Butterfly Effect in Fractal-9 framework",
+            "Tesla node (3,6,9) overrepresentation in static noise analysis",
+            "Temporal coherence enhancement through golden ratio configuration",
+            "Signal extraction methodology with 43.8% enhanced accuracy",
+            "Information encoding efficiency at 12.7× higher density",
+            "Nine-fold symmetric structure formation in boundary crossing points",
+            "Phase-shift testing with 40° nine-beat pattern optimization",
+            "Anomaly detection with 98.9% accuracy through fractal pattern recognition",
+            "Digital root distribution analysis in natural noise environments",
+            "Boundary crossing point identification and information density measurement"
+        ]
+        
+        proof_topics = [
+            "Mathematical foundation of Tesla node overrepresentation in noise analysis",
+            "Formal proof of 3.2× temporal coherence extension with golden ratio",
+            "Rigorous derivation of 43.8% signal extraction accuracy improvement",
+            "Mathematical proof of 12.7× information encoding efficiency",
+            "Formal derivation of 98.9% anomaly detection accuracy metrics",
+            "Theoretical foundation of nine-fold symmetric structure formation",
+            "Mathematical proof of optimal 40° phase-shift configuration",
+            "Formal analysis of digital root distribution in natural systems"
+        ]
+        
+    elif topic == "solid_state_wave_calculus":
         base_topics = [
             "Quantum State Transfer mechanisms in solid media",
             "Wave propagation patterns in structured materials",
