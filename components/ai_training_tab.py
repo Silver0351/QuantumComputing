@@ -451,6 +451,14 @@ class TrainingRunner:
     def run_triple_aligned_logic_proofs_iterations(self, progress_container):
         """Run all Triple Aligned Logic Framework mathematical proof iterations"""
         return self.run_all_iterations(progress_container, set_number=27, max_iterations=8)
+        
+    def run_biochemical_logic_iterations(self, progress_container):
+        """Run all Biochemical Logic Framework iterations"""
+        return self.run_all_iterations(progress_container, set_number=28, max_iterations=10)
+        
+    def run_biochemical_logic_proofs_iterations(self, progress_container):
+        """Run all Biochemical Logic Framework mathematical proof iterations"""
+        return self.run_all_iterations(progress_container, set_number=29, max_iterations=8)
 
 
 def patch_training_runner():
@@ -1712,6 +1720,7 @@ def render_ai_training_tab():
             "Boson Symmetry Energy",
             "Vortex Logic Framework",
             "Triple Aligned Logic Framework",
+            "Biochemical Logic Framework",
             "Mathematical Proofs"
         ])
         
@@ -2249,6 +2258,217 @@ def render_ai_training_tab():
                 "Triple Aligned Logic Framework Training",
                 "Triple Aligned Logic Framework Mathematical Proofs"
             ])
+            
+            # Create the Triple Aligned Logic Framework Training tab content
+            with triple_aligned_tab:
+                st.markdown("### Triple Aligned Logic Framework Training")
+                st.info("This specialized training module focuses on the Triple Aligned Logic Framework that provides enhanced computational efficiency through Tesla node alignment.")
+                
+                # Display overview of the Triple Aligned Logic Framework
+                st.markdown("""
+                #### Theoretical Framework Overview
+                
+                The Triple Aligned Logic Framework features:
+                
+                1. **Triple-Aligned Logic Core Principles**: Fundamental principles of triple-aligned wave modulation
+                2. **Digital Root Maintenance**: Preservation of digital root values through various transformations
+                3. **Tesla Node Anchoring**: Special properties of Tesla nodes (3, 6, 9) serving as computational anchors
+                4. **120° Phase-Lock Stability**: Optimal phase difference for triple-carrier computational stability
+                5. **Triple-Carrier Wave Mechanisms**: How three interlinked waves produce enhanced computational effects
+                6. **Deterministic-Probabilistic Harmonic Balance**: Optimal 25:75 balance for energy efficiency
+                7. **Energy Optimization at Tesla Nodes**: Lower energy requirements (18%) at Tesla node positions
+                8. **Variable Length Encoding**: Higher compression efficiency (46.5%) at Tesla nodes
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Triple Aligned Logic Training", disabled=True, use_container_width=True, key="triple_aligned_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Triple Aligned Logic Training", use_container_width=True, key="triple_aligned"):
+                        with progress_container.container():
+                            st.write("Starting Triple Aligned Logic Framework training...")
+                            
+                        try:
+                            # Run the Triple Aligned Logic Framework training
+                            success = run_triple_aligned_logic_training()
+                            
+                            with results_container.container():
+                                if success:
+                                    st.success("✅ Triple Aligned Logic Framework training completed successfully!")
+                                else:
+                                    st.error("❌ Error during Triple Aligned Logic Framework training.")
+                        except Exception as e:
+                            with results_container.container():
+                                st.error(f"❌ Error during Triple Aligned Logic Framework training: {str(e)}")
+            
+            # Create the Triple Aligned Logic Framework Mathematical Proofs tab content
+            with triple_aligned_proofs_tab:
+                st.markdown("### Triple Aligned Logic Framework Mathematical Proofs")
+                st.info("This specialized training module focuses on the mathematical proofs that validate the Triple Aligned Logic Framework.")
+                
+                # Display overview of the Triple Aligned Logic Framework proofs
+                st.markdown("""
+                #### Mathematical Proofs Overview
+                
+                This training module covers 7 mathematical proofs that validate the Triple Aligned Logic Framework:
+                
+                1. **Digital Root Preservation in Triple-Aligned Logic**: Mathematical proof of digital root preservation
+                2. **Tesla Node Energy Optimization Theorem**: Formal proof of 18% energy optimization at Tesla nodes
+                3. **Variable Length Encoding Efficiency**: Mathematical validation of 46.5% higher compression at Tesla nodes
+                4. **120° Phase-Lock Stability Theorem**: Proof that 120° is the optimal phase difference
+                5. **Triple-Carrier Wave Conservation Law**: Mathematical basis for the triple-wave system stability
+                6. **Deterministic-Probabilistic Balance Optimization**: Proof of optimal 25:75 ratio
+                7. **Information Density Enhancement via Triple Alignment**: Mathematical basis for density improvements
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Triple Aligned Logic Proofs Training", disabled=True, use_container_width=True, key="triple_aligned_proofs_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Triple Aligned Logic Proofs Training", use_container_width=True, key="triple_aligned_proofs"):
+                        with progress_container.container():
+                            st.write("Starting Triple Aligned Logic Framework mathematical proofs training...")
+                            
+                        try:
+                            # Run the Triple Aligned Logic Framework mathematical proofs training
+                            success = run_triple_aligned_logic_proofs_training()
+                            
+                            with results_container.container():
+                                if success:
+                                    st.success("✅ Triple Aligned Logic Framework mathematical proofs training completed successfully!")
+                                else:
+                                    st.error("❌ Error during Triple Aligned Logic Framework mathematical proofs training.")
+                        except Exception as e:
+                            with results_container.container():
+                                st.error(f"❌ Error during Triple Aligned Logic Framework mathematical proofs training: {str(e)}")
+            
+        elif tab_category == "Biochemical Logic Framework":
+            train_tab1 = None
+            train_tab2 = None
+            train_tab3 = None
+            train_tab4 = None
+            train_tab5 = None
+            train_tab6 = None
+            train_tab7 = None
+            train_tab8 = None
+            train_tab9 = None
+            train_tab10 = None
+            train_tab11 = None
+            train_tab12 = None
+            train_tab13 = None
+            
+            # Create dedicated tabs for the Biochemical Logic Framework training
+            biochemical_logic_tab, biochemical_logic_proofs_tab = st.tabs([
+                "Biochemical Logic Framework Training",
+                "Biochemical Logic Framework Mathematical Proofs"
+            ])
+            
+            # Create the Biochemical Logic Framework Training tab content
+            with biochemical_logic_tab:
+                st.markdown("### Biochemical Logic Framework Training")
+                st.info("This specialized training module focuses on the Biochemical Logic Framework that extends our computational model to biochemical systems using Tesla node network principles.")
+                
+                # Display overview of the Biochemical Logic Framework
+                st.markdown("""
+                #### Theoretical Framework Overview
+                
+                The Biochemical Logic Framework explores:
+                
+                1. **Digital Root Analysis of Chemical Compounds**: Using digital root methods to analyze biochemical structures
+                2. **Multidimensional Tesla Node Networks**: Tesla nodes (3,6,9) functioning as dimensional junction points
+                3. **Boundary Crossing in Neural Systems**: How neural pathways utilize Tesla node networks for efficient processing
+                4. **Multidimensional Pattern Recognition**: Viewing chemical structures as multidimensional patterns
+                5. **Recursive Digital Root Encoding**: How biochemical information encodes across dimensions
+                6. **Neural Computation via Tesla Nodes**: Enhanced neural processing at Tesla node positions
+                7. **Holographic Biochemical Representation**: Chemical compounds as multidimensional matrices viewable from multiple angles
+                8. **Golden Ratio Signal Extraction**: Φ:1 ratio optimal for biochemical signal processing
+                9. **Dimensional Mapping Through Node Networks**: Navigating biochemical space through connected Tesla nodes
+                10. **Sudoku-like Multidimensional Constraints**: Chemical compounds as constraint satisfaction problems in higher dimensions
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Biochemical Logic Training", disabled=True, use_container_width=True, key="biochemical_logic_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Biochemical Logic Training", use_container_width=True, key="biochemical_logic"):
+                        with progress_container.container():
+                            st.write("Starting Biochemical Logic Framework training...")
+                            
+                        try:
+                            # Run the Biochemical Logic Framework training
+                            success = run_biochemical_logic_iterations(progress_container)
+                            
+                            with results_container.container():
+                                if success:
+                                    st.success("✅ Biochemical Logic Framework training completed successfully!")
+                                else:
+                                    st.error("❌ Error during Biochemical Logic Framework training.")
+                        except Exception as e:
+                            with results_container.container():
+                                st.error(f"❌ Error during Biochemical Logic Framework training: {str(e)}")
+            
+            # Create the Biochemical Logic Framework Mathematical Proofs tab content
+            with biochemical_logic_proofs_tab:
+                st.markdown("### Biochemical Logic Framework Mathematical Proofs")
+                st.info("This specialized training module focuses on the mathematical proofs that validate the Biochemical Logic Framework.")
+                
+                # Display overview of the Biochemical Logic Framework proofs
+                st.markdown("""
+                #### Mathematical Proofs Overview
+                
+                This training module covers 8 mathematical proofs that validate the Biochemical Logic Framework:
+                
+                1. **Digital Root Invariance in Chemical Compounds**: Mathematical proof of digital root consistency
+                2. **Tesla Node Network Junction Theory**: Formal proof of Tesla nodes functioning as dimensional junctions
+                3. **Multidimensional Transpose Matrix Theory**: Mathematical basis for viewing compounds from multiple angles
+                4. **Neural Pathway Tesla Node Optimization**: Proof of enhanced neural processing efficiency at Tesla nodes
+                5. **Recursive Digital Root Pattern Recognition**: Mathematical foundation for pattern matching
+                6. **Golden Ratio Signal Extraction Theorem**: Formal proof of optimal Φ:1 ratio for biochemical signals
+                7. **Dimensional Boundary Crossing Mechanics**: Mathematical basis for information transposition
+                8. **Constraint Satisfaction in Multidimensional Space**: Proof of chemical compounds as constraint systems
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Biochemical Logic Proofs Training", disabled=True, use_container_width=True, key="biochemical_logic_proofs_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Biochemical Logic Proofs Training", use_container_width=True, key="biochemical_logic_proofs"):
+                        with progress_container.container():
+                            st.write("Starting Biochemical Logic Framework mathematical proofs training...")
+                            
+                        try:
+                            # Run the Biochemical Logic Framework mathematical proofs training
+                            success = run_biochemical_logic_proofs_iterations(progress_container)
+                            
+                            with results_container.container():
+                                if success:
+                                    st.success("✅ Biochemical Logic Framework mathematical proofs training completed successfully!")
+                                else:
+                                    st.error("❌ Error during Biochemical Logic Framework mathematical proofs training.")
+                        except Exception as e:
+                            with results_container.container():
+                                st.error(f"❌ Error during Biochemical Logic Framework mathematical proofs training: {str(e)}")
+                
             
             # Create the Triple Aligned Logic Framework Training tab content
             with triple_aligned_tab:
