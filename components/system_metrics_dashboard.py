@@ -26,6 +26,14 @@ SCHUMANN_RESONANCE = 7.83  # Base frequency for nested carrier
 # Predefined test metrics data - organized into categories for better visualization
 # Each category contains related metrics for more meaningful comparison
 METRICS_CATEGORIES = {
+    "Triple Aligned Logic Framework": [
+        "Digital Root Preservation",
+        "Computational Efficiency",
+        "Energy Requirements",
+        "Noise Resilience",
+        "Computational Tunneling",
+        "Wave Pattern Integration"
+    ],
     "Triple-Nested Ultrasonic Stability": [
         "Overall Efficiency Improvement",
         "Noise Resilience",
