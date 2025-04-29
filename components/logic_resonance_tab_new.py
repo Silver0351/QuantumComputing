@@ -438,7 +438,7 @@ def show_hyperbolic_resonance_section():
             size=2,
             coloring="heatmap"
         ),
-        colorbar=dict(title="Coherence")
+        colorbar=dict(title=dict(text="Coherence"))
     ))
     
     # Calculate gradient for vector field
@@ -456,7 +456,7 @@ def show_hyperbolic_resonance_section():
             angle=np.arctan2(dy[::skip, ::skip].flatten(), dx[::skip, ::skip].flatten()) * 180.0 / np.pi - 180,
             color=np.sqrt(dx[::skip, ::skip].flatten()**2 + dy[::skip, ::skip].flatten()**2),
             colorscale="Plasma",
-            colorbar=dict(title="Gradient Strength", x=1.1)
+            colorbar=dict(title=dict(text="Gradient Strength"), x=1.1)
         ),
         name="Coherence Gradient"
     ))
