@@ -424,7 +424,7 @@ def render_triple_aligned_logic_tab():
     """)
     
     nodal_map = create_nodal_map()
-    st.image(f"data:image/png;base64,{nodal_map}", use_column_width=True)
+    st.image(f"data:image/png;base64,{nodal_map}", use_container_width=True)
     
     # Add tabbed interface for the three configurations
     config_tab1, config_tab2, config_tab3, comparison_tab = st.tabs([
@@ -450,7 +450,7 @@ def render_triple_aligned_logic_tab():
         
         # Show waveform visualization
         waveform_img1 = create_waveform_visualization(1)
-        st.image(f"data:image/png;base64,{waveform_img1}", use_column_width=True)
+        st.image(f"data:image/png;base64,{waveform_img1}", use_container_width=True)
         
         # Show standing wave
         st.markdown("### Combined Standing Wave Pattern")
@@ -462,7 +462,7 @@ def render_triple_aligned_logic_tab():
         """)
         
         standing_wave_img1 = create_standing_wave_visualization(1)
-        st.image(f"data:image/png;base64,{standing_wave_img1}", use_column_width=True)
+        st.image(f"data:image/png;base64,{standing_wave_img1}", use_container_width=True)
         
         # Show metrics
         st.markdown("### Performance Metrics")
@@ -492,7 +492,7 @@ def render_triple_aligned_logic_tab():
         
         # Show waveform visualization
         waveform_img2 = create_waveform_visualization(2)
-        st.image(f"data:image/png;base64,{waveform_img2}", use_column_width=True)
+        st.image(f"data:image/png;base64,{waveform_img2}", use_container_width=True)
         
         # Show standing wave
         st.markdown("### Combined Standing Wave Pattern")
@@ -504,7 +504,7 @@ def render_triple_aligned_logic_tab():
         """)
         
         standing_wave_img2 = create_standing_wave_visualization(2)
-        st.image(f"data:image/png;base64,{standing_wave_img2}", use_column_width=True)
+        st.image(f"data:image/png;base64,{standing_wave_img2}", use_container_width=True)
         
         # Show metrics
         st.markdown("### Performance Metrics")
@@ -536,7 +536,7 @@ def render_triple_aligned_logic_tab():
         
         # Show waveform visualization
         waveform_img3 = create_waveform_visualization(3)
-        st.image(f"data:image/png;base64,{waveform_img3}", use_column_width=True)
+        st.image(f"data:image/png;base64,{waveform_img3}", use_container_width=True)
         
         # Show standing wave
         st.markdown("### Combined Standing Wave Pattern")
@@ -549,7 +549,7 @@ def render_triple_aligned_logic_tab():
         """)
         
         standing_wave_img3 = create_standing_wave_visualization(3)
-        st.image(f"data:image/png;base64,{standing_wave_img3}", use_column_width=True)
+        st.image(f"data:image/png;base64,{standing_wave_img3}", use_container_width=True)
         
         # Show metrics
         st.markdown("### Performance Metrics")
@@ -581,7 +581,7 @@ def render_triple_aligned_logic_tab():
         
         # Show radar chart
         comparison_chart = create_performance_comparison_chart()
-        st.image(f"data:image/png;base64,{comparison_chart}", use_column_width=True)
+        st.image(f"data:image/png;base64,{comparison_chart}", use_container_width=True)
         
         # Show comparative table
         st.markdown("### Comparative Analysis")
