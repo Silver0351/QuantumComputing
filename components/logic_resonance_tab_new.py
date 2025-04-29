@@ -34,24 +34,27 @@ def render():
     different dimensional representations.
     """)
     
-    # Display a high-level overview illustration
-    try:
-        # Try to use an existing Tesla oscillation visualization image
-        st.image("assets/tesla_oscillation_viz.png", 
-                caption="Conceptual illustration of Logic Resonance across computational space")
-    except:
-        # Fallback to another suitable Tesla image if the first one isn't found
-        try:
-            st.image("assets/tesla_oscillation_detailed.png", 
-                    caption="Conceptual illustration of Logic Resonance across computational space")
-        except:
-            # Final fallback to another suitable Tesla image
-            try:
-                st.image("tesla_nodes_evolution.png", 
-                        caption="Conceptual illustration of Logic Resonance across computational space")
-            except:
-                # If no images are found, display an informative message
-                st.info("Conceptual illustration of Logic Resonance across computational space (Image not available)")
+    # Display a Tesla Oscillation Visual Representation section instead of an image
+    st.markdown("""
+    ### Tesla Oscillation Visual Representation:
+    
+    The Tesla Oscillation Ψ(Tesla Oscillation) = [30, 60, 90, 30, 60, 90, 30, 60, 90] is represented in musical calculus notation.
+    This creates a perfect alignment of Tesla nodes (digital roots 3, 6, 9) that provides stable quantum computational anchor points.
+    """)
+    
+    # Show a simple explanation about how to interpret the visualization
+    st.markdown("""
+    #### Musical Notation Visualization
+    
+    This visualization represents the computational string using musical notation:
+    
+    * **Horizontal axis**: Time position
+    * **Vertical axis**: Pitch (note)
+    * **Note size**: Duration (larger = longer note)
+    * **Opacity**: Velocity/intensity
+    * **Color**: Note color (based on chromatic scale)
+    * **Star symbol**: Tesla nodes (digital root 3, 6, or 9)
+    """)
     
     show_foundation_section()
     show_tesla_nodes_section()
