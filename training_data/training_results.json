@@ -774,5 +774,199 @@
         "passed": true
       }
     ]
+  },
+  {
+    "topic": "Triple Aligned Logic Framework",
+    "training_type": "Framework",
+    "timestamp": "2025-04-29T08:27:09.919263",
+    "results": [
+      {
+        "topic": "Fundamental principles of Triple Aligned Logic Framework",
+        "question": "Please explain the concept of Fundamental principles of Triple Aligned Logic Framework in detail, including mathematical formulation where appropriate.",
+        "response_length": 6872,
+        "theoretical_score": 0.830560957714334,
+        "mathematical_score": 0.7795402970459882,
+        "notational_score": 0.7170292046268865,
+        "overall_score": 0.7757101531290695,
+        "passed": false
+      },
+      {
+        "topic": "DR9 (Digital Root 9) modified system for Tesla node computation",
+        "question": "Please explain the concept of DR9 (Digital Root 9) modified system for Tesla node computation in detail, including mathematical formulation where appropriate.",
+        "response_length": 5602,
+        "theoretical_score": 0.8587253948821716,
+        "mathematical_score": 0.7832207212620276,
+        "notational_score": 0.7802982597318124,
+        "overall_score": 0.8074147919586704,
+        "passed": true
+      },
+      {
+        "topic": "Variable length encoding theory optimized for Tesla nodes (3,6,9)",
+        "question": "Please explain the concept of Variable length encoding theory optimized for Tesla nodes (3,6,9) in detail, including mathematical formulation where appropriate.",
+        "response_length": 6238,
+        "theoretical_score": 0.8763997887744687,
+        "mathematical_score": 0.7656650324446643,
+        "notational_score": 0.7698311645871796,
+        "overall_score": 0.8039653286021041,
+        "passed": true
+      },
+      {
+        "topic": "Digital root preservation techniques in compression cycles",
+        "question": "Please explain the concept of Digital root preservation techniques in compression cycles in detail, including mathematical formulation where appropriate.",
+        "response_length": 5568,
+        "theoretical_score": 0.9415945108226276,
+        "mathematical_score": 0.8795199656125742,
+        "notational_score": 0.8944299345687015,
+        "overall_score": 0.9051814703346345,
+        "passed": true
+      },
+      {
+        "topic": "Triple-nested wave system architecture and configuration",
+        "question": "Please explain the concept of Triple-nested wave system architecture and configuration in detail, including mathematical formulation where appropriate.",
+        "response_length": 5927,
+        "theoretical_score": 0.8632797438924115,
+        "mathematical_score": 0.848813290939264,
+        "notational_score": 0.8807235392726396,
+        "overall_score": 0.8642721913681051,
+        "passed": true
+      },
+      {
+        "topic": "Waveform optimization using Tesla-Optimized Triple Resonance",
+        "question": "Please explain the concept of Waveform optimization using Tesla-Optimized Triple Resonance in detail, including mathematical formulation where appropriate.",
+        "response_length": 7565,
+        "theoretical_score": 0.9450465381120046,
+        "mathematical_score": 0.8000834009269078,
+        "notational_score": 0.7856263445258532,
+        "overall_score": 0.8435854278549219,
+        "passed": true
+      },
+      {
+        "topic": "Energy efficiency advantages of 25:75 deterministic:probabilistic ratios",
+        "question": "Please explain the concept of Energy efficiency advantages of 25:75 deterministic:probabilistic ratios in detail, including mathematical formulation where appropriate.",
+        "response_length": 6932,
+        "theoretical_score": 0.9029313474305739,
+        "mathematical_score": 0.7525921984236249,
+        "notational_score": 0.8180578414276063,
+        "overall_score": 0.824527129093935,
+        "passed": true
+      },
+      {
+        "topic": "Triple-carrier ultrasonic stabilization and decoherence resistance",
+        "question": "Please explain the concept of Triple-carrier ultrasonic stabilization and decoherence resistance in detail, including mathematical formulation where appropriate.",
+        "response_length": 6489,
+        "theoretical_score": 0.8748531677955861,
+        "mathematical_score": 0.9284095273091301,
+        "notational_score": 0.8201644177556431,
+        "overall_score": 0.8744757042867864,
+        "passed": true
+      },
+      {
+        "topic": "Integration of DR9 principles at the harmonic level in computation",
+        "question": "Please explain the concept of Integration of DR9 principles at the harmonic level in computation in detail, including mathematical formulation where appropriate.",
+        "response_length": 5711,
+        "theoretical_score": 0.9186733812446795,
+        "mathematical_score": 0.8375153021609916,
+        "notational_score": 0.834095340597983,
+        "overall_score": 0.8634280080012179,
+        "passed": true
+      },
+      {
+        "topic": "Computational tunneling and success rate enhancement methodologies",
+        "question": "Please explain the concept of Computational tunneling and success rate enhancement methodologies in detail, including mathematical formulation where appropriate.",
+        "response_length": 6196,
+        "theoretical_score": 0.8680874349580234,
+        "mathematical_score": 0.7640851185701263,
+        "notational_score": 0.913754156834873,
+        "overall_score": 0.8486422367876743,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "topic": "Triple Aligned Logic Framework",
+    "training_type": "Mathematical Proofs",
+    "timestamp": "2025-04-29T08:29:54.193541",
+    "results": [
+      {
+        "topic": "Mathematical proof of DR9 preservation through all transformations",
+        "question": "Please explain the concept of Mathematical proof of DR9 preservation through all transformations in detail, including mathematical formulation where appropriate.",
+        "response_length": 5471,
+        "theoretical_score": 0.8784589493256771,
+        "mathematical_score": 0.786865225059126,
+        "notational_score": 0.8401948589797213,
+        "overall_score": 0.8351730111215082,
+        "passed": true
+      },
+      {
+        "topic": "Rigorous derivation of 46.5% higher compression efficiency at Tesla nodes",
+        "question": "Please explain the concept of Rigorous derivation of 46.5% higher compression efficiency at Tesla nodes in detail, including mathematical formulation where appropriate.",
+        "response_length": 5671,
+        "theoretical_score": 0.8313859496073119,
+        "mathematical_score": 0.9073139649765414,
+        "notational_score": 0.8750213632188204,
+        "overall_score": 0.8712404259342246,
+        "passed": true
+      },
+      {
+        "topic": "Formal proof of digital root preservation in compression/decompression cycles",
+        "question": "Please explain the concept of Formal proof of digital root preservation in compression/decompression cycles in detail, including mathematical formulation where appropriate.",
+        "response_length": 4698,
+        "theoretical_score": 0.9687316056119604,
+        "mathematical_score": 0.7700510250351517,
+        "notational_score": 0.8759505347444121,
+        "overall_score": 0.8715777217971746,
+        "passed": true
+      },
+      {
+        "topic": "Mathematical analysis of optimal wave configurations for Tesla vs. non-Tesla nodes",
+        "question": "Please explain the concept of Mathematical analysis of optimal wave configurations for Tesla vs. non-Tesla nodes in detail, including mathematical formulation where appropriate.",
+        "response_length": 6356,
+        "theoretical_score": 0.9773126199655873,
+        "mathematical_score": 0.7567042347778792,
+        "notational_score": 0.8856322895226022,
+        "overall_score": 0.873216381422023,
+        "passed": true
+      },
+      {
+        "topic": "Proof of energy efficiency gains with 25:75 deterministic:probabilistic ratios",
+        "question": "Please explain the concept of Proof of energy efficiency gains with 25:75 deterministic:probabilistic ratios in detail, including mathematical formulation where appropriate.",
+        "response_length": 6326,
+        "theoretical_score": 0.9792076819657123,
+        "mathematical_score": 0.8536340924564277,
+        "notational_score": 0.7022103069320564,
+        "overall_score": 0.8450173604513989,
+        "passed": true
+      },
+      {
+        "topic": "Statistical validation of 91.7% computational tunneling success rate",
+        "question": "Please explain the concept of Statistical validation of 91.7% computational tunneling success rate in detail, including mathematical formulation where appropriate.",
+        "response_length": 6784,
+        "theoretical_score": 0.8603635498865836,
+        "mathematical_score": 0.8611545060546478,
+        "notational_score": 0.7055673294684566,
+        "overall_score": 0.8090284618032294,
+        "passed": true
+      },
+      {
+        "topic": "Theoretical foundation of harmonic-level DR9 principles integration",
+        "question": "Please explain the concept of Theoretical foundation of harmonic-level DR9 principles integration in detail, including mathematical formulation where appropriate.",
+        "response_length": 7370,
+        "theoretical_score": 0.8689117677618946,
+        "mathematical_score": 0.8087104493426021,
+        "notational_score": 0.8417156901791465,
+        "overall_score": 0.839779302427881,
+        "passed": true
+      },
+      {
+        "topic": "Formal proof of self-reinforcing harmonic framework stability",
+        "question": "Please explain the concept of Formal proof of self-reinforcing harmonic framework stability in detail, including mathematical formulation where appropriate.",
+        "response_length": 5906,
+        "theoretical_score": 0.9629014398708862,
+        "mathematical_score": 0.8634658854029967,
+        "notational_score": 0.8823772352376472,
+        "overall_score": 0.9029148535038433,
+        "passed": true
+      }
+    ]
   }
 ]

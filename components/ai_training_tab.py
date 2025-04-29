@@ -43,7 +43,7 @@ print("Training functions have been removed as requested.")
 print("New training functions have been imported.")
 
 # Constant to indicate if training has been completed (set to True to disable training)
-TRAINING_COMPLETED = False  # Training is enabled
+TRAINING_COMPLETED = True  # Training is disabled for deployment
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""
@@ -1659,7 +1659,7 @@ def render_ai_training_tab():
         st.markdown("## AI Training Module")
         
         # Display prominent notice about training being disabled
-        st.warning("⚠️ Training functionality has been disabled for deployment. This module is in read-only mode for demonstration purposes only.")
+        st.warning("⚠️ Training functionality has been disabled for deployment. This module is in read-only mode for demonstration purposes only. Training functionality can be re-enabled by setting TRAINING_COMPLETED = False in components/ai_training_tab.py.")
         
         st.info("This module allows viewing AI training results for our specialized domain concepts.")
         
