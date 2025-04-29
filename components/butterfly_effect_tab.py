@@ -649,9 +649,11 @@ def render_aspect_ratio_analysis():
             xaxis_title="Performance Metric",
             yaxis_title="Aspect Ratio",
             coloraxis_colorbar=dict(
-                title="Score (%)",
-                titleside="right",
-                titlefont=dict(size=12),
+                title=dict(
+                    text="Score (%)",
+                    side="right",
+                    font=dict(size=12)
+                ),
                 ticks="outside"
             )
         )
