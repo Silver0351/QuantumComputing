@@ -59,6 +59,7 @@ from components.polar_spin_node_tab import display_polar_spin_node_tab
 from components.boson_symmetry_tab import display_boson_symmetry_tab
 from components.triple_aligned_logic_tab import render_triple_aligned_logic_tab
 from components.multidimensional_boundary_crossing import render_multidimensional_boundary_crossing
+from components.butterfly_effect_tab import render_butterfly_effect_tab
 
 # Import new fractal adaptive nodes components
 try:
@@ -775,6 +776,10 @@ def main():
         if st.sidebar.button("🌌 Multidimensional Boundary Crossing", key="nav_multidim_boundary", use_container_width=True,
                            help="Explore the Multidimensional Boundary Crossing framework with Unified Field Computational Environment"):
             st.session_state.active_tab = "Multidimensional Boundary Crossing"
+            
+        if st.sidebar.button("🦋 The Butterfly Effect", key="nav_butterfly_effect", use_container_width=True,
+                           help="Explore the Butterfly Effect analysis of TV static patterns using our Fractal-9 framework"):
+            st.session_state.active_tab = "The Butterfly Effect"
             
         # Collapsible sections for better organization - grouped by category
         with st.sidebar.expander("Quantum Systems", expanded=False):
@@ -1661,6 +1666,12 @@ def main():
                 render_multidimensional_boundary_crossing()
             except Exception as e:
                 st.warning(f"Multidimensional Boundary Crossing component is not available: {str(e)}")
+            
+        elif st.session_state.active_tab == "The Butterfly Effect":
+            try:
+                render_butterfly_effect_tab()
+            except Exception as e:
+                st.warning(f"Butterfly Effect component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Dimensional Extension":
             try:
