@@ -21,8 +21,11 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 from matplotlib.colors import LinearSegmentedColormap
 import networkx as nx
-from collections import defaultdict
+from collections import defaultdict, Counter
 import math
+from mpl_toolkits.mplot3d import Axes3D
+import io
+import base64
 
 # Define color schemes for visualizations
 TESLA_COLOR = "#1E88E5"  # Blue for Tesla nodes (3,6,9)

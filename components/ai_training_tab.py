@@ -459,6 +459,17 @@ class TrainingRunner:
     def run_biochemical_logic_proofs_iterations(self, progress_container):
         """Run all Biochemical Logic Framework mathematical proof iterations"""
         return self.run_all_iterations(progress_container, set_number=29, max_iterations=8)
+        
+# Helper functions for running biochemical logic training outside the class
+def run_biochemical_logic_iterations(progress_container):
+    """Run all Biochemical Logic Framework training iterations"""
+    runner = TrainingRunner()
+    return runner.run_biochemical_logic_iterations(progress_container)
+    
+def run_biochemical_logic_proofs_iterations(progress_container):
+    """Run all Biochemical Logic Framework mathematical proof iterations"""
+    runner = TrainingRunner()
+    return runner.run_biochemical_logic_proofs_iterations(progress_container)
 
 
 def patch_training_runner():
