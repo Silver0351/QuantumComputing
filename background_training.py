@@ -502,6 +502,8 @@ def run_background_training_thread():
     
     # List of all topics to train on
     all_topics = [
+        "multidimensional_boundary_crossing",
+        "butterfly_effect",
         "triple_aligned_logic",
         "vortex_logic_framework",
         "boson_symmetry_energy",
