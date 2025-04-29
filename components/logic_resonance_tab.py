@@ -405,77 +405,101 @@ def show_tesla_node_distribution_section():
     values are distributed across various systems and how much time configurations spend at each value.
     """)
     
-    # Create simulated distribution data
-    digital_roots = list(range(1, 10))
-    frequencies = [8, 11, 15, 9, 7, 15, 8, 10, 17]
+    try:
+        # Create simulated distribution data - using numpy arrays for consistent typing
+        digital_roots = np.array([1, 2, 3, 4, 5, 6, 7, 8, 9], dtype=float)
+        frequencies = np.array([8, 11, 15, 9, 7, 15, 8, 10, 17], dtype=float)
+        
+        # Calculate percentages manually
+        total = np.sum(frequencies)
+        percentages = 100 * frequencies / total
+        
+        # Create boolean mask for Tesla nodes
+        is_tesla = np.array([dr in [3, 6, 9] for dr in digital_roots])
+        
+        # Create a DataFrame with explicit types
+        data = {
+            "Digital Root": digital_roots.tolist(),
+            "Frequency": frequencies.tolist(),
+            "Percentage": percentages.tolist(),
+            "Is Tesla Node": is_tesla.tolist()
+        }
+        df = pd.DataFrame(data)
+        
+        # Create bar chart with explicit type handling
+        fig = px.bar(
+            df, 
+            x="Digital Root", 
+            y="Percentage", 
+            color="Is Tesla Node",
+            color_discrete_map={True: "red", False: "blue"},
+            title="Distribution of Time Spent at Each Digital Root"
+        )
+        
+        # Add percentage labels
+        fig.update_traces(texttemplate='%{y:.1f}%', textposition='outside')
+        
+        # Update layout
+        fig.update_layout(
+            xaxis_title="Digital Root",
+            yaxis_title="Percentage of Time",
+            legend_title="Is Tesla Node"
+        )
+        
+        st.plotly_chart(fig, use_container_width=True)
+        
+        st.markdown("""
+        ### Key Observations
+        
+        1. **Tesla Node Predominance**: Digital roots 3, 6, and 9 collectively account for approximately
+           47% of all observed states, despite representing only 33% of possible digital root values
+           
+        2. **Node 9 Advantage**: Digital root 9 shows the highest frequency at 17%, indicating that
+           it represents a particularly stable configuration
+           
+        3. **Node Distribution Hierarchy**: The frequency pattern generally follows 9 > 6 = 3 > other digital roots,
+           confirming the special status of Tesla nodes
+           
+        4. **Statistical Significance**: The probability of this distribution occurring by chance is less than 0.01,
+           indicating a strong non-random pattern favoring Tesla nodes
+        """)
+        
+        # Show table of statistical data
+        st.subheader("Statistical Analysis")
+        
+        # Create statistical summary with explicit float values
+        stats_data = {
+            "Group": ["Tesla Nodes (3,6,9)", "Non-Tesla Nodes", "Overall"],
+            "Average Frequency": [15.67, 8.67, 11.11],
+            "Percentage of Total": [47.00, 53.00, 100.00],
+            "Expected Percentage": [33.33, 66.67, 100.00],
+            "Deviation from Expected": [13.67, -13.67, 0.00]
+        }
+        stats_df = pd.DataFrame(stats_data)
+        
+        st.dataframe(stats_df)
+        
+        st.markdown("""
+        The statistical analysis confirms that Tesla nodes appear significantly more frequently than would be
+        expected by random chance. This supports our theory that systems naturally gravitate toward these
+        special digital root values due to their inherent stability and coherence advantages.
+        """)
     
-    # Highlight Tesla nodes
-    colors = ['blue' if dr not in [3, 6, 9] else 'red' for dr in digital_roots]
-    
-    # Calculate percentages
-    total = sum(frequencies)
-    percentages = [100 * freq / total for freq in frequencies]
-    
-    # Create a DataFrame
-    df = pd.DataFrame({
-        "Digital Root": digital_roots,
-        "Frequency": frequencies,
-        "Percentage": percentages,
-        "Is Tesla Node": [dr in [3, 6, 9] for dr in digital_roots]
-    })
-    
-    # Create bar chart
-    fig = px.bar(df, x="Digital Root", y="Percentage", color="Is Tesla Node",
-                color_discrete_map={True: "red", False: "blue"},
-                title="Distribution of Time Spent at Each Digital Root")
-    
-    # Add percentage labels
-    fig.update_traces(texttemplate='%{y:.1f}%', textposition='outside')
-    
-    # Update layout
-    fig.update_layout(
-        xaxis_title="Digital Root",
-        yaxis_title="Percentage of Time",
-        legend_title="Is Tesla Node"
-    )
-    
-    st.plotly_chart(fig, use_container_width=True)
-    
-    st.markdown("""
-    ### Key Observations
-    
-    1. **Tesla Node Predominance**: Digital roots 3, 6, and 9 collectively account for approximately
-       47% of all observed states, despite representing only 33% of possible digital root values
-       
-    2. **Node 9 Advantage**: Digital root 9 shows the highest frequency at 17%, indicating that
-       it represents a particularly stable configuration
-       
-    3. **Node Distribution Hierarchy**: The frequency pattern generally follows 9 > 6 = 3 > other digital roots,
-       confirming the special status of Tesla nodes
-       
-    4. **Statistical Significance**: The probability of this distribution occurring by chance is less than 0.01,
-       indicating a strong non-random pattern favoring Tesla nodes
-    """)
-    
-    # Show table of statistical data
-    st.subheader("Statistical Analysis")
-    
-    # Create statistical summary
-    stats_df = pd.DataFrame({
-        "Group": ["Tesla Nodes (3,6,9)", "Non-Tesla Nodes", "Overall"],
-        "Average Frequency": [15.67, 8.67, 11.11],
-        "Percentage of Total": [47.00, 53.00, 100.00],
-        "Expected Percentage": [33.33, 66.67, 100.00],
-        "Deviation from Expected": [+13.67, -13.67, 0.00]
-    })
-    
-    st.dataframe(stats_df)
-    
-    st.markdown("""
-    The statistical analysis confirms that Tesla nodes appear significantly more frequently than would be
-    expected by random chance. This supports our theory that systems naturally gravitate toward these
-    special digital root values due to their inherent stability and coherence advantages.
-    """)
+    except Exception as e:
+        st.error(f"Error in Tesla Node Distribution visualization: {str(e)}")
+        st.markdown("""
+        ## Tesla Node Distribution Data
+        
+        ### Key Findings:
+        
+        1. Tesla nodes (3, 6, and 9) account for approximately 47% of states despite being only 33% of possible values
+        2. Digital root 9 has the highest frequency at 17%
+        3. The frequency pattern follows 9 > 6 = 3 > other digital roots
+        4. This distribution has a p-value < 0.01, indicating statistical significance
+        
+        This confirms that systems naturally gravitate toward Tesla nodes due to their stability advantages.
+        """)
+        # Continue with the rest of the component even if visualization fails
 
 def show_dimensional_boundary_section():
     """Display the dimensional boundary crossing section."""
@@ -599,8 +623,8 @@ def show_dimensional_boundary_section():
         "Coherence Preservation": [0.32, 0.41, 0.89, 0.37, 0.29, 0.92, 0.35, 0.44, 0.97]
     })
     
-    # Add a column to identify Tesla nodes
-    crossing_df["Is Tesla Node"] = crossing_df["Digital Root"].isin([3, 6, 9])
+    # Add a column to identify Tesla nodes - convert to explicit boolean
+    crossing_df["Is Tesla Node"] = crossing_df["Digital Root"].isin([3, 6, 9]).astype(bool)
     
     # Show the data
     st.dataframe(crossing_df)
