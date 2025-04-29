@@ -279,7 +279,16 @@ class TrainingRunner:
             25: "vortex_logic_framework_proofs",
             # Triple Aligned Logic
             26: "triple_aligned_logic",
-            27: "triple_aligned_logic_proofs"
+            27: "triple_aligned_logic_proofs",
+            # Re-added Biochemical Logic
+            28: "biochemical_logic",
+            29: "biochemical_logic_proofs",
+            # Logic Resonance Mapping
+            30: "logic_resonance",
+            31: "logic_resonance_proofs",
+            # Nuclear Energy Analysis
+            32: "nuclear_energy",
+            33: "nuclear_energy_proofs"
         }
         return set_map.get(set_number, "standard")
     
@@ -442,6 +451,30 @@ class TrainingRunner:
     def run_triple_aligned_logic_proofs_iterations(self, progress_container):
         """Run all Triple Aligned Logic Framework mathematical proof iterations"""
         return self.run_all_iterations(progress_container, set_number=27, max_iterations=8)
+        
+    def run_biochemical_logic_iterations(self, progress_container):
+        """Run all Biochemical Logic Framework iterations"""
+        return self.run_all_iterations(progress_container, set_number=28, max_iterations=10)
+        
+    def run_biochemical_logic_proofs_iterations(self, progress_container):
+        """Run all Biochemical Logic Framework mathematical proof iterations"""
+        return self.run_all_iterations(progress_container, set_number=29, max_iterations=8)
+        
+    def run_logic_resonance_iterations(self, progress_container):
+        """Run all Logic Resonance Mapping iterations"""
+        return self.run_all_iterations(progress_container, set_number=30, max_iterations=10)
+        
+    def run_logic_resonance_proofs_iterations(self, progress_container):
+        """Run all Logic Resonance Mapping mathematical proof iterations"""
+        return self.run_all_iterations(progress_container, set_number=31, max_iterations=8)
+        
+    def run_nuclear_energy_iterations(self, progress_container):
+        """Run all Nuclear Energy Analysis iterations"""
+        return self.run_all_iterations(progress_container, set_number=32, max_iterations=10)
+        
+    def run_nuclear_energy_proofs_iterations(self, progress_container):
+        """Run all Nuclear Energy Analysis mathematical proof iterations"""
+        return self.run_all_iterations(progress_container, set_number=33, max_iterations=8)
 
 
 def patch_training_runner():
