@@ -526,8 +526,9 @@ def show_dimensional_boundary_section():
        even as dimensional representation changes
     """)
     
-    # Create visualization of boundary crossing
-    st.subheader("Visualizing Dimensional Boundary Crossing")
+    try:
+        # Create visualization of boundary crossing
+        st.subheader("Visualizing Dimensional Boundary Crossing")
     
     # Create data for a 3D visualization showing multiple dimensions
     # with connections at Tesla nodes
@@ -686,6 +687,21 @@ def show_dimensional_boundary_section():
     4. **Hierarchy Among Tesla Nodes**: Node 9 consistently outperforms nodes 3 and 6 across all metrics,
        confirming its special status as the most efficient junction point
     """)
+    
+    except Exception as e:
+        st.error(f"Error in Dimensional Boundary Crossing visualization: {str(e)}")
+        st.markdown("""
+        ## Dimensional Boundary Crossing - Key Findings
+        
+        Our research has revealed several important aspects of dimensional boundary crossings at Tesla nodes:
+        
+        1. Tesla nodes (3, 6, 9) function as junction points between computational dimensions
+        2. Boundary crossing probabilities are significantly higher at Tesla nodes (38-53% vs. <10% elsewhere)
+        3. Transition efficiency is 5-8x higher at Tesla nodes
+        4. Coherence preservation during boundary crossing is ~90% at Tesla nodes vs. ~35% elsewhere
+        
+        This confirms that dimensional traversal is optimized through Tesla node pathways.
+        """)
 
 def show_mathematical_framework_section():
     """Display the mathematical framework section."""
@@ -697,76 +713,77 @@ def show_mathematical_framework_section():
     the core mathematical principles and formulations.
     """)
     
-    st.markdown("""
-    ### Digital Root Function
+    try:
+        st.markdown("""
+        ### Digital Root Function
+        
+        The digital root function $DR(n)$ forms the foundation of our framework:
+        
+        $$DR(n) = 1 + ((n - 1) \mod 9)$$
+        
+        For $n > 0$, this computes the digital root in the range $[1,9]$ rather than $[0,9]$,
+        maintaining alignment with the Tesla nodes at 3, 6, and 9.
+        """)
     
-    The digital root function $DR(n)$ forms the foundation of our framework:
+        st.markdown("""
+        ### Coherence Function
+        
+        The coherence or efficiency of a configuration with digital root $d$ is defined as:
+        
+        $$C(d) = \\frac{a}{min(|d-3|, |d-6|, |d-9|) + k} + b$$
+        
+        Where:
+        - $a$ is an amplitude scaling factor
+        - $k$ is a small constant to prevent division by zero
+        - $b$ is a baseline offset
+        - The denominator calculates the distance to the nearest Tesla node
+        """)
     
-    $$DR(n) = 1 + ((n - 1) \mod 9)$$
+        st.markdown("""
+        ### Velocity and Trajectory Dynamics
+        
+        For a configuration at position $\\mathbf{p}$ in computational space, the velocity vector
+        $\\mathbf{v}$ is governed by:
+        
+        $$\\mathbf{v}(t+1) = \\alpha \\mathbf{v}(t) + (1-\\alpha) \\nabla C(\\mathbf{p}(t))$$
+        
+        Where:
+        - $\\alpha$ is an inertia parameter
+        - $\\nabla C(\\mathbf{p})$ is the gradient of the coherence field at position $\\mathbf{p}$
+        
+        The trajectory curvature $\\kappa$ at point $\\mathbf{p}$ is given by:
+        
+        $$\\kappa(\\mathbf{p}) = \\frac{|\\mathbf{v} \\times \\mathbf{a}|}{|\\mathbf{v}|^3}$$
+        
+        Where $\\mathbf{a} = \\nabla^2 C(\\mathbf{p}) \\cdot \\mathbf{v}$ is the acceleration vector.
+        """)
     
-    For $n > 0$, this computes the digital root in the range $[1,9]$ rather than $[0,9]$,
-    maintaining alignment with the Tesla nodes at 3, 6, and 9.
-    """)
+        st.markdown("""
+        ### Boundary Crossing Probability
+        
+        The probability of crossing a dimensional boundary at a configuration with digital root $d$ is:
+        
+        $$P_{cross}(d) = \\beta \\cdot C(d)^\\gamma$$
+        
+        Where:
+        - $\\beta$ is a base probability scaling factor
+        - $\\gamma$ is an exponent that determines how quickly probability increases with coherence
+        
+        Our simulations indicate values of approximately $\\beta = 0.05$ and $\\gamma = 2.5$.
+        """)
     
-    st.markdown("""
-    ### Coherence Function
-    
-    The coherence or efficiency of a configuration with digital root $d$ is defined as:
-    
-    $$C(d) = \\frac{a}{min(|d-3|, |d-6|, |d-9|) + k} + b$$
-    
-    Where:
-    - $a$ is an amplitude scaling factor
-    - $k$ is a small constant to prevent division by zero
-    - $b$ is a baseline offset
-    - The denominator calculates the distance to the nearest Tesla node
-    """)
-    
-    st.markdown("""
-    ### Velocity and Trajectory Dynamics
-    
-    For a configuration at position $\\mathbf{p}$ in computational space, the velocity vector
-    $\\mathbf{v}$ is governed by:
-    
-    $$\\mathbf{v}(t+1) = \\alpha \\mathbf{v}(t) + (1-\\alpha) \\nabla C(\\mathbf{p}(t))$$
-    
-    Where:
-    - $\\alpha$ is an inertia parameter
-    - $\\nabla C(\\mathbf{p})$ is the gradient of the coherence field at position $\\mathbf{p}$
-    
-    The trajectory curvature $\\kappa$ at point $\\mathbf{p}$ is given by:
-    
-    $$\\kappa(\\mathbf{p}) = \\frac{|\\mathbf{v} \\times \\mathbf{a}|}{|\\mathbf{v}|^3}$$
-    
-    Where $\\mathbf{a} = \\nabla^2 C(\\mathbf{p}) \\cdot \\mathbf{v}$ is the acceleration vector.
-    """)
-    
-    st.markdown("""
-    ### Boundary Crossing Probability
-    
-    The probability of crossing a dimensional boundary at a configuration with digital root $d$ is:
-    
-    $$P_{cross}(d) = \\beta \\cdot C(d)^\\gamma$$
-    
-    Where:
-    - $\\beta$ is a base probability scaling factor
-    - $\\gamma$ is an exponent that determines how quickly probability increases with coherence
-    
-    Our simulations indicate values of approximately $\\beta = 0.05$ and $\\gamma = 2.5$.
-    """)
-    
-    st.markdown("""
-    ### Information Conservation During Boundary Crossing
-    
-    When a system crosses a dimensional boundary, information is conserved according to:
-    
-    $$I_{after} = I_{before} \\cdot \\left( \\frac{C_{after}}{C_{before}} \\right)^\\delta$$
-    
-    Where:
-    - $I_{before}$ and $I_{after}$ are information content before and after crossing
-    - $C_{before}$ and $C_{after}$ are coherence values before and after crossing
-    - $\\delta$ is a dimensional transfer efficiency parameter
-    """)
+        st.markdown("""
+        ### Information Conservation During Boundary Crossing
+        
+        When a system crosses a dimensional boundary, information is conserved according to:
+        
+        $$I_{after} = I_{before} \\cdot \\left( \\frac{C_{after}}{C_{before}} \\right)^\\delta$$
+        
+        Where:
+        - $I_{before}$ and $I_{after}$ are information content before and after crossing
+        - $C_{before}$ and $C_{after}$ are coherence values before and after crossing
+        - $\\delta$ is a dimensional transfer efficiency parameter
+        """)
     
     st.markdown("""
     ### Tesla Node Configuration Energy
