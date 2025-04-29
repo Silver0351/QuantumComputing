@@ -50,7 +50,8 @@ def render():
         "Transformation Pathways",
         "Probabilistic Deterministic Duality",
         "Practical Applications",
-        "Solid State Fusion & Cymatic Arrangement"
+        "Solid State Fusion & Cymatic Arrangement",
+        "Ultrasonic Tri-Wave Enhancement"
     ])
     
     with nuclear_tabs[0]:
@@ -70,6 +71,9 @@ def render():
         
     with nuclear_tabs[5]:
         show_solid_state_fusion_section()
+        
+    with nuclear_tabs[6]:
+        show_ultrasonic_enhancement_section()
         
     # Conclusion section
     st.markdown("""
