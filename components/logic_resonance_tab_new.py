@@ -907,13 +907,13 @@ def show_dimensional_boundary_section():
         yaxis=dict(
             title="Boundary Crossing Probability",
             range=[0, prob_max],
-            title_font=dict(color="blue"),
-            tick_font=dict(color="blue")
+            titlefont=dict(color="blue"),
+            tickfont=dict(color="blue")
         ),
         yaxis2=dict(
             title="Transition Time (ms)",
-            title_font=dict(color="green"),
-            tick_font=dict(color="green"),
+            titlefont=dict(color="green"),
+            tickfont=dict(color="green"),
             anchor="free",
             overlaying="y",
             side="right",
@@ -922,8 +922,8 @@ def show_dimensional_boundary_section():
         ),
         yaxis3=dict(
             title="Coherence Preservation",
-            title_font=dict(color="purple"),
-            tick_font=dict(color="purple"),
+            titlefont=dict(color="purple"),
+            tickfont=dict(color="purple"),
             anchor="free",
             overlaying="y",
             side="right",
