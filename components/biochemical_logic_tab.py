@@ -37,6 +37,22 @@ NORMAL_COLOR = "#4CAF50"  # Green for normal state
 # Define Tesla nodes
 TESLA_NODES = [3, 6, 9]
 
+# Test compounds for multidimensional analysis
+BIOCHEMICAL_COMPOUNDS = [
+    {"name": "Glucose", "formula": "C6H12O6", "atoms": {"C": 6, "H": 12, "O": 6}},
+    {"name": "Dopamine", "formula": "C8H11NO2", "atoms": {"C": 8, "H": 11, "N": 1, "O": 2}},
+    {"name": "Serotonin", "formula": "C10H12N2O", "atoms": {"C": 10, "H": 12, "N": 2, "O": 1}},
+    {"name": "DMT", "formula": "C12H16N2", "atoms": {"C": 12, "H": 16, "N": 2}},
+    {"name": "Psilocybin", "formula": "C12H17N2O4P", "atoms": {"C": 12, "H": 17, "N": 2, "O": 4, "P": 1}},
+    {"name": "LSD", "formula": "C20H25N3O", "atoms": {"C": 20, "H": 25, "N": 3, "O": 1}},
+    {"name": "Mescaline", "formula": "C11H17NO3", "atoms": {"C": 11, "H": 17, "N": 1, "O": 3}},
+    {"name": "Adrenaline", "formula": "C9H13NO3", "atoms": {"C": 9, "H": 13, "N": 1, "O": 3}},
+    {"name": "Melatonin", "formula": "C13H16N2O2", "atoms": {"C": 13, "H": 16, "N": 2, "O": 2}},
+    {"name": "Caffeine", "formula": "C8H10N4O2", "atoms": {"C": 8, "H": 10, "N": 4, "O": 2}},
+    {"name": "Tryptophan", "formula": "C11H12N2O2", "atoms": {"C": 11, "H": 12, "N": 2, "O": 2}},
+    {"name": "THC", "formula": "C21H30O2", "atoms": {"C": 21, "H": 30, "O": 2}}
+]
+
 def calculate_digital_root(n):
     """Calculate the digital root of a number."""
     if n == 0:
@@ -101,10 +117,11 @@ def create_biochemical_logic_tab():
     """)
     
     # Create tabs for different sections
-    tab1, tab2, tab3, tab4 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5 = st.tabs([
         "Digital Root Analysis", 
         "Boundary Crossing Mechanics", 
         "Computational Efficiency", 
+        "Multidimensional Analysis",
         "Theoretical Framework"
     ])
     
@@ -118,6 +135,9 @@ def create_biochemical_logic_tab():
         render_neural_computation_metrics()
     
     with tab4:
+        render_multidimensional_analysis()
+    
+    with tab5:
         render_theoretical_framework()
 
 def render_digital_root_analysis():
