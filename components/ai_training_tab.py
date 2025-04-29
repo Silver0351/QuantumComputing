@@ -41,7 +41,7 @@ print("Training functions have been removed as requested.")
 print("New training functions have been imported.")
 
 # Constant to indicate if training has been completed (set to True to disable training)
-TRAINING_COMPLETED = True  # Training is disabled
+TRAINING_COMPLETED = False  # Training is enabled
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""
@@ -86,7 +86,10 @@ class TrainingRunner:
             "solid_state_wave_calculus_proofs": [],
             "polar_spin_node_proofs": [],
             "boson_symmetry_proofs": [],
-            "vortex_logic_framework_proofs": []
+            "vortex_logic_framework_proofs": [],
+            # Triple Aligned Logic Framework
+            "triple_aligned_logic": [],
+            "triple_aligned_logic_proofs": []
         }
         self.completed_iterations = {
             "standard": [],
@@ -115,7 +118,10 @@ class TrainingRunner:
             "solid_state_wave_calculus_proofs": [],
             "polar_spin_node_proofs": [],
             "boson_symmetry_proofs": [],
-            "vortex_logic_framework_proofs": []
+            "vortex_logic_framework_proofs": [],
+            # Triple Aligned Logic Framework
+            "triple_aligned_logic": [],
+            "triple_aligned_logic_proofs": []
         }
         
         # Load any saved progress
