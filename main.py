@@ -22,6 +22,19 @@ try:
 except Exception as e:
     print(f"Warning: Could not apply training fixes: {e}")
 
+# Initialize background training to enhance AI understanding in the background
+try:
+    from components.background_training_integration import initialize_background_training
+    # Initialize background training with Anthropic and xAI APIs
+    # This runs in a separate thread and doesn't block the main application
+    background_training_initialized = initialize_background_training(enable=True)
+    if background_training_initialized:
+        print("Successfully initialized background AI training")
+    else:
+        print("Background AI training initialization skipped or failed")
+except Exception as e:
+    print(f"Warning: Could not initialize background training: {e}")
+
 # Import our new consolidated components
 from components.musical_calculus_systems import render_musical_calculus_systems
 from components.logarithmic_fractal_gradient import render_logarithmic_fractal_gradient
