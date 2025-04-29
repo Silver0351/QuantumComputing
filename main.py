@@ -60,6 +60,7 @@ from components.boson_symmetry_tab import display_boson_symmetry_tab
 from components.triple_aligned_logic_tab import render_triple_aligned_logic_tab
 from components.multidimensional_boundary_crossing import render_multidimensional_boundary_crossing
 from components.butterfly_effect_tab import render_butterfly_effect_tab
+from components.biochemical_logic_tab import create_biochemical_logic_tab
 
 # Import new fractal adaptive nodes components
 try:
