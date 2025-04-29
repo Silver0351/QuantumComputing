@@ -884,7 +884,7 @@ def show_dimensional_boundary_section():
         y=crossing_df["Average Transition Time"] / time_max * prob_max,
         mode="lines+markers",
         name="Transition Time (scaled)",
-        yaxis="y2",
+        yaxis="y2",  # Specify this trace to use the second y-axis
         line=dict(color="green", width=2),
         marker=dict(size=8)
     ))
@@ -895,7 +895,7 @@ def show_dimensional_boundary_section():
         y=crossing_df["Coherence Preservation"] / coher_max * prob_max,
         mode="lines+markers",
         name="Coherence Preservation (scaled)",
-        yaxis="y3",
+        yaxis="y3",  # Specify this trace to use the third y-axis
         line=dict(color="purple", width=2),
         marker=dict(size=8)
     ))
