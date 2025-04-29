@@ -544,7 +544,8 @@ def run_full_training_cycle(topic, use_xai=False, include_proofs=True):
     return True
 
 def run_background_training_thread():
-    """Run the background training in a separate thread."""
+    """Run the background training in a separate thread.
+    This uses the xAI/Grok API exclusively for all training topics as requested."""
     logger.info("Starting background training thread")
     
     # Create the save directory if it doesn't exist
@@ -563,10 +564,10 @@ def run_background_training_thread():
         "harmonic_framework"
     ]
     
-    # Run training cycles, alternating between Claude and Grok
+    # Run training cycles, always using Grok (xAI) as requested
     for i, topic in enumerate(all_topics):
-        # Alternate between Claude and Grok
-        use_xai = (i % 2 == 0)
+        # Always use Grok/xAI
+        use_xai = True  # Modified to always use xAI/Grok instead of alternating
         
         try:
             # Run the full training cycle
