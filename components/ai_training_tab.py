@@ -53,8 +53,12 @@ try:
         run_nuclear_energy_training,
         run_nuclear_energy_proofs_training
     )
+    from components.wave_fusion_training import (
+        run_wave_fusion_training,
+        run_wave_fusion_proofs_training
+    )
     new_training_modules_available = True
-    print("New training modules for Biochemical Logic, Logic Resonance, and Nuclear Energy have been imported.")
+    print("New training modules for Biochemical Logic, Logic Resonance, Nuclear Energy, and Wave Fusion have been imported.")
 except ImportError as e:
     new_training_modules_available = False
     print(f"Warning: Could not import new training modules: {e}")
@@ -63,7 +67,7 @@ print("Training functions have been removed as requested.")
 print("New training functions have been imported.")
 
 # Constant to indicate if training has been completed (set to True to disable training)
-TRAINING_COMPLETED = True  # Training is disabled for deployment
+TRAINING_COMPLETED = False  # Training is enabled as requested
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""
@@ -1939,8 +1943,8 @@ def render_ai_training_tab():
     try:
         st.markdown("## AI Training Module")
         
-        # Display prominent notice about training being disabled
-        st.warning("⚠️ Training functionality has been disabled for deployment. This module is in read-only mode for demonstration purposes only. Training functionality can be re-enabled by setting TRAINING_COMPLETED = False in components/ai_training_tab.py.")
+        # Display notice that training is enabled
+        st.success("✅ Training functionality is now enabled! You can run the Wave Fusion training and proofs using the Grok API by selecting the appropriate training modules below.")
         
         st.info("This module allows viewing AI training results for our specialized domain concepts.")
         
@@ -1987,6 +1991,7 @@ def render_ai_training_tab():
             "Biochemical Logic Framework",
             "Logic Resonance Mapping",
             "Nuclear Energy Analysis",
+            "Wave Fusion Framework",
             "Mathematical Proofs"
         ])
         
