@@ -2633,6 +2633,106 @@ def render_ai_training_tab():
             train_tab12 = None
             train_tab13 = None
             
+            # Create dedicated tabs for the Biochemical Logic Framework training
+            biochemical_logic_tab, biochemical_logic_proofs_tab = st.tabs([
+                "Biochemical Logic Framework Training",
+                "Biochemical Logic Framework Mathematical Proofs"
+            ])
+            
+            # Create the Biochemical Logic Framework Training tab content
+            with biochemical_logic_tab:
+                st.markdown("### Biochemical Logic Framework Training")
+                st.info("This specialized training module focuses on the Biochemical Logic Framework that extends computational models to biochemical systems.")
+                
+                # Display overview of the Biochemical Logic Framework
+                st.markdown("""
+                #### Theoretical Framework Overview
+                
+                The Biochemical Logic Framework features:
+                
+                1. **Digital Root Biological Mapping**: Assignment of specific digital roots to biochemical elements
+                2. **Tesla Node Stability Enhancement**: Special properties of elements at digital roots 3, 6, 9
+                3. **Biochemical Resonance Channels**: Computational pathways through biochemical networks
+                4. **Quantum Probability Scaffolding**: Manipulation of biochemical reaction probabilities
+                5. **Multidimensional Reactant Analysis**: Multidimensional analysis of biochemical interactions
+                6. **Plasma State Superposition**: Low-temperature plasma confinement optimization
+                7. **Element Triad Organization**: Nine-element system organization into complementary triads
+                8. **Stoichiometric Digital Root Analysis**: Optimization of reaction ratios through digital roots
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Biochemical Logic Training", disabled=True, use_container_width=True, key="biochemical_logic_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Biochemical Logic Training", use_container_width=True, key="biochemical_logic"):
+                        with progress_container.container():
+                            st.write("Starting Biochemical Logic Framework training...")
+                            
+                        try:
+                            # Run the Biochemical Logic Framework training
+                            success = run_biochemical_logic_training()
+                            
+                            with results_container.container():
+                                if success:
+                                    st.success("✅ Biochemical Logic Framework training completed successfully!")
+                                else:
+                                    st.error("❌ Error during Biochemical Logic Framework training.")
+                        except Exception as e:
+                            with results_container.container():
+                                st.error(f"❌ Error during Biochemical Logic Framework training: {str(e)}")
+            
+            # Create the Biochemical Logic Framework Mathematical Proofs tab content
+            with biochemical_logic_proofs_tab:
+                st.markdown("### Biochemical Logic Framework Mathematical Proofs")
+                st.info("This specialized training module focuses on the mathematical proofs that validate the Biochemical Logic Framework.")
+                
+                # Display overview of the Biochemical Logic Framework proofs
+                st.markdown("""
+                #### Mathematical Proofs Overview
+                
+                This training module covers 8 mathematical proofs that validate the Biochemical Logic Framework:
+                
+                1. **Digital Root Biological Element Mapping**: Mathematical basis for element digital roots
+                2. **Tesla Node Biological Stability Theorem**: Proof of enhanced stability at Tesla nodes
+                3. **Biochemical Resonance Channel Formulation**: Mathematical foundation of resonance channels
+                4. **Quantum Probability Scaffolding in Biochemistry**: Framework for probability manipulation
+                5. **Multidimensional Reactant Analysis Optimization**: Mathematical optimization methodology
+                6. **Plasma State Superposition Stability**: Mathematical model for plasma confinement
+                7. **Element Triad Complementarity Theorem**: Proof of optimal triad organization
+                8. **Stoichiometric Digital Root Optimization**: Mathematical model for reaction optimization
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Biochemical Logic Proofs Training", disabled=True, use_container_width=True, key="biochemical_logic_proofs_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Biochemical Logic Proofs Training", use_container_width=True, key="biochemical_logic_proofs"):
+                        with progress_container.container():
+                            st.write("Starting Biochemical Logic Framework mathematical proofs training...")
+                            
+                        try:
+                            # Run the Biochemical Logic Framework mathematical proofs training
+                            success = run_biochemical_logic_proofs_training()
+                            
+                            with results_container.container():
+                                if success:
+                                    st.success("✅ Biochemical Logic Framework mathematical proofs training completed successfully!")
+                                else:
+                                    st.error("❌ Error during Biochemical Logic Framework mathematical proofs training.")
+                        except Exception as e:
+                            with results_container.container():
+                                st.error(f"❌ Error during Biochemical Logic Framework mathematical proofs training: {str(e)}")
+            
             # Note: Triple Aligned Logic Framework tab content is already defined above
             # This section is commented out to prevent the triple_aligned_tab variable error
             if False:  # Never executes, but maintains proper structure
@@ -2727,6 +2827,236 @@ def render_ai_training_tab():
                         except Exception as e:
                             with results_container.container():
                                 st.error(f"❌ Error during Triple Aligned Logic Framework mathematical proofs training: {str(e)}")
+        elif tab_category == "Logic Resonance Mapping":
+            train_tab1 = None
+            train_tab2 = None
+            train_tab3 = None
+            train_tab4 = None
+            train_tab5 = None
+            train_tab6 = None
+            train_tab7 = None
+            train_tab8 = None
+            train_tab9 = None
+            train_tab10 = None
+            train_tab11 = None
+            train_tab12 = None
+            train_tab13 = None
+            
+            # Create dedicated tabs for the Logic Resonance Mapping framework training
+            logic_resonance_tab, logic_resonance_proofs_tab = st.tabs([
+                "Logic Resonance Mapping Training",
+                "Logic Resonance Mapping Mathematical Proofs"
+            ])
+            
+            # Create the Logic Resonance Mapping Training tab content
+            with logic_resonance_tab:
+                st.markdown("### Logic Resonance Mapping Training")
+                st.info("This specialized training module focuses on the Logic Resonance Mapping framework that provides enhanced computational resonance through Tesla node networks.")
+                
+                # Display overview of the Logic Resonance Mapping Framework
+                st.markdown("""
+                #### Theoretical Framework Overview
+                
+                The Logic Resonance Mapping framework features:
+                
+                1. **Computational Node Resonance**: Enhanced computational efficiency at resonant points
+                2. **Tesla Node Synchronized Processing**: Special properties at node values 3, 6, 9
+                3. **Digital Root Integrity Preservation**: Perfect preservation of digital root values
+                4. **Logic Gate Resonance Mapping**: Optimization of logic gate arrangements
+                5. **Synchronized Network Communication**: Optimized timing for network signals
+                6. **Computational Boundary Resonance**: Peak efficiency at specific boundary values
+                7. **Harmonic Frequency Alignment**: Information processing at aligned harmonic frequencies
+                8. **Zero-Error Transmission Channels**: Error-free transmission at resonant frequencies
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Logic Resonance Training", disabled=True, use_container_width=True, key="logic_resonance_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Logic Resonance Training", use_container_width=True, key="logic_resonance"):
+                        with progress_container.container():
+                            st.write("Starting Logic Resonance Mapping training...")
+                            
+                        try:
+                            # Run the Logic Resonance Mapping training
+                            success = run_logic_resonance_training()
+                            
+                            with results_container.container():
+                                if success:
+                                    st.success("✅ Logic Resonance Mapping training completed successfully!")
+                                else:
+                                    st.error("❌ Error during Logic Resonance Mapping training.")
+                        except Exception as e:
+                            with results_container.container():
+                                st.error(f"❌ Error during Logic Resonance Mapping training: {str(e)}")
+            
+            # Create the Logic Resonance Mapping Mathematical Proofs tab content
+            with logic_resonance_proofs_tab:
+                st.markdown("### Logic Resonance Mapping Mathematical Proofs")
+                st.info("This specialized training module focuses on the mathematical proofs that validate the Logic Resonance Mapping framework.")
+                
+                # Display overview of the Logic Resonance Mapping proofs
+                st.markdown("""
+                #### Mathematical Proofs Overview
+                
+                This training module covers 8 mathematical proofs that validate the Logic Resonance Mapping framework:
+                
+                1. **Computational Node Resonance Theorem**: Mathematical foundation of resonant points
+                2. **Tesla Node Synchronization Optimization**: Formal proof of advantages at Tesla nodes
+                3. **Digital Root Integrity Conservation Law**: Mathematical basis for perfect preservation
+                4. **Optimal Logic Gate Arrangement Theorem**: Proof of optimal logic gate configurations
+                5. **Network Communication Synchronization Theorem**: Mathematical optimization of timing
+                6. **Computational Boundary Identification**: Mathematical identification of optimal boundaries
+                7. **Harmonic Frequency Alignment Optimization**: Proof of optimal frequency alignment
+                8. **Zero-Error Channel Formulation**: Mathematical basis for error-free transmission
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Logic Resonance Proofs Training", disabled=True, use_container_width=True, key="logic_resonance_proofs_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Logic Resonance Proofs Training", use_container_width=True, key="logic_resonance_proofs"):
+                        with progress_container.container():
+                            st.write("Starting Logic Resonance Mapping mathematical proofs training...")
+                            
+                        try:
+                            # Run the Logic Resonance Mapping mathematical proofs training
+                            success = run_logic_resonance_proofs_training()
+                            
+                            with results_container.container():
+                                if success:
+                                    st.success("✅ Logic Resonance Mapping mathematical proofs training completed successfully!")
+                                else:
+                                    st.error("❌ Error during Logic Resonance Mapping mathematical proofs training.")
+                        except Exception as e:
+                            with results_container.container():
+                                st.error(f"❌ Error during Logic Resonance Mapping mathematical proofs training: {str(e)}")
+                                
+        elif tab_category == "Nuclear Energy Analysis":
+            train_tab1 = None
+            train_tab2 = None
+            train_tab3 = None
+            train_tab4 = None
+            train_tab5 = None
+            train_tab6 = None
+            train_tab7 = None
+            train_tab8 = None
+            train_tab9 = None
+            train_tab10 = None
+            train_tab11 = None
+            train_tab12 = None
+            train_tab13 = None
+            
+            # Create dedicated tabs for the Nuclear Energy Analysis framework training
+            nuclear_energy_tab, nuclear_energy_proofs_tab = st.tabs([
+                "Nuclear Energy Analysis Training",
+                "Nuclear Energy Analysis Mathematical Proofs"
+            ])
+            
+            # Create the Nuclear Energy Analysis Training tab content
+            with nuclear_energy_tab:
+                st.markdown("### Nuclear Energy Analysis Training")
+                st.info("This specialized training module focuses on the Nuclear Energy Analysis framework that optimizes fusion through digital root analysis and Tesla node principles.")
+                
+                # Display overview of the Nuclear Energy Analysis Framework
+                st.markdown("""
+                #### Theoretical Framework Overview
+                
+                The Nuclear Energy Analysis framework features:
+                
+                1. **Digital Root Element Analysis**: Digital root assignment for fusion elements
+                2. **Tesla Node Fusion Optimization**: Enhanced fusion at Tesla nodes (3, 6, 9)
+                3. **Triple Harmonic Stabilization**: Three-wave ultrasonic plasma confinement
+                4. **Quantum Tunneling Enhancement**: 37.2% Coulomb barrier reduction
+                5. **Low Temperature Fusion Pathways**: Operational at ~1.1 million Kelvin
+                6. **Nine-Element System Organization**: Element triads with complementary properties
+                7. **Cross-Section Enhancement**: 8.7× increase in fusion cross-section
+                8. **Plasma Confinement Efficiency**: 15× longer plasma confinement
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Nuclear Energy Training", disabled=True, use_container_width=True, key="nuclear_energy_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Nuclear Energy Training", use_container_width=True, key="nuclear_energy"):
+                        with progress_container.container():
+                            st.write("Starting Nuclear Energy Analysis training...")
+                            
+                        try:
+                            # Run the Nuclear Energy Analysis training
+                            success = run_nuclear_energy_training()
+                            
+                            with results_container.container():
+                                if success:
+                                    st.success("✅ Nuclear Energy Analysis training completed successfully!")
+                                else:
+                                    st.error("❌ Error during Nuclear Energy Analysis training.")
+                        except Exception as e:
+                            with results_container.container():
+                                st.error(f"❌ Error during Nuclear Energy Analysis training: {str(e)}")
+            
+            # Create the Nuclear Energy Analysis Mathematical Proofs tab content
+            with nuclear_energy_proofs_tab:
+                st.markdown("### Nuclear Energy Analysis Mathematical Proofs")
+                st.info("This specialized training module focuses on the mathematical proofs that validate the Nuclear Energy Analysis framework.")
+                
+                # Display overview of the Nuclear Energy Analysis proofs
+                st.markdown("""
+                #### Mathematical Proofs Overview
+                
+                This training module covers 8 mathematical proofs that validate the Nuclear Energy Analysis framework:
+                
+                1. **Digital Root Element Fusion Optimization**: Mathematical basis for element selection
+                2. **Tesla Node Fusion Enhancement Theorem**: Proof of enhanced fusion at Tesla nodes
+                3. **Triple Harmonic Plasma Confinement**: Mathematical model for ultrasonic confinement
+                4. **Quantum Tunneling Enhancement Calculation**: Formal proof of 37.2% barrier reduction
+                5. **Low Temperature Fusion Pathway Theorem**: Mathematical model for reduced temperature
+                6. **Nine-Element System Organization Proof**: Mathematical basis for optimal organization
+                7. **Cross-Section Enhancement Calculation**: Rigorous calculation of 8.7× increase
+                8. **Plasma Confinement Efficiency Theorem**: Proof of 15× confinement duration
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Nuclear Energy Proofs Training", disabled=True, use_container_width=True, key="nuclear_energy_proofs_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Nuclear Energy Proofs Training", use_container_width=True, key="nuclear_energy_proofs"):
+                        with progress_container.container():
+                            st.write("Starting Nuclear Energy Analysis mathematical proofs training...")
+                            
+                        try:
+                            # Run the Nuclear Energy Analysis mathematical proofs training
+                            success = run_nuclear_energy_proofs_training()
+                            
+                            with results_container.container():
+                                if success:
+                                    st.success("✅ Nuclear Energy Analysis mathematical proofs training completed successfully!")
+                                else:
+                                    st.error("❌ Error during Nuclear Energy Analysis mathematical proofs training.")
+                        except Exception as e:
+                            with results_container.container():
+                                st.error(f"❌ Error during Nuclear Energy Analysis mathematical proofs training: {str(e)}")
+        
         elif tab_category == "Mathematical Proofs":
             train_tab1 = None
             train_tab2 = None
