@@ -48,10 +48,11 @@ def render_wave_fusion_tab():
     """)
     
     # Theory and Framework section with tabs
-    theory_tab, simulation_tab, results_tab = st.tabs([
+    theory_tab, simulation_tab, results_tab, advanced_tab = st.tabs([
         "Theoretical Framework", 
         "Simulation Design", 
-        "Energy Transformation Results"
+        "Energy Transformation Results",
+        "Multiplexed Fractal Resonance"
     ])
     
     with theory_tab:
@@ -62,6 +63,9 @@ def render_wave_fusion_tab():
         
     with results_tab:
         render_energy_results()
+        
+    with advanced_tab:
+        render_multiplexed_fractal_resonance()
 
 def render_theoretical_framework():
     """Render the theoretical framework section."""
