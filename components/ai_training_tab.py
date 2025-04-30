@@ -2967,6 +2967,120 @@ def render_ai_training_tab():
                 "Nuclear Energy Analysis Training",
                 "Nuclear Energy Analysis Mathematical Proofs"
             ])
+        elif tab_category == "Wave Fusion Framework":
+            train_tab1 = None
+            train_tab2 = None
+            train_tab3 = None
+            train_tab4 = None
+            train_tab5 = None
+            train_tab6 = None
+            train_tab7 = None
+            train_tab8 = None
+            train_tab9 = None
+            train_tab10 = None
+            train_tab11 = None
+            train_tab12 = None
+            train_tab13 = None
+            
+            # Create dedicated tabs for the Wave Fusion Framework training
+            wave_fusion_tab, wave_fusion_proofs_tab = st.tabs([
+                "Wave Fusion Framework Training",
+                "Wave Fusion Framework Mathematical Proofs"
+            ])
+            
+            # Create the Wave Fusion Framework Training tab content
+            with wave_fusion_tab:
+                st.markdown("### Wave Fusion Framework Training")
+                st.info("This specialized training module focuses on the Wave Fusion framework that leverages multiplexed fractal resonance and Tesla node principles for energy transformation.")
+                
+                # Display overview of the Wave Fusion Framework
+                st.markdown("""
+                #### Theoretical Framework Overview
+                
+                The Wave Fusion framework leverages multiplexed fractal resonance and features:
+                
+                1. **Tesla Node Digital Root Alignment**: Perfect alignment at Tesla nodes (3, 6, 9)
+                2. **9-Element System**: F, Ar, Xe, Co, Kr, Rh, Eu, Hf, Tl (all digital root 9)
+                3. **27-Beat Sequence**: Three complete cycles with multiplicative resonance
+                4. **Triple-Nested Framework**: Three stability shells (outer, middle, inner)
+                5. **Voltage Spike Patterns**: Beat 3: 3.7×, Beat 6: 6.8×, Beat 9: 10.3×, Beat 27: 81×
+                6. **9⁵ Coherent Nodal Points**: 59,049 points with recursive Fourier transforms
+                7. **Quantum Probability Manipulation**: ~2700% increase in tunneling probabilities
+                8. **Holographic State Space**: Transformed state spaces with constructive interference
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Wave Fusion Training", disabled=True, use_container_width=True, key="wave_fusion_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Wave Fusion Training", use_container_width=True, key="wave_fusion"):
+                        with progress_container.container():
+                            st.write("Starting Wave Fusion Framework training...")
+                            
+                        try:
+                            # Run the Wave Fusion Framework training
+                            success = run_wave_fusion_training_function()
+                            
+                            with results_container.container():
+                                if success:
+                                    st.success("✅ Wave Fusion Framework training completed successfully!")
+                                else:
+                                    st.error("❌ Error during Wave Fusion Framework training.")
+                        except Exception as e:
+                            with results_container.container():
+                                st.error(f"❌ Error during Wave Fusion Framework training: {str(e)}")
+            
+            # Create the Wave Fusion Framework Mathematical Proofs tab content
+            with wave_fusion_proofs_tab:
+                st.markdown("### Wave Fusion Framework Mathematical Proofs")
+                st.info("This specialized training module focuses on the mathematical proofs that validate the Wave Fusion framework.")
+                
+                # Display overview of the Wave Fusion Framework proofs
+                st.markdown("""
+                #### Mathematical Proofs Overview
+                
+                This training module covers 8 mathematical proofs that validate the Wave Fusion framework:
+                
+                1. **Tesla Digital Root Preservation Theorem**: Proof of optimal resonance with digital root 9
+                2. **Fractal Resonance Multiplicative Enhancement**: Mathematical basis for 81× amplification
+                3. **Triple-Nested Harmonic Amplification**: Proof of exponential vs. linear amplification
+                4. **9×9×9 Cubic Fractal Structure Optimization**: Mathematical proof of optimal structure
+                5. **Quantum Tunneling Probability Enhancement**: Quantum mechanical proof of enhancement
+                6. **Dimensional Boundary Transition Theorem**: Framework for energy flow between dimensions
+                7. **Holographic Interference Pattern Formation**: Mathematical basis for interference patterns
+                8. **Time Crystal Formation in Resonance Systems**: Proof of self-sustaining oscillations
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Wave Fusion Proofs Training", disabled=True, use_container_width=True, key="wave_fusion_proofs_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Wave Fusion Proofs Training", use_container_width=True, key="wave_fusion_proofs"):
+                        with progress_container.container():
+                            st.write("Starting Wave Fusion Framework mathematical proofs training...")
+                            
+                        try:
+                            # Run the Wave Fusion Framework mathematical proofs training
+                            success = run_wave_fusion_proofs_training_function()
+                            
+                            with results_container.container():
+                                if success:
+                                    st.success("✅ Wave Fusion Framework mathematical proofs training completed successfully!")
+                                else:
+                                    st.error("❌ Error during Wave Fusion Framework mathematical proofs training.")
+                        except Exception as e:
+                            with results_container.container():
+                                st.error(f"❌ Error during Wave Fusion Framework mathematical proofs training: {str(e)}")
             
             # Create the Nuclear Energy Analysis Training tab content
             with nuclear_energy_tab:
@@ -3729,3 +3843,48 @@ def render_ai_training_tab():
     except Exception as e:
         st.error(f"Error in AI Training tab: {str(e)}")
         st.error("AI Training component error: 'NoneType' object does not support the context manager protocol")
+
+# Wave Fusion Training Functions
+def run_wave_fusion_training_function():
+    """Run training on the Wave Fusion Framework"""
+    st.write("Running Wave Fusion Framework training...")
+    
+    try:
+        # Check if we have a valid API key for XAI
+        if not os.environ.get("XAI_API_KEY"):
+            st.error("XAI_API_KEY environment variable not found. Please set this API key to use the Grok API.")
+            return False
+            
+        # Call the imported function
+        results = run_wave_fusion_training()
+        if results:
+            st.success("✅ Wave Fusion Framework training completed successfully!")
+            return True
+        else:
+            st.warning("⚠️ Wave Fusion Framework training produced no results.")
+            return False
+    except Exception as e:
+        st.error(f"❌ Error during Wave Fusion Framework training: {str(e)}")
+        return False
+
+def run_wave_fusion_proofs_training_function():
+    """Run training on the Wave Fusion Framework mathematical proofs"""
+    st.write("Running Wave Fusion Framework mathematical proofs training...")
+    
+    try:
+        # Check if we have a valid API key for XAI
+        if not os.environ.get("XAI_API_KEY"):
+            st.error("XAI_API_KEY environment variable not found. Please set this API key to use the Grok API.")
+            return False
+            
+        # Call the imported function
+        results = run_wave_fusion_proofs_training()
+        if results:
+            st.success("✅ Wave Fusion Framework mathematical proofs training completed successfully!")
+            return True
+        else:
+            st.warning("⚠️ Wave Fusion Framework mathematical proofs training produced no results.")
+            return False
+    except Exception as e:
+        st.error(f"❌ Error during Wave Fusion Framework mathematical proofs training: {str(e)}")
+        return False
