@@ -1724,6 +1724,216 @@ def run_triple_aligned_logic_proofs_training():
     """Run training on the Triple Aligned Logic Framework mathematical proofs"""
     return run_triple_aligned_logic_proofs_training_new()
 
+def run_biochemical_logic_training():
+    """Run training on the Biochemical Logic Framework"""
+    st.write("Running Biochemical Logic Framework training...")
+    
+    try:
+        # Check if we have a valid API key for XAI
+        if not os.environ.get("XAI_API_KEY"):
+            st.error("XAI_API_KEY environment variable not found. Please set this API key to use the Grok API.")
+            return False
+            
+        # Import the training function
+        from components.biochemical_logic_training import run_biochemical_logic_training as run_bcl
+        
+        with st.spinner("Initializing Biochemical Logic Framework training..."):
+            # Set up a progress container for updates
+            progress_container = st.empty()
+            
+            # Run the training with progress updates
+            with progress_container.container():
+                st.write("Starting Biochemical Logic Framework training...")
+                
+                # Run the training function
+                results = run_bcl(progress_container)
+                
+                if results:
+                    st.success("Biochemical Logic Framework training completed successfully!")
+                    return True
+                else:
+                    st.warning("Training completed but some examples failed.")
+                    return True
+    except Exception as e:
+        st.error(f"Error during Biochemical Logic Framework training: {e}")
+        st.write("Make sure you have valid API keys set in your environment variables.")
+        return False
+        
+def run_biochemical_logic_proofs_training():
+    """Run training on the Biochemical Logic Framework mathematical proofs"""
+    st.write("Running Biochemical Logic Framework mathematical proofs training...")
+    
+    try:
+        # Check if we have a valid API key for XAI
+        if not os.environ.get("XAI_API_KEY"):
+            st.error("XAI_API_KEY environment variable not found. Please set this API key to use the Grok API.")
+            return False
+            
+        # Import the training function
+        from components.biochemical_logic_training import run_biochemical_logic_proofs_training as run_bcl_proofs
+        
+        with st.spinner("Initializing Biochemical Logic Framework mathematical proofs training..."):
+            # Set up a progress container for updates
+            progress_container = st.empty()
+            
+            # Run the training with progress updates
+            with progress_container.container():
+                st.write("Starting Biochemical Logic Framework mathematical proofs training...")
+                
+                # Run the training function
+                results = run_bcl_proofs(progress_container)
+                
+                if results:
+                    st.success("Biochemical Logic Framework mathematical proofs training completed successfully!")
+                    return True
+                else:
+                    st.warning("Training completed but some examples failed.")
+                    return True
+    except Exception as e:
+        st.error(f"Error during Biochemical Logic Framework mathematical proofs training: {e}")
+        st.write("Make sure you have valid API keys set in your environment variables.")
+        return False
+        
+def run_logic_resonance_training():
+    """Run training on the Logic Resonance Mapping framework"""
+    st.write("Running Logic Resonance Mapping training...")
+    
+    try:
+        # Check if we have a valid API key for XAI
+        if not os.environ.get("XAI_API_KEY"):
+            st.error("XAI_API_KEY environment variable not found. Please set this API key to use the Grok API.")
+            return False
+            
+        # Import the training function
+        from components.logic_resonance_training import run_logic_resonance_training as run_lr
+        
+        with st.spinner("Initializing Logic Resonance Mapping training..."):
+            # Set up a progress container for updates
+            progress_container = st.empty()
+            
+            # Run the training with progress updates
+            with progress_container.container():
+                st.write("Starting Logic Resonance Mapping training...")
+                
+                # Run the training function
+                results = run_lr(progress_container)
+                
+                if results:
+                    st.success("Logic Resonance Mapping training completed successfully!")
+                    return True
+                else:
+                    st.warning("Training completed but some examples failed.")
+                    return True
+    except Exception as e:
+        st.error(f"Error during Logic Resonance Mapping training: {e}")
+        st.write("Make sure you have valid API keys set in your environment variables.")
+        return False
+        
+def run_logic_resonance_proofs_training():
+    """Run training on the Logic Resonance Mapping mathematical proofs"""
+    st.write("Running Logic Resonance Mapping mathematical proofs training...")
+    
+    try:
+        # Check if we have a valid API key for XAI
+        if not os.environ.get("XAI_API_KEY"):
+            st.error("XAI_API_KEY environment variable not found. Please set this API key to use the Grok API.")
+            return False
+            
+        # Import the training function
+        from components.logic_resonance_training import run_logic_resonance_proofs_training as run_lr_proofs
+        
+        with st.spinner("Initializing Logic Resonance Mapping mathematical proofs training..."):
+            # Set up a progress container for updates
+            progress_container = st.empty()
+            
+            # Run the training with progress updates
+            with progress_container.container():
+                st.write("Starting Logic Resonance Mapping mathematical proofs training...")
+                
+                # Run the training function
+                results = run_lr_proofs(progress_container)
+                
+                if results:
+                    st.success("Logic Resonance Mapping mathematical proofs training completed successfully!")
+                    return True
+                else:
+                    st.warning("Training completed but some examples failed.")
+                    return True
+    except Exception as e:
+        st.error(f"Error during Logic Resonance Mapping mathematical proofs training: {e}")
+        st.write("Make sure you have valid API keys set in your environment variables.")
+        return False
+        
+def run_nuclear_energy_training():
+    """Run training on the Nuclear Energy Analysis framework"""
+    st.write("Running Nuclear Energy Analysis training...")
+    
+    try:
+        # Check if we have a valid API key for XAI
+        if not os.environ.get("XAI_API_KEY"):
+            st.error("XAI_API_KEY environment variable not found. Please set this API key to use the Grok API.")
+            return False
+            
+        # Import the training function
+        from components.nuclear_energy_training import run_nuclear_energy_training as run_ne
+        
+        with st.spinner("Initializing Nuclear Energy Analysis training..."):
+            # Set up a progress container for updates
+            progress_container = st.empty()
+            
+            # Run the training with progress updates
+            with progress_container.container():
+                st.write("Starting Nuclear Energy Analysis training...")
+                
+                # Run the training function
+                results = run_ne(progress_container)
+                
+                if results:
+                    st.success("Nuclear Energy Analysis training completed successfully!")
+                    return True
+                else:
+                    st.warning("Training completed but some examples failed.")
+                    return True
+    except Exception as e:
+        st.error(f"Error during Nuclear Energy Analysis training: {e}")
+        st.write("Make sure you have valid API keys set in your environment variables.")
+        return False
+        
+def run_nuclear_energy_proofs_training():
+    """Run training on the Nuclear Energy Analysis mathematical proofs"""
+    st.write("Running Nuclear Energy Analysis mathematical proofs training...")
+    
+    try:
+        # Check if we have a valid API key for XAI
+        if not os.environ.get("XAI_API_KEY"):
+            st.error("XAI_API_KEY environment variable not found. Please set this API key to use the Grok API.")
+            return False
+            
+        # Import the training function
+        from components.nuclear_energy_training import run_nuclear_energy_proofs_training as run_ne_proofs
+        
+        with st.spinner("Initializing Nuclear Energy Analysis mathematical proofs training..."):
+            # Set up a progress container for updates
+            progress_container = st.empty()
+            
+            # Run the training with progress updates
+            with progress_container.container():
+                st.write("Starting Nuclear Energy Analysis mathematical proofs training...")
+                
+                # Run the training function
+                results = run_ne_proofs(progress_container)
+                
+                if results:
+                    st.success("Nuclear Energy Analysis mathematical proofs training completed successfully!")
+                    return True
+                else:
+                    st.warning("Training completed but some examples failed.")
+                    return True
+    except Exception as e:
+        st.error(f"Error during Nuclear Energy Analysis mathematical proofs training: {e}")
+        st.write("Make sure you have valid API keys set in your environment variables.")
+        return False
+
 def render_ai_training_tab():
     """Render the AI Training interface"""
     try:
@@ -1775,6 +1985,8 @@ def render_ai_training_tab():
             "Vortex Logic Framework",
             "Triple Aligned Logic Framework",
             "Biochemical Logic Framework",
+            "Logic Resonance Mapping",
+            "Nuclear Energy Analysis",
             "Mathematical Proofs"
         ])
         
