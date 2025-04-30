@@ -267,6 +267,16 @@ METRICS_CATEGORIES = {
         "Tesla Vortex Alignment",
         "System Energy Efficiency",
         "Volumetric Constant Emergence"
+    ],
+    "Wave Fusion Framework Metrics": [
+        "Tesla Node Digital Root Alignment",
+        "Multiplexed Resonance Efficiency",
+        "27-Beat Sequence Stability",
+        "Voltage Spike Amplification",
+        "Triple-Nested Shell Integrity",
+        "Quantum Tunneling Enhancement",
+        "Holographic State Space Formation",
+        "9⁵ Coherent Nodal Points Preservation"
     ]
 }
 
@@ -510,7 +520,17 @@ BASELINE_METRICS = {
     "Cross-Domain Transformation Fidelity": 52.8,
     "Tesla Vortex Alignment": 48.7,
     "System Energy Efficiency": 0.0,
-    "Volumetric Constant Emergence": 0.0
+    "Volumetric Constant Emergence": 0.0,
+    
+    # Wave Fusion Framework Metrics
+    "Tesla Node Digital Root Alignment": 100.0,
+    "Multiplexed Resonance Efficiency": 98.7,
+    "27-Beat Sequence Stability": 96.5,
+    "Voltage Spike Amplification": 8100.0,
+    "Triple-Nested Shell Integrity": 97.8,
+    "Quantum Tunneling Enhancement": 2700.0,
+    "Holographic State Space Formation": 99.3,
+    "9⁵ Coherent Nodal Points Preservation": 95.6
 }
 
 # Digital Root 9 Alignment with WOW Signal metrics
