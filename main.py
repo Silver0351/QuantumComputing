@@ -63,6 +63,7 @@ from components.butterfly_effect_tab import render_butterfly_effect_tab
 from components.biochemical_logic_tab import create_biochemical_logic_tab
 from components.logic_resonance_tab_new import render as render_logic_resonance_tab
 from components.nuclear_energy_tab import render as render_nuclear_energy_tab
+from components.wave_fusion_tab import render_wave_fusion_tab
 
 # Import new fractal adaptive nodes components
 try:
@@ -800,6 +801,10 @@ def main():
         if st.sidebar.button("⚛️ Nuclear Energy Analysis", key="nav_nuclear_energy", use_container_width=True,
                            help="Explore nuclear energy through digital root analysis and Tesla node theory"):
             st.session_state.active_tab = "Nuclear Energy Analysis"
+            
+        if st.sidebar.button("🌊⚛️ Wave Fusion", key="nav_wave_fusion", use_container_width=True,
+                           help="Resonance-based fusion through wave mechanics alone"):
+            st.session_state.active_tab = "Wave Fusion"
             
         # Collapsible sections for better organization - grouped by category
         with st.sidebar.expander("Quantum Systems", expanded=False):
@@ -1710,6 +1715,12 @@ def main():
                 render_nuclear_energy_tab()
             except Exception as e:
                 st.warning(f"Nuclear Energy Analysis component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Wave Fusion":
+            try:
+                render_wave_fusion_tab()
+            except Exception as e:
+                st.warning(f"Wave Fusion component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Dimensional Extension":
             try:
