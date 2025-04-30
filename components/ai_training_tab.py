@@ -38,6 +38,26 @@ from components.new_training_functions import (
     run_triple_aligned_logic_training_new,
     run_triple_aligned_logic_proofs_training_new
 )
+
+# Import new training modules with XAI/Grok integration
+try:
+    from components.biochemical_logic_training import (
+        run_biochemical_logic_training,
+        run_biochemical_logic_proofs_training
+    )
+    from components.logic_resonance_training import (
+        run_logic_resonance_training,
+        run_logic_resonance_proofs_training
+    )
+    from components.nuclear_energy_training import (
+        run_nuclear_energy_training,
+        run_nuclear_energy_proofs_training
+    )
+    new_training_modules_available = True
+    print("New training modules for Biochemical Logic, Logic Resonance, and Nuclear Energy have been imported.")
+except ImportError as e:
+    new_training_modules_available = False
+    print(f"Warning: Could not import new training modules: {e}")
 training_functions_available = False
 print("Training functions have been removed as requested.")
 print("New training functions have been imported.")
@@ -91,7 +111,16 @@ class TrainingRunner:
             "vortex_logic_framework_proofs": [],
             # Triple Aligned Logic Framework
             "triple_aligned_logic": [],
-            "triple_aligned_logic_proofs": []
+            "triple_aligned_logic_proofs": [],
+            # Re-added Biochemical Logic
+            "biochemical_logic": [],
+            "biochemical_logic_proofs": [],
+            # Logic Resonance Mapping
+            "logic_resonance": [],
+            "logic_resonance_proofs": [],
+            # Nuclear Energy Analysis
+            "nuclear_energy": [],
+            "nuclear_energy_proofs": []
         }
         self.completed_iterations = {
             "standard": [],
@@ -123,7 +152,16 @@ class TrainingRunner:
             "vortex_logic_framework_proofs": [],
             # Triple Aligned Logic Framework
             "triple_aligned_logic": [],
-            "triple_aligned_logic_proofs": []
+            "triple_aligned_logic_proofs": [],
+            # Re-added Biochemical Logic
+            "biochemical_logic": [],
+            "biochemical_logic_proofs": [],
+            # Logic Resonance Mapping
+            "logic_resonance": [],
+            "logic_resonance_proofs": [],
+            # Nuclear Energy Analysis
+            "nuclear_energy": [],
+            "nuclear_energy_proofs": []
         }
         
         # Load any saved progress
