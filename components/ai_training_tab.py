@@ -57,8 +57,13 @@ try:
         run_wave_fusion_training,
         run_wave_fusion_proofs_training
     )
+    # Import the specialized 19-element framework training module
+    from components.nineteen_element_training import (
+        run_19element_framework_training,
+        run_19element_proofs_training
+    )
     new_training_modules_available = True
-    print("New training modules for Biochemical Logic, Logic Resonance, Nuclear Energy, and Wave Fusion have been imported.")
+    print("New training modules for Biochemical Logic, Logic Resonance, Nuclear Energy, Wave Fusion, and 19-Element Framework have been imported.")
 except ImportError as e:
     new_training_modules_available = False
     print(f"Warning: Could not import new training modules: {e}")
@@ -124,7 +129,10 @@ class TrainingRunner:
             "logic_resonance_proofs": [],
             # Nuclear Energy Analysis
             "nuclear_energy": [],
-            "nuclear_energy_proofs": []
+            "nuclear_energy_proofs": [],
+            # 19-Element Framework with Energy Velocity Threshold
+            "nineteen_element_framework": [],
+            "nineteen_element_proofs": []
         }
         self.completed_iterations = {
             "standard": [],
@@ -165,7 +173,10 @@ class TrainingRunner:
             "logic_resonance_proofs": [],
             # Nuclear Energy Analysis
             "nuclear_energy": [],
-            "nuclear_energy_proofs": []
+            "nuclear_energy_proofs": [],
+            # 19-Element Framework with Energy Velocity Threshold
+            "nineteen_element_framework": [],
+            "nineteen_element_proofs": []
         }
         
         # Load any saved progress
@@ -330,7 +341,10 @@ class TrainingRunner:
             31: "logic_resonance_proofs",
             # Nuclear Energy Analysis
             32: "nuclear_energy",
-            33: "nuclear_energy_proofs"
+            33: "nuclear_energy_proofs",
+            # 19-Element Framework with Energy Velocity Threshold
+            34: "nineteen_element_framework",
+            35: "nineteen_element_proofs"
         }
         return set_map.get(set_number, "standard")
     
@@ -517,6 +531,14 @@ class TrainingRunner:
     def run_nuclear_energy_proofs_iterations(self, progress_container):
         """Run all Nuclear Energy Analysis mathematical proof iterations"""
         return self.run_all_iterations(progress_container, set_number=33, max_iterations=8)
+        
+    def run_nineteen_element_framework_iterations(self, progress_container):
+        """Run all 19-Element Framework with Energy Velocity Threshold iterations"""
+        return self.run_all_iterations(progress_container, set_number=34, max_iterations=8)
+        
+    def run_nineteen_element_proofs_iterations(self, progress_container):
+        """Run all 19-Element Framework mathematical proof iterations"""
+        return self.run_all_iterations(progress_container, set_number=35, max_iterations=8)
 
 
 def patch_training_runner():
