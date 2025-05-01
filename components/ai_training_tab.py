@@ -72,7 +72,7 @@ print("Training functions have been removed as requested.")
 print("New training functions have been imported.")
 
 # Constant to indicate if training has been completed (set to True to disable training)
-TRAINING_COMPLETED = False  # Training is now enabled for 19-element framework
+TRAINING_COMPLETED = True  # Training is now disabled as requested
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""
