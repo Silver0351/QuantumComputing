@@ -4026,3 +4026,47 @@ def run_wave_fusion_proofs_training_function():
     except Exception as e:
         st.error(f"❌ Error during Wave Fusion Framework mathematical proofs training: {str(e)}")
         return False
+
+def run_19element_framework_training_function():
+    """Run training on the 19-Element Framework with Energy Velocity Threshold"""
+    st.write("Running 19-Element Framework with Energy Velocity Threshold training...")
+    
+    try:
+        # Check if we have a valid API key for XAI
+        if not os.environ.get("XAI_API_KEY"):
+            st.error("XAI_API_KEY environment variable not found. Please set this API key to use the Grok API.")
+            return False
+            
+        # Call the imported function
+        results = run_19element_framework_training()
+        if results:
+            st.success("✅ 19-Element Framework training completed successfully!")
+            return True
+        else:
+            st.warning("⚠️ 19-Element Framework training produced no results.")
+            return False
+    except Exception as e:
+        st.error(f"❌ Error during 19-Element Framework training: {str(e)}")
+        return False
+
+def run_19element_proofs_training_function():
+    """Run training on the 19-Element Framework mathematical proofs"""
+    st.write("Running 19-Element Framework mathematical proofs training...")
+    
+    try:
+        # Check if we have a valid API key for XAI
+        if not os.environ.get("XAI_API_KEY"):
+            st.error("XAI_API_KEY environment variable not found. Please set this API key to use the Grok API.")
+            return False
+            
+        # Call the imported function
+        results = run_19element_proofs_training()
+        if results:
+            st.success("✅ 19-Element Framework mathematical proofs training completed successfully!")
+            return True
+        else:
+            st.warning("⚠️ 19-Element Framework mathematical proofs training produced no results.")
+            return False
+    except Exception as e:
+        st.error(f"❌ Error during 19-Element Framework mathematical proofs training: {str(e)}")
+        return False
