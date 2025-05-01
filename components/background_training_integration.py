@@ -29,7 +29,7 @@ logger = logging.getLogger("background_training_integration")
 background_training_active = False
 background_thread = None
 
-def initialize_background_training(enable=True):
+def initialize_background_training(enable=False):
     """
     Initialize the background training system.
     
@@ -41,6 +41,11 @@ def initialize_background_training(enable=True):
     """
     global background_training_active, background_thread
     
+    # Force disable all background training to focus on 19-element framework
+    logger.info("Background training has been forcibly disabled to focus on 19-element framework")
+    return False
+    
+    # This code below will never run due to the return statement above
     if not enable:
         logger.info("Background training initialization skipped (disabled)")
         return False
