@@ -1254,31 +1254,29 @@ def render_multiplexed_fractal_resonance():
         center_x, center_y = 0, 0  # Es
         ge_x, ge_y = 5, 5  # Ge
         
-        # Create trajectory points
-        # Starting from Es and moving toward Ge, then orbiting around Ge
-        traj_points = 40
+        # Create trajectory points with exact lengths to avoid broadcasting issues
+        threshold_idx = 12  # Point where threshold is crossed
+        accel_idx = 5  # Acceleration phase length
+        orbit_idx = 23  # Orbital pattern points (making sure the total is 40)
+        
+        traj_points = threshold_idx + accel_idx + orbit_idx
         traj_x = np.zeros(traj_points)
         traj_y = np.zeros(traj_points)
-        
-        threshold_idx = 12  # Point where threshold is crossed
         
         # Pre-threshold: slow movement from Es toward Ge
         pre_t = np.linspace(0, 1, threshold_idx)
         traj_x[:threshold_idx] = center_x + (ge_x - center_x) * pre_t * 0.2
         traj_y[:threshold_idx] = center_y + (ge_y - center_y) * pre_t * 0.2
         
-        # Post-threshold: accelerated movement then orbital pattern
-        angle = np.linspace(0, 2*np.pi, traj_points - threshold_idx)
-        
-        # First accelerated movement
-        accel_idx = 5
+        # Acceleration phase
         accel_t = np.linspace(0.2, 0.8, accel_idx)
         traj_x[threshold_idx:threshold_idx+accel_idx] = traj_x[threshold_idx-1] + (ge_x - traj_x[threshold_idx-1]) * accel_t
         traj_y[threshold_idx:threshold_idx+accel_idx] = traj_y[threshold_idx-1] + (ge_y - traj_y[threshold_idx-1]) * accel_t
         
-        # Then orbital pattern
+        # Orbital pattern
         orbit_start = threshold_idx + accel_idx
         orbit_radius = 3
+        angle = np.linspace(0, 2*np.pi, orbit_idx)
         traj_x[orbit_start:] = ge_x + orbit_radius * np.cos(angle)
         traj_y[orbit_start:] = ge_y + orbit_radius * np.sin(angle)
         
