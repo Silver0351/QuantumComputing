@@ -25,11 +25,11 @@ except Exception as e:
 # Background training is disabled for deployment
 try:
     from components.background_training_integration import initialize_background_training
-    # Background training with xAI (Grok) API is disabled for deployment
-    # When enabled, this would run in a separate thread without blocking the main application
-    background_training_initialized = initialize_background_training(enable=False)
+    # Background training with xAI (Grok) API is now enabled for 19-element framework training
+    # This runs in a separate thread without blocking the main application
+    background_training_initialized = initialize_background_training(enable=True)
     if background_training_initialized:
-        print("Background AI training is disabled for deployment")
+        print("Background AI training has been enabled for 19-element framework")
     else:
         print("Background AI training initialization skipped or failed")
 except Exception as e:
