@@ -37,12 +37,12 @@ def run_training():
         
         # Run the training
         logger.info("Executing wave fusion training")
-        wave_fusion_results = run_wave_fusion_training(iterations=5, use_api=True)
+        wave_fusion_results = run_wave_fusion_training(max_examples=5)
         logger.info(f"Wave fusion training results: {wave_fusion_results}")
         
         # Run the proofs training
         logger.info("Executing wave fusion proofs training")
-        wave_fusion_proofs_results = run_wave_fusion_proofs_training(iterations=5, use_api=True)
+        wave_fusion_proofs_results = run_wave_fusion_proofs_training(max_examples=5)
         logger.info(f"Wave fusion proofs training results: {wave_fusion_proofs_results}")
         
         # Run the 19-element framework training
