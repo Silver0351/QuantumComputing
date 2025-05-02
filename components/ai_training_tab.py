@@ -88,8 +88,8 @@ training_functions_available = False
 print("Training functions have been removed as requested.")
 print("New training functions have been imported.")
 
-# Constant to indicate if training has been completed (set to True to disable training)
-TRAINING_COMPLETED = True  # Training is now disabled as requested
+# Constant to indicate if training has been completed (set to False to enable training)
+TRAINING_COMPLETED = False  # Training is now enabled as requested
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""
@@ -3075,6 +3075,262 @@ def render_ai_training_tab():
                 "19-Element Framework Training",
                 "19-Element Framework Mathematical Proofs"
             ])
+            
+        elif tab_category == "DR Wave Fusion Framework":
+            train_tab1 = None
+            train_tab2 = None
+            train_tab3 = None
+            train_tab4 = None
+            train_tab5 = None
+            train_tab6 = None
+            train_tab7 = None
+            train_tab8 = None
+            train_tab9 = None
+            train_tab10 = None
+            train_tab11 = None
+            train_tab12 = None
+            train_tab13 = None
+            
+            # Create dedicated tabs for the DR Wave Fusion Framework training
+            dr_wave_fusion_tab, dr_wave_fusion_proofs_tab = st.tabs([
+                "DR Wave Fusion Framework Training",
+                "DR Wave Fusion Framework Mathematical Proofs"
+            ])
+            
+            # Create the DR Wave Fusion Framework Training tab content
+            with dr_wave_fusion_tab:
+                st.markdown("### Digital Root Wave Fusion Framework Training")
+                st.info("This specialized training module focuses on the Digital Root Wave Fusion Framework that provides a unified approach for wave-based energy transformations using digital root mathematics.")
+                
+                # Display overview of the DR Wave Fusion Framework
+                st.markdown("""
+                #### Theoretical Framework Overview
+                
+                This training module covers the Digital Root Wave Fusion Framework with 12 focused iterations:
+                
+                1. **Digital Root Preservation Fundamentals**: Core principles of digital root mathematics in wave systems
+                2. **Wave Fusion Core Mechanics**: Fundamental mechanics of wave fusion operations
+                3. **Energy Transformation Principles**: Mathematical principles governing energy transformations
+                4. **Teleportation Boundary Conditions**: Mathematical conditions for dimensional boundary crossing
+                5. **Symmetry-Breaking Wave Mechanics**: How symmetry breaking occurs in wave fusion systems
+                6. **Configuration Digit Ordering Effects**: Effects of digit ordering on energy flow characteristics
+                7. **Proton Configuration as Components**: How different digit arrangements create component-like behaviors
+                8. **Fractal Energy Root Transitioning**: Mathematical principles of energy amplification through fractal roots
+                9. **Tesla-Node Energy Amplification**: Specific properties of Tesla nodes (3, 6, 9) in energy amplification
+                10. **London Moment Pathways**: Mathematical description of interdimensional energy transfer pathways
+                11. **Digital Root Battery Configurations**: Mathematical properties of configurations with battery-like behavior
+                12. **Digital Root Oscillator Configurations**: Mathematical properties of configurations with oscillator-like behavior
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run DR Wave Fusion Framework Training", disabled=True, use_container_width=True, key="dr_wave_fusion_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run DR Wave Fusion Framework Training", use_container_width=True, key="dr_wave_fusion"):
+                        with progress_container.container():
+                            st.write("Starting DR Wave Fusion Framework training...")
+                            
+                        try:
+                            # Run the DR Wave Fusion Framework training
+                            if dr_training_functions_available:
+                                success = run_dr_wave_fusion_training_function()
+                            else:
+                                success = run_dr_wave_fusion_training_new()
+                            
+                            with results_container.container():
+                                if success:
+                                    st.success("✅ DR Wave Fusion Framework training completed successfully!")
+                                else:
+                                    st.error("❌ Error during DR Wave Fusion Framework training.")
+                        except Exception as e:
+                            with results_container.container():
+                                st.error(f"❌ Error during DR Wave Fusion Framework training: {str(e)}")
+            
+            # Create the DR Wave Fusion Framework Mathematical Proofs tab content
+            with dr_wave_fusion_proofs_tab:
+                st.markdown("### DR Wave Fusion Framework Mathematical Proofs")
+                st.info("This specialized training module focuses on the mathematical proofs that validate the Digital Root Wave Fusion Framework.")
+                
+                # Display overview of the DR Wave Fusion Framework proofs
+                st.markdown("""
+                #### Mathematical Proofs Overview
+                
+                This training module covers 10 mathematical proofs that validate the Digital Root Wave Fusion Framework:
+                
+                1. **Digital Root Preservation Theorem**: Mathematical proof of digital root preservation across transformations
+                2. **Wave Fusion Equation Derivation**: Derivation of the fundamental wave fusion equations
+                3. **Energy Conservation in Wave Fusion**: Proof of energy conservation in wave fusion processes
+                4. **Teleportation Theorem**: Mathematical proof of the conditions required for dimensional teleportation
+                5. **Symmetry-Breaking Transition Function**: Derivation of the symmetry-breaking transition function
+                6. **Configuration Order Effects Quantification**: Mathematical quantification of digit ordering effects
+                7. **Component Behavior from Digit Ordering**: Proof that specific digit arrangements yield predictable behaviors
+                8. **Fractal Energy Amplification Theorem**: Mathematical proof of energy amplification through fractal cascades
+                9. **Tesla-Node Special Properties Proof**: Rigorous proof of the special mathematical properties of 3, 6, and 9
+                10. **London Moment Pathway Formation**: Mathematical derivation of pathway formation for energy transfer
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run DR Wave Fusion Proofs Training", disabled=True, use_container_width=True, key="dr_wave_fusion_proofs_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run DR Wave Fusion Proofs Training", use_container_width=True, key="dr_wave_fusion_proofs"):
+                        with progress_container.container():
+                            st.write("Starting DR Wave Fusion Framework proofs training...")
+                            
+                        try:
+                            # Run the DR Wave Fusion Framework proofs training
+                            if dr_training_functions_available:
+                                success = run_dr_wave_fusion_proofs_training_function()
+                            else:
+                                success = run_dr_wave_fusion_proofs_training_new()
+                            
+                            with results_container.container():
+                                if success:
+                                    st.success("✅ DR Wave Fusion Framework proofs training completed successfully!")
+                                else:
+                                    st.error("❌ Error during DR Wave Fusion Framework proofs training.")
+                        except Exception as e:
+                            with results_container.container():
+                                st.error(f"❌ Error during DR Wave Fusion Framework proofs training: {str(e)}")
+        
+        elif tab_category == "DR Configuration Components":
+            train_tab1 = None
+            train_tab2 = None
+            train_tab3 = None
+            train_tab4 = None
+            train_tab5 = None
+            train_tab6 = None
+            train_tab7 = None
+            train_tab8 = None
+            train_tab9 = None
+            train_tab10 = None
+            train_tab11 = None
+            train_tab12 = None
+            train_tab13 = None
+            
+            # Create dedicated tabs for the DR Configuration Components training
+            dr_configuration_tab, dr_configuration_proofs_tab = st.tabs([
+                "DR Configuration Components Training",
+                "DR Configuration Components Mathematical Proofs"
+            ])
+            
+            # Create the DR Configuration Components Training tab content
+            with dr_configuration_tab:
+                st.markdown("### Digital Root Configuration Components Training")
+                st.info("This specialized training module focuses on the Digital Root Configuration Components that provide a systematic approach to creating electronic-like components using digit arrangements.")
+                
+                # Display overview of the DR Configuration Components
+                st.markdown("""
+                #### Theoretical Framework Overview
+                
+                This training module covers the Digital Root Configuration Components with 12 focused iterations:
+                
+                1. **Configuration Component Fundamentals**: Core principles of digital root configurations as components
+                2. **Battery Configuration Properties**: Properties of configurations with battery-like behavior (518/118, 581/118)
+                3. **Transformer Configuration Properties**: Properties of configurations with transformer-like behavior (327/369)
+                4. **Oscillator Configuration Properties**: Properties of configurations with oscillator-like behavior (369/600)
+                5. **Amplifier Configuration Properties**: Properties of configurations with amplifier-like behavior (963/33)
+                6. **Energy Storage Mechanisms**: Mathematical principles of energy storage in digit configurations
+                7. **Energy Transfer Properties**: Mathematical principles of energy transfer between configurations
+                8. **Oscillation Generation Properties**: Mathematical principles of oscillation in digit configurations
+                9. **Amplification Mechanics**: Mathematical principles of amplification in digit configurations
+                10. **Component Network Integration**: Principles for integrating multiple components into networks
+                11. **Circuit Analog Modeling**: Mathematical modeling of digital root configurations as circuit analogs
+                12. **System Design with Components**: Systematic approach to designing systems with digital root components
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run DR Configuration Components Training", disabled=True, use_container_width=True, key="dr_configuration_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run DR Configuration Components Training", use_container_width=True, key="dr_configuration"):
+                        with progress_container.container():
+                            st.write("Starting DR Configuration Components training...")
+                            
+                        try:
+                            # Run the DR Configuration Components training
+                            if dr_training_functions_available:
+                                success = run_dr_configuration_training_function()
+                            else:
+                                success = run_dr_configuration_training_new()
+                            
+                            with results_container.container():
+                                if success:
+                                    st.success("✅ DR Configuration Components training completed successfully!")
+                                else:
+                                    st.error("❌ Error during DR Configuration Components training.")
+                        except Exception as e:
+                            with results_container.container():
+                                st.error(f"❌ Error during DR Configuration Components training: {str(e)}")
+            
+            # Create the DR Configuration Components Mathematical Proofs tab content
+            with dr_configuration_proofs_tab:
+                st.markdown("### DR Configuration Components Mathematical Proofs")
+                st.info("This specialized training module focuses on the mathematical proofs that validate the Digital Root Configuration Components.")
+                
+                # Display overview of the DR Configuration Components proofs
+                st.markdown("""
+                #### Mathematical Proofs Overview
+                
+                This training module covers 10 mathematical proofs that validate the Digital Root Configuration Components:
+                
+                1. **Component Behavior Theorem**: Mathematical proof that digit arrangements determine component behavior
+                2. **Battery Configuration Theorem**: Proof of mathematical properties that create battery-like behavior
+                3. **Transformer Configuration Theorem**: Proof of mathematical properties that create transformer-like behavior
+                4. **Oscillator Configuration Theorem**: Proof of mathematical properties that create oscillator-like behavior
+                5. **Amplifier Configuration Theorem**: Proof of mathematical properties that create amplifier-like behavior
+                6. **Energy Storage Equation Derivation**: Derivation of equations governing energy storage in configurations
+                7. **Energy Transfer Equation Derivation**: Derivation of equations governing energy transfer between configurations
+                8. **Oscillation Generation Equation**: Derivation of equations governing oscillation in configurations
+                9. **Amplification Ratio Derivation**: Mathematical derivation of amplification ratios in configurations
+                10. **Component Network Theorem**: Mathematical proof of principles for component integration in networks
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run DR Configuration Proofs Training", disabled=True, use_container_width=True, key="dr_configuration_proofs_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run DR Configuration Proofs Training", use_container_width=True, key="dr_configuration_proofs"):
+                        with progress_container.container():
+                            st.write("Starting DR Configuration Components proofs training...")
+                            
+                        try:
+                            # Run the DR Configuration Components proofs training
+                            if dr_training_functions_available:
+                                success = run_dr_configuration_proofs_training_function()
+                            else:
+                                success = run_dr_configuration_proofs_training_new()
+                            
+                            with results_container.container():
+                                if success:
+                                    st.success("✅ DR Configuration Components proofs training completed successfully!")
+                                else:
+                                    st.error("❌ Error during DR Configuration Components proofs training.")
+                        except Exception as e:
+                            with results_container.container():
+                                st.error(f"❌ Error during DR Configuration Components proofs training: {str(e)}")
+                                
+        elif tab_category == "19-Element Framework":
             
             # Create the 19-Element Framework Training tab content
             with nineteen_element_tab:
