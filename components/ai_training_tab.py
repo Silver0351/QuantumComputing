@@ -18,6 +18,19 @@ import glob
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
+
+# Import DR training functions
+try:
+    from components.dr_training_functions import (
+        run_dr_wave_fusion_training_function,
+        run_dr_wave_fusion_proofs_training_function,
+        run_dr_configuration_training_function,
+        run_dr_configuration_proofs_training_function
+    )
+    dr_training_functions_available = True
+except ImportError:
+    print("Warning: DR training functions not available")
+    dr_training_functions_available = False
 from PIL import Image
 import io
 import base64
