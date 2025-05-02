@@ -89,7 +89,7 @@ print("Training functions have been removed as requested.")
 print("New training functions have been imported.")
 
 # Constant to indicate if training has been completed (set to True to disable training)
-TRAINING_COMPLETED = True  # Training is now disabled for deployment
+TRAINING_COMPLETED = False  # Training has been re-enabled as requested
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""
@@ -149,7 +149,16 @@ class TrainingRunner:
             "nuclear_energy_proofs": [],
             # 19-Element Framework with Energy Velocity Threshold
             "nineteen_element_framework": [],
-            "nineteen_element_proofs": []
+            "nineteen_element_proofs": [],
+            # Digital Root Wave Fusion Framework
+            "dr_wave_fusion": [],
+            "dr_wave_fusion_proofs": [],
+            # Digital Root Configuration Components
+            "dr_configuration": [],
+            "dr_configuration_proofs": [],
+            # The Allspark Physical Implementation
+            "allspark": [],
+            "allspark_proofs": []
         }
         self.completed_iterations = {
             "standard": [],
@@ -193,7 +202,16 @@ class TrainingRunner:
             "nuclear_energy_proofs": [],
             # 19-Element Framework with Energy Velocity Threshold
             "nineteen_element_framework": [],
-            "nineteen_element_proofs": []
+            "nineteen_element_proofs": [],
+            # Digital Root Wave Fusion Framework
+            "dr_wave_fusion": [],
+            "dr_wave_fusion_proofs": [],
+            # Digital Root Configuration Components
+            "dr_configuration": [],
+            "dr_configuration_proofs": [],
+            # The Allspark Physical Implementation
+            "allspark": [],
+            "allspark_proofs": []
         }
         
         # Load any saved progress
@@ -367,7 +385,10 @@ class TrainingRunner:
             37: "dr_wave_fusion_proofs",
             # Digital Root Configuration Components
             38: "dr_configuration",
-            39: "dr_configuration_proofs"
+            39: "dr_configuration_proofs",
+            # The Allspark Physical Implementation
+            40: "allspark",
+            41: "allspark_proofs"
         }
         return set_map.get(set_number, "standard")
     
