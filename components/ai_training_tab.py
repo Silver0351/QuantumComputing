@@ -36,7 +36,11 @@ from components.new_training_functions import (
     run_vortex_logic_framework_training_new,
     run_vortex_logic_framework_proofs_training_new,
     run_triple_aligned_logic_training_new,
-    run_triple_aligned_logic_proofs_training_new
+    run_triple_aligned_logic_proofs_training_new,
+    run_dr_wave_fusion_training_new,
+    run_dr_wave_fusion_proofs_training_new,
+    run_dr_configuration_training_new,
+    run_dr_configuration_proofs_training_new
 )
 
 # Import new training modules with XAI/Grok integration

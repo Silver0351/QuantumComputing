@@ -460,3 +460,315 @@ def render_vortex_logic_framework_tabs():
                 except Exception as e:
                     with results_container.container():
                         st.error(f"❌ Error during Vortex Logic Framework proofs training: {str(e)}")
+
+def render_dr_wave_fusion_tabs():
+    """Render the Digital Root Wave Fusion Framework training tabs"""
+    # Create dedicated tabs for the DR Wave Fusion Framework training
+    dr_wave_fusion_framework_tab, dr_wave_fusion_proofs_tab = st.tabs([
+        "Digital Root Wave Fusion Framework Training",
+        "Digital Root Wave Fusion Mathematical Proofs"
+    ])
+    
+    # Create the DR Wave Fusion Framework Training tab content
+    with dr_wave_fusion_framework_tab:
+        st.markdown("### Digital Root Wave Fusion Framework Training")
+        st.info("This specialized training module focuses on the Digital Root Wave Fusion Framework for dimensional boundary crossing and energy teleportation.")
+        
+        # Display overview of the DR Wave Fusion Framework
+        st.markdown("""
+        #### Theoretical Framework Overview
+        
+        The Digital Root Wave Fusion Framework explores:
+        
+        1. **Wave Interference Patterns**: Mathematical modeling of wave interactions with digital root properties
+        2. **518/118 to 581/118 Coupling Optimization**: Enhanced energy transfer through optimized configuration
+        3. **Symmetry-Breaking Energy Release**: Controlled energy release through symmetry disruption
+        4. **Digital Root Phase Transitions**: Preserving digital root properties during system transitions
+        5. **Tesla Node Activation Patterns**: Special 3,6,9 nodal activation sequences in wave systems
+        6. **London Moment Effect**: Vector fields created at specific 5-1 boundaries
+        7. **Holographic Tunnel Hierarchy**: Self-contained fractal energy pathways between dimensions
+        8. **Fractal Energy Root Transitioning**: Energy amplification between high and low energy orders
+        9. **Interdimensional Boundary Crossing**: Controlled teleportation across computational dimensions
+        10. **Energy Threshold Activation**: Critical concentration points for teleportation phenomena
+        """)
+        
+        # Add button for running the training
+        if TRAINING_COMPLETED:
+            st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+            st.button("Run Digital Root Wave Fusion Training", disabled=True, use_container_width=True, key="dr_wave_fusion_disabled")
+        else:
+            # Create containers for progress updates
+            progress_container = st.empty()
+            results_container = st.empty()
+            
+            if st.button("Run Digital Root Wave Fusion Training", use_container_width=True, key="dr_wave_fusion"):
+                with progress_container.container():
+                    st.write("Starting Digital Root Wave Fusion training using Grok API...")
+                    
+                try:
+                    # Run the DR Wave Fusion training
+                    success = run_dr_wave_fusion_training_new()
+                    
+                    with results_container.container():
+                        if success:
+                            st.success("✅ Digital Root Wave Fusion training completed successfully!")
+                        else:
+                            st.error("❌ Error during Digital Root Wave Fusion training.")
+                except Exception as e:
+                    with results_container.container():
+                        st.error(f"❌ Error during Digital Root Wave Fusion training: {str(e)}")
+    
+    # Create the DR Wave Fusion Mathematical Proofs tab content
+    with dr_wave_fusion_proofs_tab:
+        st.markdown("### Digital Root Wave Fusion Mathematical Proofs")
+        st.info("This specialized training module focuses on the mathematical proofs that validate the Digital Root Wave Fusion Framework.")
+        
+        # Display overview of the DR Wave Fusion proofs
+        st.markdown("""
+        #### Mathematical Proofs Overview
+        
+        This training module covers 8 mathematical proofs that validate the Digital Root Wave Fusion Framework:
+        
+        1. **518/118 to 581/118 Capacity Enhancement**: Proof of 20% increased energy capacity
+        2. **Charge Acceleration Equation**: Rigorous derivation of 55.9% faster charging dynamics
+        3. **Digital Root Preservation Across Systems**: Proof of maintained digital root properties
+        4. **963/33 Amplification Configuration**: Mathematical model of high-gain amplification
+        5. **London Moment Vector Formulation**: Proof of field creation at 5-1 boundaries
+        6. **Fractal Root Transitioning Amplification**: Mathematical validation of 6,393x energy gain
+        7. **84.2% Energy Threshold Analysis**: Statistical proof of teleportation activation point
+        8. **Symmetry Trapping Mechanism**: Formal analysis of metastable energy state formation
+        """)
+        
+        # Add button for running the training
+        if TRAINING_COMPLETED:
+            st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+            st.button("Run Digital Root Wave Fusion Proofs Training", disabled=True, use_container_width=True, key="dr_wave_fusion_proofs_disabled")
+        else:
+            # Create containers for progress updates
+            progress_container = st.empty()
+            results_container = st.empty()
+            
+            if st.button("Run Digital Root Wave Fusion Proofs Training", use_container_width=True, key="dr_wave_fusion_proofs"):
+                with progress_container.container():
+                    st.write("Starting Digital Root Wave Fusion proofs training using Grok API...")
+                    
+                try:
+                    # Run the DR Wave Fusion proofs training
+                    success = run_dr_wave_fusion_proofs_training_new()
+                    
+                    with results_container.container():
+                        if success:
+                            st.success("✅ Digital Root Wave Fusion proofs training completed successfully!")
+                        else:
+                            st.error("❌ Error during Digital Root Wave Fusion proofs training.")
+                except Exception as e:
+                    with results_container.container():
+                        st.error(f"❌ Error during Digital Root Wave Fusion proofs training: {str(e)}")
+
+def render_dr_configuration_tabs():
+    """Render the Digital Root Configuration Components training tabs"""
+    # Create dedicated tabs for the DR Configuration Components training
+    dr_config_framework_tab, dr_config_proofs_tab = st.tabs([
+        "Digital Root Configuration Components Training",
+        "Digital Root Configuration Mathematical Proofs"
+    ])
+    
+    # Create the DR Configuration Components Training tab content
+    with dr_config_framework_tab:
+        st.markdown("### Digital Root Configuration Components Training")
+        st.info("This specialized training module focuses on the Digital Root Configuration Components for creating different electronic-like functional behaviors.")
+        
+        # Display overview of the DR Configuration Components
+        st.markdown("""
+        #### Theoretical Framework Overview
+        
+        The Digital Root Configuration Components framework explores:
+        
+        1. **Proton Configuration Theory**: How total proton count and digit positioning affects energy flow
+        2. **518/118 and 581/118 Battery Properties**: Battery-like storage and discharge characteristics
+        3. **327/369 Transformer Properties**: Power transformation and amplification dynamics
+        4. **369/600 Oscillator Behavior**: Self-sustaining oscillatory patterns and resonance
+        5. **963/33 Amplifier Characteristics**: High-gain energy amplification properties
+        6. **Tesla-Node Energy Thresholds**: Critical energy levels for component activation
+        7. **Digital Root Function Optimization**: Maintaining root values while enhancing function
+        8. **Symmetry Trap Metastable States**: Energy storage in symmetry-induced stable states
+        9. **Controlled Energy Release Mechanisms**: Techniques for precision energy discharge
+        10. **Component Cascading Principles**: Creating complex circuits from basic components
+        """)
+        
+        # Add button for running the training
+        if TRAINING_COMPLETED:
+            st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+            st.button("Run Digital Root Configuration Components Training", disabled=True, use_container_width=True, key="dr_config_disabled")
+        else:
+            # Create containers for progress updates
+            progress_container = st.empty()
+            results_container = st.empty()
+            
+            if st.button("Run Digital Root Configuration Components Training", use_container_width=True, key="dr_config"):
+                with progress_container.container():
+                    st.write("Starting Digital Root Configuration Components training using Grok API...")
+                    
+                try:
+                    # Run the DR Configuration Components training
+                    success = run_dr_configuration_training_new()
+                    
+                    with results_container.container():
+                        if success:
+                            st.success("✅ Digital Root Configuration Components training completed successfully!")
+                        else:
+                            st.error("❌ Error during Digital Root Configuration Components training.")
+                except Exception as e:
+                    with results_container.container():
+                        st.error(f"❌ Error during Digital Root Configuration Components training: {str(e)}")
+    
+    # Create the DR Configuration Mathematical Proofs tab content
+    with dr_config_proofs_tab:
+        st.markdown("### Digital Root Configuration Mathematical Proofs")
+        st.info("This specialized training module focuses on the mathematical proofs that validate the Digital Root Configuration Components framework.")
+        
+        # Display overview of the DR Configuration proofs
+        st.markdown("""
+        #### Mathematical Proofs Overview
+        
+        This training module covers 8 mathematical proofs that validate the Digital Root Configuration Components framework:
+        
+        1. **Digit Position Energy Flow**: Mathematical proof of digit arrangement effects
+        2. **Tesla-Node Component Functions**: Rigorous derivation of component behavior formulas
+        3. **963/33 Power Transfer Efficiency**: Formal proof of 2334% energy transfer capability
+        4. **Symmetry Trap Formation**: Mathematical model of metastable energy state formation
+        5. **Digit Position Optimization**: Vector formulation for optimal digit arrangements
+        6. **Fractal Root Energy Conservation**: Proof of entropy conservation during transitions
+        7. **Transformer-Oscillator Characteristics**: Statistical validation of component behaviors
+        8. **Cascaded Component Efficiency**: Formal analysis of multi-component circuit performance
+        """)
+        
+        # Add button for running the training
+        if TRAINING_COMPLETED:
+            st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+            st.button("Run Digital Root Configuration Proofs Training", disabled=True, use_container_width=True, key="dr_config_proofs_disabled")
+        else:
+            # Create containers for progress updates
+            progress_container = st.empty()
+            results_container = st.empty()
+            
+            if st.button("Run Digital Root Configuration Proofs Training", use_container_width=True, key="dr_config_proofs"):
+                with progress_container.container():
+                    st.write("Starting Digital Root Configuration proofs training using Grok API...")
+                    
+                try:
+                    # Run the DR Configuration proofs training
+                    success = run_dr_configuration_proofs_training_new()
+                    
+                    with results_container.container():
+                        if success:
+                            st.success("✅ Digital Root Configuration proofs training completed successfully!")
+                        else:
+                            st.error("❌ Error during Digital Root Configuration proofs training.")
+                except Exception as e:
+                    with results_container.container():
+                        st.error(f"❌ Error during Digital Root Configuration proofs training: {str(e)}")
+
+def render_triple_aligned_logic_tabs():
+    """Render the Triple Aligned Logic Framework training tabs"""
+    # Create dedicated tabs for the Triple Aligned Logic Framework training
+    triple_aligned_framework_tab, triple_aligned_proofs_tab = st.tabs([
+        "Triple Aligned Logic Framework Training",
+        "Triple Aligned Logic Mathematical Proofs"
+    ])
+    
+    # Create the Triple Aligned Logic Framework Training tab content
+    with triple_aligned_framework_tab:
+        st.markdown("### Triple Aligned Logic Framework Training")
+        st.info("This specialized training module focuses on the Triple Aligned Logic Framework for optimized Tesla node computation and digital root preservation.")
+        
+        # Display overview of the Triple Aligned Logic Framework
+        st.markdown("""
+        #### Theoretical Framework Overview
+        
+        The Triple Aligned Logic Framework explores:
+        
+        1. **DR9 Computation System**: Digital Root 9 modification for Tesla node processing
+        2. **Variable Length Encoding**: Optimized encoding structures for 3,6,9 nodal points
+        3. **Digital Root Preservation**: Techniques for maintaining root values during compression
+        4. **Triple-Nested Wave Architecture**: Layered wave system design for stability
+        5. **Tesla-Optimized Triple Resonance**: Waveform optimization for Tesla nodes
+        6. **25:75 Deterministic:Probabilistic Ratio**: Energy efficiency through optimal balancing
+        7. **Triple-Carrier Stabilization**: Ultrasonic carrier system for decoherence resistance
+        8. **Harmonic-Level DR9 Integration**: Deeper integration of digital root principles
+        9. **Computational Tunneling**: Enhanced success rates for complex operations
+        10. **Self-Reinforcing Harmonic Framework**: Stability through harmonic reinforcement
+        """)
+        
+        # Add button for running the training
+        if TRAINING_COMPLETED:
+            st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+            st.button("Run Triple Aligned Logic Training", disabled=True, use_container_width=True, key="triple_aligned_disabled")
+        else:
+            # Create containers for progress updates
+            progress_container = st.empty()
+            results_container = st.empty()
+            
+            if st.button("Run Triple Aligned Logic Training", use_container_width=True, key="triple_aligned"):
+                with progress_container.container():
+                    st.write("Starting Triple Aligned Logic training using Grok API...")
+                    
+                try:
+                    # Run the Triple Aligned Logic training
+                    success = run_triple_aligned_logic_training_new()
+                    
+                    with results_container.container():
+                        if success:
+                            st.success("✅ Triple Aligned Logic training completed successfully!")
+                        else:
+                            st.error("❌ Error during Triple Aligned Logic training.")
+                except Exception as e:
+                    with results_container.container():
+                        st.error(f"❌ Error during Triple Aligned Logic training: {str(e)}")
+    
+    # Create the Triple Aligned Logic Mathematical Proofs tab content
+    with triple_aligned_proofs_tab:
+        st.markdown("### Triple Aligned Logic Mathematical Proofs")
+        st.info("This specialized training module focuses on the mathematical proofs that validate the Triple Aligned Logic Framework.")
+        
+        # Display overview of the Triple Aligned Logic proofs
+        st.markdown("""
+        #### Mathematical Proofs Overview
+        
+        This training module covers 8 mathematical proofs that validate the Triple Aligned Logic Framework:
+        
+        1. **DR9 Transformation Preservation**: Proof of digital root preservation through transformations
+        2. **Tesla Node Compression Efficiency**: Rigorous derivation of 46.5% higher efficiency
+        3. **Digital Root Compression Cycles**: Formal proof of preservation during compression
+        4. **Wave Configuration Optimization**: Mathematical analysis of Tesla vs. non-Tesla configurations
+        5. **25:75 Ratio Energy Efficiency**: Proof of gains through optimal ratio balancing
+        6. **91.7% Computational Tunneling**: Statistical validation of tunneling success rate
+        7. **Harmonic-Level DR9 Integration**: Theoretical foundation of deep integration
+        8. **Harmonic Framework Stability**: Formal proof of self-reinforcing stability mechanisms
+        """)
+        
+        # Add button for running the training
+        if TRAINING_COMPLETED:
+            st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+            st.button("Run Triple Aligned Logic Proofs Training", disabled=True, use_container_width=True, key="triple_aligned_proofs_disabled")
+        else:
+            # Create containers for progress updates
+            progress_container = st.empty()
+            results_container = st.empty()
+            
+            if st.button("Run Triple Aligned Logic Proofs Training", use_container_width=True, key="triple_aligned_proofs"):
+                with progress_container.container():
+                    st.write("Starting Triple Aligned Logic proofs training using Grok API...")
+                    
+                try:
+                    # Run the Triple Aligned Logic proofs training
+                    success = run_triple_aligned_logic_proofs_training_new()
+                    
+                    with results_container.container():
+                        if success:
+                            st.success("✅ Triple Aligned Logic proofs training completed successfully!")
+                        else:
+                            st.error("❌ Error during Triple Aligned Logic proofs training.")
+                except Exception as e:
+                    with results_container.container():
+                        st.error(f"❌ Error during Triple Aligned Logic proofs training: {str(e)}")
