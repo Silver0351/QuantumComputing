@@ -854,6 +854,10 @@ def main():
                            help="Resonance-based fusion through wave mechanics alone"):
             st.session_state.active_tab = "Wave Fusion"
             
+        if st.sidebar.button("🔄 DR Wave Fusion", key="nav_dr_wave_fusion", use_container_width=True,
+                           help="Digital Root Wave Fusion Framework with 495-Proton System"):
+            st.session_state.active_tab = "DR Wave Fusion"
+            
         # Collapsible sections for better organization - grouped by category
         with st.sidebar.expander("Quantum Systems", expanded=False):
             if st.sidebar.button("📚 Quantum Tutorial", key="nav_quantum_tutorial", use_container_width=True):
@@ -1769,6 +1773,12 @@ def main():
                 render_wave_fusion_tab()
             except Exception as e:
                 st.warning(f"Wave Fusion component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "DR Wave Fusion":
+            try:
+                render_dr_wave_fusion_tab()
+            except Exception as e:
+                st.warning(f"DR Wave Fusion component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Dimensional Extension":
             try:
