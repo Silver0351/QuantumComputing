@@ -2028,7 +2028,10 @@ def render_ai_training_tab():
                 render_solid_state_wave_calculus_tabs,
                 render_polar_spin_node_tabs,
                 render_boson_symmetry_tabs,
-                render_vortex_logic_framework_tabs
+                render_vortex_logic_framework_tabs,
+                render_dr_wave_fusion_tabs,
+                render_dr_configuration_tabs,
+                render_triple_aligned_logic_tabs
             )
             new_tabs_available = True
         except ImportError:
