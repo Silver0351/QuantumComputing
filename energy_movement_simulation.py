@@ -6,8 +6,8 @@ digital root distribution:
 - 17 elements with DR=9
 - 5 elements with DR=6
 - 5 elements with DR=3
-- 26 elements with DR=5
-- 27 elements with DR=4
+- 27 elements with DR=5
+- 26 elements with DR=4
 - 7 elements with DR=2
 - 7 elements with DR=7
 - 7 elements with DR=1
@@ -41,6 +41,7 @@ class EnergyMovementSimulator:
     def __init__(self):
         """Initialize the simulator with the specified element distribution."""
         # Element distribution by digital root
+        # Original distribution (for comparison)
         self.element_distribution = {
             1: 7,    # 7 elements with DR=1
             2: 7,    # 7 elements with DR=2
