@@ -285,9 +285,15 @@ class EnergyMovementSimulator:
         """
         # Direct 1→5 flow
         direct_flow = flows.get((1, 5), 0.0)
+        if np.isnan(direct_flow): direct_flow = 0.0
         
         # Normalize by total outflows from DR=1
-        total_outflow_1 = sum(flows.get((1, target), 0.0) for target in range(1, 10) if target != 1)
+        total_outflow_1 = 0.0
+        for target in range(1, 10):
+            if target != 1:
+                flow = flows.get((1, target), 0.0)
+                if not np.isnan(flow):
+                    total_outflow_1 += flow
         
         # Calculate transition activity
         if total_outflow_1 > 0:
@@ -346,6 +352,10 @@ class EnergyMovementSimulator:
         the rest of the system, especially to DR=5 nodes.
         Returns teleportation activity level (0.0-1.0) and direction.
         """
+        # Check for NaN in total energy
+        if np.isnan(current_total_energy):
+            return 0.0, "none"
+            
         # No teleportation below 80% of threshold
         if current_total_energy < 0.8 * self.energy_threshold:
             return 0.0, "none"
@@ -354,7 +364,7 @@ class EnergyMovementSimulator:
         base_probability = 0.0
         if current_total_energy >= self.energy_threshold:
             # Significant probability above threshold
-            base_probability = 0.3 + 0.6 * (current_total_energy - self.energy_threshold)
+            base_probability = 0.3 + 0.6 * min(1.0, current_total_energy - self.energy_threshold)
         else:
             # Small probability approaching threshold
             progress = (current_total_energy - 0.8*self.energy_threshold) / (0.2*self.energy_threshold)
@@ -364,15 +374,25 @@ class EnergyMovementSimulator:
         dr1_energy = self.energy_levels[1]
         dr5_energy = self.energy_levels[5]
         
+        # Check for NaN values
+        if np.isnan(dr1_energy): dr1_energy = 0.1
+        if np.isnan(dr5_energy): dr5_energy = 0.1
+        
+        # Ensure positive values for division
+        dr1_energy = max(0.1, dr1_energy)
+        dr5_energy = max(0.1, dr5_energy)
+        
         # Determine teleportation direction and strength
         if dr1_energy > dr5_energy:
             # Teleportation from DR=1 to DR=5
             direction = "1→5"
-            strength = base_probability * (dr1_energy / (dr5_energy + 0.1))
+            ratio = min(10.0, dr1_energy / dr5_energy)  # Cap ratio to avoid extreme values
+            strength = base_probability * ratio
         else:
             # Teleportation from DR=5 to DR=1 (less common)
             direction = "5→1"
-            strength = base_probability * 0.3 * (dr5_energy / (dr1_energy + 0.1))
+            ratio = min(10.0, dr5_energy / dr1_energy)  # Cap ratio to avoid extreme values
+            strength = base_probability * 0.3 * ratio
         
         return min(1.0, strength), direction
     
@@ -387,13 +407,18 @@ class EnergyMovementSimulator:
             updated_energy: New total energy
             transition_activities: Dictionary of transition activities
         """
-        # Calculate current total energy
-        current_total_energy = sum(self.energy_levels.values())
+        # Calculate current total energy, handling NaN values
+        current_energy_values = [e for e in self.energy_levels.values() if not np.isnan(e)]
+        current_total_energy = sum(current_energy_values) if current_energy_values else 0.0
         
         # Add input energy (weighted by element distribution)
         for dr in range(1, 10):
             weight = self.element_distribution[dr] / self.total_elements
-            self.energy_levels[dr] += energy_input * weight
+            # Handle potential NaN values
+            if np.isnan(self.energy_levels[dr]):
+                self.energy_levels[dr] = energy_input * weight
+            else:
+                self.energy_levels[dr] += energy_input * weight
         
         # Calculate energy flows between digital roots
         flows = {}
@@ -413,13 +438,24 @@ class EnergyMovementSimulator:
             for target_dr in range(1, 10):
                 if source_dr != target_dr:
                     flow = flows.get((source_dr, target_dr), 0.0)
-                    new_energy_levels[source_dr] -= flow
-                    new_energy_levels[target_dr] += flow
+                    if not np.isnan(flow) and flow > 0:
+                        # Ensure we don't overdraw energy
+                        flow = min(flow, new_energy_levels[source_dr])
+                        new_energy_levels[source_dr] -= flow
+                        new_energy_levels[target_dr] += flow
+        
+        # Check for NaN values in energy levels and replace with small positive values
+        for dr in range(1, 10):
+            if np.isnan(new_energy_levels[dr]):
+                new_energy_levels[dr] = 0.1  # Reset to small positive value
         
         # Update OAM levels
         new_oam_levels = {}
         for dr in range(1, 10):
             new_oam_levels[dr] = self._calculate_oam_interaction(dr, current_total_energy)
+            # Check for NaN
+            if np.isnan(new_oam_levels[dr]):
+                new_oam_levels[dr] = 0.0
         
         # Detect transitions and convergence
         transitions = {}
@@ -450,12 +486,12 @@ class EnergyMovementSimulator:
             self.teleportation_events.append(teleport_event)
             
             # Apply teleportation effect (instant energy transfer)
-            if teleport_direction == "1→5":
-                teleport_amount = 0.1 * teleport_activity * new_energy_levels[1]
+            if teleport_direction == "1→5" and not np.isnan(new_energy_levels[1]):
+                teleport_amount = min(0.1 * teleport_activity * new_energy_levels[1], new_energy_levels[1] * 0.5)
                 new_energy_levels[1] -= teleport_amount
                 new_energy_levels[5] += teleport_amount
-            elif teleport_direction == "5→1":
-                teleport_amount = 0.1 * teleport_activity * new_energy_levels[5]
+            elif teleport_direction == "5→1" and not np.isnan(new_energy_levels[5]):
+                teleport_amount = min(0.1 * teleport_activity * new_energy_levels[5], new_energy_levels[5] * 0.5)
                 new_energy_levels[5] -= teleport_amount
                 new_energy_levels[1] += teleport_amount
         
@@ -463,21 +499,25 @@ class EnergyMovementSimulator:
         self.energy_levels = new_energy_levels
         self.oam_levels = new_oam_levels
         
+        # Calculate total energy, handling potential NaN values
+        valid_energies = [e for e in self.energy_levels.values() if not np.isnan(e)]
+        total_energy = sum(valid_energies) if valid_energies else 0.0
+        
         # Track history
         self.energy_history.append({
-            'total': sum(self.energy_levels.values()),
+            'total': total_energy,
             'by_dr': self.energy_levels.copy()
         })
         
         self.oam_history.append({
-            'total': sum(self.oam_levels.values()),
+            'total': sum(v for v in self.oam_levels.values() if not np.isnan(v)),
             'by_dr': self.oam_levels.copy()
         })
         
         self.transition_activities.append(transitions)
         
         # Return current state
-        return sum(self.energy_levels.values()), transitions
+        return total_energy, transitions
     
     def run_simulation(self, steps=100, energy_input=0.02):
         """
