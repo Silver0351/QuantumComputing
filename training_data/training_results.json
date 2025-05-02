@@ -1356,5 +1356,112 @@
         "passed": true
       }
     ]
+  },
+  {
+    "topic": "The Allspark Physical Implementation",
+    "training_type": "Framework",
+    "timestamp": "2025-05-02T18:55:30.228900",
+    "results": [
+      {
+        "topic": "Physical Implementation Principles for theoretical mathematical frameworks",
+        "question": "Please explain the concept of Physical Implementation Principles for theoretical mathematical frameworks in detail, including mathematical formulation where appropriate.",
+        "response_length": 6434,
+        "theoretical_score": 0.8322921561689648,
+        "mathematical_score": 0.7590900493002612,
+        "notational_score": 0.8887639958304503,
+        "overall_score": 0.8267154004332253,
+        "passed": true
+      },
+      {
+        "topic": "518/118 Configuration Properties in metallurgical structures",
+        "question": "Please explain the concept of 518/118 Configuration Properties in metallurgical structures in detail, including mathematical formulation where appropriate.",
+        "response_length": 6309,
+        "theoretical_score": 0.8732478773107427,
+        "mathematical_score": 0.8359303652601713,
+        "notational_score": 0.8866241511131566,
+        "overall_score": 0.8652674645613568,
+        "passed": true
+      },
+      {
+        "topic": "Symmetry Trap Effect in physical systems",
+        "question": "Please explain the concept of Symmetry Trap Effect in physical systems in detail, including mathematical formulation where appropriate.",
+        "response_length": 5649,
+        "theoretical_score": 0.8260792326677335,
+        "mathematical_score": 0.836527680736928,
+        "notational_score": 0.7682727659554274,
+        "overall_score": 0.810293226453363,
+        "passed": true
+      },
+      {
+        "topic": "Symmetry Breaking Mechanism for controlled energy release",
+        "question": "Please explain the concept of Symmetry Breaking Mechanism for controlled energy release in detail, including mathematical formulation where appropriate.",
+        "response_length": 6500,
+        "theoretical_score": 0.8741031570030079,
+        "mathematical_score": 0.8986666443941898,
+        "notational_score": 0.7819141402869912,
+        "overall_score": 0.8515613138947297,
+        "passed": true
+      },
+      {
+        "topic": "London Moment Effect in dimensional pathways",
+        "question": "Please explain the concept of London Moment Effect in dimensional pathways in detail, including mathematical formulation where appropriate.",
+        "response_length": 6489,
+        "theoretical_score": 0.8735769643176039,
+        "mathematical_score": 0.8334249770129569,
+        "notational_score": 0.7850286416422012,
+        "overall_score": 0.8306768609909208,
+        "passed": true
+      },
+      {
+        "topic": "Metallurgical Selection Criteria for optimal implementation",
+        "question": "Please explain the concept of Metallurgical Selection Criteria for optimal implementation in detail, including mathematical formulation where appropriate.",
+        "response_length": 6975,
+        "theoretical_score": 0.8429147444839696,
+        "mathematical_score": 0.7532218068534721,
+        "notational_score": 0.8579488068924818,
+        "overall_score": 0.8180284527433078,
+        "passed": true
+      },
+      {
+        "topic": "Alloy Composition Optimization based on digital root properties",
+        "question": "Please explain the concept of Alloy Composition Optimization based on digital root properties in detail, including mathematical formulation where appropriate.",
+        "response_length": 6380,
+        "theoretical_score": 0.809863506829987,
+        "mathematical_score": 0.898889738519326,
+        "notational_score": 0.7336399857664234,
+        "overall_score": 0.8141310770385788,
+        "passed": true
+      },
+      {
+        "topic": "Cymatic Resonance Patterns for energy flow validation",
+        "question": "Please explain the concept of Cymatic Resonance Patterns for energy flow validation in detail, including mathematical formulation where appropriate.",
+        "response_length": 5494,
+        "theoretical_score": 0.8787881084581376,
+        "mathematical_score": 0.8783017859347518,
+        "notational_score": 0.9017581735436808,
+        "overall_score": 0.88628268931219,
+        "passed": true
+      },
+      {
+        "topic": "Safety Protocol Framework for Allspark units",
+        "question": "Please explain the concept of Safety Protocol Framework for Allspark units in detail, including mathematical formulation where appropriate.",
+        "response_length": 5512,
+        "theoretical_score": 0.8041689463453006,
+        "mathematical_score": 0.7766948108443756,
+        "notational_score": 0.8678774131460083,
+        "overall_score": 0.8162470567785615,
+        "passed": true
+      },
+      {
+        "topic": "Energy Storage and Release Cycles in physical implementations",
+        "question": "Please explain the concept of Energy Storage and Release Cycles in physical implementations in detail, including mathematical formulation where appropriate.",
+        "response_length": 5675,
+        "theoretical_score": 0.9659857440700614,
+        "mathematical_score": 0.8103404579374224,
+        "notational_score": 0.7674253953240668,
+        "overall_score": 0.8479171991105169,
+        "passed": true
+      }
+    ]
   }
 ]
