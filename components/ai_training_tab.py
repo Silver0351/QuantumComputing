@@ -2054,6 +2054,8 @@ def render_ai_training_tab():
             "Nuclear Energy Analysis",
             "Wave Fusion Framework",
             "19-Element Framework",
+            "DR Wave Fusion Framework",
+            "DR Configuration Components",
             "Mathematical Proofs"
         ])
         
