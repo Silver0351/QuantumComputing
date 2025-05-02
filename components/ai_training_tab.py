@@ -53,7 +53,9 @@ from components.new_training_functions import (
     run_dr_wave_fusion_training_new,
     run_dr_wave_fusion_proofs_training_new,
     run_dr_configuration_training_new,
-    run_dr_configuration_proofs_training_new
+    run_dr_configuration_proofs_training_new,
+    run_allspark_training_new,
+    run_allspark_proofs_training_new
 )
 
 # Import new training modules with XAI/Grok integration
@@ -599,6 +601,14 @@ class TrainingRunner:
     def run_dr_configuration_proofs_iterations(self, progress_container):
         """Run all Digital Root Configuration Components mathematical proof iterations"""
         return self.run_all_iterations(progress_container, set_number=39, max_iterations=8)
+        
+    def run_allspark_iterations(self, progress_container):
+        """Run all The Allspark Physical Implementation iterations"""
+        return self.run_all_iterations(progress_container, set_number=40, max_iterations=10)
+        
+    def run_allspark_proofs_iterations(self, progress_container):
+        """Run all The Allspark Physical Implementation mathematical proof iterations"""
+        return self.run_all_iterations(progress_container, set_number=41, max_iterations=8)
 
 
 def patch_training_runner():
