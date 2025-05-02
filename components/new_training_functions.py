@@ -441,6 +441,8 @@ def run_full_training(topic, is_proofs=False, progress_container=None, use_xai=F
         display_name = "Digital Root Wave Fusion Framework"
     elif topic == "dr_configuration":
         display_name = "Digital Root Configuration Components"
+    elif topic == "allspark":
+        display_name = "The Allspark Physical Implementation"
     else:
         display_name = topic.replace("_", " ").title()
     
@@ -737,4 +739,40 @@ def run_dr_configuration_proofs_training_new():
             return False
     except Exception as e:
         st.error(f"Error during Digital Root Configuration Components mathematical proofs training: {e}")
+        return False
+
+def run_allspark_training_new():
+    """Run training on The Allspark Physical Implementation using xAI/Grok."""
+    st.write("Running training on The Allspark Physical Implementation...")
+    
+    try:
+        with st.spinner("Running The Allspark Physical Implementation training using Grok..."):
+            results = run_full_training("allspark", False, st.empty(), use_xai=True)
+            
+        if results:
+            st.success(f"The Allspark Physical Implementation training completed with {len(results)} iterations!")
+            return True
+        else:
+            st.error("Error during The Allspark Physical Implementation training.")
+            return False
+    except Exception as e:
+        st.error(f"Error during The Allspark Physical Implementation training: {e}")
+        return False
+
+def run_allspark_proofs_training_new():
+    """Run training on The Allspark Physical Implementation mathematical proofs using xAI/Grok."""
+    st.write("Running training on The Allspark Physical Implementation mathematical proofs...")
+    
+    try:
+        with st.spinner("Running The Allspark Physical Implementation mathematical proofs training using Grok..."):
+            results = run_full_training("allspark", True, st.empty(), use_xai=True)
+            
+        if results:
+            st.success(f"The Allspark Physical Implementation mathematical proofs training completed with {len(results)} iterations!")
+            return True
+        else:
+            st.error("Error during The Allspark Physical Implementation mathematical proofs training.")
+            return False
+    except Exception as e:
+        st.error(f"Error during The Allspark Physical Implementation mathematical proofs training: {e}")
         return False
