@@ -2030,6 +2030,60 @@ def run_nuclear_energy_proofs_training():
         st.write("Make sure you have valid API keys set in your environment variables.")
         return False
 
+
+def run_allspark_training():
+    """Run training on The Allspark Physical Implementation"""
+    st.write("Running The Allspark Physical Implementation training...")
+    
+    try:
+        # Check if we have a valid API key
+        has_api_key = False
+        if os.environ.get("XAI_API_KEY"):
+            has_api_key = True
+        elif os.environ.get("OPENAI_API_KEY"):
+            has_api_key = True
+        elif os.environ.get("ANTHROPIC_API_KEY"):
+            has_api_key = True
+            
+        if not has_api_key:
+            st.error("No API key found. Please set either XAI_API_KEY, OPENAI_API_KEY, or ANTHROPIC_API_KEY environment variable.")
+            return False
+        
+        # Run the training using the new implementation
+        success = run_allspark_training_new()
+        return success
+    
+    except Exception as e:
+        st.error(f"Error during Allspark training: {str(e)}")
+        return False
+
+
+def run_allspark_proofs_training():
+    """Run training on The Allspark Physical Implementation mathematical proofs"""
+    st.write("Running The Allspark Physical Implementation mathematical proofs training...")
+    
+    try:
+        # Check if we have a valid API key
+        has_api_key = False
+        if os.environ.get("XAI_API_KEY"):
+            has_api_key = True
+        elif os.environ.get("OPENAI_API_KEY"):
+            has_api_key = True
+        elif os.environ.get("ANTHROPIC_API_KEY"):
+            has_api_key = True
+            
+        if not has_api_key:
+            st.error("No API key found. Please set either XAI_API_KEY, OPENAI_API_KEY, or ANTHROPIC_API_KEY environment variable.")
+            return False
+        
+        # Run the training using the new implementation
+        success = run_allspark_proofs_training_new()
+        return success
+    
+    except Exception as e:
+        st.error(f"Error during Allspark proofs training: {str(e)}")
+        return False
+
 def render_ai_training_tab():
     """Render the AI Training interface"""
     try:
@@ -3255,6 +3309,127 @@ def render_ai_training_tab():
                 "DR Configuration Components Training",
                 "DR Configuration Components Mathematical Proofs"
             ])
+            
+        elif tab_category == "The Allspark":
+            train_tab1 = None
+            train_tab2 = None
+            train_tab3 = None
+            train_tab4 = None
+            train_tab5 = None
+            train_tab6 = None
+            train_tab7 = None
+            train_tab8 = None
+            train_tab9 = None
+            train_tab10 = None
+            train_tab11 = None
+            train_tab12 = None
+            train_tab13 = None
+            
+            # Create dedicated tabs for The Allspark training
+            allspark_tab, allspark_proofs_tab = st.tabs([
+                "Allspark Physical Implementation Training",
+                "Allspark Physical Implementation Mathematical Proofs"
+            ])
+            
+            # Create The Allspark Physical Implementation Training tab content
+            with allspark_tab:
+                st.markdown("### The Allspark Physical Implementation Training")
+                st.info("This specialized training module focuses on The Allspark Physical Implementation, which brings the theoretical concepts of our work into physical reality through specific metallurgical structures and cymatics.")
+                
+                # Display overview of the Allspark Implementation
+                st.markdown("""
+                #### Theoretical Framework Overview
+                
+                This training module covers The Allspark Physical Implementation with 12 focused iterations:
+                
+                1. **Physical Implementation Principles**: Core principles of translating mathematical frameworks into physical structures
+                2. **518/118 Configuration Properties**: Physical properties of the 518/118 configuration in metallurgical structures
+                3. **Symmetry Trap Effect**: The phenomenon where symmetry >0.95 causes energy to be trapped in metastable tunnel states
+                4. **Symmetry Breaking Mechanism**: How controlled deformation triggers energy release from symmetrical states
+                5. **London Moment Effect**: Creation of pathways for energy transfer between dimensions through 5-1 boundary alignment
+                6. **Metallurgical Selection Criteria**: Mathematical criteria for selecting optimal metals for implementation
+                7. **Alloy Composition Optimization**: Optimization strategies for alloy compositions based on digital root properties
+                8. **Cymatic Resonance Patterns**: Cymatic patterns for validating energy flows in physical structures
+                9. **Safety Protocol Framework**: Mathematical basis for safety protocols when working with Allspark units
+                10. **Energy Storage and Release Cycles**: Cycles of energy storage in symmetrical states and release upon deformation
+                11. **Recharging Mechanism**: Mathematical principles of energy recharging when returning to original form
+                12. **Scaling Laws for Physical Implementation**: Mathematical laws governing scaling of the implementation
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Allspark Implementation Training", disabled=True, use_container_width=True, key="allspark_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Allspark Implementation Training", use_container_width=True, key="allspark"):
+                        with progress_container.container():
+                            st.write("Starting The Allspark Physical Implementation training...")
+                            
+                        try:
+                            # Run The Allspark training
+                            success = run_allspark_training()
+                            
+                            with results_container.container():
+                                if success:
+                                    st.success("✅ The Allspark Physical Implementation training completed successfully!")
+                                else:
+                                    st.error("❌ Error during The Allspark Physical Implementation training.")
+                        except Exception as e:
+                            with results_container.container():
+                                st.error(f"❌ Error during The Allspark Physical Implementation training: {str(e)}")
+            
+            # Create The Allspark Physical Implementation Mathematical Proofs tab content
+            with allspark_proofs_tab:
+                st.markdown("### The Allspark Physical Implementation Mathematical Proofs")
+                st.info("This specialized training module focuses on the mathematical proofs that validate The Allspark Physical Implementation.")
+                
+                # Display overview of The Allspark proofs
+                st.markdown("""
+                #### Mathematical Proofs Overview
+                
+                This training module covers 10 mathematical proofs that validate The Allspark Physical Implementation:
+                
+                1. **Physical Manifestation Theorem**: Mathematical proof that theoretical frameworks can be manifested physically
+                2. **518/118 Configuration Theorem**: Proof of special properties of the 518/118 configuration in physical form
+                3. **Symmetry Trap Theorem**: Mathematical proof of the symmetry trap effect and its conditions
+                4. **Symmetry Breaking Equations**: Derivation of equations governing symmetry breaking and energy release
+                5. **London Moment Integration**: Mathematical proof of London Moment effect in dimensional pathways
+                6. **Metallurgical Selection Equation**: Derivation of equations for optimal metallurgical selection
+                7. **Alloy Composition Optimization Theorem**: Mathematical proof of optimal alloy compositions
+                8. **Cymatic Resonance Equation**: Derivation of equations governing cymatic patterns in physical structures
+                9. **Safety Protocol Derivation**: Mathematical derivation of safety protocols for Allspark units
+                10. **Energy Cycle Equations**: Comprehensive equations governing energy storage, release, and recharging
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Allspark Proofs Training", disabled=True, use_container_width=True, key="allspark_proofs_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Allspark Proofs Training", use_container_width=True, key="allspark_proofs"):
+                        with progress_container.container():
+                            st.write("Starting The Allspark Physical Implementation proofs training...")
+                            
+                        try:
+                            # Run The Allspark proofs training
+                            success = run_allspark_proofs_training()
+                            
+                            with results_container.container():
+                                if success:
+                                    st.success("✅ The Allspark Physical Implementation proofs training completed successfully!")
+                                else:
+                                    st.error("❌ Error during The Allspark Physical Implementation proofs training.")
+                        except Exception as e:
+                            with results_container.container():
+                                st.error(f"❌ Error during The Allspark Physical Implementation proofs training: {str(e)}")
             
             # Create the DR Configuration Components Training tab content
             with dr_configuration_tab:
