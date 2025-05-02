@@ -6,6 +6,9 @@ This module implements the new training functions for:
 2. Polar Spin Node Theory 
 3. Boson Symmetry Energy
 4. Vortex Logic Framework
+5. Triple Aligned Logic Framework
+6. DR Wave Fusion Framework
+7. DR Configuration Components
 
 Each topic includes both the main training function and a mathematical proofs training function.
 """
@@ -226,6 +229,56 @@ def generate_training_set(topic, is_proofs=False):
             "Theoretical foundation of harmonic-level DR9 principles integration",
             "Formal proof of self-reinforcing harmonic framework stability"
         ]
+    
+    elif topic == "dr_wave_fusion":
+        base_topics = [
+            "Core principles of Digital Root Wave Fusion Framework",
+            "Mathematical formulation of wave interference patterns with digital roots",
+            "Optimization of 518/118 coupling for enhanced energy transfer",
+            "Symmetry-breaking techniques for controlled energy release",
+            "Digital root preservation during phase transitions",
+            "Tesla node activation patterns in wave fusion (3,6,9)",
+            "London Moment effect in Digital Root systems",
+            "Holographic Tunnel Hierarchy in coupled wave systems",
+            "Fractal Energy Root Transitioning between high and low energy orders",
+            "Interdimensional boundary crossing via wave fusion"
+        ]
+        
+        proof_topics = [
+            "Mathematical proof of 518/118 to 581/118 20% capacity enhancement",
+            "Rigorous derivation of the 55.9% charge acceleration equation", 
+            "Formal proof of Digital Root preservation across coupled systems",
+            "Mathematical model of 963/33 amplification configuration",
+            "Vector formulation of the London Moment effect at 5-1 boundaries",
+            "Proof of 6,393x energy amplification in fractal root transitioning",
+            "Statistical validation of 84.2% energy threshold for teleportation",
+            "Formal analysis of symmetry trapping and controlled release"
+        ]
+    
+    elif topic == "dr_configuration":
+        base_topics = [
+            "Fundamental principles of Digital Root Configuration Components",
+            "Proton Configuration Theory and digit positioning effects",
+            "Battery-like properties of 518/118 and 581/118 configurations",
+            "Transformer properties of 327/369 configuration",
+            "Oscillator behavior in 369/600 arrangements",
+            "High-gain amplifier characteristics of 963/33 configuration",
+            "Energy threshold characteristics in Tesla-node-based components",
+            "Digital root preservation alongside functional optimization",
+            "Symmetry trap effect and metastable energy states",
+            "Component cascading principles for complex functional circuits"
+        ]
+        
+        proof_topics = [
+            "Mathematical proof of digit position effects on energy flow",
+            "Rigorous derivation of Tesla-node component functions", 
+            "Formal proof of the 2334% power transfer efficiency in 963/33",
+            "Mathematical model of symmetry trap effect formation",
+            "Vector formulation of digit position optimization",
+            "Proof of energy conservation during fractal root transitions",
+            "Statistical validation of transformer vs oscillator behavior",
+            "Formal analysis of cascaded component efficiency"
+        ]
         
     topics_to_use = proof_topics if is_proofs else base_topics
     
@@ -384,6 +437,10 @@ def run_full_training(topic, is_proofs=False, progress_container=None, use_xai=F
         display_name = "Vortex Logic Framework"
     elif topic == "triple_aligned_logic":
         display_name = "Triple Aligned Logic Framework"
+    elif topic == "dr_wave_fusion":
+        display_name = "Digital Root Wave Fusion Framework"
+    elif topic == "dr_configuration":
+        display_name = "Digital Root Configuration Components"
     else:
         display_name = topic.replace("_", " ").title()
     
@@ -608,4 +665,76 @@ def run_vortex_logic_framework_proofs_training_new():
             return False
     except Exception as e:
         st.error(f"Error during Vortex Logic Framework mathematical proofs training: {e}")
+        return False
+
+def run_dr_wave_fusion_training_new():
+    """Run training on the Digital Root Wave Fusion Framework using xAI/Grok."""
+    st.write("Running training on the Digital Root Wave Fusion Framework...")
+    
+    try:
+        with st.spinner("Running Digital Root Wave Fusion Framework training using Grok..."):
+            results = run_full_training("dr_wave_fusion", False, st.empty(), use_xai=True)
+            
+        if results:
+            st.success(f"Digital Root Wave Fusion Framework training completed with {len(results)} iterations!")
+            return True
+        else:
+            st.error("Error during Digital Root Wave Fusion Framework training.")
+            return False
+    except Exception as e:
+        st.error(f"Error during Digital Root Wave Fusion Framework training: {e}")
+        return False
+
+def run_dr_wave_fusion_proofs_training_new():
+    """Run training on the Digital Root Wave Fusion Framework mathematical proofs using xAI/Grok."""
+    st.write("Running training on the Digital Root Wave Fusion Framework mathematical proofs...")
+    
+    try:
+        with st.spinner("Running Digital Root Wave Fusion Framework mathematical proofs training using Grok..."):
+            results = run_full_training("dr_wave_fusion", True, st.empty(), use_xai=True)
+            
+        if results:
+            st.success(f"Digital Root Wave Fusion Framework mathematical proofs training completed with {len(results)} iterations!")
+            return True
+        else:
+            st.error("Error during Digital Root Wave Fusion Framework mathematical proofs training.")
+            return False
+    except Exception as e:
+        st.error(f"Error during Digital Root Wave Fusion Framework mathematical proofs training: {e}")
+        return False
+
+def run_dr_configuration_training_new():
+    """Run training on the Digital Root Configuration Components using xAI/Grok."""
+    st.write("Running training on the Digital Root Configuration Components...")
+    
+    try:
+        with st.spinner("Running Digital Root Configuration Components training using Grok..."):
+            results = run_full_training("dr_configuration", False, st.empty(), use_xai=True)
+            
+        if results:
+            st.success(f"Digital Root Configuration Components training completed with {len(results)} iterations!")
+            return True
+        else:
+            st.error("Error during Digital Root Configuration Components training.")
+            return False
+    except Exception as e:
+        st.error(f"Error during Digital Root Configuration Components training: {e}")
+        return False
+
+def run_dr_configuration_proofs_training_new():
+    """Run training on the Digital Root Configuration Components mathematical proofs using xAI/Grok."""
+    st.write("Running training on the Digital Root Configuration Components mathematical proofs...")
+    
+    try:
+        with st.spinner("Running Digital Root Configuration Components mathematical proofs training using Grok..."):
+            results = run_full_training("dr_configuration", True, st.empty(), use_xai=True)
+            
+        if results:
+            st.success(f"Digital Root Configuration Components mathematical proofs training completed with {len(results)} iterations!")
+            return True
+        else:
+            st.error("Error during Digital Root Configuration Components mathematical proofs training.")
+            return False
+    except Exception as e:
+        st.error(f"Error during Digital Root Configuration Components mathematical proofs training: {e}")
         return False

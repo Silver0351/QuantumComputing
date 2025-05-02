@@ -6,6 +6,9 @@ This file contains the implementations for:
 2. Polar Spin Node Theory
 3. Boson Symmetry Energy
 4. Vortex Logic Framework
+5. Triple Aligned Logic Framework
+6. DR Wave Fusion Framework
+7. DR Configuration Components
 """
 
 import streamlit as st
@@ -27,6 +30,16 @@ from components.ai_training_tab import (
     run_boson_symmetry_proofs_training,
     run_vortex_logic_framework_training,
     run_vortex_logic_framework_proofs_training
+)
+
+# Import our new training functions
+from components.new_training_functions import (
+    run_dr_wave_fusion_training_new,
+    run_dr_wave_fusion_proofs_training_new,
+    run_dr_configuration_training_new,
+    run_dr_configuration_proofs_training_new,
+    run_triple_aligned_logic_training_new,
+    run_triple_aligned_logic_proofs_training_new
 )
 
 # Set this to False to enable training mode
