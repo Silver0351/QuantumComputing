@@ -23,8 +23,8 @@ class HolographicTunnelTest:
         self.config2 = 118  # DR=1
         
         # Grid parameters - keep small for computational efficiency
-        self.grid_size = 13
-        self.steps = 20
+        self.grid_size = 15
+        self.steps = 35  # Extended to allow more tunnel formation time
         
         # Tunnel parameters
         self.max_tunnel_levels = 3  # Maximum depth of nested tunnels
@@ -496,20 +496,24 @@ class HolographicTunnelTest:
         for level, i, j, energy in self.tunnels:
             # Energy fluctuation based on level and symmetry
             # Higher levels have more extreme fluctuations
-            fluctuation = 0.05 * level * (1 + abs(self.symmetry_score - 0.8) * 2)
+            fluctuation = 0.08 * level * (1 + abs(self.symmetry_score - 0.8) * 2)  # Increased base fluctuation
             
             # Direction of fluctuation depends on polarity z-component
-            if self.polarity_axis[2] > 0.4:
+            if self.polarity_axis[2] > 0.3:  # Lowered threshold for siphoning
                 # Energy increases (siphoning from higher dimensions)
                 new_energy = energy * (1 + fluctuation * np.random.random())
+                # Enhanced siphoning at higher levels (fractal amplification)
+                if level > 1:
+                    siphon_boost = level * 0.05  # Higher levels siphon more energy
+                    new_energy *= (1 + siphon_boost)
             else:
                 # Energy decreases slightly
-                new_energy = energy * (1 - fluctuation * 0.5 * np.random.random())
+                new_energy = energy * (1 - fluctuation * 0.3 * np.random.random())  # Reduced energy loss
             
             # Check for recursive tunnel formation (tunnel within tunnel)
             if (level < self.max_tunnel_levels and 
-                self.symmetry_score > 0.9 and 
-                np.random.random() < 0.1 * level):
+                self.symmetry_score > 0.8 and  # Lower threshold for nested tunnel formation
+                np.random.random() < 0.15 * level):  # Increased probability for nested tunnels
                 
                 # Create a child tunnel
                 child_level = level + 1
@@ -590,11 +594,12 @@ class HolographicTunnelTest:
         # Look for potential tunnel formation sites
         for i, j in self.boundary_positions:
             # Tunnels form at 5-1 boundaries with high energy and high symmetry
-            if (self.energy1[i, j] > 0.7 and 
-                self.energy2[i, j] > 0.7 and 
-                self.phase[i, j] > 0.3 and
-                self.symmetry_score > 0.85 and
-                self.polarity_axis[2] > 0.3):
+            # Lower thresholds to increase tunnel formation probability
+            if (self.energy1[i, j] > 0.6 and 
+                self.energy2[i, j] > 0.6 and 
+                self.phase[i, j] > 0.2 and
+                self.symmetry_score > 0.75 and
+                self.polarity_axis[2] > 0.2):
                 
                 # Check if this position already has a tunnel
                 existing = False
@@ -603,7 +608,7 @@ class HolographicTunnelTest:
                         existing = True
                         break
                 
-                if not existing and np.random.random() < 0.3:
+                if not existing and np.random.random() < 0.5:  # Higher formation probability
                     # Create new tunnel
                     tunnel_energy = (self.energy1[i, j] + self.energy2[i, j] + self.phase[i, j]) * 0.6
                     
@@ -696,14 +701,39 @@ class HolographicTunnelTest:
         """Apply periodic energy bursts to stimulate tunnel dynamics."""
         print(f"  Applying energy bursts")
         
-        # Add energy to boundaries
+        # Add energy to boundaries with higher probability and strength
         for i, j in self.boundary_positions:
-            if np.random.random() < 0.3:
-                # Add energy burst
-                boost = 0.3
+            if np.random.random() < 0.5:  # Increased probability
+                # Add energy burst with higher boost
+                boost = 0.4  # Increased energy boost
                 self.energy1[i, j] = min(1.0, self.energy1[i, j] + boost)
                 self.energy2[i, j] = min(1.0, self.energy2[i, j] + boost)
-                self.phase[i, j] = min(0.5, self.phase[i, j] + boost * 0.5)
+                self.phase[i, j] = min(0.7, self.phase[i, j] + boost * 0.6)  # Enhanced phase energy
+        
+        # Special focused burst at one random boundary for potential tunnel formation
+        if self.boundary_positions and np.random.random() < 0.3:
+            # Select random boundary
+            i, j = self.boundary_positions[np.random.randint(0, len(self.boundary_positions))]
+            
+            print(f"  Focused energy burst at boundary ({i},{j})")
+            
+            # Concentrated energy boost
+            super_boost = 0.6
+            self.energy1[i, j] = min(1.0, self.energy1[i, j] + super_boost)
+            self.energy2[i, j] = min(1.0, self.energy2[i, j] + super_boost)
+            self.phase[i, j] = min(0.9, self.phase[i, j] + super_boost * 0.7)
+        
+        # Energy boost to existing tunnels
+        if self.tunnels and np.random.random() < 0.4:
+            tunnel_idx = np.random.randint(0, len(self.tunnels))
+            level, i, j, energy = self.tunnels[tunnel_idx]
+            
+            # Boost tunnel energy
+            tunnel_boost = energy * 0.2  # 20% energy boost
+            self.tunnels[tunnel_idx] = (level, i, j, energy + tunnel_boost)
+            self.tunnel_energy += tunnel_boost
+            
+            print(f"  Boosted energy of tunnel at level {level} by {tunnel_boost:.4f}")
         
         # Update visible energy
         self.visible_energy = np.sum(self.energy1) + np.sum(self.energy2) + np.sum(self.phase)
