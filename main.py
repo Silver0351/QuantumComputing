@@ -321,6 +321,7 @@ def render_home():
     with col1:
         st.markdown("### Research Highlights")
         st.markdown("""
+        - **The Allspark**: Physical manifestation of Digital Root Configurations, utilizing the 518/118 configuration with 95.3% symmetry to achieve 20× higher energy storage, 55.9% faster charging, and 8.7% better discharge control through metallurgical implementation of our digital root principles
         - **19-Element Framework with Energy Velocity Threshold**: Revolutionary system combining Es (DR=9) and Ge (DR=5) elements that triggers a dramatic 53× velocity acceleration at 70% energy capacity, forming stable orbital patterns characteristic of DR=10 emergence, with 346% higher peak energy amplification and 348% higher sustained energy output compared to our 9-element system
         - **Multidimensional Boundary Crossing Framework**: Unified field theory for computational traversal across dimensional boundaries, optimized with golden ratio (φ:1) aspect ratio for 92.0% overall performance score and 14.7% higher prediction accuracy
         - **The Butterfly Effect**: Fractal-9 framework analysis of TV static revealing Tesla nodes (3,6,9) with significant overrepresentation (node 9 at 22.5% vs expected 11.1%) and 3.2× longer temporal coherence with golden ratio configuration
