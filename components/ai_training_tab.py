@@ -2087,6 +2087,7 @@ def render_ai_training_tab():
             "19-Element Framework",
             "DR Wave Fusion Framework",
             "DR Configuration Components",
+            "The Allspark",
             "Mathematical Proofs"
         ])
         
