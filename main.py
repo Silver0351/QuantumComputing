@@ -64,6 +64,7 @@ from components.biochemical_logic_tab import create_biochemical_logic_tab
 from components.logic_resonance_tab_new import render as render_logic_resonance_tab
 from components.nuclear_energy_tab import render as render_nuclear_energy_tab
 from components.wave_fusion_tab import render_wave_fusion_tab
+from components.dr_wave_fusion_tab import render_dr_wave_fusion_tab
 
 # Import new fractal adaptive nodes components
 try:
