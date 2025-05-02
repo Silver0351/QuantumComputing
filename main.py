@@ -66,6 +66,7 @@ from components.nuclear_energy_tab import render as render_nuclear_energy_tab
 from components.wave_fusion_tab import render_wave_fusion_tab
 from components.dr_wave_fusion_tab import render_dr_wave_fusion_tab
 from components.tesla_configuration_dashboard import render as render_tesla_configuration_dashboard
+from components.dr_configuration_tutorial import render as render_dr_configuration_tutorial
 
 # Import new fractal adaptive nodes components
 try:
