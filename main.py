@@ -860,6 +860,10 @@ def main():
                            help="Digital Root Wave Fusion Framework with 495-Proton System"):
             st.session_state.active_tab = "DR Wave Fusion"
             
+        if st.sidebar.button("📚 DR Configuration Tutorial", key="nav_dr_config_tutorial", use_container_width=True,
+                           help="Comprehensive tutorial on Digital Root configurations for multidimensional components"):
+            st.session_state.active_tab = "DR Configuration Tutorial"
+            
         # Collapsible sections for better organization - grouped by category
         with st.sidebar.expander("Quantum Systems", expanded=False):
             if st.sidebar.button("📚 Quantum Tutorial", key="nav_quantum_tutorial", use_container_width=True):
@@ -1781,6 +1785,12 @@ def main():
                 render_dr_wave_fusion_tab()
             except Exception as e:
                 st.warning(f"DR Wave Fusion component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "DR Configuration Tutorial":
+            try:
+                render_dr_configuration_tutorial()
+            except Exception as e:
+                st.warning(f"DR Configuration Tutorial component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Dimensional Extension":
             try:
