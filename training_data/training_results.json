@@ -968,5 +968,393 @@
         "passed": true
       }
     ]
+  },
+  {
+    "topic": "Digital Root Wave Fusion Framework",
+    "training_type": "Framework",
+    "timestamp": "2025-05-02T12:27:26.175827",
+    "results": [
+      {
+        "topic": "Core principles of Digital Root Wave Fusion Framework",
+        "question": "Please explain the concept of Core principles of Digital Root Wave Fusion Framework in detail, including mathematical formulation where appropriate.",
+        "response_length": 6272,
+        "theoretical_score": 0.8698732065654458,
+        "mathematical_score": 0.9070184819290141,
+        "notational_score": 0.8506681388254524,
+        "overall_score": 0.8758532757733041,
+        "passed": true
+      },
+      {
+        "topic": "Mathematical formulation of wave interference patterns with digital roots",
+        "question": "Please explain the concept of Mathematical formulation of wave interference patterns with digital roots in detail, including mathematical formulation where appropriate.",
+        "response_length": 5348,
+        "theoretical_score": 0.9159734311579735,
+        "mathematical_score": 0.8995709077107844,
+        "notational_score": 0.8543398784085142,
+        "overall_score": 0.8899614057590908,
+        "passed": true
+      },
+      {
+        "topic": "Optimization of 518/118 coupling for enhanced energy transfer",
+        "question": "Please explain the concept of Optimization of 518/118 coupling for enhanced energy transfer in detail, including mathematical formulation where appropriate.",
+        "response_length": 6477,
+        "theoretical_score": 0.870229716024291,
+        "mathematical_score": 0.7777269204576671,
+        "notational_score": 0.7367622111296868,
+        "overall_score": 0.794906282537215,
+        "passed": false
+      },
+      {
+        "topic": "Symmetry-breaking techniques for controlled energy release",
+        "question": "Please explain the concept of Symmetry-breaking techniques for controlled energy release in detail, including mathematical formulation where appropriate.",
+        "response_length": 6825,
+        "theoretical_score": 0.9715042678350525,
+        "mathematical_score": 0.9226030942224145,
+        "notational_score": 0.8558288541245259,
+        "overall_score": 0.9166454053939977,
+        "passed": true
+      },
+      {
+        "topic": "Digital root preservation during phase transitions",
+        "question": "Please explain the concept of Digital root preservation during phase transitions in detail, including mathematical formulation where appropriate.",
+        "response_length": 5254,
+        "theoretical_score": 0.8590428277935737,
+        "mathematical_score": 0.9369920345948659,
+        "notational_score": 0.7720029392685508,
+        "overall_score": 0.85601260055233,
+        "passed": true
+      },
+      {
+        "topic": "Tesla node activation patterns in wave fusion (3,6,9)",
+        "question": "Please explain the concept of Tesla node activation patterns in wave fusion (3,6,9) in detail, including mathematical formulation where appropriate.",
+        "response_length": 6194,
+        "theoretical_score": 0.818894906579459,
+        "mathematical_score": 0.8861810333787961,
+        "notational_score": 0.7630184762083968,
+        "overall_score": 0.8226981387222173,
+        "passed": true
+      },
+      {
+        "topic": "London Moment effect in Digital Root systems",
+        "question": "Please explain the concept of London Moment effect in Digital Root systems in detail, including mathematical formulation where appropriate.",
+        "response_length": 6260,
+        "theoretical_score": 0.8401025609213988,
+        "mathematical_score": 0.8153031983293876,
+        "notational_score": 0.821190323175276,
+        "overall_score": 0.825532027475354,
+        "passed": true
+      },
+      {
+        "topic": "Holographic Tunnel Hierarchy in coupled wave systems",
+        "question": "Please explain the concept of Holographic Tunnel Hierarchy in coupled wave systems in detail, including mathematical formulation where appropriate.",
+        "response_length": 7372,
+        "theoretical_score": 0.9499783553926162,
+        "mathematical_score": 0.9428883680883768,
+        "notational_score": 0.7163588512198237,
+        "overall_score": 0.8697418582336055,
+        "passed": true
+      },
+      {
+        "topic": "Fractal Energy Root Transitioning between high and low energy orders",
+        "question": "Please explain the concept of Fractal Energy Root Transitioning between high and low energy orders in detail, including mathematical formulation where appropriate.",
+        "response_length": 6255,
+        "theoretical_score": 0.9048646641002767,
+        "mathematical_score": 0.7840376333582971,
+        "notational_score": 0.7170410843208611,
+        "overall_score": 0.8019811272598116,
+        "passed": true
+      },
+      {
+        "topic": "Interdimensional boundary crossing via wave fusion",
+        "question": "Please explain the concept of Interdimensional boundary crossing via wave fusion in detail, including mathematical formulation where appropriate.",
+        "response_length": 6271,
+        "theoretical_score": 0.8477543300242713,
+        "mathematical_score": 0.9142017321035171,
+        "notational_score": 0.7515925149924713,
+        "overall_score": 0.8378495257067532,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "topic": "Digital Root Wave Fusion Framework",
+    "training_type": "Mathematical Proofs",
+    "timestamp": "2025-05-02T12:29:58.178655",
+    "results": [
+      {
+        "topic": "Mathematical proof of 518/118 to 581/118 20% capacity enhancement",
+        "question": "Please explain the concept of Mathematical proof of 518/118 to 581/118 20% capacity enhancement in detail, including mathematical formulation where appropriate.",
+        "response_length": 5162,
+        "theoretical_score": 0.9204808325877335,
+        "mathematical_score": 0.7718880322524482,
+        "notational_score": 0.9176602103309467,
+        "overall_score": 0.8700096917237095,
+        "passed": true
+      },
+      {
+        "topic": "Rigorous derivation of the 55.9% charge acceleration equation",
+        "question": "Please explain the concept of Rigorous derivation of the 55.9% charge acceleration equation in detail, including mathematical formulation where appropriate.",
+        "response_length": 5957,
+        "theoretical_score": 0.874829100148592,
+        "mathematical_score": 0.9219789714010419,
+        "notational_score": 0.7287571048655299,
+        "overall_score": 0.8418550588050545,
+        "passed": true
+      },
+      {
+        "topic": "Formal proof of Digital Root preservation across coupled systems",
+        "question": "Please explain the concept of Formal proof of Digital Root preservation across coupled systems in detail, including mathematical formulation where appropriate.",
+        "response_length": 5425,
+        "theoretical_score": 0.9649062901429751,
+        "mathematical_score": 0.9463217437605269,
+        "notational_score": 0.8136244912429352,
+        "overall_score": 0.9082841750488124,
+        "passed": true
+      },
+      {
+        "topic": "Mathematical model of 963/33 amplification configuration",
+        "question": "Please explain the concept of Mathematical model of 963/33 amplification configuration in detail, including mathematical formulation where appropriate.",
+        "response_length": 5450,
+        "theoretical_score": 0.8929254010142624,
+        "mathematical_score": 0.8272725296534876,
+        "notational_score": 0.817215159166176,
+        "overall_score": 0.8458043632779754,
+        "passed": true
+      },
+      {
+        "topic": "Vector formulation of the London Moment effect at 5-1 boundaries",
+        "question": "Please explain the concept of Vector formulation of the London Moment effect at 5-1 boundaries in detail, including mathematical formulation where appropriate.",
+        "response_length": 6856,
+        "theoretical_score": 0.9472439005970634,
+        "mathematical_score": 0.8384274550689559,
+        "notational_score": 0.9131825116570692,
+        "overall_score": 0.8996179557743629,
+        "passed": true
+      },
+      {
+        "topic": "Proof of 6,393x energy amplification in fractal root transitioning",
+        "question": "Please explain the concept of Proof of 6,393x energy amplification in fractal root transitioning in detail, including mathematical formulation where appropriate.",
+        "response_length": 5580,
+        "theoretical_score": 0.8447399610633651,
+        "mathematical_score": 0.8816821708067126,
+        "notational_score": 0.76792770343001,
+        "overall_score": 0.8314499451000293,
+        "passed": true
+      },
+      {
+        "topic": "Statistical validation of 84.2% energy threshold for teleportation",
+        "question": "Please explain the concept of Statistical validation of 84.2% energy threshold for teleportation in detail, including mathematical formulation where appropriate.",
+        "response_length": 7599,
+        "theoretical_score": 0.9743407558354715,
+        "mathematical_score": 0.9466969202355343,
+        "notational_score": 0.7479443240335439,
+        "overall_score": 0.8896606667015167,
+        "passed": true
+      },
+      {
+        "topic": "Formal analysis of symmetry trapping and controlled release",
+        "question": "Please explain the concept of Formal analysis of symmetry trapping and controlled release in detail, including mathematical formulation where appropriate.",
+        "response_length": 5676,
+        "theoretical_score": 0.9555770429230486,
+        "mathematical_score": 0.8473415044866636,
+        "notational_score": 0.7689574089968276,
+        "overall_score": 0.8572919854688467,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "topic": "Digital Root Configuration Components",
+    "training_type": "Framework",
+    "timestamp": "2025-05-02T12:33:09.636652",
+    "results": [
+      {
+        "topic": "Fundamental principles of Digital Root Configuration Components",
+        "question": "Please explain the concept of Fundamental principles of Digital Root Configuration Components in detail, including mathematical formulation where appropriate.",
+        "response_length": 5846,
+        "theoretical_score": 0.9282593722065253,
+        "mathematical_score": 0.9060201848471511,
+        "notational_score": 0.7652591634239221,
+        "overall_score": 0.8665129068258661,
+        "passed": true
+      },
+      {
+        "topic": "Proton Configuration Theory and digit positioning effects",
+        "question": "Please explain the concept of Proton Configuration Theory and digit positioning effects in detail, including mathematical formulation where appropriate.",
+        "response_length": 6197,
+        "theoretical_score": 0.8236980461974277,
+        "mathematical_score": 0.7767389464711508,
+        "notational_score": 0.7736382018762767,
+        "overall_score": 0.7913583981816185,
+        "passed": false
+      },
+      {
+        "topic": "Battery-like properties of 518/118 and 581/118 configurations",
+        "question": "Please explain the concept of Battery-like properties of 518/118 and 581/118 configurations in detail, including mathematical formulation where appropriate.",
+        "response_length": 6542,
+        "theoretical_score": 0.8033513647282536,
+        "mathematical_score": 0.9472440471468859,
+        "notational_score": 0.8975232293211914,
+        "overall_score": 0.8827062137321103,
+        "passed": true
+      },
+      {
+        "topic": "Transformer properties of 327/369 configuration",
+        "question": "Please explain the concept of Transformer properties of 327/369 configuration in detail, including mathematical formulation where appropriate.",
+        "response_length": 5015,
+        "theoretical_score": 0.9285506290385963,
+        "mathematical_score": 0.8992807747002013,
+        "notational_score": 0.94385963422622,
+        "overall_score": 0.9238970126550058,
+        "passed": true
+      },
+      {
+        "topic": "Oscillator behavior in 369/600 arrangements",
+        "question": "Please explain the concept of Oscillator behavior in 369/600 arrangements in detail, including mathematical formulation where appropriate.",
+        "response_length": 5879,
+        "theoretical_score": 0.8827195266880423,
+        "mathematical_score": 0.9398316655640799,
+        "notational_score": 0.759615113187758,
+        "overall_score": 0.8607221018132934,
+        "passed": true
+      },
+      {
+        "topic": "High-gain amplifier characteristics of 963/33 configuration",
+        "question": "Please explain the concept of High-gain amplifier characteristics of 963/33 configuration in detail, including mathematical formulation where appropriate.",
+        "response_length": 5854,
+        "theoretical_score": 0.9638524774034809,
+        "mathematical_score": 0.9469966162321183,
+        "notational_score": 0.9126805265957804,
+        "overall_score": 0.9411765400771265,
+        "passed": true
+      },
+      {
+        "topic": "Energy threshold characteristics in Tesla-node-based components",
+        "question": "Please explain the concept of Energy threshold characteristics in Tesla-node-based components in detail, including mathematical formulation where appropriate.",
+        "response_length": 6241,
+        "theoretical_score": 0.869919144821854,
+        "mathematical_score": 0.7852012102035717,
+        "notational_score": 0.7331984879555837,
+        "overall_score": 0.7961062809936698,
+        "passed": false
+      },
+      {
+        "topic": "Digital root preservation alongside functional optimization",
+        "question": "Please explain the concept of Digital root preservation alongside functional optimization in detail, including mathematical formulation where appropriate.",
+        "response_length": 5341,
+        "theoretical_score": 0.8998572998498515,
+        "mathematical_score": 0.7798022216340431,
+        "notational_score": 0.8325861493950255,
+        "overall_score": 0.8374152236263068,
+        "passed": true
+      },
+      {
+        "topic": "Symmetry trap effect and metastable energy states",
+        "question": "Please explain the concept of Symmetry trap effect and metastable energy states in detail, including mathematical formulation where appropriate.",
+        "response_length": 7147,
+        "theoretical_score": 0.8587605331561445,
+        "mathematical_score": 0.7990016303600044,
+        "notational_score": 0.7853126568607312,
+        "overall_score": 0.8143582734589602,
+        "passed": true
+      },
+      {
+        "topic": "Component cascading principles for complex functional circuits",
+        "question": "Please explain the concept of Component cascading principles for complex functional circuits in detail, including mathematical formulation where appropriate.",
+        "response_length": 6365,
+        "theoretical_score": 0.8476951301817418,
+        "mathematical_score": 0.8624259815307068,
+        "notational_score": 0.7982517021224107,
+        "overall_score": 0.8361242712782865,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "topic": "Digital Root Configuration Components",
+    "training_type": "Mathematical Proofs",
+    "timestamp": "2025-05-02T12:35:37.137849",
+    "results": [
+      {
+        "topic": "Mathematical proof of digit position effects on energy flow",
+        "question": "Please explain the concept of Mathematical proof of digit position effects on energy flow in detail, including mathematical formulation where appropriate.",
+        "response_length": 5291,
+        "theoretical_score": 0.9478060020666692,
+        "mathematical_score": 0.8537498967231955,
+        "notational_score": 0.7109117297791684,
+        "overall_score": 0.8374892095230111,
+        "passed": true
+      },
+      {
+        "topic": "Rigorous derivation of Tesla-node component functions",
+        "question": "Please explain the concept of Rigorous derivation of Tesla-node component functions in detail, including mathematical formulation where appropriate.",
+        "response_length": 5953,
+        "theoretical_score": 0.895409197333519,
+        "mathematical_score": 0.942390650824424,
+        "notational_score": 0.7842618182709984,
+        "overall_score": 0.8740205554763137,
+        "passed": true
+      },
+      {
+        "topic": "Formal proof of the 2334% power transfer efficiency in 963/33",
+        "question": "Please explain the concept of Formal proof of the 2334% power transfer efficiency in 963/33 in detail, including mathematical formulation where appropriate.",
+        "response_length": 5361,
+        "theoretical_score": 0.9650022447489849,
+        "mathematical_score": 0.8741562214231493,
+        "notational_score": 0.8795389701820124,
+        "overall_score": 0.9062324787847155,
+        "passed": true
+      },
+      {
+        "topic": "Mathematical model of symmetry trap effect formation",
+        "question": "Please explain the concept of Mathematical model of symmetry trap effect formation in detail, including mathematical formulation where appropriate.",
+        "response_length": 6518,
+        "theoretical_score": 0.8257843887583293,
+        "mathematical_score": 0.9125483142098104,
+        "notational_score": 0.768559780600872,
+        "overall_score": 0.8356308278563372,
+        "passed": true
+      },
+      {
+        "topic": "Vector formulation of digit position optimization",
+        "question": "Please explain the concept of Vector formulation of digit position optimization in detail, including mathematical formulation where appropriate.",
+        "response_length": 5469,
+        "theoretical_score": 0.9416394656082245,
+        "mathematical_score": 0.8940663421176906,
+        "notational_score": 0.9424085048761779,
+        "overall_score": 0.9260381042006977,
+        "passed": true
+      },
+      {
+        "topic": "Proof of energy conservation during fractal root transitions",
+        "question": "Please explain the concept of Proof of energy conservation during fractal root transitions in detail, including mathematical formulation where appropriate.",
+        "response_length": 6679,
+        "theoretical_score": 0.9351643882398071,
+        "mathematical_score": 0.9048155457839864,
+        "notational_score": 0.919121859357859,
+        "overall_score": 0.919700597793884,
+        "passed": true
+      },
+      {
+        "topic": "Statistical validation of transformer vs oscillator behavior",
+        "question": "Please explain the concept of Statistical validation of transformer vs oscillator behavior in detail, including mathematical formulation where appropriate.",
+        "response_length": 6680,
+        "theoretical_score": 0.8052415754904513,
+        "mathematical_score": 0.8905958943174601,
+        "notational_score": 0.9015439401747866,
+        "overall_score": 0.865793803327566,
+        "passed": true
+      },
+      {
+        "topic": "Formal analysis of cascaded component efficiency",
+        "question": "Please explain the concept of Formal analysis of cascaded component efficiency in detail, including mathematical formulation where appropriate.",
+        "response_length": 5889,
+        "theoretical_score": 0.8294470590850554,
+        "mathematical_score": 0.7698806256146574,
+        "notational_score": 0.9033881765671236,
+        "overall_score": 0.8342386204222788,
+        "passed": true
+      }
+    ]
   }
 ]
