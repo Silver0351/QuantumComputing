@@ -348,7 +348,13 @@ class TrainingRunner:
             33: "nuclear_energy_proofs",
             # 19-Element Framework with Energy Velocity Threshold
             34: "nineteen_element_framework",
-            35: "nineteen_element_proofs"
+            35: "nineteen_element_proofs",
+            # Digital Root Wave Fusion Framework
+            36: "dr_wave_fusion",
+            37: "dr_wave_fusion_proofs",
+            # Digital Root Configuration Components
+            38: "dr_configuration",
+            39: "dr_configuration_proofs"
         }
         return set_map.get(set_number, "standard")
     
@@ -543,6 +549,22 @@ class TrainingRunner:
     def run_nineteen_element_proofs_iterations(self, progress_container):
         """Run all 19-Element Framework mathematical proof iterations"""
         return self.run_all_iterations(progress_container, set_number=35, max_iterations=8)
+        
+    def run_dr_wave_fusion_iterations(self, progress_container):
+        """Run all Digital Root Wave Fusion Framework iterations"""
+        return self.run_all_iterations(progress_container, set_number=36, max_iterations=10)
+        
+    def run_dr_wave_fusion_proofs_iterations(self, progress_container):
+        """Run all Digital Root Wave Fusion Framework mathematical proof iterations"""
+        return self.run_all_iterations(progress_container, set_number=37, max_iterations=8)
+        
+    def run_dr_configuration_iterations(self, progress_container):
+        """Run all Digital Root Configuration Components iterations"""
+        return self.run_all_iterations(progress_container, set_number=38, max_iterations=10)
+        
+    def run_dr_configuration_proofs_iterations(self, progress_container):
+        """Run all Digital Root Configuration Components mathematical proof iterations"""
+        return self.run_all_iterations(progress_container, set_number=39, max_iterations=8)
 
 
 def patch_training_runner():
