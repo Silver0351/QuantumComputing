@@ -280,6 +280,33 @@ def generate_training_set(topic, is_proofs=False):
             "Formal analysis of cascaded component efficiency"
         ]
         
+    elif topic == "allspark":
+        base_topics = [
+            "Physical Implementation Principles for theoretical mathematical frameworks",
+            "518/118 Configuration Properties in metallurgical structures",
+            "Symmetry Trap Effect in physical systems",
+            "Symmetry Breaking Mechanism for controlled energy release",
+            "London Moment Effect in dimensional pathways",
+            "Metallurgical Selection Criteria for optimal implementation",
+            "Alloy Composition Optimization based on digital root properties",
+            "Cymatic Resonance Patterns for energy flow validation",
+            "Safety Protocol Framework for Allspark units",
+            "Energy Storage and Release Cycles in physical implementations",
+            "Recharging Mechanism when returning to original form",
+            "Scaling Laws for Physical Implementation of theoretical frameworks"
+        ]
+        
+        proof_topics = [
+            "Mathematical proof of the Physical Manifestation Theorem",
+            "Rigorous derivation of 518/118 Configuration properties in physical form", 
+            "Formal proof of the Symmetry Trap Effect and its conditions",
+            "Mathematical model of Symmetry Breaking and energy release",
+            "Vector formulation of the London Moment effect in dimensional pathways",
+            "Proof of optimal metallurgical selection criteria",
+            "Statistical validation of alloy composition optimization",
+            "Formal analysis of cymatic resonance patterns in physical structures"
+        ]
+        
     topics_to_use = proof_topics if is_proofs else base_topics
     
     # Cap at the appropriate number of iterations
