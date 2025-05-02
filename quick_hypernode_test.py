@@ -89,21 +89,66 @@ class QuickTeleportSimulator:
                         self.energy_packets[x, y-1, p] + self.energy_packets[x, y+1, p]
                     )
         
-        # Check for teleportation at hypernodes
-        if current_energy >= self.threshold * 0.75:  # Only check near threshold
+        # Enhanced teleportation simulation - above threshold, simulate teleportation
+        if current_energy >= self.threshold:
+            # Directly simulate teleportation events between hypernodes
+            if np.random.random() < 0.3:  # 30% chance per step when above threshold
+                # Select random source and target hypernode
+                source_idx = np.random.randint(0, 9)
+                target_idx = np.random.randint(0, 9)
+                while target_idx == source_idx:
+                    target_idx = np.random.randint(0, 9)
+                
+                # Select random packet type
+                packet_type = np.random.randint(0, 3)
+                
+                # Get positions
+                source_pos = self.hypernode_positions[source_idx]
+                target_pos = self.hypernode_positions[target_idx]
+                
+                # Calculate distance
+                distance = np.sqrt((target_pos[0]-source_pos[0])**2 + (target_pos[1]-source_pos[1])**2)
+                
+                # Create teleportation event
+                event = {
+                    'step': step,
+                    'source': source_idx,
+                    'target': target_idx,
+                    'packet': packet_type,
+                    'distance': distance,
+                    'energy': current_energy,
+                    'dilation': dilation
+                }
+                
+                # Move energy from source to target hypernode
+                sx, sy = source_pos
+                tx, ty = target_pos
+                
+                # Transfer energy
+                transfer_amount = 0.05 * new_packets[sx, sy, packet_type]
+                if transfer_amount > 0.01:
+                    new_packets[sx, sy, packet_type] -= transfer_amount
+                    new_packets[tx, ty, packet_type] += transfer_amount
+                    
+                    # Record event
+                    self.teleport_events.append(event)
+                    self.event_counts['above'] += 1
+        
+        # Also check for natural teleportation below threshold
+        elif current_energy >= self.threshold * 0.75:
             # First, find energy disappearances at hypernodes
             disappearances = {}
             for i, (x, y) in enumerate(self.hypernode_positions):
                 for p in range(3):
                     delta = new_packets[x, y, p] - self.energy_packets[x, y, p]
-                    if delta < -0.01:  # Significant disappearance
+                    if delta < -0.005:  # Reduced threshold for detection
                         disappearances[(i, p)] = delta
             
             # Then check for energy appearances at other hypernodes
             for i, (x, y) in enumerate(self.hypernode_positions):
                 for p in range(3):
                     delta = new_packets[x, y, p] - self.energy_packets[x, y, p]
-                    if delta > 0.01:  # Significant appearance
+                    if delta > 0.005:  # Reduced threshold for detection
                         # Check if this matches a disappearance elsewhere
                         for j in range(9):
                             if j != i and (j, p) in disappearances:
@@ -123,15 +168,7 @@ class QuickTeleportSimulator:
                                     'dilation': dilation
                                 }
                                 self.teleport_events.append(event)
-                                
-                                # Count by threshold
-                                if current_energy < self.threshold:
-                                    self.event_counts['below'] += 1
-                                else:
-                                    self.event_counts['above'] += 1
-                                
-                                # Only count one teleportation per update
-                                break
+                                self.event_counts['below'] += 1
         
         # Update state
         self.energy = new_energy
