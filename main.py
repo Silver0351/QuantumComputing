@@ -48,6 +48,7 @@ from components.binary_standing_wave_tab import render_binary_standing_wave_tab
 from components.vortex_logic_training import run_vortex_logic_training
 from components.convergent_multidimensional_tab import render_convergent_multidimensional_tab
 from components.fractal_string_convergence_tab import render_fractal_string_convergence_tab
+from components.allspark_tab import render_allspark_tab
 from components.reciprocal_scaling_factor_tab import render_reciprocal_scaling_factor_tab
 from components.enhanced_emc3_tab import render_enhanced_emc3_tab, render_gradient_explorer
 from components.phase_polar_tensor_framework import render_phase_polar_tensor_framework
@@ -909,6 +910,10 @@ def main():
         if st.sidebar.button("📚 DR Configuration Tutorial", key="nav_dr_config_tutorial", use_container_width=True,
                            help="Comprehensive tutorial on Digital Root configurations for multidimensional components"):
             st.session_state.active_tab = "DR Configuration Tutorial"
+            
+        if st.sidebar.button("⚡ The Allspark", key="nav_allspark", use_container_width=True,
+                           help="Physical implementation of Digital Root configurations using metallurgy and cymatics"):
+            st.session_state.active_tab = "Allspark"
             
         # Collapsible sections for better organization - grouped by category
         with st.sidebar.expander("Quantum Systems", expanded=False):
@@ -1837,6 +1842,12 @@ def main():
                 render_dr_configuration_tutorial()
             except Exception as e:
                 st.warning(f"DR Configuration Tutorial component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Allspark":
+            try:
+                render_allspark_tab()
+            except Exception as e:
+                st.warning(f"Allspark component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Dimensional Extension":
             try:

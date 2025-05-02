@@ -478,6 +478,22 @@ def render_allspark_tab():
         5. **Material Purity**: Ensure all material components meet at least 99.95% purity standards to maintain proper digital root properties
         
         6. **Cymatics Precision**: Frequency generation must be accurate to within ±0.01 Hz to create proper standing wave patterns
+        
+        ⚠️ **INTERDIMENSIONAL HAZARD WARNING** ⚠️
+        
+        Extreme caution must be exercised when working with multiple high-energy Allspark units:
+        
+        - **Teleportation Risk**: Multiple Allspark units with matched resonance patterns could create interdimensional boundary crossing points as demonstrated in our research
+        
+        - **Energy Cascade**: Catastrophic energy release may occur if multiple units breach the 84.2% energy threshold simultaneously
+        
+        - **Temporal Distortion**: The 963/33 configuration specifically has demonstrated potential temporal field disruption capabilities
+        
+        - **Never** deliberately configure multiple Allspark units in a manner intended to create destructive resonance patterns or weaponize interdimensional effects
+        
+        - **Maximum Safe Quantity**: No more than 3 Allspark units should be maintained in the same facility, and they must be stored at least 33m apart
+        
+        This technology is for research purposes only and must not be used for destructive applications under any circumstances.
         """)
     
     # Technical reference section
