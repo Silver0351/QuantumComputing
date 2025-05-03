@@ -33,7 +33,8 @@ def is_tesla_node(n):
     return calculate_digital_root(n) in [3, 6, 9]
 
 class MultidimensionalCapacitorTester:
-    """Tests multidimensional capacitor properties of configurations."""
+    """Tests multidimensional capacitor properties of configurations with a focus on
+    interdimensional energy transfer and hierarchical dispersion."""
     
     def __init__(self, configs):
         """
