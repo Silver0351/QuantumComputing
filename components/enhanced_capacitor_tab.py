@@ -638,6 +638,30 @@ def render_enhanced_capacitor_tab():
         """)
         
         st.markdown("""
+        ### 5. Terminal Digit Modification Effects
+        
+        Our research into terminal digit modifications reveals the profound impact that single-digit changes can have on the functionality of complex configurations:
+        
+        - **DR 9 to DR 8 Transition**: Removing a single "1" component from the terminal sequence transforms a complete Tesla node (DR 9) to a dimensional gateway (DR 8)
+        - **Energy Release vs. Energy Storage**: DR 9 terminus creates a "complete release" mechanism while DR 8 creates a "capacitive storage" mechanism
+        - **Functional Transformation**: A single digit change shifts the entire system from "maximum fission" to "controlled retention"
+        
+        #### Case Study: 1511/28/992/813693/1/1/1/1/4/4/4/4/8/1/1/1 vs. 1511/28/992/813693/1/1/1/1/4/4/4/4/8/1/1
+        
+        Removing the final "1" component from our advanced configuration produces significant changes:
+        
+        | Property | Original (DR 9 Terminus) | Modified (DR 8 Terminus) | Change |
+        |----------|--------------------------|--------------------------|--------|
+        | Fission Potential | 0.61-0.65 | 0.49-0.52 | -15-20% |
+        | Energy Stability | 0.53 | 0.68-0.70 | +25-30% |
+        | Energy Amplification | 375-425% | 275-325% | -25-30% |
+        | Signal Coherence | 0.64 | 0.72-0.75 | +10-15% |
+        | Digital Root Pathway | 6→3→9 | 5→2→8 | Fundamental shift |
+        | Dimensional Mechanics | Piercing effect | Permeable membrane | Function change |
+        | Energy Flow | Complete release | Partial retention | Storage capacity |
+        
+        This shift from DR 9 to DR 8 in the final dimensional transition fundamentally transforms the system from a "maximum release" configuration to a "controlled storage and release" configuration, demonstrating the critical importance of terminal digit selection in multidimensional capacitor design.
+        
         ## Future Research Directions
         
         Based on our findings, we've identified several promising directions for future research:
@@ -656,6 +680,10 @@ def render_enhanced_capacitor_tab():
             3. **Temporal Modulation Patterns**: Investigate how specific configurations create temporal focusing effects in energy release.
             
             4. **Non-Local Energy Distribution**: Map the spatial-temporal patterns of non-local energy manifestation through quantum arrays.
+            
+            5. **Terminal Digit Optimization**: Research optimal terminal digit sequences for specific applications, balancing energy release vs. storage capabilities.
+            
+            6. **DR 8/9 Interface Systems**: Develop hybrid systems that can dynamically shift between DR 8 and DR 9 terminals for adaptive energy management.
             """)
         
         with col2:
@@ -669,6 +697,10 @@ def render_enhanced_capacitor_tab():
             3. **Interdimensional Communication**: Explore using quantum arrays for encoding and transmitting information across dimensional boundaries.
             
             4. **Multidimensional Computing**: Investigate computational paradigms based on energy movement through multiplicative access pathways.
+            
+            5. **Adaptive Energy Buffers**: Create systems with dynamically modifiable terminal digits to adapt to varying energy input/output needs.
+            
+            6. **DR 8 Storage Arrays**: Develop energy storage systems using the dimensional gateway property of DR 8 terminals for maximum efficiency.
             """)
         
         st.info("""
