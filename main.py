@@ -72,6 +72,7 @@ from components.advanced_dr_proton_tab import render_advanced_dr_proton_tab
 from components.wave_fission_tab import render_wave_fission_tab
 from components.multidimensional_capacitor_tab import render_multidimensional_capacitor_tab
 from components.enhanced_capacitor_tab import render_enhanced_capacitor_tab
+from components.circuit_design_tab import show_circuit_design_tab
 
 # Import new fractal adaptive nodes components
 try:
