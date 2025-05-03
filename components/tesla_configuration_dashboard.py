@@ -52,7 +52,7 @@ def render():
             st.caption("369/600 Configuration (DR 9/6) - High Stability Oscillator")
     
     st.subheader("Comparative Performance")
-    st.image("results/tesla_configuration_comparison.png", use_column_width=True)
+    st.image("results/tesla_configuration_comparison.png", use_container_width=True)
     
     # Detailed configuration analysis
     st.subheader("Configuration Analysis")
@@ -179,7 +179,7 @@ def render():
     }
     
     if display_type == "Energy Dynamics":
-        st.image(config_info[selected_config]["energy_path"], use_column_width=True)
+        st.image(config_info[selected_config]["energy_path"], use_container_width=True)
     else:
         st.markdown(config_info[selected_config]["description"])
     
