@@ -1,0 +1,95 @@
+DETAILED ANALYSIS: 1551/6 CONFIGURATION
+============================================================
+
+Analysis Date: 2025-05-03 03:52:27
+
+BASIC CONFIGURATION
+------------------------------------------------------------
+Configuration: 1551/6
+Total Protons: 1557
+Digital Roots: DR1=3, DR2=6, Total=9
+Tesla Node Components: True, True
+Tesla Node Total: True
+Configuration Difference: 1545
+Palindromic Total: False
+
+PERFORMANCE METRICS
+------------------------------------------------------------
+Energy Amplification: 5.0000
+Tesla Resonance: 1.0200
+Transformation Ratio: 0.0300
+Routing Efficiency: 0.0290
+Signal Quality: 0.9870
+Bidirectional Flow: 0.0820
+Dimensional Stability: 0.9890
+
+UNIFIED DIGITAL ROOT PATHWAY
+------------------------------------------------------------
+DR Path: 3 + 6 → 9
+Tesla Node Path: 3 (True) + 6 (True) → 9 (True)
+Tesla Completion: True
+Mathematical Path: 3 + 6 = 9 → DR(9) = 9
+
+DIGITAL ROOT ACCELERATION
+------------------------------------------------------------
+Config1 DR Steps: [1, 6, 2, 3]
+Config2 DR Steps: [6]
+Total DR Steps: [1, 6, 2, 9]
+Config1 Tesla Convergence at positions: [1, 3]
+Config2 Tesla Convergence at positions: [0]
+Total Tesla Convergence at positions: [1, 3]
+
+RESONANCE ANALYSIS
+------------------------------------------------------------
+Tesla Factor: 0.1111
+DR Symmetry: 0.6667
+DR Convergence: True
+Digital Root Product: 0
+Is Product Tesla: False
+
+BIDIRECTIONAL FLOW ANALYSIS
+------------------------------------------------------------
+Size Ratio: 0.003868
+Digital Root Harmony: True
+Tesla Node Balance: 1
+DR Flow Potential: 1.00
+
+DIMENSIONAL STABILITY ANALYSIS
+------------------------------------------------------------
+Tesla Component Ratio: 1.0000
+Digit Pattern Stability: 0.7000
+DR Stability Factor: 1.0000
+Structure Balance: 0.2500
+
+TRANSFORMATION ANALYSIS
+------------------------------------------------------------
+DR Transition Complexity: 4
+Tesla Transition Count: 3
+Transformation Pattern: NTNT
+Tesla to Non-Tesla Ratio: 1.0000
+
+3-6-9 PATTERN ANALYSIS
+------------------------------------------------------------
+Has 3-6-9 Sequence: False
+Has 9-6-3 Sequence: False
+Has 3→6→9 Path: True
+Tesla Node Count: 1
+Tesla Node Percentage: 0.1111
+
+DIGITAL ROOT SYNERGY ANALYSIS
+------------------------------------------------------------
+DR Sum (mod 9): 9
+DR Product (mod 9): 9
+DR Sum Equals Total: True
+DR Product Equals Total: True
+Forms Unique DR Triad: True
+
+KEY INSIGHTS
+------------------------------------------------------------
+1. The configuration forms a perfect 3→6→9 digital root pathway, completing the Tesla node progression.
+2. High Tesla component ratio (1.00) suggests exceptional stability and resonance.
+3. Digital root harmony between components creates ideal conditions for bidirectional energy flow.
+4. The extreme size difference (0.003868) creates unique energy gradient conditions.
+5. The transformation pattern contains Tesla-NonTesla-Tesla sequences, facilitating energy state transitions.
+6. Both the sum and product of component digital roots equal the total digital root, creating perfect synergy.
+7. The configuration forms a unique digital root triad, covering diverse energy states.
