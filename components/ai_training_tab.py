@@ -81,8 +81,23 @@ try:
         run_19element_framework_training,
         run_19element_proofs_training
     )
+    # Import the advanced capacitor training module
+    from components.advanced_capacitor_training import (
+        run_advanced_capacitor_training,
+        run_advanced_capacitor_proofs_training
+    )
+    # Import the multidimensional capacitor training module
+    from components.multidim_capacitor_training import (
+        run_multidim_capacitor_training,
+        run_multidim_capacitor_proofs_training
+    )
+    # Import the DR proton config training module
+    from components.dr_proton_config_training import (
+        run_dr_proton_config_training,
+        run_dr_proton_config_proofs_training
+    )
     new_training_modules_available = True
-    print("New training modules for Biochemical Logic, Logic Resonance, Nuclear Energy, Wave Fusion, and 19-Element Framework have been imported.")
+    print("New training modules for advanced components have been imported.")
 except ImportError as e:
     new_training_modules_available = False
     print(f"Warning: Could not import new training modules: {e}")
