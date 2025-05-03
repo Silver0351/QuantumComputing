@@ -3612,6 +3612,155 @@ def render_ai_training_tab():
                         except Exception as e:
                             st.error(f"Error during Advanced Capacitor proofs training: {e}")
         
+        elif tab_category == "Advanced DR Proton Config":
+            train_tab1 = None
+            train_tab2 = None
+            train_tab3 = None
+            train_tab4 = None
+            train_tab5 = None
+            train_tab6 = None
+            train_tab7 = None
+            train_tab8 = None
+            train_tab9 = None
+            train_tab10 = None
+            train_tab11 = None
+            train_tab12 = None
+            train_tab13 = None
+            
+            # Create dedicated tabs for the Advanced DR Proton Config training
+            dr_proton_tab, dr_proton_proofs_tab = st.tabs([
+                "Advanced DR Proton Config Training",
+                "Advanced DR Proton Config Mathematical Proofs"
+            ])
+            
+            # Create the Advanced DR Proton Config Training tab content
+            with dr_proton_tab:
+                st.markdown("### Advanced DR Proton Configuration Training")
+                st.info("This specialized training module focuses on the Advanced DR Proton Configuration with its unique digital root properties and resonance effects.")
+                
+                # Display overview
+                st.markdown("""
+                #### Theoretical Framework Overview
+                
+                This training module covers the Advanced DR Proton Configuration with 8 focused examples:
+                
+                1. **Fundamental Principles**: Core principles of the Advanced DR Proton Configuration
+                2. **Tesla Node Resonance**: How configurations create resonance effects at Tesla nodes (3, 6, 9)
+                3. **Digital Root Properties**: The significance of digital root properties in proton arrangements
+                4. **Energy Transformation Pathways**: Energy pathway optimization and efficiency
+                5. **Multidimensional Interactions**: How specific configurations enable multidimensional interactions
+                6. **Configuration Optimization**: Methods for optimizing proton configurations
+                7. **Energy Amplification**: Mechanisms for achieving energy amplification
+                8. **Computational Applications**: Computational advantages and applications
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Advanced DR Proton Config Training", disabled=True, use_container_width=True, key="dr_proton_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Advanced DR Proton Config Training", use_container_width=True, key="dr_proton"):
+                        with progress_container.container():
+                            st.write("Starting Advanced DR Proton Config training...")
+                            
+                        try:
+                            # Import the module dynamically
+                            from components.dr_proton_config_training import run_dr_proton_config_training
+                            
+                            # Run the dr proton config training
+                            results = run_dr_proton_config_training(progress_container)
+                            
+                            with results_container.container():
+                                if results:
+                                    st.success("✅ Advanced DR Proton Config training completed successfully!")
+                                    
+                                    # Show some metrics
+                                    if len(results) > 0:
+                                        avg_score = sum(r.get("overall_score", 0) for r in results if r.get("success", False)) / len([r for r in results if r.get("success", False)]) if len([r for r in results if r.get("success", False)]) > 0 else 0
+                                        
+                                        st.metric("Average Score", f"{avg_score:.2f}")
+                                        
+                                        # Show example insights
+                                        if any(r.get("evaluation", {}).get("key_insights", []) for r in results if r.get("success", False)):
+                                            st.subheader("Key Insights")
+                                            for r in results:
+                                                if r.get("success", False) and r.get("evaluation", {}).get("key_insights", []):
+                                                    st.write(f"**{r.get('topic', '')}**")
+                                                    for insight in r.get("evaluation", {}).get("key_insights", [])[:2]:  # Show just 2 insights per topic
+                                                        st.markdown(f"- {insight}")
+                                else:
+                                    st.warning("Training completed but some examples failed.")
+                        except Exception as e:
+                            st.error(f"Error during Advanced DR Proton Config training: {e}")
+            
+            # Create the Advanced DR Proton Config Mathematical Proofs tab content
+            with dr_proton_proofs_tab:
+                st.markdown("### Advanced DR Proton Configuration Mathematical Proofs")
+                st.info("This specialized training module focuses on the mathematical proofs that validate the Advanced DR Proton Configuration.")
+                
+                # Display overview
+                st.markdown("""
+                #### Mathematical Proofs Overview
+                
+                This training module covers 8 mathematical proofs:
+                
+                1. **Digital Root Preservation Theorem**: Mathematical proof of digital root preservation
+                2. **Tesla Node Resonance Mathematical Model**: Mathematical model of Tesla node resonance
+                3. **Energy Transformation Efficiency Proof**: Mathematical proof of energy transformation efficiency
+                4. **Multidimensional Interaction Mechanics**: Mathematical framework for multidimensional interactions
+                5. **Optimal Configuration Theorem**: Mathematical theorem defining optimal configurations
+                6. **Energy Amplification Derivation**: Mathematical derivation of energy amplification
+                7. **Digital Root Pattern Formation**: Mathematical analysis of pattern formation in arrangements
+                8. **Computational Efficiency Bounds**: Theoretical bounds on computational efficiency
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Advanced DR Proton Config Proofs Training", disabled=True, use_container_width=True, key="dr_proton_proofs_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Advanced DR Proton Config Proofs Training", use_container_width=True, key="dr_proton_proofs"):
+                        with progress_container.container():
+                            st.write("Starting Advanced DR Proton Config proofs training...")
+                            
+                        try:
+                            # Import the module dynamically
+                            from components.dr_proton_config_training import run_dr_proton_config_proofs_training
+                            
+                            # Run the dr proton config proofs training
+                            results = run_dr_proton_config_proofs_training(progress_container)
+                            
+                            with results_container.container():
+                                if results:
+                                    st.success("✅ Advanced DR Proton Config proofs training completed successfully!")
+                                    
+                                    # Show some metrics
+                                    if len(results) > 0:
+                                        avg_score = sum(r.get("overall_score", 0) for r in results if r.get("success", False)) / len([r for r in results if r.get("success", False)]) if len([r for r in results if r.get("success", False)]) > 0 else 0
+                                        
+                                        st.metric("Average Score", f"{avg_score:.2f}")
+                                        
+                                        # Show example insights
+                                        if any(r.get("evaluation", {}).get("key_insights", []) for r in results if r.get("success", False)):
+                                            st.subheader("Key Insights")
+                                            for r in results:
+                                                if r.get("success", False) and r.get("evaluation", {}).get("key_insights", []):
+                                                    st.write(f"**{r.get('topic', '')}**")
+                                                    for insight in r.get("evaluation", {}).get("key_insights", [])[:2]:  # Show just 2 insights per topic
+                                                        st.markdown(f"- {insight}")
+                                else:
+                                    st.warning("Training completed but some examples failed.")
+                        except Exception as e:
+                            st.error(f"Error during Advanced DR Proton Config proofs training: {e}")
+                            
         elif tab_category == "Wave Fission":
             train_tab1 = None
             train_tab2 = None
