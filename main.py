@@ -937,6 +937,10 @@ def main():
                            help="Energy storage across dimensional boundaries with 1511/322/745/2681 configuration"):
             st.session_state.active_tab = "Multidimensional Capacitor"
             
+        if st.sidebar.button("⚡ Advanced Capacitor", key="nav_adv_capacitor", use_container_width=True,
+                           help="Enhanced capacitor with 5/4 convergence and quantum tunneling array"):
+            st.session_state.active_tab = "Advanced Capacitor"
+            
         if st.sidebar.button("⚡ The Allspark", key="nav_allspark", use_container_width=True,
                            help="Physical implementation of Digital Root configurations using metallurgy and cymatics"):
             st.session_state.active_tab = "Allspark"
@@ -1903,6 +1907,12 @@ def main():
             except Exception as e:
                 st.warning(f"Multidimensional Capacitor component is not available: {str(e)}")
                 
+        elif st.session_state.active_tab == "Advanced Capacitor":
+            try:
+                render_enhanced_capacitor_tab()
+            except Exception as e:
+                st.warning(f"Advanced Capacitor component is not available: {str(e)}")
+
         elif st.session_state.active_tab == "DR Configuration Tutorial":
             try:
                 render_dr_configuration_tutorial()
