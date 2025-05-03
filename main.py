@@ -910,13 +910,21 @@ def main():
                            help="Digital Root Wave Fusion Framework with 495-Proton System"):
             st.session_state.active_tab = "DR Wave Fusion"
             
+        if st.sidebar.button("📊 Tesla Configuration Dashboard", key="nav_tesla_dashboard", use_container_width=True,
+                          help="View Tesla node-based configurations and their electrical properties"):
+            st.session_state.active_tab = "Tesla Configuration Dashboard"
+            
         if st.sidebar.button("📚 DR Configuration Tutorial", key="nav_dr_config_tutorial", use_container_width=True,
-                           help="Comprehensive tutorial on Digital Root configurations for multidimensional components"):
+                           help="Comprensive tutorial on Digital Root configurations for multidimensional components"):
             st.session_state.active_tab = "DR Configuration Tutorial"
             
         if st.sidebar.button("🔬 Advanced DR Proton Config", key="nav_adv_dr_proton", use_container_width=True,
                            help="Advanced 1000+ proton configurations with bidirectional energy flow"):
             st.session_state.active_tab = "Advanced DR Proton"
+            
+        if st.sidebar.button("⚛️ Nuclear Configuration", key="nav_nuclear_config", use_container_width=True,
+                           help="Nuclear-inspired 235/92/94/239 configuration with fission potential"):
+            st.session_state.active_tab = "Nuclear Configuration"
             
         if st.sidebar.button("⚡ The Allspark", key="nav_allspark", use_container_width=True,
                            help="Physical implementation of Digital Root configurations using metallurgy and cymatics"):
@@ -1844,17 +1852,29 @@ def main():
             except Exception as e:
                 st.warning(f"DR Wave Fusion component is not available: {str(e)}")
                 
-        elif st.session_state.active_tab == "DR Configuration Tutorial":
+        elif st.session_state.active_tab == "Tesla Configuration Dashboard":
             try:
-                render_dr_configuration_tutorial()
+                render_tesla_configuration_dashboard()
             except Exception as e:
-                st.warning(f"DR Configuration Tutorial component is not available: {str(e)}")
+                st.warning(f"Tesla Configuration Dashboard component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Advanced DR Proton":
             try:
                 render_advanced_dr_proton_tab()
             except Exception as e:
-                st.warning(f"Advanced DR Proton Configuration component is not available: {str(e)}")
+                st.warning(f"Advanced DR Proton component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Nuclear Configuration":
+            try:
+                render_nuclear_config_tab()
+            except Exception as e:
+                st.warning(f"Nuclear Configuration component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "DR Configuration Tutorial":
+            try:
+                render_dr_configuration_tutorial()
+            except Exception as e:
+                st.warning(f"DR Configuration Tutorial component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Allspark":
             try:
