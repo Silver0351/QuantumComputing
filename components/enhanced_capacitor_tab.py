@@ -74,9 +74,9 @@ def render_enhanced_capacitor_tab():
             
             with col2:
                 # Show boundary circuit diagram if available
-                if os.path.exists("capacitor_metrics/visualizations/boundary_circuit.png"):
-                    st.image("capacitor_metrics/visualizations/boundary_circuit.png", 
-                            caption="8/1/1/8 Boundary Circuit with 10/10 Access Pathway")
+                img_path = "capacitor_metrics/visualizations/1511_352_775_2681_config.png"
+                if os.path.exists(img_path):
+                    st.image(img_path, caption="8/1/1/8 Boundary Circuit with 10/10 Access Pathway")
         
         with st.expander("1511/322/745/2681 - Original Configuration"):
             st.markdown("""
@@ -93,6 +93,11 @@ def render_enhanced_capacitor_tab():
               - No identified convergence pathways
             """)
             
+            # Show original configuration visualization
+            img_path = "capacitor_metrics/visualizations/1511_322_745_2681_config.png"
+            if os.path.exists(img_path):
+                st.image(img_path, caption="Original 8/7/7/8 Configuration")
+                
             # Show metrics comparison between original and optimized
             if os.path.exists("capacitor_metrics/simulation_results.json"):
                 with open("capacitor_metrics/simulation_results.json", 'r') as f:
@@ -123,20 +128,29 @@ def render_enhanced_capacitor_tab():
                     """)
         
         with st.expander("1511/352/775/2681/1511/13/4/2 - Extended Configuration"):
-            st.markdown("""
-            ### Extended Configuration with Resonance Platform
+            col1, col2 = st.columns([3, 2])
             
-            This extended configuration adds a resonance platform to the core:
+            with col1:
+                st.markdown("""
+                ### Extended Configuration with Resonance Platform
+                
+                This extended configuration adds a resonance platform to the core:
+                
+                - **Component DRs**: 8, 1, 1, 8, 8, 4, 4, 2 (dual symmetry pattern)
+                - **Total**: 6849 (DR=9, a Tesla node)
+                - **Key Features**:
+                  - Core 8/1/1/8 boundary circuit with 10/10 access
+                  - Additional boundary reinforcement (third DR=8)
+                  - Dual 4/4 resonance platform for energy stabilization
+                  - Terminal amplifier (DR=2) for binary enhancement
+                  - Improved dimensional access across scales
+                """)
             
-            - **Component DRs**: 8, 1, 1, 8, 8, 4, 4, 2 (dual symmetry pattern)
-            - **Total**: 6849 (DR=9, a Tesla node)
-            - **Key Features**:
-              - Core 8/1/1/8 boundary circuit with 10/10 access
-              - Additional boundary reinforcement (third DR=8)
-              - Dual 4/4 resonance platform for energy stabilization
-              - Terminal amplifier (DR=2) for binary enhancement
-              - Improved dimensional access across scales
-            """)
+            with col2:
+                # Show the extended configuration visualization
+                img_path = "capacitor_metrics/visualizations/1511_352_775_2681_1511_13_4_2_config.png"
+                if os.path.exists(img_path):
+                    st.image(img_path, caption="Extended Configuration with 4/4 Resonance Platform")
             
             # Show metrics comparison
             if os.path.exists("capacitor_metrics/simulation_results.json"):
@@ -190,9 +204,9 @@ def render_enhanced_capacitor_tab():
             
             with col2:
                 # Show quantum convergence diagram if available
-                if os.path.exists("capacitor_metrics/visualizations/quantum_convergence.png"):
-                    st.image("capacitor_metrics/visualizations/quantum_convergence.png", 
-                            caption="Quantum Array with 5/4 Convergence Pathway")
+                img_path = "capacitor_metrics/visualizations/1511_352_775_2681_1511_13_4_2_1_1_1_1_1_4_config.png"
+                if os.path.exists(img_path):
+                    st.image(img_path, caption="Quantum Array with 5/4 Convergence Pathway")
             
             # Show performance metrics
             if os.path.exists("capacitor_metrics/simulation_results.json"):
