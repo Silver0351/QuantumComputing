@@ -3385,11 +3385,8 @@ def render_ai_training_tab():
                             st.write("Starting Multidimensional Capacitor training...")
                             
                         try:
-                            # Import the module dynamically
-                            from components.multidim_capacitor_training import run_multidim_capacitor_training
-                            
-                            # Run the multidimensional capacitor training
-                            results = run_multidim_capacitor_training(progress_container)
+                            # Use our function from the bottom of this file
+                            results = run_multidim_capacitor_training_function()
                             
                             with results_container.container():
                                 if results:
@@ -3449,11 +3446,8 @@ def render_ai_training_tab():
                             st.write("Starting Multidimensional Capacitor proofs training...")
                             
                         try:
-                            # Import the module dynamically
-                            from components.multidim_capacitor_training import run_multidim_capacitor_proofs_training
-                            
-                            # Run the multidimensional capacitor proofs training
-                            results = run_multidim_capacitor_proofs_training(progress_container)
+                            # Use our function from the bottom of this file
+                            results = run_multidim_capacitor_proofs_training_function()
                             
                             with results_container.container():
                                 if results:
@@ -3677,11 +3671,8 @@ def render_ai_training_tab():
                             st.write("Starting Advanced DR Proton Config training...")
                             
                         try:
-                            # Import the module dynamically
-                            from components.dr_proton_config_training import run_dr_proton_config_training
-                            
-                            # Run the dr proton config training
-                            results = run_dr_proton_config_training(progress_container)
+                            # Use our function from the bottom of this file
+                            results = run_dr_proton_config_training_function()
                             
                             with results_container.container():
                                 if results:
@@ -3741,11 +3732,8 @@ def render_ai_training_tab():
                             st.write("Starting Advanced DR Proton Config proofs training...")
                             
                         try:
-                            # Import the module dynamically
-                            from components.dr_proton_config_training import run_dr_proton_config_proofs_training
-                            
-                            # Run the dr proton config proofs training
-                            results = run_dr_proton_config_proofs_training(progress_container)
+                            # Use our function from the bottom of this file
+                            results = run_dr_proton_config_proofs_training_function()
                             
                             with results_container.container():
                                 if results:
@@ -3826,11 +3814,8 @@ def render_ai_training_tab():
                             st.write("Starting Wave Fission training...")
                             
                         try:
-                            # Import the module dynamically
-                            from components.wave_fission_training import run_wave_fission_training
-                            
-                            # Run the wave fission training
-                            results = run_wave_fission_training(progress_container)
+                            # Use our function from the bottom of this file
+                            results = run_wave_fission_training_function()
                             
                             with results_container.container():
                                 if results:
@@ -3890,11 +3875,8 @@ def render_ai_training_tab():
                             st.write("Starting Wave Fission proofs training...")
                             
                         try:
-                            # Import the module dynamically
-                            from components.wave_fission_training import run_wave_fission_proofs_training
-                            
-                            # Run the wave fission proofs training
-                            results = run_wave_fission_proofs_training(progress_container)
+                            # Use our function from the bottom of this file
+                            results = run_wave_fission_proofs_training_function()
                             
                             with results_container.container():
                                 if results:
