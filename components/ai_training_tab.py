@@ -5303,3 +5303,177 @@ def run_dr_proton_config_proofs_training_function():
     except Exception as e:
         st.error(f"❌ Error during Advanced DR Proton Configuration mathematical proofs training: {str(e)}")
         return False
+
+# Define the new implementation for our training modules using the XAI API directly
+def init_xai_component_training():
+    """Initialize module-level imports for component training using xai_integration"""
+    try:
+        # Import at runtime to avoid circular import issues
+        from components.xai_integration import run_component_training
+        from components.advanced_capacitor_training import get_advanced_capacitor_training_examples, get_advanced_capacitor_proof_examples
+        from components.multidim_capacitor_training import get_multidim_capacitor_training_examples, get_multidim_capacitor_proof_examples
+        from components.wave_fission_training import get_wave_fission_training_examples, get_wave_fission_proof_examples
+        from components.dr_proton_config_training import get_dr_proton_config_training_examples, get_dr_proton_config_proof_examples
+        
+        global xai_run_component_training
+        global xai_get_examples
+        
+        xai_run_component_training = run_component_training
+        
+        # Create a dictionary of example getter functions
+        xai_get_examples = {
+            "advanced_capacitor": {
+                "standard": get_advanced_capacitor_training_examples,
+                "proofs": get_advanced_capacitor_proof_examples
+            },
+            "multidim_capacitor": {
+                "standard": get_multidim_capacitor_training_examples,
+                "proofs": get_multidim_capacitor_proof_examples
+            },
+            "wave_fission": {
+                "standard": get_wave_fission_training_examples,
+                "proofs": get_wave_fission_proof_examples
+            },
+            "dr_proton_config": {
+                "standard": get_dr_proton_config_training_examples,
+                "proofs": get_dr_proton_config_proof_examples
+            }
+        }
+        
+        st.session_state["xai_training_initialized"] = True
+        return True
+    except Exception as e:
+        print(f"Error initializing XAI component training: {e}")
+        return False
+
+# Enhanced implementation for Wave Fission training with direct XAI API integration
+def run_wave_fission_training_with_xai():
+    """Run training on Wave Fission using the XAI integration"""
+    try:
+        if not st.session_state.get("xai_training_initialized", False):
+            init_xai_component_training()
+            
+        # Get examples for Wave Fission
+        examples = xai_get_examples["wave_fission"]["standard"]()
+        
+        # Run the training using our common interface
+        results = xai_run_component_training("wave_fission", examples, is_proof=False)
+        return results
+    except Exception as e:
+        st.error(f"Error running Wave Fission training with XAI: {e}")
+        return []
+
+def run_wave_fission_proofs_training_with_xai():
+    """Run training on Wave Fission proofs using the XAI integration"""
+    try:
+        if not st.session_state.get("xai_training_initialized", False):
+            init_xai_component_training()
+            
+        # Get examples for Wave Fission proofs
+        examples = xai_get_examples["wave_fission"]["proofs"]()
+        
+        # Run the training using our common interface
+        results = xai_run_component_training("wave_fission", examples, is_proof=True)
+        return results
+    except Exception as e:
+        st.error(f"Error running Wave Fission proofs training with XAI: {e}")
+        return []
+
+# Enhanced implementations for Multidimensional Capacitor training with direct XAI API integration
+def run_multidim_capacitor_training_with_xai():
+    """Run training on Multidimensional Capacitor using the XAI integration"""
+    try:
+        if not st.session_state.get("xai_training_initialized", False):
+            init_xai_component_training()
+            
+        # Get examples
+        examples = xai_get_examples["multidim_capacitor"]["standard"]()
+        
+        # Run the training
+        results = xai_run_component_training("multidim_capacitor", examples, is_proof=False)
+        return results
+    except Exception as e:
+        st.error(f"Error running Multidimensional Capacitor training with XAI: {e}")
+        return []
+
+def run_multidim_capacitor_proofs_training_with_xai():
+    """Run training on Multidimensional Capacitor proofs using the XAI integration"""
+    try:
+        if not st.session_state.get("xai_training_initialized", False):
+            init_xai_component_training()
+            
+        # Get examples
+        examples = xai_get_examples["multidim_capacitor"]["proofs"]()
+        
+        # Run the training
+        results = xai_run_component_training("multidim_capacitor", examples, is_proof=True)
+        return results
+    except Exception as e:
+        st.error(f"Error running Multidimensional Capacitor proofs training with XAI: {e}")
+        return []
+
+# Enhanced implementations for Advanced Capacitor training with direct XAI API integration
+def run_advanced_capacitor_training_with_xai():
+    """Run training on Advanced Capacitor using the XAI integration"""
+    try:
+        if not st.session_state.get("xai_training_initialized", False):
+            init_xai_component_training()
+            
+        # Get examples
+        examples = xai_get_examples["advanced_capacitor"]["standard"]()
+        
+        # Run the training
+        results = xai_run_component_training("advanced_capacitor", examples, is_proof=False)
+        return results
+    except Exception as e:
+        st.error(f"Error running Advanced Capacitor training with XAI: {e}")
+        return []
+
+def run_advanced_capacitor_proofs_training_with_xai():
+    """Run training on Advanced Capacitor proofs using the XAI integration"""
+    try:
+        if not st.session_state.get("xai_training_initialized", False):
+            init_xai_component_training()
+            
+        # Get examples
+        examples = xai_get_examples["advanced_capacitor"]["proofs"]()
+        
+        # Run the training
+        results = xai_run_component_training("advanced_capacitor", examples, is_proof=True)
+        return results
+    except Exception as e:
+        st.error(f"Error running Advanced Capacitor proofs training with XAI: {e}")
+        return []
+
+# Enhanced implementations for DR Proton Config training with direct XAI API integration
+def run_dr_proton_config_training_with_xai():
+    """Run training on DR Proton Config using the XAI integration"""
+    try:
+        if not st.session_state.get("xai_training_initialized", False):
+            init_xai_component_training()
+            
+        # Get examples
+        examples = xai_get_examples["dr_proton_config"]["standard"]()
+        
+        # Run the training
+        results = xai_run_component_training("dr_proton_config", examples, is_proof=False)
+        return results
+    except Exception as e:
+        st.error(f"Error running DR Proton Config training with XAI: {e}")
+        return []
+
+def run_dr_proton_config_proofs_training_with_xai():
+    """Run training on DR Proton Config proofs using the XAI integration"""
+    try:
+        if not st.session_state.get("xai_training_initialized", False):
+            init_xai_component_training()
+            
+        # Get examples
+        examples = xai_get_examples["dr_proton_config"]["proofs"]()
+        
+        # Run the training
+        results = xai_run_component_training("dr_proton_config", examples, is_proof=True)
+        return results
+    except Exception as e:
+        st.error(f"Error running DR Proton Config proofs training with XAI: {e}")
+        return []

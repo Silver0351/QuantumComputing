@@ -160,3 +160,111 @@ def analyze_tesla_pattern(pattern_description, pattern_type="mathematical"):
         return grok_text_completion(prompt, max_tokens=800, temperature=0.5)
     except Exception as e:
         raise Exception(f"Error analyzing Tesla pattern: {e}")
+
+# Advanced components training wrappers
+def process_component_training_example(component_type, example, is_proof=False):
+    """
+    Process a component training example using Grok
+    
+    Args:
+        component_type: Type of component (advanced_capacitor, wave_fission, etc.)
+        example: The training example with topic, question, and context
+        is_proof: Whether this is a mathematical proof example
+        
+    Returns:
+        dict: Processing results
+    """
+    try:
+        topic = example.get("topic", "")
+        question = example.get("question", "")
+        context = example.get("context", "")
+        
+        # Create output schema
+        output_schema = {
+            "reasoning": "Detailed reasoning and analysis process",
+            "answer": "Comprehensive answer to the question",
+            "evaluation": {
+                "key_insights": ["List of key insights from the analysis"],
+                "confidence": "Confidence score between 0 and 1",
+                "limitations": ["List of limitations in the analysis"]
+            }
+        }
+        
+        # Create the prompt based on component type
+        component_prompts = {
+            "advanced_capacitor": "You are analyzing the Advanced Capacitor with its unique 1511/352/775/2681 configuration",
+            "multidim_capacitor": "You are analyzing the Multidimensional Capacitor with its quantum tunneling array",
+            "wave_fission": "You are analyzing Wave Fission with its energy transformation and dimensional boundary crossing",
+            "dr_proton_config": "You are analyzing the Advanced DR Proton Configuration and its digital root properties"
+        }
+        
+        prompt_prefix = component_prompts.get(component_type, "You are analyzing an advanced quantum component")
+        
+        # Add proof-specific content if needed
+        if is_proof:
+            prompt_prefix += " and providing mathematical proof validation"
+        
+        # Construct full prompt
+        prompt = f"""
+        {prompt_prefix}.
+        
+        TOPIC: {topic}
+        
+        CONTEXT: {context}
+        
+        QUESTION: {question}
+        
+        Analyze this in detail, using scientific methods and formal mathematical reasoning.
+        Focus on digital root properties, Tesla nodes (3,6,9), and dimensional boundary interactions.
+        Be thorough but precise in your analysis.
+        """
+        
+        # Get structured response
+        result = grok_structured_output(prompt, json.dumps(output_schema, indent=2))
+        
+        # Add metadata
+        result["topic"] = topic
+        result["question"] = question
+        result["success"] = True
+        
+        # Calculate overall score based on confidence and insight count
+        confidence = float(result.get("evaluation", {}).get("confidence", 0))
+        insights_count = len(result.get("evaluation", {}).get("key_insights", []))
+        
+        # Score = 50% from confidence, 50% from insight count (normalized to max 5 insights)
+        result["overall_score"] = (confidence * 0.5) + min(1.0, insights_count / 5) * 0.5
+        
+        return result
+    except Exception as e:
+        return {
+            "topic": example.get("topic", ""),
+            "question": example.get("question", ""),
+            "success": False,
+            "error": str(e),
+            "overall_score": 0
+        }
+
+def run_component_training(component_type, examples, is_proof=False, max_examples=8):
+    """
+    Run training for a specific component type
+    
+    Args:
+        component_type: Type of component to train
+        examples: List of training examples
+        is_proof: Whether these are mathematical proof examples
+        max_examples: Maximum number of examples to process
+        
+    Returns:
+        list: Training results
+    """
+    results = []
+    
+    # Limit to max_examples
+    examples = examples[:max_examples]
+    
+    for i, example in enumerate(examples):
+        # Process this example
+        result = process_component_training_example(component_type, example, is_proof)
+        results.append(result)
+        
+    return results
