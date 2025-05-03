@@ -941,6 +941,10 @@ def main():
                            help="Enhanced capacitor with 5/4 convergence and quantum tunneling array"):
             st.session_state.active_tab = "Advanced Capacitor"
             
+        if st.sidebar.button("🔋 Circuit Design", key="nav_circuit_design", use_container_width=True,
+                           help="Advanced multidimensional circuit design tutorial and simulator"):
+            st.session_state.active_tab = "Circuit Design"
+            
         if st.sidebar.button("⚡ The Allspark", key="nav_allspark", use_container_width=True,
                            help="Physical implementation of Digital Root configurations using metallurgy and cymatics"):
             st.session_state.active_tab = "Allspark"
@@ -1906,6 +1910,12 @@ def main():
                 render_enhanced_capacitor_tab()
             except Exception as e:
                 st.warning(f"Advanced Capacitor component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Circuit Design":
+            try:
+                show_circuit_design_tab()
+            except Exception as e:
+                st.warning(f"Circuit Design component is not available: {str(e)}")
 
         elif st.session_state.active_tab == "DR Configuration Tutorial":
             try:
