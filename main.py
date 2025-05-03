@@ -1888,8 +1888,18 @@ def main():
                 st.warning(f"Tesla Node Fission component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Multidimensional Capacitor":
+            st.sidebar.markdown("### Select Capacitor Model")
+            capacitor_model = st.sidebar.radio(
+                "Select model to view:",
+                ["Basic Capacitor Model", "Enhanced Capacitor Models"],
+                label_visibility="collapsed"
+            )
+            
             try:
-                render_multidimensional_capacitor_tab()
+                if capacitor_model == "Basic Capacitor Model":
+                    render_multidimensional_capacitor_tab()
+                else:
+                    render_enhanced_capacitor_tab()
             except Exception as e:
                 st.warning(f"Multidimensional Capacitor component is not available: {str(e)}")
                 
