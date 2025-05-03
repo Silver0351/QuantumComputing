@@ -300,7 +300,7 @@ def render_enhanced_capacitor_tab():
         selected_metric = st.selectbox("Select metric to compare:", list(metric_files.keys()))
         
         if os.path.exists(metric_files[selected_metric]):
-            st.image(metric_files[selected_metric], use_column_width=True)
+            st.image(metric_files[selected_metric], use_container_width=True)
         
         # Explain the metrics
         with st.expander("Metric Definitions"):
