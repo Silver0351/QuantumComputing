@@ -71,6 +71,7 @@ from components.dr_configuration_tutorial import render as render_dr_configurati
 from components.advanced_dr_proton_tab import render_advanced_dr_proton_tab
 from components.nuclear_configuration_tab import render_nuclear_config_tab
 from components.tesla_node_fission_tab import render_tesla_node_fission_tab
+from components.multidimensional_capacitor_tab import render_multidimensional_capacitor_tab
 
 # Import new fractal adaptive nodes components
 try:
@@ -930,6 +931,10 @@ def main():
         if st.sidebar.button("🔬 Tesla Node Fission", key="nav_tesla_fission", use_container_width=True,
                            help="Fission potential in non-Tesla configurations with Tesla totals"):
             st.session_state.active_tab = "Tesla Node Fission"
+            
+        if st.sidebar.button("🔋 Multidimensional Capacitor", key="nav_capacitor", use_container_width=True,
+                           help="Energy storage across dimensional boundaries with 1511/322/745/2681 configuration"):
+            st.session_state.active_tab = "Multidimensional Capacitor"
             
         if st.sidebar.button("⚡ The Allspark", key="nav_allspark", use_container_width=True,
                            help="Physical implementation of Digital Root configurations using metallurgy and cymatics"):
