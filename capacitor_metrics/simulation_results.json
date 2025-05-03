@@ -1,0 +1,215 @@
+{
+    "1511/352/775/2681": {
+        "analysis": {
+            "components": [
+                1511,
+                352,
+                775,
+                2681
+            ],
+            "component_drs": [
+                8,
+                1,
+                1,
+                8
+            ],
+            "total": 5319,
+            "total_dr": 9,
+            "tesla_components": 0,
+            "tesla_total": true,
+            "consecutive_ones": 2,
+            "dr_symmetry": 1.0,
+            "tunneling_potential": 3.0,
+            "convergence_pathways": [
+                "8/1/1/8\u21929"
+            ]
+        },
+        "metrics": {
+            "energy_retention": 0.9000000000000001,
+            "tunneling_efficiency": 0.4,
+            "convergence_strength": 0.6,
+            "harmonic_richness": 0.56,
+            "boundary_strength": 0.6,
+            "dimensional_access": 0.44,
+            "capacity_index": 0.6300000000000001
+        },
+        "summary": {
+            "component_drs": "8,1,1,8",
+            "total": 5319,
+            "total_dr": 9,
+            "tesla_total": "Yes",
+            "tunneling_potential": 3.0,
+            "capacity_index": 0.6300000000000001,
+            "energy_retention": 0.9000000000000001,
+            "tunneling_efficiency": 0.4,
+            "convergence_strength": 0.6
+        }
+    },
+    "1511/322/745/2681": {
+        "analysis": {
+            "components": [
+                1511,
+                322,
+                745,
+                2681
+            ],
+            "component_drs": [
+                8,
+                7,
+                7,
+                8
+            ],
+            "total": 5259,
+            "total_dr": 3,
+            "tesla_components": 0,
+            "tesla_total": true,
+            "consecutive_ones": 0,
+            "dr_symmetry": 1.0,
+            "tunneling_potential": 0.0,
+            "convergence_pathways": [
+                "None identified"
+            ]
+        },
+        "metrics": {
+            "energy_retention": 0.7,
+            "tunneling_efficiency": 0.2,
+            "convergence_strength": 0.3,
+            "harmonic_richness": 0.56,
+            "boundary_strength": 0.6,
+            "dimensional_access": 0.44,
+            "capacity_index": 0.47
+        },
+        "summary": {
+            "component_drs": "8,7,7,8",
+            "total": 5259,
+            "total_dr": 3,
+            "tesla_total": "Yes",
+            "tunneling_potential": 0.0,
+            "capacity_index": 0.47,
+            "energy_retention": 0.7,
+            "tunneling_efficiency": 0.2,
+            "convergence_strength": 0.3
+        }
+    },
+    "1511/352/775/2681/1511/13/4/2": {
+        "analysis": {
+            "components": [
+                1511,
+                352,
+                775,
+                2681,
+                1511,
+                13,
+                4,
+                2
+            ],
+            "component_drs": [
+                8,
+                1,
+                1,
+                8,
+                8,
+                4,
+                4,
+                2
+            ],
+            "total": 6849,
+            "total_dr": 9,
+            "tesla_components": 0,
+            "tesla_total": true,
+            "consecutive_ones": 2,
+            "dr_symmetry": 1.0,
+            "tunneling_potential": 3.0,
+            "convergence_pathways": [
+                "8/1/1/8\u21929"
+            ]
+        },
+        "metrics": {
+            "energy_retention": 0.9000000000000001,
+            "tunneling_efficiency": 0.4,
+            "convergence_strength": 0.6,
+            "harmonic_richness": 0.9200000000000002,
+            "boundary_strength": 0.75,
+            "dimensional_access": 0.5800000000000001,
+            "capacity_index": 0.6950000000000001
+        },
+        "summary": {
+            "component_drs": "8,1,1,8,8,4,4,2",
+            "total": 6849,
+            "total_dr": 9,
+            "tesla_total": "Yes",
+            "tunneling_potential": 3.0,
+            "capacity_index": 0.6950000000000001,
+            "energy_retention": 0.9000000000000001,
+            "tunneling_efficiency": 0.4,
+            "convergence_strength": 0.6
+        }
+    },
+    "1511/352/775/2681/1511/13/4/2/1/1/1/1/1/4": {
+        "analysis": {
+            "components": [
+                1511,
+                352,
+                775,
+                2681,
+                1511,
+                13,
+                4,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                4
+            ],
+            "component_drs": [
+                8,
+                1,
+                1,
+                8,
+                8,
+                4,
+                4,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                4
+            ],
+            "total": 6858,
+            "total_dr": 9,
+            "tesla_components": 0,
+            "tesla_total": true,
+            "consecutive_ones": 5,
+            "dr_symmetry": 1.0,
+            "tunneling_potential": 7.0,
+            "convergence_pathways": [
+                "11111/4\u21925/4\u21929",
+                "8/1/1/8\u21929"
+            ]
+        },
+        "metrics": {
+            "energy_retention": 1.4000000000000001,
+            "tunneling_efficiency": 1.1,
+            "convergence_strength": 1.5,
+            "harmonic_richness": 1.2200000000000002,
+            "boundary_strength": 0.75,
+            "dimensional_access": 0.5800000000000001,
+            "capacity_index": 1.1950000000000003
+        },
+        "summary": {
+            "component_drs": "8,1,1,8,8,4,4,2,1,1,1,1,1,4",
+            "total": 6858,
+            "total_dr": 9,
+            "tesla_total": "Yes",
+            "tunneling_potential": 7.0,
+            "capacity_index": 1.1950000000000003,
+            "energy_retention": 1.4000000000000001,
+            "tunneling_efficiency": 1.1,
+            "convergence_strength": 1.5
+        }
+    }
+}
