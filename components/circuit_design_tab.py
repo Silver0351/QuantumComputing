@@ -579,7 +579,7 @@ def plot_simulation_results(results):
     return fig
 
 def plot_dimensional_snapshot(results, time_point=None):
-    """Create a 3D visualization of the dimensional energy distribution at a specific time"""
+    """Create a 2D visualization of the dimensional energy distribution at a specific time"""
     if time_point is None:
         # Use the time of peak amplification
         time_point = results.loc[results['Amplification'].idxmax(), 'Time']
@@ -593,33 +593,25 @@ def plot_dimensional_snapshot(results, time_point=None):
     dimension_values = [snapshot[col] for col in dimension_cols]
     dimension_labels = [f"D{i}" for i in range(3, 12)]
     
-    # Create 3D bar chart
+    # Create a bar chart
     fig = go.Figure(data=[
-        go.Bar3d(
-            x=[i for i in range(len(dimension_values))],
-            y=[0 for _ in range(len(dimension_values))],
-            z=[0 for _ in range(len(dimension_values))],
-            dx=0.8,
-            dy=0.8,
-            dz=dimension_values,
-            colorscale='Viridis',
-            intensity=dimension_values,
-            opacity=0.8,
-            text=dimension_labels,
-            hoverinfo='text+z',
-            showscale=True
+        go.Bar(
+            x=dimension_labels,
+            y=dimension_values,
+            marker=dict(
+                color=dimension_values,
+                colorscale='Viridis'
+            ),
+            text=[f"{val:.2f}" for val in dimension_values],
+            textposition='auto'
         )
     ])
     
     # Update layout
     fig.update_layout(
         title_text=f'Dimensional Energy Distribution at Time = {snapshot["Time"]:.2f}',
-        scene=dict(
-            xaxis=dict(title='Dimension', tickvals=list(range(len(dimension_labels))), ticktext=dimension_labels),
-            yaxis=dict(title='', showticklabels=False),
-            zaxis=dict(title='Energy'),
-            camera=dict(eye=dict(x=1.5, y=-1.5, z=1.2))
-        ),
+        xaxis_title='Dimension',
+        yaxis_title='Energy',
         width=700,
         height=500,
         margin=dict(l=0, r=0, b=10, t=40)
@@ -629,91 +621,79 @@ def plot_dimensional_snapshot(results, time_point=None):
 
 def plot_tesla_energy_flow(results):
     """Create a visualization of Tesla node energy flow over time"""
-    # Create a Sankey diagram for Tesla energy flow
+    # Get Tesla node energy data
     tesla_cols = [f"T{j}" for j in [3, 6, 9]]
     
-    # Get the average energy values for each column
-    avg_energies = {}
+    # Create line chart of Tesla node energy over time
+    fig = go.Figure()
+    
+    # Add traces for each Tesla node
+    colors = {'T3': 'red', 'T6': 'orange', 'T9': 'purple'}
+    
     for col in tesla_cols:
-        avg_energies[col] = results[col].mean()
-    
-    # Calculate energy flows between Tesla nodes
-    # For this visualization, we'll create a simplified model of energy flow
-    peak_idx = results['Tesla_Energy'].idxmax()
-    peak_energies = {col: results.loc[peak_idx, col] for col in tesla_cols}
-    
-    # Create Sankey labels and values
-    labels = ['Input', 'T3', 'T6', 'T9', 'Output']
-    
-    # Calculate flows - this is a simplified model
-    input_to_t3 = peak_energies['T3'] * 0.7
-    input_to_t6 = peak_energies['T6'] * 0.4
-    input_to_t9 = peak_energies['T9'] * 0.2
-    t3_to_t6 = peak_energies['T3'] * 0.3
-    t3_to_t9 = peak_energies['T3'] * 0.2
-    t6_to_t9 = peak_energies['T6'] * 0.4
-    t3_to_output = peak_energies['T3'] * 0.5
-    t6_to_output = peak_energies['T6'] * 0.6
-    t9_to_output = peak_energies['T9'] * 0.8
-    
-    # Rescale to make visualization clearer
-    scale_factor = 100 / max(input_to_t3, input_to_t6, input_to_t9)
-    
-    source = [0, 0, 0, 1, 1, 2, 1, 2, 3]  # Indices of source nodes
-    target = [1, 2, 3, 2, 3, 3, 4, 4, 4]  # Indices of target nodes
-    value = [
-        input_to_t3 * scale_factor, 
-        input_to_t6 * scale_factor, 
-        input_to_t9 * scale_factor,
-        t3_to_t6 * scale_factor, 
-        t3_to_t9 * scale_factor, 
-        t6_to_t9 * scale_factor,
-        t3_to_output * scale_factor, 
-        t6_to_output * scale_factor, 
-        t9_to_output * scale_factor
-    ]
-    
-    # Define colors for links
-    link_colors = [
-        'rgba(220, 57, 18, 0.3)',  # Input to T3
-        'rgba(255, 153, 0, 0.3)',  # Input to T6
-        'rgba(123, 58, 150, 0.3)', # Input to T9
-        'rgba(220, 57, 18, 0.6)',  # T3 to T6
-        'rgba(220, 57, 18, 0.6)',  # T3 to T9
-        'rgba(255, 153, 0, 0.6)',  # T6 to T9
-        'rgba(220, 57, 18, 0.9)',  # T3 to Output
-        'rgba(255, 153, 0, 0.9)',  # T6 to Output
-        'rgba(123, 58, 150, 0.9)'  # T9 to Output
-    ]
-    
-    # Define node colors
-    node_colors = ['blue', 'red', 'orange', 'purple', 'green']
-    
-    # Create figure
-    fig = go.Figure(data=[go.Sankey(
-        arrangement = "snap",
-        node = dict(
-            pad = 15,
-            thickness = 20,
-            line = dict(color = "black", width = 0.5),
-            label = labels,
-            color = node_colors
-        ),
-        link = dict(
-            source = source,
-            target = target,
-            value = value,
-            color = link_colors
+        fig.add_trace(
+            go.Scatter(
+                x=results['Time'],
+                y=results[col],
+                name=col,
+                line=dict(color=colors[col], width=2),
+                mode='lines'
+            )
         )
-    )])
+    
+    # Add total Tesla energy
+    fig.add_trace(
+        go.Scatter(
+            x=results['Time'],
+            y=results['Tesla_Energy'],
+            name='Total Tesla Energy',
+            line=dict(color='black', width=2, dash='dash'),
+            mode='lines'
+        )
+    )
     
     # Update layout
     fig.update_layout(
-        title_text="Tesla Node Energy Flow",
-        font=dict(size=12),
+        title_text="Tesla Node Energy Flow Over Time",
+        xaxis_title="Time",
+        yaxis_title="Energy",
         height=500,
-        width=700
+        width=750,
+        legend=dict(
+            orientation="h",
+            yanchor="bottom",
+            y=-0.2,
+            xanchor="center",
+            x=0.5
+        )
     )
+    
+    # Add annotations explaining Tesla node functions
+    annotations = [
+        dict(
+            x=results['Time'].iloc[int(len(results)*0.25)],
+            y=results['T3'].max() * 1.1,
+            text="T3: Primary Energy Collector",
+            showarrow=False,
+            font=dict(color="red", size=12)
+        ),
+        dict(
+            x=results['Time'].iloc[int(len(results)*0.5)],
+            y=results['T6'].max() * 1.1,
+            text="T6: Amplification Intermediary",
+            showarrow=False,
+            font=dict(color="orange", size=12)
+        ),
+        dict(
+            x=results['Time'].iloc[int(len(results)*0.75)],
+            y=results['T9'].max() * 1.1,
+            text="T9: Primary Multiplier & Distributor",
+            showarrow=False,
+            font=dict(color="purple", size=12)
+        )
+    ]
+    
+    fig.update_layout(annotations=annotations)
     
     return fig
 
@@ -958,26 +938,24 @@ def create_comparison_bar_chart(metrics1, metrics2):
             config1_values.append(metrics1[key])
             config2_values.append(metrics2[key])
     
-    # Create the bar chart
-    fig = go.Figure()
+    # Create a dataframe with all data for easier plotting
+    import pandas as pd
+    df = pd.DataFrame({
+        'Metric': metric_names * 2,
+        'Value': config1_values + config2_values,
+        'Configuration': ['Original'] * len(metric_names) + ['Optimized'] * len(metric_names)
+    })
     
-    # Add bars for original configuration
-    fig.add_trace(go.Bar(
-        x=metric_names,
-        y=config1_values,
-        name='Original Configuration',
-        marker_color='blue',
+    # Create the bar chart using Plotly Express
+    fig = px.bar(
+        df,
+        x='Metric',
+        y='Value',
+        color='Configuration',
+        barmode='group',
+        color_discrete_map={'Original': 'blue', 'Optimized': 'green'},
         opacity=0.7
-    ))
-    
-    # Add bars for modified configuration
-    fig.add_trace(go.Bar(
-        x=metric_names,
-        y=config2_values,
-        name='Optimized Configuration',
-        marker_color='green',
-        opacity=0.7
-    ))
+    )
     
     # Add percentage improvement labels
     for i, (val1, val2) in enumerate(zip(config1_values, config2_values)):
@@ -994,9 +972,8 @@ def create_comparison_bar_chart(metrics1, metrics2):
     # Update layout
     fig.update_layout(
         title='Comparison of Circuit Configurations',
-        xaxis=dict(title='Metric'),
-        yaxis=dict(title='Value'),
-        barmode='group',
+        xaxis_title='Metric',
+        yaxis_title='Value',
         height=600,
         width=800,
         legend=dict(orientation="h", yanchor="bottom", y=-0.15, xanchor="center", x=0.5)
