@@ -3534,11 +3534,8 @@ def render_ai_training_tab():
                             st.write("Starting Advanced Capacitor training...")
                             
                         try:
-                            # Import the module dynamically
-                            from components.advanced_capacitor_training import run_advanced_capacitor_training
-                            
-                            # Run the advanced capacitor training
-                            results = run_advanced_capacitor_training(progress_container)
+                            # Use our function from the bottom of this file
+                            results = run_advanced_capacitor_training_function()
                             
                             with results_container.container():
                                 if results:
@@ -3598,11 +3595,8 @@ def render_ai_training_tab():
                             st.write("Starting Advanced Capacitor proofs training...")
                             
                         try:
-                            # Import the module dynamically
-                            from components.advanced_capacitor_training import run_advanced_capacitor_proofs_training
-                            
-                            # Run the advanced capacitor proofs training
-                            results = run_advanced_capacitor_proofs_training(progress_container)
+                            # Use our function from the bottom of this file
+                            results = run_advanced_capacitor_proofs_training_function()
                             
                             with results_container.container():
                                 if results:
@@ -5191,4 +5185,139 @@ def run_19element_proofs_training_function():
             return False
     except Exception as e:
         st.error(f"❌ Error during 19-Element Framework mathematical proofs training: {str(e)}")
+        return False
+
+# Advanced Capacitor Training Functions
+def run_advanced_capacitor_training_function():
+    """Run training on the Advanced Capacitor"""
+    st.write("Running Advanced Capacitor training...")
+    
+    try:
+        # Check if we have a valid API key for XAI
+        if not os.environ.get("XAI_API_KEY"):
+            st.error("XAI_API_KEY environment variable not found. Please set this API key to use the Grok API.")
+            return False
+            
+        # Call the imported function
+        results = run_advanced_capacitor_training()
+        if results:
+            st.success("✅ Advanced Capacitor training completed successfully!")
+            return True
+        else:
+            st.warning("⚠️ Advanced Capacitor training produced no results.")
+            return False
+    except Exception as e:
+        st.error(f"❌ Error during Advanced Capacitor training: {str(e)}")
+        return False
+
+def run_advanced_capacitor_proofs_training_function():
+    """Run training on the Advanced Capacitor mathematical proofs"""
+    st.write("Running Advanced Capacitor mathematical proofs training...")
+    
+    try:
+        # Check if we have a valid API key for XAI
+        if not os.environ.get("XAI_API_KEY"):
+            st.error("XAI_API_KEY environment variable not found. Please set this API key to use the Grok API.")
+            return False
+            
+        # Call the imported function
+        results = run_advanced_capacitor_proofs_training()
+        if results:
+            st.success("✅ Advanced Capacitor mathematical proofs training completed successfully!")
+            return True
+        else:
+            st.warning("⚠️ Advanced Capacitor mathematical proofs training produced no results.")
+            return False
+    except Exception as e:
+        st.error(f"❌ Error during Advanced Capacitor mathematical proofs training: {str(e)}")
+        return False
+
+# Multidimensional Capacitor Training Functions
+def run_multidim_capacitor_training_function():
+    """Run training on the Multidimensional Capacitor"""
+    st.write("Running Multidimensional Capacitor training...")
+    
+    try:
+        # Check if we have a valid API key for XAI
+        if not os.environ.get("XAI_API_KEY"):
+            st.error("XAI_API_KEY environment variable not found. Please set this API key to use the Grok API.")
+            return False
+            
+        # Call the imported function
+        results = run_multidim_capacitor_training()
+        if results:
+            st.success("✅ Multidimensional Capacitor training completed successfully!")
+            return True
+        else:
+            st.warning("⚠️ Multidimensional Capacitor training produced no results.")
+            return False
+    except Exception as e:
+        st.error(f"❌ Error during Multidimensional Capacitor training: {str(e)}")
+        return False
+
+def run_multidim_capacitor_proofs_training_function():
+    """Run training on the Multidimensional Capacitor mathematical proofs"""
+    st.write("Running Multidimensional Capacitor mathematical proofs training...")
+    
+    try:
+        # Check if we have a valid API key for XAI
+        if not os.environ.get("XAI_API_KEY"):
+            st.error("XAI_API_KEY environment variable not found. Please set this API key to use the Grok API.")
+            return False
+            
+        # Call the imported function
+        results = run_multidim_capacitor_proofs_training()
+        if results:
+            st.success("✅ Multidimensional Capacitor mathematical proofs training completed successfully!")
+            return True
+        else:
+            st.warning("⚠️ Multidimensional Capacitor mathematical proofs training produced no results.")
+            return False
+    except Exception as e:
+        st.error(f"❌ Error during Multidimensional Capacitor mathematical proofs training: {str(e)}")
+        return False
+
+# DR Proton Config Training Functions
+def run_dr_proton_config_training_function():
+    """Run training on the Advanced DR Proton Configuration"""
+    st.write("Running Advanced DR Proton Configuration training...")
+    
+    try:
+        # Check if we have a valid API key for XAI
+        if not os.environ.get("XAI_API_KEY"):
+            st.error("XAI_API_KEY environment variable not found. Please set this API key to use the Grok API.")
+            return False
+            
+        # Call the imported function
+        results = run_dr_proton_config_training()
+        if results:
+            st.success("✅ Advanced DR Proton Configuration training completed successfully!")
+            return True
+        else:
+            st.warning("⚠️ Advanced DR Proton Configuration training produced no results.")
+            return False
+    except Exception as e:
+        st.error(f"❌ Error during Advanced DR Proton Configuration training: {str(e)}")
+        return False
+
+def run_dr_proton_config_proofs_training_function():
+    """Run training on the Advanced DR Proton Configuration mathematical proofs"""
+    st.write("Running Advanced DR Proton Configuration mathematical proofs training...")
+    
+    try:
+        # Check if we have a valid API key for XAI
+        if not os.environ.get("XAI_API_KEY"):
+            st.error("XAI_API_KEY environment variable not found. Please set this API key to use the Grok API.")
+            return False
+            
+        # Call the imported function
+        results = run_dr_proton_config_proofs_training()
+        if results:
+            st.success("✅ Advanced DR Proton Configuration mathematical proofs training completed successfully!")
+            return True
+        else:
+            st.warning("⚠️ Advanced DR Proton Configuration mathematical proofs training produced no results.")
+            return False
+    except Exception as e:
+        st.error(f"❌ Error during Advanced DR Proton Configuration mathematical proofs training: {str(e)}")
         return False
