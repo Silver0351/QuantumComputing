@@ -3314,6 +3314,453 @@ def render_ai_training_tab():
                 "DR Configuration Components Mathematical Proofs"
             ])
             
+        elif tab_category == "Multidimensional Capacitor":
+            train_tab1 = None
+            train_tab2 = None
+            train_tab3 = None
+            train_tab4 = None
+            train_tab5 = None
+            train_tab6 = None
+            train_tab7 = None
+            train_tab8 = None
+            train_tab9 = None
+            train_tab10 = None
+            train_tab11 = None
+            train_tab12 = None
+            train_tab13 = None
+            
+            # Create dedicated tabs for the Multidimensional Capacitor training
+            multidim_capacitor_tab, multidim_capacitor_proofs_tab = st.tabs([
+                "Multidimensional Capacitor Training",
+                "Multidimensional Capacitor Mathematical Proofs"
+            ])
+            
+            # Create the Multidimensional Capacitor Training tab content
+            with multidim_capacitor_tab:
+                st.markdown("### Multidimensional Capacitor Training")
+                st.info("This specialized training module focuses on the Multidimensional Capacitor with its quantum tunneling array and 5-dimensional well access capabilities.")
+                
+                # Display overview
+                st.markdown("""
+                #### Theoretical Framework Overview
+                
+                This training module covers the Multidimensional Capacitor with 8 focused examples:
+                
+                1. **Quantum Tunneling Array**: How five consecutive 1s create a 'quantum tunneling array' for 5-dimensional well access
+                2. **Five Distinct Phases**: Analysis of dimensional ascension, quantum tunneling array, quaternary pulse array, boundary transfer, and convergent release tunnel
+                3. **Quaternary Pulse Array**: The 400-450% energy amplification compared to standard configurations
+                4. **Convergence to Tesla Node 9**: How the critical 5/4 ratio enables convergence to Tesla node 9
+                5. **Modified Configuration Analysis**: The 'permeable membrane' vs 'piercing' effect between dimensions
+                6. **Dimensional Well Access**: The mechanics of 5-dimensional well access
+                7. **Coherence Analysis**: The significance of the 99.87% coherence
+                8. **Computational Applications**: Computational advantages and applications
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Multidimensional Capacitor Training", disabled=True, use_container_width=True, key="multidim_capacitor_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Multidimensional Capacitor Training", use_container_width=True, key="multidim_capacitor"):
+                        with progress_container.container():
+                            st.write("Starting Multidimensional Capacitor training...")
+                            
+                        try:
+                            # Import the module dynamically
+                            from components.multidim_capacitor_training import run_multidim_capacitor_training
+                            
+                            # Run the multidimensional capacitor training
+                            results = run_multidim_capacitor_training(progress_container)
+                            
+                            with results_container.container():
+                                if results:
+                                    st.success("✅ Multidimensional Capacitor training completed successfully!")
+                                    
+                                    # Show some metrics
+                                    if len(results) > 0:
+                                        avg_score = sum(r.get("overall_score", 0) for r in results if r.get("success", False)) / len([r for r in results if r.get("success", False)]) if len([r for r in results if r.get("success", False)]) > 0 else 0
+                                        
+                                        st.metric("Average Score", f"{avg_score:.2f}")
+                                        
+                                        # Show example insights
+                                        if any(r.get("evaluation", {}).get("key_insights", []) for r in results if r.get("success", False)):
+                                            st.subheader("Key Insights")
+                                            for r in results:
+                                                if r.get("success", False) and r.get("evaluation", {}).get("key_insights", []):
+                                                    st.write(f"**{r.get('topic', '')}**")
+                                                    for insight in r.get("evaluation", {}).get("key_insights", [])[:2]:  # Show just 2 insights per topic
+                                                        st.markdown(f"- {insight}")
+                                else:
+                                    st.warning("Training completed but some examples failed.")
+                        except Exception as e:
+                            st.error(f"Error during Multidimensional Capacitor training: {e}")
+            
+            # Create the Multidimensional Capacitor Mathematical Proofs tab content
+            with multidim_capacitor_proofs_tab:
+                st.markdown("### Multidimensional Capacitor Mathematical Proofs")
+                st.info("This specialized training module focuses on the mathematical proofs that validate the Multidimensional Capacitor design.")
+                
+                # Display overview
+                st.markdown("""
+                #### Mathematical Proofs Overview
+                
+                This training module covers 8 mathematical proofs:
+                
+                1. **Quantum Tunneling Array Mathematical Foundation**: Mathematical foundation for how five consecutive 1s create a quantum tunneling array
+                2. **5/4 Ratio Convergence Theorem**: Mathematical theorem explaining convergence to Tesla node 9
+                3. **400-450% Energy Amplification Derivation**: Mathematical derivation of energy amplification
+                4. **Five Distinct Phases Mathematical Model**: Comprehensive mathematical model of the five phases
+                5. **Permeable Membrane vs. Piercing Effect Proof**: Mathematical comparison between configurations
+                6. **99.87% Coherence Mathematical Basis**: Mathematical proof of the coherence rate
+                7. **5-Dimensional Well Access Mechanics**: Mathematical analysis of dimensional well access
+                8. **Memory Operations Mathematical Framework**: Framework for 'memory' operations
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Multidimensional Capacitor Proofs Training", disabled=True, use_container_width=True, key="multidim_capacitor_proofs_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Multidimensional Capacitor Proofs Training", use_container_width=True, key="multidim_capacitor_proofs"):
+                        with progress_container.container():
+                            st.write("Starting Multidimensional Capacitor proofs training...")
+                            
+                        try:
+                            # Import the module dynamically
+                            from components.multidim_capacitor_training import run_multidim_capacitor_proofs_training
+                            
+                            # Run the multidimensional capacitor proofs training
+                            results = run_multidim_capacitor_proofs_training(progress_container)
+                            
+                            with results_container.container():
+                                if results:
+                                    st.success("✅ Multidimensional Capacitor proofs training completed successfully!")
+                                    
+                                    # Show some metrics
+                                    if len(results) > 0:
+                                        avg_score = sum(r.get("overall_score", 0) for r in results if r.get("success", False)) / len([r for r in results if r.get("success", False)]) if len([r for r in results if r.get("success", False)]) > 0 else 0
+                                        
+                                        st.metric("Average Score", f"{avg_score:.2f}")
+                                        
+                                        # Show example insights
+                                        if any(r.get("evaluation", {}).get("key_insights", []) for r in results if r.get("success", False)):
+                                            st.subheader("Key Insights")
+                                            for r in results:
+                                                if r.get("success", False) and r.get("evaluation", {}).get("key_insights", []):
+                                                    st.write(f"**{r.get('topic', '')}**")
+                                                    for insight in r.get("evaluation", {}).get("key_insights", [])[:2]:  # Show just 2 insights per topic
+                                                        st.markdown(f"- {insight}")
+                                else:
+                                    st.warning("Training completed but some examples failed.")
+                        except Exception as e:
+                            st.error(f"Error during Multidimensional Capacitor proofs training: {e}")
+        
+        elif tab_category == "Advanced Capacitor":
+            train_tab1 = None
+            train_tab2 = None
+            train_tab3 = None
+            train_tab4 = None
+            train_tab5 = None
+            train_tab6 = None
+            train_tab7 = None
+            train_tab8 = None
+            train_tab9 = None
+            train_tab10 = None
+            train_tab11 = None
+            train_tab12 = None
+            train_tab13 = None
+            
+            # Create dedicated tabs for the Advanced Capacitor training
+            adv_capacitor_tab, adv_capacitor_proofs_tab = st.tabs([
+                "Advanced Capacitor Training",
+                "Advanced Capacitor Mathematical Proofs"
+            ])
+            
+            # Create the Advanced Capacitor Training tab content
+            with adv_capacitor_tab:
+                st.markdown("### Advanced Capacitor Training")
+                st.info("This specialized training module focuses on the Advanced Capacitor with its unique 1511/352/775/2681 configuration and component DRs of 8/1/1/8.")
+                
+                # Display overview
+                st.markdown("""
+                #### Theoretical Framework Overview
+                
+                This training module covers the Advanced Capacitor with 8 focused examples:
+                
+                1. **Advanced Capacitor Configuration**: The precise 1511/352/775/2681 configuration and its component DRs of 8/1/1/8
+                2. **Dual Pattern Metrics**: The dual 4/4 pattern that creates a resonance platform
+                3. **Energy Amplification**: The energy amplification capabilities compared to standard configurations
+                4. **Dimensional Boundary Crossing**: How the capacitor enables dimensional boundary crossing
+                5. **Terminal Digit Modifications**: How terminal digit modifications affect behavior
+                6. **Coherence Metrics**: Analysis of the 99.92% coherence rate
+                7. **Digital Root Properties**: The significance of the 8/1/1/8 DR pattern
+                8. **Computational Applications**: The computational advantages and applications
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Advanced Capacitor Training", disabled=True, use_container_width=True, key="adv_capacitor_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Advanced Capacitor Training", use_container_width=True, key="adv_capacitor"):
+                        with progress_container.container():
+                            st.write("Starting Advanced Capacitor training...")
+                            
+                        try:
+                            # Import the module dynamically
+                            from components.advanced_capacitor_training import run_advanced_capacitor_training
+                            
+                            # Run the advanced capacitor training
+                            results = run_advanced_capacitor_training(progress_container)
+                            
+                            with results_container.container():
+                                if results:
+                                    st.success("✅ Advanced Capacitor training completed successfully!")
+                                    
+                                    # Show some metrics
+                                    if len(results) > 0:
+                                        avg_score = sum(r.get("overall_score", 0) for r in results if r.get("success", False)) / len([r for r in results if r.get("success", False)]) if len([r for r in results if r.get("success", False)]) > 0 else 0
+                                        
+                                        st.metric("Average Score", f"{avg_score:.2f}")
+                                        
+                                        # Show example insights
+                                        if any(r.get("evaluation", {}).get("key_insights", []) for r in results if r.get("success", False)):
+                                            st.subheader("Key Insights")
+                                            for r in results:
+                                                if r.get("success", False) and r.get("evaluation", {}).get("key_insights", []):
+                                                    st.write(f"**{r.get('topic', '')}**")
+                                                    for insight in r.get("evaluation", {}).get("key_insights", [])[:2]:  # Show just 2 insights per topic
+                                                        st.markdown(f"- {insight}")
+                                else:
+                                    st.warning("Training completed but some examples failed.")
+                        except Exception as e:
+                            st.error(f"Error during Advanced Capacitor training: {e}")
+            
+            # Create the Advanced Capacitor Mathematical Proofs tab content
+            with adv_capacitor_proofs_tab:
+                st.markdown("### Advanced Capacitor Mathematical Proofs")
+                st.info("This specialized training module focuses on the mathematical proofs that validate the Advanced Capacitor design.")
+                
+                # Display overview
+                st.markdown("""
+                #### Mathematical Proofs Overview
+                
+                This training module covers 8 mathematical proofs:
+                
+                1. **10/10 Multiplicative Dimensional Access Pathways**: Proof of how the configuration enables these pathways
+                2. **Dual 4/4 Pattern Resonance**: Mathematical theorem explaining the resonance platform
+                3. **Energy Amplification Derivation**: Mathematical derivation of energy amplification capabilities
+                4. **Dimensional Boundary Crossing Mechanics**: Formal foundation for boundary crossing
+                5. **99.92% Coherence Mathematical Basis**: Mathematical proof of the coherence rate
+                6. **Terminal Digit Optimization Theory**: Theory explaining terminal digit modifications
+                7. **8/1/1/8 Digital Root Pattern Properties**: Mathematical analysis of this pattern
+                8. **Computational Efficiency Theoretical Bounds**: Derivation of computational efficiency improvements
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Advanced Capacitor Proofs Training", disabled=True, use_container_width=True, key="adv_capacitor_proofs_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Advanced Capacitor Proofs Training", use_container_width=True, key="adv_capacitor_proofs"):
+                        with progress_container.container():
+                            st.write("Starting Advanced Capacitor proofs training...")
+                            
+                        try:
+                            # Import the module dynamically
+                            from components.advanced_capacitor_training import run_advanced_capacitor_proofs_training
+                            
+                            # Run the advanced capacitor proofs training
+                            results = run_advanced_capacitor_proofs_training(progress_container)
+                            
+                            with results_container.container():
+                                if results:
+                                    st.success("✅ Advanced Capacitor proofs training completed successfully!")
+                                    
+                                    # Show some metrics
+                                    if len(results) > 0:
+                                        avg_score = sum(r.get("overall_score", 0) for r in results if r.get("success", False)) / len([r for r in results if r.get("success", False)]) if len([r for r in results if r.get("success", False)]) > 0 else 0
+                                        
+                                        st.metric("Average Score", f"{avg_score:.2f}")
+                                        
+                                        # Show example insights
+                                        if any(r.get("evaluation", {}).get("key_insights", []) for r in results if r.get("success", False)):
+                                            st.subheader("Key Insights")
+                                            for r in results:
+                                                if r.get("success", False) and r.get("evaluation", {}).get("key_insights", []):
+                                                    st.write(f"**{r.get('topic', '')}**")
+                                                    for insight in r.get("evaluation", {}).get("key_insights", [])[:2]:  # Show just 2 insights per topic
+                                                        st.markdown(f"- {insight}")
+                                else:
+                                    st.warning("Training completed but some examples failed.")
+                        except Exception as e:
+                            st.error(f"Error during Advanced Capacitor proofs training: {e}")
+        
+        elif tab_category == "Wave Fission":
+            train_tab1 = None
+            train_tab2 = None
+            train_tab3 = None
+            train_tab4 = None
+            train_tab5 = None
+            train_tab6 = None
+            train_tab7 = None
+            train_tab8 = None
+            train_tab9 = None
+            train_tab10 = None
+            train_tab11 = None
+            train_tab12 = None
+            train_tab13 = None
+            
+            # Create dedicated tabs for the Wave Fission training
+            wave_fission_tab, wave_fission_proofs_tab = st.tabs([
+                "Wave Fission Training",
+                "Wave Fission Mathematical Proofs"
+            ])
+            
+            # Create the Wave Fission Training tab content
+            with wave_fission_tab:
+                st.markdown("### Wave Fission Training")
+                st.info("This specialized training module focuses on Wave Fission technology with its unique energy transformation pathways and Tesla node preservation properties.")
+                
+                # Display overview
+                st.markdown("""
+                #### Theoretical Framework Overview
+                
+                This training module covers Wave Fission with 8 focused examples:
+                
+                1. **Core Principles**: Fundamental principles of Wave Fission and how it differs from traditional transformations
+                2. **Tesla Node Preservation**: How Wave Fission maintains Tesla node integrity during energy transformations
+                3. **Dimensional Boundary Interfaces**: How Wave Fission creates specialized interfaces at boundaries
+                4. **Energy Transformation Pathways**: Energy pathway optimization and efficiency
+                5. **Digital Root Pattern Amplification**: How Wave Fission amplifies digital root patterns
+                6. **Coherence Maintenance**: Mechanisms for maintaining coherence during energy splitting
+                7. **E=mc³ Implementation**: How E=mc³ principles are implemented in Wave Fission
+                8. **Computational Applications**: Computational advantages and applications
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Wave Fission Training", disabled=True, use_container_width=True, key="wave_fission_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Wave Fission Training", use_container_width=True, key="wave_fission"):
+                        with progress_container.container():
+                            st.write("Starting Wave Fission training...")
+                            
+                        try:
+                            # Import the module dynamically
+                            from components.wave_fission_training import run_wave_fission_training
+                            
+                            # Run the wave fission training
+                            results = run_wave_fission_training(progress_container)
+                            
+                            with results_container.container():
+                                if results:
+                                    st.success("✅ Wave Fission training completed successfully!")
+                                    
+                                    # Show some metrics
+                                    if len(results) > 0:
+                                        avg_score = sum(r.get("overall_score", 0) for r in results if r.get("success", False)) / len([r for r in results if r.get("success", False)]) if len([r for r in results if r.get("success", False)]) > 0 else 0
+                                        
+                                        st.metric("Average Score", f"{avg_score:.2f}")
+                                        
+                                        # Show example insights
+                                        if any(r.get("evaluation", {}).get("key_insights", []) for r in results if r.get("success", False)):
+                                            st.subheader("Key Insights")
+                                            for r in results:
+                                                if r.get("success", False) and r.get("evaluation", {}).get("key_insights", []):
+                                                    st.write(f"**{r.get('topic', '')}**")
+                                                    for insight in r.get("evaluation", {}).get("key_insights", [])[:2]:  # Show just 2 insights per topic
+                                                        st.markdown(f"- {insight}")
+                                else:
+                                    st.warning("Training completed but some examples failed.")
+                        except Exception as e:
+                            st.error(f"Error during Wave Fission training: {e}")
+            
+            # Create the Wave Fission Mathematical Proofs tab content
+            with wave_fission_proofs_tab:
+                st.markdown("### Wave Fission Mathematical Proofs")
+                st.info("This specialized training module focuses on the mathematical proofs that validate Wave Fission technology.")
+                
+                # Display overview
+                st.markdown("""
+                #### Mathematical Proofs Overview
+                
+                This training module covers 8 mathematical proofs:
+                
+                1. **Tesla Node Preservation Theorem**: Mathematical proof of Tesla node preservation during transformations
+                2. **Energy Transformation Efficiency Proof**: Mathematical proof of energy transformation efficiency
+                3. **Dimensional Boundary Interface Mechanics**: Mathematical foundation for specialized interfaces
+                4. **Digital Root Pattern Amplification Mechanics**: Mathematical model of pattern amplification
+                5. **Coherence Maintenance Mathematical Model**: Mathematical model of coherence maintenance
+                6. **E=mc³ Integration Proof**: Mathematical proof of E=mc³ integration
+                7. **Bottleneck Prevention Theorem**: Mathematical analysis of bottleneck prevention
+                8. **Computational Efficiency Bounds**: Theoretical bounds on computational efficiency
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Wave Fission Proofs Training", disabled=True, use_container_width=True, key="wave_fission_proofs_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Wave Fission Proofs Training", use_container_width=True, key="wave_fission_proofs"):
+                        with progress_container.container():
+                            st.write("Starting Wave Fission proofs training...")
+                            
+                        try:
+                            # Import the module dynamically
+                            from components.wave_fission_training import run_wave_fission_proofs_training
+                            
+                            # Run the wave fission proofs training
+                            results = run_wave_fission_proofs_training(progress_container)
+                            
+                            with results_container.container():
+                                if results:
+                                    st.success("✅ Wave Fission proofs training completed successfully!")
+                                    
+                                    # Show some metrics
+                                    if len(results) > 0:
+                                        avg_score = sum(r.get("overall_score", 0) for r in results if r.get("success", False)) / len([r for r in results if r.get("success", False)]) if len([r for r in results if r.get("success", False)]) > 0 else 0
+                                        
+                                        st.metric("Average Score", f"{avg_score:.2f}")
+                                        
+                                        # Show example insights
+                                        if any(r.get("evaluation", {}).get("key_insights", []) for r in results if r.get("success", False)):
+                                            st.subheader("Key Insights")
+                                            for r in results:
+                                                if r.get("success", False) and r.get("evaluation", {}).get("key_insights", []):
+                                                    st.write(f"**{r.get('topic', '')}**")
+                                                    for insight in r.get("evaluation", {}).get("key_insights", [])[:2]:  # Show just 2 insights per topic
+                                                        st.markdown(f"- {insight}")
+                                else:
+                                    st.warning("Training completed but some examples failed.")
+                        except Exception as e:
+                            st.error(f"Error during Wave Fission proofs training: {e}")
+        
         elif tab_category == "The Allspark":
             train_tab1 = None
             train_tab2 = None
