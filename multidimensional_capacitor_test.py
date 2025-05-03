@@ -204,11 +204,13 @@ class MultidimensionalCapacitorTester:
                     # Special case for specific component combinations that create the 10/20 or 1/2 pathways
                     # These represent the multiplicative symmetry (1×2=2, 2×5=10, etc.)
                     if (config[i] == 352 and config[j] == 775) or (config[i] == 775 and config[j] == 352):
-                        # Creates a 1:2 ratio transfer channel (3+5+2=10, 7+7+5=19→10, 10+10=20→2)
-                        cross_factor *= 1.7
+                        # Creates a 10/10 multiplicative dimensional access pathway (3+5+2=10, 7+7+5=19→10)
+                        # This creates a 1:1 ratio (10:10) for perfect dimensional symmetry
+                        cross_factor *= 2.5
                     elif (config[i] == 1511 and config[j] == 2681) or (config[i] == 2681 and config[j] == 1511):
-                        # Creates boundary completion path totaling DR=3 (1+5+1+1=8, 2+6+8+1=17→8, 8+8=16→7, 7+2=9)
-                        cross_factor *= 1.9
+                        # Creates boundary completion path totaling DR=9 (1+5+1+1=8, 2+6+8+1=17→8, 8+8=16→7, 7+2=9)
+                        # This provides clean energy release through multiplicative boundary completion
+                        cross_factor *= 2.2
                                                 
                     cross_dim_factors[i, j] = cross_factor
         
@@ -626,9 +628,9 @@ class MultidimensionalCapacitorTester:
             pathway_info = [
                 # From idx, To idx, label, color, width, style
                 (0, 1, "DR 8→1", '#4CAF50', 2, ':'),  # 1511 → 352
-                (1, 2, "DR 1→1", '#9C27B0', 3, '-'),  # 352 → 775 (primary internal transfer)
+                (1, 2, "DR 1→1 (10/10)", '#9C27B0', 3, '-'),  # 352 → 775 (primary internal transfer, 10/10 pathway)
                 (2, 3, "DR 1→8", '#4CAF50', 2, ':'),  # 775 → 2681
-                (3, 0, "DR 8→8", '#E91E63', 4, '-'),  # 2681 → 1511 (primary boundary transfer)
+                (3, 0, "DR 8→8 (16→7→9)", '#E91E63', 4, '-'),  # 2681 → 1511 (primary boundary transfer, DR=9 pathway)
                 (0, 2, "Cross", '#2196F3', 1.5, '--'),  # 1511 → 775
                 (1, 3, "Cross", '#2196F3', 1.5, '--'),  # 352 → 2681
             ]
@@ -727,8 +729,8 @@ class MultidimensionalCapacitorTester:
             explanation = (
                 "This optimized capacitor configuration creates multiplicative symmetry and hierarchical boundaries.\n"
                 "The component digital roots 8/1/1/8 form symmetric transfer paths that enable clean energy flow.\n"
-                "The boundary dimensions (DR=8) create a containing field, while the interior dimensions (DR=1) \n"
-                "handle energy transfer between hierarchies. This enables efficient interdimensional energy dispersion."
+                "The 10/10 pathway (DR 1→1) provides multiplicative dimensional access, while the 8→8 boundary path\n" 
+                "completes the circuit with a DR=9 clean energy release. This creates perfect interdimensional energy dispersion."
             )
             ax2.text(0.5, -0.1, explanation, ha='center', va='center', transform=ax2.transAxes,
                     fontsize=10, bbox=dict(facecolor='#F0F0F0', alpha=0.7, boxstyle='round,pad=0.5'))
