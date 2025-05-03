@@ -1849,6 +1849,12 @@ def main():
             except Exception as e:
                 st.warning(f"DR Configuration Tutorial component is not available: {str(e)}")
                 
+        elif st.session_state.active_tab == "Advanced DR Proton":
+            try:
+                render_advanced_dr_proton_tab()
+            except Exception as e:
+                st.warning(f"Advanced DR Proton Configuration component is not available: {str(e)}")
+                
         elif st.session_state.active_tab == "Allspark":
             try:
                 render_allspark_tab()
