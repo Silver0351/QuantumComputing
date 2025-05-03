@@ -2141,6 +2141,10 @@ def render_ai_training_tab():
             "19-Element Framework",
             "DR Wave Fusion Framework",
             "DR Configuration Components",
+            "Advanced Capacitor",
+            "Multidimensional Capacitor",
+            "Wave Fission",
+            "Advanced DR Proton Config",
             "The Allspark",
             "Mathematical Proofs"
         ])
