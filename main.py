@@ -69,6 +69,7 @@ from components.dr_wave_fusion_tab import render_dr_wave_fusion_tab
 from components.tesla_configuration_dashboard import render as render_tesla_configuration_dashboard
 from components.dr_configuration_tutorial import render as render_dr_configuration_tutorial
 from components.advanced_dr_proton_tab import render_advanced_dr_proton_tab
+from components.nuclear_configuration_tab import render_nuclear_config_tab
 
 # Import new fractal adaptive nodes components
 try:
