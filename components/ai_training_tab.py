@@ -105,6 +105,122 @@ training_functions_available = False
 print("Training functions have been removed as requested.")
 print("New training functions have been imported.")
 
+# Initialize component wrapper functions
+# These will be used to run the training for each component
+run_wave_fission_training_function = None 
+run_wave_fission_proofs_training_function = None
+run_advanced_capacitor_training_function = None
+run_advanced_capacitor_proofs_training_function = None
+run_multidim_capacitor_training_function = None
+run_multidim_capacitor_proofs_training_function = None
+run_dr_proton_config_training_function = None
+run_dr_proton_config_proofs_training_function = None
+
+# Define a function to initialize the wrappers for all components
+def initialize_component_wrappers():
+    global run_wave_fission_training_function
+    global run_wave_fission_proofs_training_function
+    global run_advanced_capacitor_training_function
+    global run_advanced_capacitor_proofs_training_function
+    global run_multidim_capacitor_training_function
+    global run_multidim_capacitor_proofs_training_function
+    global run_dr_proton_config_training_function
+    global run_dr_proton_config_proofs_training_function
+    
+    # Initialize the direct implementation functions
+    try:
+        # Get direct implementation functions from original modules
+        from components.wave_fission_training import run_wave_fission_training, run_wave_fission_proofs_training
+        from components.advanced_capacitor_training import run_advanced_capacitor_training, run_advanced_capacitor_proofs_training
+        from components.multidim_capacitor_training import run_multidim_capacitor_training, run_multidim_capacitor_proofs_training
+        from components.dr_proton_config_training import run_dr_proton_config_training, run_dr_proton_config_proofs_training
+        
+        # Assign the functions to our wrapper variables
+        run_wave_fission_training_function = run_wave_fission_training
+        run_wave_fission_proofs_training_function = run_wave_fission_proofs_training
+        run_advanced_capacitor_training_function = run_advanced_capacitor_training
+        run_advanced_capacitor_proofs_training_function = run_advanced_capacitor_proofs_training
+        run_multidim_capacitor_training_function = run_multidim_capacitor_training
+        run_multidim_capacitor_proofs_training_function = run_multidim_capacitor_proofs_training
+        run_dr_proton_config_training_function = run_dr_proton_config_training
+        run_dr_proton_config_proofs_training_function = run_dr_proton_config_proofs_training
+        
+        print("Successfully initialized training wrapper functions")
+        return True
+    except Exception as e:
+        print(f"Error initializing wrapper functions: {e}")
+        return False
+
+# Run the initialization during module loading
+initialize_component_wrappers()
+
+# XAI/Grok API integration for advanced components
+# Dictionary to store functions for getting examples by component type
+xai_get_examples = {}
+xai_module_imported = False
+
+def init_xai_component_training():
+    """Initialize the XAI component training system and set up session state."""
+    global xai_get_examples, xai_module_imported, xai_run_component_training
+
+    # Check if we've already initialized
+    if xai_module_imported or st.session_state.get("xai_training_initialized", False):
+        return True
+
+    try:
+        # Import the XAI integration module
+        from components.xai_integration import (
+            get_wave_fission_examples,
+            get_wave_fission_proof_examples,
+            get_multidim_capacitor_examples,
+            get_multidim_capacitor_proof_examples,
+            get_advanced_capacitor_examples,
+            get_advanced_capacitor_proof_examples,
+            get_dr_proton_config_examples,
+            get_dr_proton_config_proof_examples,
+            run_component_training,
+            check_api_key_available
+        )
+        
+        # Make sure we have the XAI API key
+        if not check_api_key_available():
+            print("Warning: XAI API key not found, direct XAI integration will not be available")
+            # If API key is not available, this shouldn't block the app
+            # but XAI-powered training won't work
+            
+        # Store the example getters in our dictionary
+        xai_get_examples = {
+            "wave_fission": {
+                "standard": get_wave_fission_examples,
+                "proofs": get_wave_fission_proof_examples
+            },
+            "multidim_capacitor": {
+                "standard": get_multidim_capacitor_examples,
+                "proofs": get_multidim_capacitor_proof_examples
+            },
+            "advanced_capacitor": {
+                "standard": get_advanced_capacitor_examples,
+                "proofs": get_advanced_capacitor_proof_examples
+            },
+            "dr_proton_config": {
+                "standard": get_dr_proton_config_examples,
+                "proofs": get_dr_proton_config_proof_examples
+            }
+        }
+        
+        # Store the training runner
+        xai_run_component_training = run_component_training
+        
+        # Mark as imported
+        xai_module_imported = True
+        st.session_state["xai_training_initialized"] = True
+        
+        print("XAI component training system initialized successfully")
+        return True
+    except Exception as e:
+        print(f"Error initializing XAI component training: {e}")
+        return False
+
 # Constant to indicate if training has been completed (set to True to disable training)
 TRAINING_COMPLETED = False  # Training has been enabled for active development
 

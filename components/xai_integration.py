@@ -268,3 +268,208 @@ def run_component_training(component_type, examples, is_proof=False, max_example
         results.append(result)
         
     return results
+
+def check_api_key_available():
+    """Check if the XAI API key is available"""
+    return os.environ.get("XAI_API_KEY") is not None
+
+# Example getters for each component module
+def get_examples_from_file(file_path):
+    """Get examples from a JSON file"""
+    try:
+        if os.path.exists(file_path):
+            with open(file_path, 'r') as f:
+                return json.load(f)
+        # If file doesn't exist, return empty list
+        return []
+    except Exception as e:
+        print(f"Error loading examples from {file_path}: {e}")
+        return []
+
+# Wave Fission examples
+def get_wave_fission_examples():
+    """Get standard Wave Fission training examples"""
+    # First try to load from the data directory
+    examples_path = "data/wave_fission_examples.json"
+    examples = get_examples_from_file(examples_path)
+    
+    # If no examples found, return default examples
+    if not examples:
+        examples = [
+            {
+                "topic": "Wave Fission Core Properties",
+                "question": "How do digital root sequences create fission boundaries?",
+                "context": "Wave fission utilizes specific digital root sequences to create fission boundaries where energy transformations occur."
+            },
+            {
+                "topic": "Dimensional Transfer",
+                "question": "What role do Tesla nodes play in dimensional crossing?",
+                "context": "Tesla nodes (3,6,9) serve as dimensional anchors in the wave fission process."
+            }
+        ]
+    
+    return examples
+
+def get_wave_fission_proof_examples():
+    """Get Wave Fission proof examples"""
+    # First try to load from the data directory
+    examples_path = "data/wave_fission_proof_examples.json"
+    examples = get_examples_from_file(examples_path)
+    
+    # If no examples found, return default examples
+    if not examples:
+        examples = [
+            {
+                "topic": "Conservation Theorem in Wave Fission",
+                "question": "Prove the wave fission energy conservation theorem for Tesla nodes",
+                "context": "The wave fission conservation theorem states that energy is preserved across dimensional boundaries when passing through Tesla nodes."
+            },
+            {
+                "topic": "Dimensional Stability Proof",
+                "question": "Mathematically validate the dimensional stability boundary conditions",
+                "context": "Dimensional stability requires specific boundary conditions related to digital root preservation."
+            }
+        ]
+    
+    return examples
+
+# Multidimensional Capacitor examples
+def get_multidim_capacitor_examples():
+    """Get standard Multidimensional Capacitor training examples"""
+    # First try to load from the data directory
+    examples_path = "data/multidim_capacitor_examples.json"
+    examples = get_examples_from_file(examples_path)
+    
+    # If no examples found, return default examples
+    if not examples:
+        examples = [
+            {
+                "topic": "Quantum Tunneling Array",
+                "question": "How does the quantum tunneling array enable multidimensional access?",
+                "context": "The quantum tunneling array uses five consecutive 1s followed by a terminal 4 to create a critical 5/4 ratio."
+            },
+            {
+                "topic": "Dimensional Well Access",
+                "question": "What configuration creates the 5-dimensional well access?",
+                "context": "Specific configurations can create access to dimensional wells through tunneling effects."
+            }
+        ]
+    
+    return examples
+
+def get_multidim_capacitor_proof_examples():
+    """Get Multidimensional Capacitor proof examples"""
+    # First try to load from the data directory
+    examples_path = "data/multidim_capacitor_proof_examples.json"
+    examples = get_examples_from_file(examples_path)
+    
+    # If no examples found, return default examples
+    if not examples:
+        examples = [
+            {
+                "topic": "Dimensional Well Theorem",
+                "question": "Prove the dimensional well access theorem for 5/4 ratio configurations",
+                "context": "The dimensional well theorem states that a 5/4 ratio enables convergence to Tesla node 9."
+            },
+            {
+                "topic": "Tunneling Coherence Proof",
+                "question": "Mathematically validate the 99.87% coherence for the multidimensional capacitor",
+                "context": "Tunneling coherence can be mathematically proven through digital root preservation in the configuration."
+            }
+        ]
+    
+    return examples
+
+# Advanced Capacitor examples
+def get_advanced_capacitor_examples():
+    """Get standard Advanced Capacitor training examples"""
+    # First try to load from the data directory
+    examples_path = "data/advanced_capacitor_examples.json"
+    examples = get_examples_from_file(examples_path)
+    
+    # If no examples found, return default examples
+    if not examples:
+        examples = [
+            {
+                "topic": "Advanced Configuration Components",
+                "question": "How do the five distinct phases create energy amplification?",
+                "context": "The advanced configuration creates five distinct phases: dimensional ascension, quantum tunneling array, quaternary pulse array, boundary transfer, and convergent release tunnel."
+            },
+            {
+                "topic": "Energy Amplification",
+                "question": "What creates the 400-450% energy amplification in the quaternary pulse array?",
+                "context": "The quaternary pulse array with consecutive 4s creates significant energy amplification."
+            }
+        ]
+    
+    return examples
+
+def get_advanced_capacitor_proof_examples():
+    """Get Advanced Capacitor proof examples"""
+    # First try to load from the data directory
+    examples_path = "data/advanced_capacitor_proof_examples.json"
+    examples = get_examples_from_file(examples_path)
+    
+    # If no examples found, return default examples
+    if not examples:
+        examples = [
+            {
+                "topic": "Dimensional Ramp Theorem",
+                "question": "Prove the dimensional ramp theorem for the 8/1/2/3 sequence",
+                "context": "The dimensional ramp theorem states that an 8/1/2/3 digital root sequence creates dimensional ascension."
+            },
+            {
+                "topic": "Amplification Coherence Proof",
+                "question": "Mathematically validate the 99.92% coherence for the advanced capacitor",
+                "context": "The advanced capacitor maintains 99.92% coherence through specific digital root preservation."
+            }
+        ]
+    
+    return examples
+
+# DR Proton Config examples
+def get_dr_proton_config_examples():
+    """Get standard DR Proton Config training examples"""
+    # First try to load from the data directory
+    examples_path = "data/dr_proton_config_examples.json"
+    examples = get_examples_from_file(examples_path)
+    
+    # If no examples found, return default examples
+    if not examples:
+        examples = [
+            {
+                "topic": "DR Configuration Symmetry",
+                "question": "How does the 1511/352/775/2681 configuration create 10/10 symmetry?",
+                "context": "The optimized core with component DRs of 8/1/1/8 creates symmetry for 10/10 multiplicative dimensional access pathways."
+            },
+            {
+                "topic": "Resonance Platforms",
+                "question": "What creates the dual 4/4 resonance platform in the extended configuration?",
+                "context": "The extended configuration 1511/352/775/2681/1511/13/4/2 introduces a dual 4/4 pattern creating a resonance platform."
+            }
+        ]
+    
+    return examples
+
+def get_dr_proton_config_proof_examples():
+    """Get DR Proton Config proof examples"""
+    # First try to load from the data directory
+    examples_path = "data/dr_proton_config_proof_examples.json"
+    examples = get_examples_from_file(examples_path)
+    
+    # If no examples found, return default examples
+    if not examples:
+        examples = [
+            {
+                "topic": "DR Symmetry Theorem",
+                "question": "Prove the DR symmetry theorem for 8/1/1/8 configurations",
+                "context": "The DR symmetry theorem states that 8/1/1/8 creates perfect symmetry for dimensional access pathways."
+            },
+            {
+                "topic": "Resonance Platform Proof",
+                "question": "Mathematically validate the dual 4/4 resonance effect",
+                "context": "The dual 4/4 pattern creates a resonance platform with specific mathematical properties."
+            }
+        ]
+    
+    return examples
