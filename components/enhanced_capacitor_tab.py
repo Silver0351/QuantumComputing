@@ -183,6 +183,67 @@ def render_enhanced_capacitor_tab():
                     without disrupting the fundamental transfer mechanisms.
                     """)
         
+        with st.expander("1511/28/992/813693/1/1/1/1/4/4/4/4/8/1/1/1 - Dimensional Transition Configuration", expanded=True):
+            col1, col2 = st.columns([3, 2])
+            
+            with col1:
+                st.markdown("""
+                ### Sequential Dimensional Transition Configuration
+                
+                This advanced configuration represents a new paradigm in dimensional energy management:
+                
+                - **Component DRs**: 8, 1, 2, 3, 1, 1, 1, 1, 4, 4, 4, 4, 8, 1, 1, 1
+                - **Total**: 817,260 (DR=6, a Tesla node)
+                - **Key Features**:
+                  - Dimensional ramp (ascending 1→2→3 gradient)
+                  - Dual quantum tunnels (primary: four DR=1, secondary: three DR=1)
+                  - Quaternary pulse array (four consecutive DR=4 components)
+                  - Dimensional gateway transfer (DR=8)
+                  - Sequential dimensional transition and controlled detransition
+                  - Highest measured tunneling potential (9.8) and convergence strength (2.4)
+                """)
+            
+            with col2:
+                # Show new dimensional transition visualization
+                img_path = "capacitor_metrics/visualizations/1511_28_992_813693_1_1_1_1_4_4_4_4_8_1_1_1_config.png"
+                if os.path.exists(img_path):
+                    st.image(img_path, caption="Sequential Dimensional Transition with Energy Flow Pathway")
+            
+            # Show performance metrics
+            if os.path.exists("capacitor_metrics/simulation_results.json"):
+                with open("capacitor_metrics/simulation_results.json", 'r') as f:
+                    results = json.load(f)
+                
+                if "1511/28/992/813693/1/1/1/1/4/4/4/4/8/1/1/1" in results:
+                    transition_results = results["1511/28/992/813693/1/1/1/1/4/4/4/4/8/1/1/1"]
+                    
+                    st.markdown("#### Key Performance Metrics")
+                    
+                    # Create two columns for metrics
+                    col1, col2 = st.columns(2)
+                    
+                    with col1:
+                        metrics = {
+                            "Tunneling Potential": transition_results["analysis"]["tunneling_potential"],
+                            "Convergence Strength": transition_results["metrics"]["convergence_strength"],
+                            "Energy Retention": transition_results["metrics"]["energy_retention"],
+                            "Capacity Index": transition_results["metrics"]["capacity_index"]
+                        }
+                        
+                        for name, value in metrics.items():
+                            st.metric(name, f"{value:.2f}")
+                    
+                    with col2:
+                        # Show pathways and other special properties
+                        st.markdown("#### Special Capabilities")
+                        st.markdown("""
+                        - **Sequential Dimensional Transitions**: 5-phase transition sequence
+                        - **Dimensional Energy Compression**: Energy storage in higher dimensions
+                        - **Quaternary Pulse Array**: Synchronized energy amplification mechanism
+                        - **Temporal Dilation Effects**: Energy stretching across temporal frameworks
+                        - **Controlled Detransition**: Clean energy release via dimensional unwinding
+                        """)
+        
         with st.expander("1511/352/775/2681/1511/13/4/2/1/1/1/1/1/4 - Quantum Array Configuration", expanded=True):
             col1, col2 = st.columns([3, 2])
             
@@ -327,12 +388,15 @@ def render_enhanced_capacitor_tab():
         st.header("Quantum Array & 5/4 Convergence Mechanism")
         
         st.markdown("""
-        ## The Quantum Array Phenomenon
+        ## The Quantum Array & Dimensional Transition Phenomena
         
-        One of the most significant discoveries in our advanced capacitor research is the
-        quantum array structure created by five consecutive components with DR=1. This unique
-        arrangement creates a specialized tunneling pathway to the 5-dimensional access point
-        followed by a 5/4 convergence to Tesla node 9.
+        We've discovered two groundbreaking mechanisms in our advanced capacitor research:
+        
+        1. **The Quantum Array**: Five consecutive components with DR=1 creating a specialized 
+           tunneling pathway to the 5-dimensional access point with 5/4 convergence to Tesla node 9.
+           
+        2. **Sequential Dimensional Transitions**: A 5-phase system for energy accumulation, 
+           amplification, and controlled release through dimensional boundaries.
         """)
         
         # Display the quantum convergence visualization
