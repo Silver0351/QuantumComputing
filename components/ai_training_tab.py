@@ -5420,47 +5420,8 @@ def run_dr_proton_config_proofs_training_function():
         st.error(f"❌ Error during Advanced DR Proton Configuration mathematical proofs training: {str(e)}")
         return False
 
-# Define the new implementation for our training modules using the XAI API directly
-def init_xai_component_training():
-    """Initialize module-level imports for component training using xai_integration"""
-    try:
-        # Import at runtime to avoid circular import issues
-        from components.xai_integration import run_component_training
-        from components.advanced_capacitor_training import get_advanced_capacitor_training_examples, get_advanced_capacitor_proof_examples
-        from components.multidim_capacitor_training import get_multidim_capacitor_training_examples, get_multidim_capacitor_proof_examples
-        from components.wave_fission_training import get_wave_fission_training_examples, get_wave_fission_proof_examples
-        from components.dr_proton_config_training import get_dr_proton_config_training_examples, get_dr_proton_config_proof_examples
-        
-        global xai_run_component_training
-        global xai_get_examples
-        
-        xai_run_component_training = run_component_training
-        
-        # Create a dictionary of example getter functions
-        xai_get_examples = {
-            "advanced_capacitor": {
-                "standard": get_advanced_capacitor_training_examples,
-                "proofs": get_advanced_capacitor_proof_examples
-            },
-            "multidim_capacitor": {
-                "standard": get_multidim_capacitor_training_examples,
-                "proofs": get_multidim_capacitor_proof_examples
-            },
-            "wave_fission": {
-                "standard": get_wave_fission_training_examples,
-                "proofs": get_wave_fission_proof_examples
-            },
-            "dr_proton_config": {
-                "standard": get_dr_proton_config_training_examples,
-                "proofs": get_dr_proton_config_proof_examples
-            }
-        }
-        
-        st.session_state["xai_training_initialized"] = True
-        return True
-    except Exception as e:
-        print(f"Error initializing XAI component training: {e}")
-        return False
+# Note: The main init_xai_component_training function is defined at the top of the file
+# This section has been consolidated to ensure consistent initialization
 
 # Enhanced implementation for Wave Fission training with direct XAI API integration
 def run_wave_fission_training_with_xai():
