@@ -68,6 +68,7 @@ from components.wave_fusion_tab import render_wave_fusion_tab
 from components.dr_wave_fusion_tab import render_dr_wave_fusion_tab
 from components.tesla_configuration_dashboard import render as render_tesla_configuration_dashboard
 from components.dr_configuration_tutorial import render as render_dr_configuration_tutorial
+from components.advanced_dr_proton_tab import render_advanced_dr_proton_tab
 
 # Import new fractal adaptive nodes components
 try:
@@ -911,6 +912,10 @@ def main():
         if st.sidebar.button("📚 DR Configuration Tutorial", key="nav_dr_config_tutorial", use_container_width=True,
                            help="Comprehensive tutorial on Digital Root configurations for multidimensional components"):
             st.session_state.active_tab = "DR Configuration Tutorial"
+            
+        if st.sidebar.button("🔬 Advanced DR Proton Config", key="nav_adv_dr_proton", use_container_width=True,
+                           help="Advanced 1000+ proton configurations with bidirectional energy flow"):
+            st.session_state.active_tab = "Advanced DR Proton"
             
         if st.sidebar.button("⚡ The Allspark", key="nav_allspark", use_container_width=True,
                            help="Physical implementation of Digital Root configurations using metallurgy and cymatics"):
