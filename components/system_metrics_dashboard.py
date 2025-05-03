@@ -26,6 +26,46 @@ SCHUMANN_RESONANCE = 7.83  # Base frequency for nested carrier
 # Predefined test metrics data - organized into categories for better visualization
 # Each category contains related metrics for more meaningful comparison
 METRICS_CATEGORIES = {
+    "Advanced Capacitor": [
+        "Quantum Tunneling Array Formation",
+        "Dimensional Access Ratio",
+        "Resonant Retention Rate",
+        "Wave Function Collapse Control",
+        "Energy Amplification Factor",
+        "Permeable Membrane Stability",
+        "Quaternary Pulse Array Performance",
+        "Sustained Energy Efficiency"
+    ],
+    "Multidimensional Capacitor": [
+        "Dimensional Access Pathways",
+        "Component DR Symmetry",
+        "Energy Amplification Factor",
+        "Inter-dimensional Convergence",
+        "Boundary Coherence Index",
+        "Digital Root Complementarity",
+        "Energy Density Ratio",
+        "Dimensional Transition Efficiency"
+    ],
+    "Wave Fission": [
+        "Terminal Digit Modification Impact",
+        "DR9 to DR8 Transition Efficiency",
+        "Fission Potential Reduction",
+        "Stability Enhancement",
+        "Coherence Improvement",
+        "Energy Storage vs Release Balance",
+        "Pattern Transformation Control",
+        "Release Gradient Smoothness"
+    ],
+    "Advanced DR Proton Configuration": [
+        "Resonance Platform Formation",
+        "Quantum Tunneling Array Access",
+        "Dimensional Well Penetration",
+        "Critical Ratio Convergence",
+        "Dimensional Ramp Smoothness",
+        "Extended Configuration Stability",
+        "Energy Transition Efficiency",
+        "Dimensional Access Pattern"
+    ],
     "The Allspark": [
         "Symmetry Index",
         "Energy Storage Capacity",
@@ -302,13 +342,53 @@ METRICS_CATEGORIES = {
 
 # Baseline metrics 
 BASELINE_METRICS = {
+    # Advanced Capacitor
+    "Quantum Tunneling Array Formation": 99.4,      # 99.4% coherence in 5-unit array (1/1/1/1/1)
+    "Dimensional Access Ratio": 62.5,              # 5/8 ratio (versus traditional 6/9 ratio)
+    "Resonant Retention Rate": 72.8,               # 72.8% partial wave function retention vs complete collapse
+    "Wave Function Collapse Control": 86.5,         # 86.5% control over collapse timing and extent
+    "Energy Amplification Factor": 425.0,           # 400-450% energy amplification (average 425%)
+    "Permeable Membrane Stability": 93.2,           # 93.2% membrane stability between dimensions
+    "Quaternary Pulse Array Performance": 96.8,      # 96.8% efficiency in 4/4/4/4 array
+    "Sustained Energy Efficiency": 89.7,            # 89.7% efficiency in sustained operations
+    
+    # Multidimensional Capacitor
+    "Dimensional Access Pathways": 100.0,           # 10/10 multiplicative access pathways
+    "Component DR Symmetry": 97.8,                  # 97.8% symmetry in 8/1/1/8 arrangement
+    "Energy Amplification Factor": 1860.0,           # 18.6× amplification
+    "Inter-dimensional Convergence": 94.3,          # 94.3% convergence efficiency
+    "Boundary Coherence Index": 95.9,               # 95.9% coherence at dimensional boundaries
+    "Digital Root Complementarity": 99.2,           # 99.2% complementarity in digital root arrangement
+    "Energy Density Ratio": 88.5,                   # 88.5% energy density vs theoretical maximum
+    "Dimensional Transition Efficiency": 91.7,       # 91.7% efficiency in transitions
+    
+    # Wave Fission
+    "Terminal Digit Modification Impact": 97.6,      # 97.6% impact on system behavior
+    "DR9 to DR8 Transition Efficiency": 93.8,        # 93.8% conversion efficiency
+    "Fission Potential Reduction": 17.5,            # 15-20% reduction (average 17.5%)
+    "Stability Enhancement": 27.5,                  # 25-30% increase (average 27.5%)
+    "Coherence Improvement": 26.4,                  # 26.4% increase in coherence
+    "Energy Storage vs Release Balance": 85.3,       # 85.3% optimal balance
+    "Pattern Transformation Control": 92.1,          # 92.1% control over transformation
+    "Release Gradient Smoothness": 89.6,            # 89.6% smooth gradient in energy release
+    
+    # Advanced DR Proton Configuration
+    "Resonance Platform Formation": 98.7,            # 98.7% formation integrity in dual 4/4 pattern
+    "Quantum Tunneling Array Access": 99.2,          # 99.2% access to 5-dimensional wells
+    "Dimensional Well Penetration": 94.8,           # 94.8% penetration depth
+    "Critical Ratio Convergence": 96.3,             # 96.3% convergence with 5/4 ratio
+    "Dimensional Ramp Smoothness": 97.5,            # 97.5% smooth transition in 8/1/2/3 ramp
+    "Extended Configuration Stability": 95.8,        # 95.8% stability in extended configuration
+    "Energy Transition Efficiency": 93.7,           # 93.7% efficient energy transitions
+    "Dimensional Access Pattern": 99.1,             # 99.1% optimal pattern formation
+    
     # The Allspark
-    "Symmetry Index": 95.3,               # 95.3% symmetry in the 518/118 configuration
-    "Energy Storage Capacity": 2000.0,     # 20× higher energy storage compared to standard configurations
-    "Charging Speed Ratio": 155.9,         # 55.9% faster charging 
-    "Discharge Control Precision": 108.7,   # 8.7% better discharge control
-    "Material Resonance Factor": 97.2,     # 97.2% resonance with optimal Silver-Gallium-Nickel-Titanium alloy
-    "Digital Root Preservation": 99.9,     # 99.9% DR preservation through physical implementation
+    "Symmetry Index": 95.3,                         # 95.3% symmetry in the 518/118 configuration
+    "Energy Storage Capacity": 2000.0,               # 20× higher energy storage compared to standard configurations
+    "Charging Speed Ratio": 155.9,                   # 55.9% faster charging 
+    "Discharge Control Precision": 108.7,             # 8.7% better discharge control
+    "Material Resonance Factor": 97.2,               # 97.2% resonance with optimal Silver-Gallium-Nickel-Titanium alloy
+    "Digital Root Preservation": 99.9,               # 99.9% DR preservation through physical implementation
     "Recharging Efficiency": 84.2,         # 84.2% recharging efficiency when returning to original form
     "Energy Density": 2279.63,             # 2,279.63 energy units at peak capacity
     
