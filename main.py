@@ -1886,6 +1886,12 @@ def main():
             except Exception as e:
                 st.warning(f"Tesla Node Fission component is not available: {str(e)}")
                 
+        elif st.session_state.active_tab == "Multidimensional Capacitor":
+            try:
+                render_multidimensional_capacitor_tab()
+            except Exception as e:
+                st.warning(f"Multidimensional Capacitor component is not available: {str(e)}")
+                
         elif st.session_state.active_tab == "DR Configuration Tutorial":
             try:
                 render_dr_configuration_tutorial()
