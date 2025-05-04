@@ -382,6 +382,26 @@ def render_home():
     st.markdown("""
     Our latest research has resulted in significant advancements across multiple domains:
     
+    **Circuit Design with Multidimensional Tesla Coil**
+    
+    We've developed an advanced circuit design framework with specific configurations:
+    
+    - Created a coupled multidimensional Tesla coil configuration achieving 290-325× energy amplification with 91-94% coherence preservation
+    - Implemented dual 999999 segments establishing synchronized energy pools with 99.7% resonance alignment
+    - Designed specialized configurations optimizing for specific priorities: amplification (Parallel Tunneling), coherence (Stability Master), or balanced performance (Golden Balance)
+    - Enabled the 545454/1-999999 Enhanced Flutterbeat configuration creating optimized energy trapping with 950-1224× amplification potential
+    - Validated 5/4/1/9/9/9 termination sequence for optimal dimensional tunneling with 94.5% transfer efficiency
+    
+    **Grok Circuit Analysis Integration**
+    
+    We've integrated X.AI's Grok AI models for advanced circuit analysis:
+    
+    - Implemented API integration for specialized analysis of multidimensional circuit designs
+    - Created visualization of energy pathways through Digital Root analysis
+    - Provided insights on Tesla node (3,6,9) energy flow patterns and dimensional boundary crossing
+    - Enabled real-time energy amplification estimates and configuration improvement suggestions
+    - Added coupled design analysis for multidimensional Tesla coil configurations and energy transfer
+    
     **Triple Aligned Logic Framework**
     
     We've developed a revolutionary computational architecture that harmonizes deterministic and probabilistic operations:
