@@ -764,138 +764,506 @@ def create_mathematic_proof_visual():
     return img
 
 def create_convergence_diagram():
-    """Create a diagram illustrating the 5/4 convergence mechanism"""
-    # Create figure
-    fig, ax = plt.subplots(figsize=(8, 6), dpi=100)
+    """Create a diagram illustrating the 5/4 convergence mechanism using Plotly"""
+    # Create a figure
+    fig = go.Figure()
     
-    # Create two circles representing the pentagonal and quaternary arrays
-    circle1 = plt.Circle((0.3, 0.5), 0.2, color='gold', alpha=0.6, label='Pentagonal Tunnel')
-    circle2 = plt.Circle((0.7, 0.5), 0.2, color='purple', alpha=0.6, label='Quaternary Array')
+    # Add shapes for the visualization
+    # Circle for Pentagonal Tunnel
+    fig.add_shape(
+        type="circle",
+        x0=0.1, y0=0.3,
+        x1=0.5, y1=0.7,
+        fillcolor="gold",
+        opacity=0.6,
+        line_color="gold",
+    )
     
-    # Add the circles to the plot
-    ax.add_patch(circle1)
-    ax.add_patch(circle2)
-    
-    # Add labels to the circles
-    ax.text(0.3, 0.5, '5×6', color='black', ha='center', va='center', fontsize=14, fontweight='bold')
-    ax.text(0.7, 0.5, '4×6', color='black', ha='center', va='center', fontsize=14, fontweight='bold')
-    
-    # Draw bidirectional arrows between the circles
-    arrow_props = dict(arrowstyle='<->', linewidth=2, color='red')
-    ax.annotate('', xy=(0.5, 0.5), xytext=(0.35, 0.5), arrowprops=arrow_props)
-    ax.annotate('', xy=(0.65, 0.5), xytext=(0.5, 0.5), arrowprops=arrow_props)
+    # Circle for Quaternary Array
+    fig.add_shape(
+        type="circle",
+        x0=0.5, y0=0.3,
+        x1=0.9, y1=0.7,
+        fillcolor="purple",
+        opacity=0.6,
+        line_color="purple",
+    )
     
     # Add convergence region in the middle
-    convergence = plt.Rectangle((0.45, 0.4), 0.1, 0.2, color='green', alpha=0.4)
-    ax.add_patch(convergence)
-    ax.text(0.5, 0.5, '5/4', color='darkgreen', ha='center', va='center', fontsize=10, fontweight='bold')
+    fig.add_shape(
+        type="rect",
+        x0=0.45, y0=0.4,
+        x1=0.55, y1=0.6,
+        fillcolor="green",
+        opacity=0.4,
+        line_color="green",
+    )
     
-    # Add energy flow indicators
-    energy_in = plt.Arrow(0.1, 0.5, 0.1, 0, width=0.05, color='blue', alpha=0.8)
-    ax.add_patch(energy_in)
-    ax.text(0.15, 0.55, 'Energy In', color='blue', ha='center', va='center', fontsize=10)
+    # Add annotations for labels
+    # Pentagonal Tunnel label
+    fig.add_annotation(
+        x=0.3, y=0.5,
+        text="5×6",
+        showarrow=False,
+        font=dict(
+            size=14,
+            color="black",
+            family="Arial Black"
+        )
+    )
     
-    energy_out = plt.Arrow(0.8, 0.5, 0.1, 0, width=0.05, color='green', alpha=0.8)
-    ax.add_patch(energy_out)
-    ax.text(0.85, 0.55, 'Amplified\nEnergy Out', color='green', ha='center', va='center', fontsize=10)
+    # Quaternary Array label
+    fig.add_annotation(
+        x=0.7, y=0.5,
+        text="4×6",
+        showarrow=False,
+        font=dict(
+            size=14,
+            color="black",
+            family="Arial Black"
+        )
+    )
+    
+    # Convergence point label
+    fig.add_annotation(
+        x=0.5, y=0.5,
+        text="5/4",
+        showarrow=False,
+        font=dict(
+            size=10,
+            color="darkgreen",
+            family="Arial Black"
+        )
+    )
+    
+    # Add arrows for energy flow
+    # Bidirectional arrows between circles
+    fig.add_annotation(
+        x=0.35, y=0.5,
+        ax=0.5, ay=0.5,
+        xref="x", yref="y",
+        axref="x", ayref="y",
+        showarrow=True,
+        arrowhead=3,
+        arrowsize=1.5,
+        arrowwidth=2,
+        arrowcolor="red"
+    )
+    
+    fig.add_annotation(
+        x=0.5, y=0.5,
+        ax=0.65, ay=0.5,
+        xref="x", yref="y",
+        axref="x", ayref="y",
+        showarrow=True,
+        arrowhead=3,
+        arrowsize=1.5,
+        arrowwidth=2,
+        arrowcolor="red"
+    )
+    
+    # Energy in arrow
+    fig.add_annotation(
+        x=0.2, y=0.5,
+        ax=0.1, ay=0.5,
+        xref="x", yref="y",
+        axref="x", ayref="y",
+        showarrow=True,
+        arrowhead=3,
+        arrowsize=1.5,
+        arrowwidth=2,
+        arrowcolor="blue"
+    )
+    
+    # Energy out arrow
+    fig.add_annotation(
+        x=0.9, y=0.5,
+        ax=0.8, ay=0.5,
+        xref="x", yref="y",
+        axref="x", ayref="y",
+        showarrow=True,
+        arrowhead=3,
+        arrowsize=1.5,
+        arrowwidth=2,
+        arrowcolor="green"
+    )
+    
+    # Add Energy labels
+    fig.add_annotation(
+        x=0.15, y=0.55,
+        text="Energy In",
+        showarrow=False,
+        font=dict(
+            size=10,
+            color="blue"
+        )
+    )
+    
+    fig.add_annotation(
+        x=0.85, y=0.55,
+        text="Amplified<br>Energy Out",
+        showarrow=False,
+        font=dict(
+            size=10,
+            color="green"
+        )
+    )
     
     # Add dimensional labels
-    ax.text(0.3, 0.75, 'D5-D7', color='black', ha='center', va='center', fontsize=12)
-    ax.text(0.7, 0.75, 'D6-D8', color='black', ha='center', va='center', fontsize=12)
-    ax.text(0.5, 0.32, 'Dimensional\nConvergence\nPoint', color='darkgreen', ha='center', va='center', fontsize=10)
+    fig.add_annotation(
+        x=0.3, y=0.75,
+        text="D5-D7",
+        showarrow=False,
+        font=dict(
+            size=12,
+            color="black"
+        )
+    )
+    
+    fig.add_annotation(
+        x=0.7, y=0.75,
+        text="D6-D8",
+        showarrow=False,
+        font=dict(
+            size=12,
+            color="black"
+        )
+    )
+    
+    fig.add_annotation(
+        x=0.5, y=0.32,
+        text="Dimensional<br>Convergence<br>Point",
+        showarrow=False,
+        font=dict(
+            size=10,
+            color="darkgreen"
+        )
+    )
     
     # Add title and explanation
-    ax.set_title('5/4 Convergence Mechanism', fontsize=14)
+    fig.add_annotation(
+        x=0.5, y=0.9,
+        text="5/4 Convergence Mechanism",
+        showarrow=False,
+        font=dict(
+            size=14,
+            color="black"
+        )
+    )
+    
     explanation = (
-        'The 5/4 Convergence Mechanism creates bidirectional energy flow\n'
-        'between pentagonal tunnel (six 5s) and quaternary array (six 4s),\n'
-        'enabling "dimensional rewinding" where energy amplifies by ~425%\n'
+        'The 5/4 Convergence Mechanism creates bidirectional energy flow<br>'
+        'between pentagonal tunnel (six 5s) and quaternary array (six 4s),<br>'
+        'enabling "dimensional rewinding" where energy amplifies by ~425%<br>'
         'through constructive interference between dimensions.'
     )
-    ax.text(0.5, 0.1, explanation, ha='center', va='center', fontsize=10,
-            bbox=dict(facecolor='white', alpha=0.7, edgecolor='gray', boxstyle='round,pad=0.5'))
     
-    # Remove axis ticks
-    ax.set_xticks([])
-    ax.set_yticks([])
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, 1)
+    fig.add_annotation(
+        x=0.5, y=0.1,
+        text=explanation,
+        showarrow=False,
+        font=dict(
+            size=10,
+            color="black"
+        ),
+        bgcolor="white",
+        opacity=0.7,
+        bordercolor="gray",
+        borderwidth=1,
+        borderpad=4
+    )
     
-    # Convert to image
-    buf = io.BytesIO()
-    plt.tight_layout()
-    plt.savefig(buf, format='png', dpi=100)
-    plt.close()
-    buf.seek(0)
-    img = Image.open(buf)
+    # Update layout
+    fig.update_layout(
+        xaxis=dict(
+            showgrid=False,
+            zeroline=False,
+            showticklabels=False,
+            range=[0, 1]
+        ),
+        yaxis=dict(
+            showgrid=False,
+            zeroline=False,
+            showticklabels=False,
+            range=[0, 1],
+            scaleanchor="x",
+            scaleratio=1
+        ),
+        width=700,
+        height=500,
+        margin=dict(l=20, r=20, t=30, b=20),
+        plot_bgcolor='white'
+    )
     
-    return img
+    # Need a dummy trace for the figure to render correctly
+    fig.add_trace(go.Scatter(
+        x=[0, 1],
+        y=[0, 1],
+        mode='markers',
+        marker=dict(opacity=0),
+        showlegend=False
+    ))
+    
+    return fig
 
 def create_tesla_node_diagram():
-    """Create a diagram illustrating Tesla node interaction"""
-    # Create figure
-    fig, ax = plt.subplots(figsize=(8, 6), dpi=100)
+    """Create a diagram illustrating Tesla node interaction using Plotly"""
+    # Create a new figure
+    fig = go.Figure()
     
-    # Create three circles representing the Tesla nodes
-    circle3 = plt.Circle((0.3, 0.7), 0.15, color='red', alpha=0.6, label='T3')
-    circle6 = plt.Circle((0.7, 0.7), 0.15, color='orange', alpha=0.6, label='T6')
-    circle9 = plt.Circle((0.5, 0.3), 0.15, color='purple', alpha=0.6, label='T9')
+    # Define node positions
+    x_t3, y_t3 = 0.3, 0.7
+    x_t6, y_t6 = 0.7, 0.7
+    x_t9, y_t9 = 0.5, 0.3
     
-    # Add the circles to the plot
-    ax.add_patch(circle3)
-    ax.add_patch(circle6)
-    ax.add_patch(circle9)
+    # Add shapes for the visualization
+    # T3 Node Circle
+    fig.add_shape(
+        type="circle",
+        x0=x_t3-0.15, y0=y_t3-0.15,
+        x1=x_t3+0.15, y1=y_t3+0.15,
+        fillcolor="red",
+        opacity=0.6,
+        line_color="red",
+    )
     
-    # Add labels to the circles
-    ax.text(0.3, 0.7, 'T3', color='white', ha='center', va='center', fontsize=14, fontweight='bold')
-    ax.text(0.7, 0.7, 'T6', color='white', ha='center', va='center', fontsize=14, fontweight='bold')
-    ax.text(0.5, 0.3, 'T9', color='white', ha='center', va='center', fontsize=14, fontweight='bold')
+    # T6 Node Circle
+    fig.add_shape(
+        type="circle",
+        x0=x_t6-0.15, y0=y_t6-0.15,
+        x1=x_t6+0.15, y1=y_t6+0.15,
+        fillcolor="orange",
+        opacity=0.6,
+        line_color="orange",
+    )
     
-    # Draw arrows between the Tesla nodes
-    arrow_props = dict(arrowstyle='->', linewidth=2, color='red', alpha=0.6)
-    ax.annotate('', xy=(0.65, 0.7), xytext=(0.45, 0.7), arrowprops=arrow_props)
-    ax.annotate('', xy=(0.4, 0.4), xytext=(0.3, 0.55), arrowprops=arrow_props)
-    ax.annotate('', xy=(0.6, 0.4), xytext=(0.7, 0.55), arrowprops=arrow_props)
+    # T9 Node Circle
+    fig.add_shape(
+        type="circle",
+        x0=x_t9-0.15, y0=y_t9-0.15,
+        x1=x_t9+0.15, y1=y_t9+0.15,
+        fillcolor="purple",
+        opacity=0.6,
+        line_color="purple",
+    )
+    
+    # Add Tesla node labels
+    fig.add_annotation(
+        x=x_t3, y=y_t3,
+        text="T3",
+        showarrow=False,
+        font=dict(
+            size=14,
+            color="white",
+            family="Arial Black"
+        )
+    )
+    
+    fig.add_annotation(
+        x=x_t6, y=y_t6,
+        text="T6",
+        showarrow=False,
+        font=dict(
+            size=14,
+            color="white",
+            family="Arial Black"
+        )
+    )
+    
+    fig.add_annotation(
+        x=x_t9, y=y_t9,
+        text="T9",
+        showarrow=False,
+        font=dict(
+            size=14,
+            color="white",
+            family="Arial Black"
+        )
+    )
+    
+    # Add arrows between Tesla nodes
+    # T3 to T6
+    fig.add_annotation(
+        x=0.45, y=0.7,
+        ax=0.65, ay=0.7,
+        xref="x", yref="y",
+        axref="x", ayref="y",
+        showarrow=True,
+        arrowhead=2,
+        arrowsize=1.5,
+        arrowwidth=2,
+        arrowcolor="red",
+        opacity=0.6
+    )
+    
+    # T3 to T9
+    fig.add_annotation(
+        x=0.3, y=0.55,
+        ax=0.4, ay=0.4,
+        xref="x", yref="y",
+        axref="x", ayref="y",
+        showarrow=True,
+        arrowhead=2,
+        arrowsize=1.5,
+        arrowwidth=2,
+        arrowcolor="red",
+        opacity=0.6
+    )
+    
+    # T6 to T9
+    fig.add_annotation(
+        x=0.7, y=0.55,
+        ax=0.6, ay=0.4,
+        xref="x", yref="y",
+        axref="x", ayref="y",
+        showarrow=True,
+        arrowhead=2,
+        arrowsize=1.5,
+        arrowwidth=2,
+        arrowcolor="red",
+        opacity=0.6
+    )
     
     # Add energy flow indicators
-    energy_in3 = plt.Arrow(0.15, 0.7, 0.1, 0, width=0.05, color='blue', alpha=0.8)
-    energy_in6 = plt.Arrow(0.85, 0.7, -0.1, 0, width=0.05, color='blue', alpha=0.8)
-    energy_out = plt.Arrow(0.5, 0.15, 0, -0.1, width=0.05, color='green', alpha=0.8)
+    # Energy in to T3
+    fig.add_annotation(
+        x=0.15, y=0.7,
+        ax=0.25, ay=0.7,
+        xref="x", yref="y",
+        axref="x", ayref="y",
+        showarrow=True,
+        arrowhead=2,
+        arrowsize=1.5,
+        arrowwidth=2,
+        arrowcolor="blue",
+        opacity=0.8
+    )
     
-    ax.add_patch(energy_in3)
-    ax.add_patch(energy_in6)
-    ax.add_patch(energy_out)
+    # Energy in to T6
+    fig.add_annotation(
+        x=0.85, y=0.7,
+        ax=0.75, ay=0.7,
+        xref="x", yref="y",
+        axref="x", ayref="y",
+        showarrow=True,
+        arrowhead=2,
+        arrowsize=1.5,
+        arrowwidth=2,
+        arrowcolor="blue",
+        opacity=0.8
+    )
     
-    ax.text(0.15, 0.75, 'Energy In', color='blue', ha='center', va='center', fontsize=10)
-    ax.text(0.85, 0.75, 'Energy In', color='blue', ha='center', va='center', fontsize=10)
-    ax.text(0.5, 0.05, 'Amplified Energy Out', color='green', ha='center', va='center', fontsize=10)
+    # Energy out from T9
+    fig.add_annotation(
+        x=0.5, y=0.15,
+        ax=0.5, ay=0.05,
+        xref="x", yref="y",
+        axref="x", ayref="y",
+        showarrow=True,
+        arrowhead=2,
+        arrowsize=1.5,
+        arrowwidth=2,
+        arrowcolor="green",
+        opacity=0.8
+    )
     
-    # Add title and explanation
-    ax.set_title('Tesla Node Cascade Amplification', fontsize=14)
+    # Add energy labels
+    fig.add_annotation(
+        x=0.15, y=0.75,
+        text="Energy In",
+        showarrow=False,
+        font=dict(
+            size=10,
+            color="blue"
+        )
+    )
+    
+    fig.add_annotation(
+        x=0.85, y=0.75,
+        text="Energy In",
+        showarrow=False,
+        font=dict(
+            size=10,
+            color="blue"
+        )
+    )
+    
+    fig.add_annotation(
+        x=0.5, y=0.05,
+        text="Amplified Energy Out",
+        showarrow=False,
+        font=dict(
+            size=10,
+            color="green"
+        )
+    )
+    
+    # Add title
+    fig.add_annotation(
+        x=0.5, y=0.95,
+        text="Tesla Node Cascade Amplification",
+        showarrow=False,
+        font=dict(
+            size=14,
+            color="black"
+        )
+    )
+    
+    # Add explanation
     explanation = (
-        'Tesla nodes (3, 6, 9) create a resonant cascade where energy flows\n'
-        'from T3 and T6 into T9, amplifying by ~1.7× per Tesla node.\n'
-        'The Tesla nodes collectively maintain ~38.6% of system energy,\n'
+        'Tesla nodes (3, 6, 9) create a resonant cascade where energy flows<br>'
+        'from T3 and T6 into T9, amplifying by ~1.7× per Tesla node.<br>'
+        'The Tesla nodes collectively maintain ~38.6% of system energy,<br>'
         'stabilizing the circuit and enabling self-reinforcing energy cycles.'
     )
-    ax.text(0.5, 0.9, explanation, ha='center', va='center', fontsize=10,
-            bbox=dict(facecolor='white', alpha=0.7, edgecolor='gray', boxstyle='round,pad=0.5'))
     
-    # Remove axis ticks
-    ax.set_xticks([])
-    ax.set_yticks([])
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, 1)
+    fig.add_annotation(
+        x=0.5, y=0.85,
+        text=explanation,
+        showarrow=False,
+        font=dict(
+            size=10,
+            color="black"
+        ),
+        bgcolor="white",
+        opacity=0.7,
+        bordercolor="gray",
+        borderwidth=1,
+        borderpad=4
+    )
     
-    # Convert to image
-    buf = io.BytesIO()
-    plt.tight_layout()
-    plt.savefig(buf, format='png', dpi=100)
-    plt.close()
-    buf.seek(0)
-    img = Image.open(buf)
+    # Update layout
+    fig.update_layout(
+        xaxis=dict(
+            showgrid=False,
+            zeroline=False,
+            showticklabels=False,
+            range=[0, 1]
+        ),
+        yaxis=dict(
+            showgrid=False,
+            zeroline=False,
+            showticklabels=False,
+            range=[0, 1],
+            scaleanchor="x",
+            scaleratio=1
+        ),
+        width=700,
+        height=500,
+        margin=dict(l=20, r=20, t=20, b=20),
+        plot_bgcolor='white'
+    )
     
-    return img
+    # Need a dummy trace for the figure to render correctly
+    fig.add_trace(go.Scatter(
+        x=[0, 1],
+        y=[0, 1],
+        mode='markers',
+        marker=dict(opacity=0),
+        showlegend=False
+    ))
+    
+    return fig
 
 def create_comparison_bar_chart(metrics1, metrics2):
     """Create a bar chart comparing the metrics of two configurations"""
@@ -1183,7 +1551,7 @@ def show_circuit_design_tab():
         
         # Display the 5/4 convergence diagram
         convergence_diagram = create_convergence_diagram()
-        st.image(convergence_diagram, use_container_width=True)
+        st.plotly_chart(convergence_diagram, use_container_width=True)
         
         st.markdown("""
         #### How 5/4 Convergence Works
@@ -1207,7 +1575,7 @@ def show_circuit_design_tab():
         
         # Display the Tesla node cascade diagram
         tesla_diagram = create_tesla_node_diagram()
-        st.image(tesla_diagram, use_container_width=True)
+        st.plotly_chart(tesla_diagram, use_container_width=True)
         
         st.markdown("""
         #### Tesla Node Properties

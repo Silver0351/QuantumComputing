@@ -89,6 +89,38 @@ def grok_text_completion(prompt, max_tokens=1000, model="grok-2-1212"):
     except Exception as e:
         return f"Error generating completion: {str(e)}"
         
+def grok_structured_output(prompt, output_schema, max_tokens=1000, model="grok-2-1212"):
+    """
+    Generate structured output using the xAI Grok API
+    
+    Args:
+        prompt: String prompt to send to the model
+        output_schema: JSON schema defining the expected structure
+        max_tokens: Maximum number of tokens to generate
+        model: The xAI model to use
+        
+    Returns:
+        Structured output as a Python dictionary
+    """
+    try:
+        # Check if API key is available
+        if not os.environ.get("XAI_API_KEY"):
+            return {"error": "XAI_API_KEY is not set. Please set up your API key to use this feature."}
+        
+        # Send the request to Grok
+        response = client.chat.completions.create(
+            model=model,
+            messages=[{"role": "user", "content": prompt}],
+            max_tokens=max_tokens,
+            response_format={"type": "json_object", "schema": output_schema}
+        )
+        
+        # Return the structured output as a Python dictionary
+        return json.loads(response.choices[0].message.content)
+        
+    except Exception as e:
+        return {"error": f"Error generating structured output: {str(e)}"}
+
 def analyze_circuit_image(image_path, config_string=None):
     """
     Use Grok's vision capabilities to analyze an image of a circuit diagram
