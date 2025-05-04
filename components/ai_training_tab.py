@@ -101,8 +101,8 @@ try:
 except ImportError as e:
     new_training_modules_available = False
     print(f"Warning: Could not import new training modules: {e}")
-training_functions_available = False
-print("Training functions have been removed as requested.")
+training_functions_available = True
+print("Training functions have been enabled as requested.")
 print("New training functions have been imported.")
 
 # Initialize component wrapper functions
@@ -221,8 +221,8 @@ def init_xai_component_training():
         print(f"Error initializing XAI component training: {e}")
         return False
 
-# Constant to indicate if training has been completed (set to True to disable training)
-TRAINING_COMPLETED = True  # Training has been disabled for deployment
+# Constant to indicate if training has been completed (set to False to enable training)
+TRAINING_COMPLETED = False  # Training has been enabled as requested
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""
@@ -291,7 +291,13 @@ class TrainingRunner:
             "dr_configuration_proofs": [],
             # The Allspark Physical Implementation
             "allspark": [],
-            "allspark_proofs": []
+            "allspark_proofs": [],
+            # New Circuit Design Training
+            "circuit_design": [],
+            "circuit_design_proofs": [],
+            # Grok Circuit Analysis Training
+            "grok_circuit_analysis": [],
+            "grok_circuit_analysis_proofs": []
         }
         self.completed_iterations = {
             "standard": [],
@@ -344,7 +350,13 @@ class TrainingRunner:
             "dr_configuration_proofs": [],
             # The Allspark Physical Implementation
             "allspark": [],
-            "allspark_proofs": []
+            "allspark_proofs": [],
+            # New Circuit Design Training
+            "circuit_design": [],
+            "circuit_design_proofs": [],
+            # Grok Circuit Analysis Training
+            "grok_circuit_analysis": [],
+            "grok_circuit_analysis_proofs": []
         }
         
         # Load any saved progress
@@ -521,7 +533,13 @@ class TrainingRunner:
             39: "dr_configuration_proofs",
             # The Allspark Physical Implementation
             40: "allspark",
-            41: "allspark_proofs"
+            41: "allspark_proofs",
+            # New Circuit Design Training
+            42: "circuit_design",
+            43: "circuit_design_proofs",
+            # Grok Circuit Analysis Training
+            44: "grok_circuit_analysis",
+            45: "grok_circuit_analysis_proofs"
         }
         return set_map.get(set_number, "standard")
     
