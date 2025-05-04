@@ -699,8 +699,8 @@ def plot_tesla_energy_flow(results):
 
 def create_mathematic_proof_visual():
     """Create a visual representation of the mathematical proof for energy amplification"""
-    # Create matplotlib figure
-    fig, ax = plt.subplots(figsize=(8, 6), dpi=100)
+    # Create matplotlib figure with more height to avoid overlap
+    fig, ax = plt.subplots(figsize=(10, 8), dpi=100)
     
     # Set up equations and explanations
     equations = [
@@ -726,16 +726,16 @@ def create_mathematic_proof_visual():
         r'$E_{cycles}$ = Self-sustaining cycles'
     ]
     
-    # Plot equations
+    # Plot equations with more spacing
     for i, eq in enumerate(equations):
-        ax.text(0.05, 0.9 - i*0.1, eq, fontsize=12)
+        ax.text(0.05, 0.9 - i*0.08, eq, fontsize=12)
     
     # Add a dividing line
-    ax.axhline(y=0.25, color='gray', linestyle='--', alpha=0.7)
+    ax.axhline(y=0.3, color='gray', linestyle='--', alpha=0.7)
     
-    # Plot definitions
+    # Plot definitions with more spacing, moved to the right side
     for i, defn in enumerate(definitions):
-        ax.text(0.5, 0.2 - i*0.05, defn, fontsize=10)
+        ax.text(0.6, 0.9 - i*0.055, defn, fontsize=10)
     
     # Add title
     ax.set_title('Mathematical Proof for Circuit Energy Amplification', fontsize=14)
@@ -751,10 +751,10 @@ def create_mathematic_proof_visual():
         r'$E_{cycles} \approx \frac{\log(0.1)}{\log(1-0.943)} \approx 112.3$ cycles'
     ]
     
-    # Create an inset axis for the calculation
-    ax_inset = fig.add_axes([0.05, 0.3, 0.4, 0.25])
+    # Create an inset axis for the calculation, moved to avoid overlap
+    ax_inset = fig.add_axes([0.05, 0.35, 0.45, 0.25])
     for i, calc in enumerate(calculation):
-        ax_inset.text(0, 0.9 - i*0.12, calc, fontsize=9)
+        ax_inset.text(0.05, 0.85 - i*0.12, calc, fontsize=10)
     ax_inset.set_axis_off()
     ax_inset.set_frame_on(True)
     ax_inset.patch.set_edgecolor('gray')
@@ -768,10 +768,10 @@ def create_mathematic_proof_visual():
     ax.set_ylim(0, 1)
     ax.set_frame_on(False)
     
-    # Convert to image
+    # Convert to image with better padding
     buf = io.BytesIO()
-    plt.tight_layout()
-    plt.savefig(buf, format='png', dpi=100)
+    plt.subplots_adjust(left=0.05, right=0.95, top=0.95, bottom=0.05)
+    plt.savefig(buf, format='png', dpi=100, bbox_inches='tight', pad_inches=0.5)
     plt.close()
     buf.seek(0)
     img = Image.open(buf)
