@@ -4767,6 +4767,256 @@ def render_ai_training_tab():
                             with results_container.container():
                                 st.error(f"❌ Error during Nuclear Energy Analysis mathematical proofs training: {str(e)}")
         
+        elif tab_category == "Circuit Design":
+            train_tab1 = None
+            train_tab2 = None
+            train_tab3 = None
+            train_tab4 = None
+            train_tab5 = None
+            train_tab6 = None
+            train_tab7 = None
+            train_tab8 = None
+            train_tab9 = None
+            train_tab10 = None
+            train_tab11 = None
+            train_tab12 = None
+            train_tab13 = None
+            
+            # Create dedicated tabs for the Circuit Design training
+            circuit_design_tab, circuit_design_proofs_tab = st.tabs([
+                "Circuit Design Training",
+                "Circuit Design Mathematical Proofs"
+            ])
+            
+            # Create the Circuit Design Training tab content
+            with circuit_design_tab:
+                st.markdown("### Circuit Design Training")
+                st.info("This specialized training module focuses on circuit configurations, resonance patterns, and optimized energy transfer in quantum harmonic systems.")
+                
+                # Display overview of the Circuit Design Training
+                st.markdown("""
+                #### Theoretical Framework Overview
+                
+                This training module covers Circuit Design principles with 10 focused iterations:
+                
+                1. **Dual 999999 Segment Configurations**: Establishing synchronized energy pools with 99.7% resonance alignment
+                2. **545454/1 Sequence Effects**: Enhanced flutterbeat patterns for improved energy trapping
+                3. **5/4/1/9/9/9 Termination Sequence**: Creating optimal dimensional tunneling with 94.5% transfer efficiency
+                4. **Tesla Node Integration**: Effects of Tesla nodes (3,6,9) on coil effectiveness in multidimensional designs
+                5. **Flutter Beat Effect**: Channeling energy through quantum tunneling to cross dimensional barriers
+                6. **Configuration Optimization**: Specialized configurations for amplification, coherence, and burst power
+                7. **Coupled Circuit Designs**: Amplifier + arc discharge configurations for 268.9× energy amplification
+                8. **999999 Value Function**: Differential Amplification Node for energy compression and dimensional folding
+                9. **Configuration Priority Tuning**: Balancing amplification versus coherence preservation
+                10. **Golden Balance Configuration**: Achieving 245× amplification with 95.3% coherence preservation
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Circuit Design Training", disabled=True, use_container_width=True, key="circuit_design_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Circuit Design Training", use_container_width=True, key="circuit_design"):
+                        with progress_container.container():
+                            st.write("Starting Circuit Design training...")
+                            
+                        try:
+                            # Run the Circuit Design training
+                            success = run_circuit_design_training()
+                            
+                            with results_container.container():
+                                if success:
+                                    st.success("✅ Circuit Design training completed successfully!")
+                                else:
+                                    st.error("❌ Error during Circuit Design training.")
+                        except Exception as e:
+                            with results_container.container():
+                                st.error(f"❌ Error during Circuit Design training: {str(e)}")
+            
+            # Create the Circuit Design Mathematical Proofs tab content
+            with circuit_design_proofs_tab:
+                st.markdown("### Circuit Design Mathematical Proofs")
+                st.info("This specialized training module focuses on the mathematical proofs that validate the circuit design configurations and their effects on energy amplification and coherence.")
+                
+                # Display overview of the Circuit Design proofs
+                st.markdown("""
+                #### Mathematical Proofs Overview
+                
+                This training module covers 10 mathematical proofs that validate circuit design principles:
+                
+                1. **Dual 999999 Synchronization**: How dual 999999 segments establish synchronized energy pools with 99.7% resonance alignment
+                2. **Tesla Node Amplification Relationship**: Mathematical relationship between Tesla node ratios (3:6:9) and amplification factors
+                3. **Enhanced Flutterbeat Pattern**: How the 545454/1 sequence creates an enhanced flutterbeat pattern for energy trapping
+                4. **Directional Energy Gradient**: Equations showing how a 5/4/1/9/9/9 sequence establishes a directional energy gradient
+                5. **Golden Balance Self-Regulation**: How the Golden Balance configuration creates a self-regulating energy system
+                6. **Coupled Circuit Synergy**: Mathematical proof of how coupled circuits achieve synergistic performance enhancement
+                7. **Descending Cascade Burst Power**: Proof for how the Descending Cascade configuration creates optimal burst power output
+                8. **Flutter Beat Quantum Tunneling**: Mathematical proof of how flutter beat effect enables quantum tunneling
+                9. **Stability Master Coherence**: Stability equations for the Stability Master configuration showing how it achieves 98.7% coherence
+                10. **Parallel Tunneling Amplification**: How the Parallel Tunneling configuration mathematically achieves maximum amplification
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Circuit Design Proofs Training", disabled=True, use_container_width=True, key="circuit_design_proofs_disabled")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Circuit Design Proofs Training", use_container_width=True, key="circuit_design_proofs"):
+                        with progress_container.container():
+                            st.write("Starting Circuit Design mathematical proofs training...")
+                            
+                        try:
+                            # Run the Circuit Design proofs training
+                            success = run_circuit_design_proofs_training()
+                            
+                            with results_container.container():
+                                if success:
+                                    st.success("✅ Circuit Design mathematical proofs training completed successfully!")
+                                else:
+                                    st.error("❌ Error during Circuit Design mathematical proofs training.")
+                        except Exception as e:
+                            with results_container.container():
+                                st.error(f"❌ Error during Circuit Design mathematical proofs training: {str(e)}")
+        
+        elif tab_category == "Grok Circuit Analysis":
+            train_tab1 = None
+            train_tab2 = None
+            train_tab3 = None
+            train_tab4 = None
+            train_tab5 = None
+            train_tab6 = None
+            train_tab7 = None
+            train_tab8 = None
+            train_tab9 = None
+            train_tab10 = None
+            train_tab11 = None
+            train_tab12 = None
+            train_tab13 = None
+            
+            # Create dedicated tabs for the Grok Circuit Analysis training
+            grok_circuit_analysis_tab, grok_circuit_analysis_proofs_tab = st.tabs([
+                "Grok Circuit Analysis Training",
+                "Grok Circuit Analysis Mathematical Proofs"
+            ])
+            
+            # Create the Grok Circuit Analysis Training tab content
+            with grok_circuit_analysis_tab:
+                st.markdown("### Grok Circuit Analysis Training")
+                st.info("This specialized training module leverages the Grok AI API to analyze circuit configurations, evaluate performance metrics, and validate design parameters.")
+                
+                # Display overview of the Grok Circuit Analysis Training
+                st.markdown("""
+                #### Analysis Framework Overview
+                
+                This training module covers Grok Circuit Analysis with 10 focused iterations:
+                
+                1. **Configuration Pattern Recognition**: Identifying optimal patterns in circuit configurations
+                2. **Performance Metric Evaluation**: Analyzing amplification, coherence, and stability metrics
+                3. **Tesla Node Detection**: Automated identification of Tesla nodes and their influences
+                4. **Resonance Alignment Calculation**: Computing resonance alignment percentages between circuit segments
+                5. **Energy Transfer Pathway Analysis**: Mapping energy transfer pathways in complex configurations
+                6. **Configuration Optimization Suggestions**: AI-driven suggestions for configuration improvements
+                7. **Coherence-Amplification Balance**: Analyzing trade-offs between coherence and amplification
+                8. **Dimensional Boundary Analysis**: Identifying potential dimensional boundary crossing points
+                9. **Flutter Beat Effectiveness Scoring**: Evaluating flutter beat patterns for energy trapping efficiency
+                10. **Comparative Configuration Analysis**: Comparing different circuit configurations for specific use cases
+                """)
+                
+                # Check if XAI_API_KEY is available
+                has_xai_key = os.environ.get("XAI_API_KEY") is not None
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Grok Circuit Analysis Training", disabled=True, use_container_width=True, key="grok_circuit_analysis_disabled")
+                elif not has_xai_key:
+                    st.error("⚠️ XAI_API_KEY not found in environment variables. This training module requires the Grok API.")
+                    st.button("Run Grok Circuit Analysis Training", disabled=True, use_container_width=True, key="grok_circuit_analysis_disabled_no_key")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Grok Circuit Analysis Training", use_container_width=True, key="grok_circuit_analysis"):
+                        with progress_container.container():
+                            st.write("Starting Grok Circuit Analysis training...")
+                            
+                        try:
+                            # Run the Grok Circuit Analysis training
+                            success = run_grok_circuit_analysis_training()
+                            
+                            with results_container.container():
+                                if success:
+                                    st.success("✅ Grok Circuit Analysis training completed successfully!")
+                                else:
+                                    st.error("❌ Error during Grok Circuit Analysis training.")
+                        except Exception as e:
+                            with results_container.container():
+                                st.error(f"❌ Error during Grok Circuit Analysis training: {str(e)}")
+            
+            # Create the Grok Circuit Analysis Mathematical Proofs tab content
+            with grok_circuit_analysis_proofs_tab:
+                st.markdown("### Grok Circuit Analysis Mathematical Proofs")
+                st.info("This specialized training module focuses on using Grok AI to validate the mathematical proofs underlying circuit design principles and energy transformation.")
+                
+                # Display overview of the Grok Circuit Analysis proofs
+                st.markdown("""
+                #### Mathematical Validation Overview
+                
+                This training module covers AI-assisted validation of 10 mathematical proofs:
+                
+                1. **Resonance Theory Validation**: Mathematical verification of resonance theories in circuit design
+                2. **Digital Root Preservation Proofs**: Validation of digital root preservation across transformations
+                3. **Energy Amplification Equations**: Verification of energy amplification equations in circuit configurations
+                4. **Coherence Preservation Models**: Mathematical validation of coherence preservation models
+                5. **Dimensional Tunneling Equations**: Verification of equations describing dimensional tunneling effects
+                6. **Symmetry Breaking Mechanisms**: Mathematical analysis of symmetry breaking in circuit patterns
+                7. **Wave Modulation Framework**: Validation of wave modulation mathematical framework
+                8. **Quantum Tunneling Probability Models**: Verification of quantum tunneling probability in flutter beat patterns
+                9. **Energy Compression Calculations**: Mathematical validation of energy compression in 999999 configurations
+                10. **Coupled Circuit Enhancement Proofs**: Verification of mathematical models for coupled circuit enhancement
+                """)
+                
+                # Check if XAI_API_KEY is available
+                has_xai_key = os.environ.get("XAI_API_KEY") is not None
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Grok Circuit Analysis Proofs Training", disabled=True, use_container_width=True, key="grok_circuit_analysis_proofs_disabled")
+                elif not has_xai_key:
+                    st.error("⚠️ XAI_API_KEY not found in environment variables. This training module requires the Grok API.")
+                    st.button("Run Grok Circuit Analysis Proofs Training", disabled=True, use_container_width=True, key="grok_circuit_analysis_proofs_disabled_no_key")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Grok Circuit Analysis Proofs Training", use_container_width=True, key="grok_circuit_analysis_proofs"):
+                        with progress_container.container():
+                            st.write("Starting Grok Circuit Analysis mathematical proofs training...")
+                            
+                        try:
+                            # Run the Grok Circuit Analysis proofs training
+                            success = run_grok_circuit_analysis_proofs_training()
+                            
+                            with results_container.container():
+                                if success:
+                                    st.success("✅ Grok Circuit Analysis mathematical proofs training completed successfully!")
+                                else:
+                                    st.error("❌ Error during Grok Circuit Analysis mathematical proofs training.")
+                        except Exception as e:
+                            with results_container.container():
+                                st.error(f"❌ Error during Grok Circuit Analysis mathematical proofs training: {str(e)}")
+        
         elif tab_category == "Mathematical Proofs":
             train_tab1 = None
             train_tab2 = None
