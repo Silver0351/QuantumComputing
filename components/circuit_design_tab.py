@@ -2565,7 +2565,7 @@ def show_circuit_design_tab():
             
             # Create a circuit diagram for visual comparison
             st.plotly_chart(create_circuit_diagram(parsed_config2), 
-                    use_container_width=True)
+                    use_container_width=True, key="config2_diagram")
         
         # Display digital root analysis
         st.subheader("Digital Root Analysis")
@@ -2640,7 +2640,7 @@ def show_circuit_design_tab():
         # Create a bar chart for dimensional energy comparison
         fig = px.bar(dim_df, x="Dimension", y="Energy", color="Configuration", barmode="group",
                     title="Dimensional Energy Distribution Comparison")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True, key="config_comparison_barchart")
         
         # Analysis of the differences
         st.subheader("Key Differences Analysis")
