@@ -2121,10 +2121,15 @@ def show_circuit_design_tab():
             dr_sequence1 = calculate_digital_roots(parsed_config1)
             
             # Find the flutter beat and tesla release segments
+            flutter_index1 = -1
             for i in range(len(parsed_config1)):
                 if parsed_config1[i] == 545454:
                     flutter_index1 = i
                     break
+                    
+            # If we didn't find it, set a default position
+            if flutter_index1 == -1:
+                flutter_index1 = 0
             
             # Create a circuit diagram for visual comparison
             st.image(create_circuit_diagram(parsed_config1), 
@@ -2133,7 +2138,7 @@ def show_circuit_design_tab():
         
         with col2:
             st.subheader("Flutterbeat Descending Cascade")
-            config2 = "1511/28/992/813693/8/40/45/50/1/8/1/5/5/5/5/5/5/4/4/4/4/4/4/1/1/1/1/1/1/545454/1/999999/8/50/45/40/1/9/813693/8/992/8/369/28/1511/4/1/9/54/1/45/1/36/1/27/1/18/10/4/1/8/1/9/8/3/6/9/5/4/1/8/10/8/1/8/3/6/9/3/6/9/53/1/46/8/1/37/8/1/28/8/1/19/8/1/10//545454/1/543210/1/54/1/43/1/32/1/21/1/10/1/999999/1/3/9"
+            config2 = "1511/28/992/813693/8/40/45/50/1/8/1/5/5/5/5/5/5/4/4/4/4/4/4/1/1/1/1/1/1/545454/1/999999/8/50/45/40/1/9/813693/8/992/8/369/28/1511/4/1/9/54/1/45/1/36/1/27/1/18/10/4/1/8/1/9/8/3/6/9/5/4/1/8/10/8/1/8/3/6/9/3/6/9/53/1/46/8/1/37/8/1/28/8/1/19/8/1/10/545454/1/543210/1/54/1/43/1/32/1/21/1/10/1/999999/1/3/9"
             st.code(config2, language=None)
             
             # Parse the configuration and calculate digital roots
@@ -2141,10 +2146,15 @@ def show_circuit_design_tab():
             dr_sequence2 = calculate_digital_roots(parsed_config2)
             
             # Find the flutter beat and cascade segments
+            cascade_index = -1
             for i in range(len(parsed_config2)):
                 if parsed_config2[i] == 543210:
                     cascade_index = i
                     break
+                    
+            # If we didn't find it, set a default position
+            if cascade_index == -1:
+                cascade_index = 0
             
             # Create a circuit diagram for visual comparison
             st.image(create_circuit_diagram(parsed_config2), 
