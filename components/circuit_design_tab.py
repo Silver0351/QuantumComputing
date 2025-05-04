@@ -4,19 +4,12 @@ import numpy as np
 import plotly.graph_objects as go
 import plotly.express as px
 from plotly.subplots import make_subplots
-import matplotlib.pyplot as plt
-from PIL import Image
 import io
 import base64
 import math
-import matplotlib.colors as mcolors
-import matplotlib.cm as cm
 import random
-import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.signal import find_peaks
-import matplotlib
-matplotlib.use('Agg')
 
 def digital_root(n):
     """Calculate the digital root of a number"""
@@ -2408,7 +2401,7 @@ def show_circuit_design_tab():
         # Display the circuit diagram for the enhanced configuration
         st.subheader("Enhanced Flutterbeat Circuit Diagram")
         enhanced_diagram = create_circuit_diagram(parsed_enhanced_config)
-        st.image(enhanced_diagram, caption="Enhanced Flutterbeat Circuit Design", use_container_width=True)
+        st.plotly_chart(enhanced_diagram, use_container_width=True)
         
         st.markdown("""
         ### The Flutterbeat Energy Trap Innovation
