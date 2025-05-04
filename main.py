@@ -39,6 +39,7 @@ except Exception as e:
 from components.musical_calculus_systems import render_musical_calculus_systems
 from components.logarithmic_fractal_gradient import render_logarithmic_fractal_gradient
 from components.xai_pattern_analysis import render_xai_pattern_analysis
+from components.xai_integration import show_xai_analysis_tab
 # Import AI components
 from components.ai_expert_assistant import render_ai_expert_assistant 
 from components.ai_core import get_ai_expert, example_responses
