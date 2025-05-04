@@ -675,9 +675,9 @@ def plot_tesla_energy_flow(results):
     return fig
 
 def create_mathematic_proof_visual():
-    """Create a visual representation of the mathematical proof for energy amplification"""
-    # Create matplotlib figure with more height to avoid overlap
-    fig, ax = plt.subplots(figsize=(10, 10), dpi=100)  # Increased height
+    """Create a visual representation of the mathematical proof for energy amplification using Plotly"""
+    # Create a blank figure
+    fig = go.Figure()
     
     # Set up equations and explanations
     equations = [
@@ -703,65 +703,135 @@ def create_mathematic_proof_visual():
         r'$E_{cycles}$ = Self-sustaining cycles'
     ]
     
-    # Plot equations with more spacing
+    # Add equations as annotations
     for i, eq in enumerate(equations):
-        ax.text(0.05, 0.9 - i*0.07, eq, fontsize=12)
+        fig.add_annotation(
+            x=0.05,
+            y=0.9 - i*0.07,
+            xref="paper",
+            yref="paper",
+            text=eq,
+            showarrow=False,
+            font=dict(size=12),
+            align="left",
+            xanchor="left"
+        )
     
     # Add a dividing line
-    ax.axhline(y=0.48, color='gray', linestyle='--', alpha=0.7)
+    fig.add_shape(
+        type="line",
+        x0=0,
+        y0=0.48,
+        x1=1,
+        y1=0.48,
+        line=dict(color="gray", width=1, dash="dash"),
+        xref="paper",
+        yref="paper"
+    )
     
-    # Plot definitions with more spacing, moved to the right side
+    # Add definitions as annotations
     for i, defn in enumerate(definitions):
-        ax.text(0.6, 0.9 - i*0.05, defn, fontsize=10)
+        fig.add_annotation(
+            x=0.6,
+            y=0.9 - i*0.05,
+            xref="paper",
+            yref="paper",
+            text=defn,
+            showarrow=False,
+            font=dict(size=10),
+            align="left",
+            xanchor="left"
+        )
     
     # Add title
-    ax.set_title('Mathematical Proof for Circuit Energy Amplification', fontsize=14)
+    fig.add_annotation(
+        x=0.5,
+        y=0.98,
+        xref="paper",
+        yref="paper",
+        text="Mathematical Proof for Circuit Energy Amplification",
+        showarrow=False,
+        font=dict(size=14, color="black"),
+        align="center",
+        xanchor="center"
+    )
     
     # Example calculation
     calculation = [
-        r'Example calculation for our optimal configuration:',
-        r'$n = 8$ dimensional steps',
-        r'$m = 5$ Tesla nodes',
-        r'$b = 14$ boundary crossings',
-        r'$\eta_{ret} = 0.943$ energy retention',
-        r'$A_{total} = 1.8^8 \times 4.25 \times 1.7^5 \times 0.9997^{14} \approx 3517.86$',
-        r'$E_{cycles} \approx \frac{\log(0.1)}{\log(1-0.943)} \approx 112.3$ cycles'
+        "Example calculation for our optimal configuration:",
+        "n = 8 dimensional steps",
+        "m = 5 Tesla nodes",
+        "b = 14 boundary crossings",
+        "η_ret = 0.943 energy retention",
+        "A_total = 1.8^8 × 4.25 × 1.7^5 × 0.9997^14 ≈ 3517.86",
+        "E_cycles ≈ log(0.1)/log(1-0.943) ≈ 112.3 cycles"
     ]
     
-    # Create an inset axis for the calculation - MOVED DOWN significantly
-    ax_inset = fig.add_axes([0.05, 0.12, 0.45, 0.25])  # Y position changed from 0.35 to 0.12
+    # Add a rectangle shape for the calculation box
+    fig.add_shape(
+        type="rect",
+        x0=0.05,
+        y0=0.12,
+        x1=0.5,
+        y1=0.37,
+        fillcolor="#f0f5f9",
+        opacity=0.8,
+        line=dict(color="#e0e0e0", width=1),
+        xref="paper",
+        yref="paper"
+    )
     
-    # Create background for calculation
-    ax_inset.set_facecolor('#f0f5f9')  # Light blue background
-    ax_inset.set_frame_on(True)
-    ax_inset.patch.set_edgecolor('#e0e0e0')
-    ax_inset.patch.set_alpha(0.8)
-    
+    # Add calculation text as annotations
     for i, calc in enumerate(calculation):
-        # Bold the first line (title)
-        if i == 0:
-            ax_inset.text(0.05, 0.85 - i*0.12, calc, fontsize=11, fontweight='bold')
-        else:
-            ax_inset.text(0.05, 0.85 - i*0.12, calc, fontsize=10)
+        fig.add_annotation(
+            x=0.1,
+            y=0.35 - i*0.03,
+            xref="paper",
+            yref="paper",
+            text=calc,
+            showarrow=False,
+            font=dict(
+                size=11 if i == 0 else 10,
+                color="black",
+                family="Arial Black" if i == 0 else "Arial"
+            ),
+            align="left",
+            xanchor="left"
+        )
     
-    ax_inset.set_axis_off()
+    # Update layout
+    fig.update_layout(
+        autosize=True,
+        width=700,
+        height=700,
+        margin=dict(l=20, r=20, t=40, b=20),
+        plot_bgcolor="white",
+        xaxis=dict(
+            showgrid=False,
+            zeroline=False,
+            showticklabels=False,
+            range=[0, 1]
+        ),
+        yaxis=dict(
+            showgrid=False,
+            zeroline=False,
+            showticklabels=False,
+            range=[0, 1],
+            scaleanchor="x",
+            scaleratio=1
+        )
+    )
     
-    # Remove axis ticks
-    ax.set_xticks([])
-    ax.set_yticks([])
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, 1)
-    ax.set_frame_on(False)
+    # Add a dummy trace to make the plot visible
+    fig.add_trace(go.Scatter(
+        x=[0, 1],
+        y=[0, 1],
+        mode="markers",
+        marker=dict(opacity=0),
+        showlegend=False
+    ))
     
-    # Convert to image with better padding
-    buf = io.BytesIO()
-    plt.subplots_adjust(left=0.05, right=0.95, top=0.95, bottom=0.05)
-    plt.savefig(buf, format='png', dpi=100, bbox_inches='tight', pad_inches=0.5)
-    plt.close()
-    buf.seek(0)
-    img = Image.open(buf)
-    
-    return img
+    return fig
 
 def create_convergence_diagram():
     """Create a diagram illustrating the 5/4 convergence mechanism using Plotly"""
@@ -1737,7 +1807,7 @@ def show_circuit_design_tab():
         
         # Display the mathematical proof visualization again
         math_proof = create_mathematic_proof_visual()
-        st.image(math_proof, use_container_width=True)
+        st.plotly_chart(math_proof, use_container_width=True)
         
         # Create a cleaner display using Streamlit columns and native markdown
         st.subheader("Mathematical Equations & Definitions")
@@ -1912,7 +1982,7 @@ def show_circuit_design_tab():
         # Display the circuit diagram for the golden balance configuration
         st.subheader("Golden Balance Circuit Diagram")
         golden_diagram = create_circuit_diagram(parsed_golden_config)
-        st.image(golden_diagram, caption="Golden Balance Circuit Design", use_container_width=True)
+        st.plotly_chart(golden_diagram, use_container_width=True)
         
         st.markdown("""
         ### Performance Analysis
@@ -2075,7 +2145,7 @@ def show_circuit_design_tab():
         # Display the circuit diagram for the parallel tunneling configuration
         st.subheader("Parallel Tunneling Circuit Diagram")
         parallel_diagram = create_circuit_diagram(parsed_parallel_config)
-        st.image(parallel_diagram, caption="Parallel Tunneling Circuit Design", use_container_width=True)
+        st.plotly_chart(parallel_diagram, use_container_width=True)
         
         st.markdown("""
         ### Performance Breakthrough
