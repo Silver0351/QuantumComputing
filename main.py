@@ -946,6 +946,10 @@ def main():
                            help="Advanced multidimensional circuit design tutorial and simulator"):
             st.session_state.active_tab = "Circuit Design"
             
+        if st.sidebar.button("🧠 Grok Analysis", key="nav_grok_analysis", use_container_width=True,
+                           help="Use X.AI's Grok to analyze circuit configurations"):
+            st.session_state.active_tab = "Grok Analysis"
+            
         if st.sidebar.button("⚡ The Allspark", key="nav_allspark", use_container_width=True,
                            help="Physical implementation of Digital Root configurations using metallurgy and cymatics"):
             st.session_state.active_tab = "Allspark"
