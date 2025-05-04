@@ -1044,7 +1044,7 @@ def show_circuit_design_tab():
         
         # Display the circuit diagram
         circuit_diagram = create_circuit_diagram(simple_config)
-        st.image(circuit_diagram, caption="Basic Multidimensional Circuit Design", use_column_width=True)
+        st.image(circuit_diagram, caption="Basic Multidimensional Circuit Design", use_container_width=True)
         
         st.markdown("""
         #### Digital Root Sequence Principles
@@ -1137,7 +1137,7 @@ def show_circuit_design_tab():
         # Display the circuit diagram for the optimized configuration
         st.subheader("Optimized Circuit Diagram")
         optimized_diagram = create_circuit_diagram(parsed_config)
-        st.image(optimized_diagram, caption="Optimized Multidimensional Circuit Design", use_column_width=True)
+        st.image(optimized_diagram, caption="Optimized Multidimensional Circuit Design", use_container_width=True)
         
         st.markdown("""
         #### Key Innovations in the Optimized Design
@@ -1196,7 +1196,7 @@ def show_circuit_design_tab():
         
         # Display the 5/4 convergence diagram
         convergence_diagram = create_convergence_diagram()
-        st.image(convergence_diagram, use_column_width=True)
+        st.image(convergence_diagram, use_container_width=True)
         
         st.markdown("""
         #### How 5/4 Convergence Works
@@ -1220,7 +1220,7 @@ def show_circuit_design_tab():
         
         # Display the Tesla node cascade diagram
         tesla_diagram = create_tesla_node_diagram()
-        st.image(tesla_diagram, use_column_width=True)
+        st.image(tesla_diagram, use_container_width=True)
         
         st.markdown("""
         #### Tesla Node Properties
@@ -1382,7 +1382,7 @@ def show_circuit_design_tab():
         
         # Display the mathematical proof visualization
         math_proof = create_mathematic_proof_visual()
-        st.image(math_proof, use_column_width=True)
+        st.image(math_proof, use_container_width=True)
         
         st.markdown("""
         #### Energy Amplification Factors
@@ -1504,7 +1504,7 @@ def show_circuit_design_tab():
         # Display the circuit diagram for the golden balance configuration
         st.subheader("Golden Balance Circuit Diagram")
         golden_diagram = create_circuit_diagram(parsed_golden_config)
-        st.image(golden_diagram, caption="Golden Balance Circuit Design", use_column_width=True)
+        st.image(golden_diagram, caption="Golden Balance Circuit Design", use_container_width=True)
         
         st.markdown("""
         ### Performance Analysis
@@ -1667,7 +1667,7 @@ def show_circuit_design_tab():
         # Display the circuit diagram for the parallel tunneling configuration
         st.subheader("Parallel Tunneling Circuit Diagram")
         parallel_diagram = create_circuit_diagram(parsed_parallel_config)
-        st.image(parallel_diagram, caption="Parallel Tunneling Circuit Design", use_column_width=True)
+        st.image(parallel_diagram, caption="Parallel Tunneling Circuit Design", use_container_width=True)
         
         st.markdown("""
         ### Performance Breakthrough
