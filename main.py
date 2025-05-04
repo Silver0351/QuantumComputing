@@ -1254,7 +1254,7 @@ def main():
             if st.sidebar.button("⚡ Circuit Design", key="nav_circuit_design_ai", use_container_width=True):
                 st.session_state.active_tab = "Circuit Design"
                 
-            if st.sidebar.button("🧠 Grok Analysis", key="nav_grok_analysis", use_container_width=True):
+            if st.sidebar.button("🧠 Grok Analysis", key="nav_grok_analysis_ai", use_container_width=True):
                 st.session_state.active_tab = "Grok Analysis"
                 
             # AI Training tab with full functionality
