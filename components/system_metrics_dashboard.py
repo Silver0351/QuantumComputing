@@ -2295,6 +2295,6 @@ def render_system_metrics_dashboard():
         """)
         
         # Show comparisons of key metrics
-        key_categories = ["Core System Performance", "Pattern Metrics", "Dimensional Extension Metrics", "Dual Mapping Metrics"]
+        key_categories = ["Circuit Design with Multidimensional Tesla Coil", "Core System Performance", "Pattern Metrics", "Dimensional Extension Metrics", "Dual Mapping Metrics"]
         for i, category in enumerate(key_categories):
             st.plotly_chart(create_radar_chart(category, calculate_metrics_by_category(), height=400), use_container_width=True, key=f"compare_radar_{i}_{category.replace(' ', '_').lower()}")
