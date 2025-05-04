@@ -2249,6 +2249,209 @@ def run_allspark_proofs_training():
         st.error(f"Error during Allspark proofs training: {str(e)}")
         return False
 
+
+def run_circuit_design_training():
+    """Run training on Circuit Design"""
+    st.write("Running Circuit Design training...")
+    
+    try:
+        # Import the training function from the circuit design training module
+        from components.circuit_design_training import run_circuit_design_training as run_cd_training
+        
+        with st.spinner("Initializing Circuit Design training..."):
+            # Set up a progress container for updates
+            progress_container = st.empty()
+            
+            # Run the training function
+            results = run_cd_training(progress_container)
+            
+            if results:
+                # Calculate overall metrics
+                total_examples = len(results)
+                correct_examples = sum(1 for r in results if r.get("is_correct", False))
+                
+                # Calculate average scores
+                avg_confidence = sum(r.get("confidence", 0) for r in results) / total_examples if total_examples else 0
+                
+                # Show summary table
+                st.subheader("Circuit Design Training Summary")
+                summary_data = {
+                    "Metric": ["Total Examples", "Correct Examples", "Accuracy", "Avg Confidence"],
+                    "Value": [
+                        f"{total_examples}",
+                        f"{correct_examples}",
+                        f"{correct_examples/total_examples*100:.1f}%",
+                        f"{avg_confidence:.2f}"
+                    ]
+                }
+                st.table(pd.DataFrame(summary_data))
+                
+                st.success("Circuit Design training completed successfully!")
+                return True
+            else:
+                st.error("Training failed - no results returned")
+                return False
+                
+    except Exception as e:
+        st.error(f"Error during Circuit Design training: {str(e)}")
+        st.write("Make sure you have valid API keys set in your environment variables.")
+        return False
+
+
+def run_circuit_design_proofs_training():
+    """Run training on Circuit Design mathematical proofs"""
+    st.write("Running Circuit Design mathematical proofs training...")
+    
+    try:
+        # Import the training function from the circuit design training module
+        from components.circuit_design_training import run_circuit_design_proofs_training as run_cd_proofs
+        
+        with st.spinner("Initializing Circuit Design mathematical proofs training..."):
+            # Set up a progress container for updates
+            progress_container = st.empty()
+            
+            # Run the training function
+            results = run_cd_proofs(progress_container)
+            
+            if results:
+                # Calculate overall metrics
+                total_examples = len(results)
+                correct_examples = sum(1 for r in results if r.get("is_correct", False))
+                
+                # Calculate average scores
+                avg_confidence = sum(r.get("confidence", 0) for r in results) / total_examples if total_examples else 0
+                
+                # Show summary table
+                st.subheader("Circuit Design Proofs Training Summary")
+                summary_data = {
+                    "Metric": ["Total Examples", "Correct Examples", "Accuracy", "Avg Confidence"],
+                    "Value": [
+                        f"{total_examples}",
+                        f"{correct_examples}",
+                        f"{correct_examples/total_examples*100:.1f}%",
+                        f"{avg_confidence:.2f}"
+                    ]
+                }
+                st.table(pd.DataFrame(summary_data))
+                
+                st.success("Circuit Design mathematical proofs training completed successfully!")
+                return True
+            else:
+                st.error("Training failed - no results returned")
+                return False
+                
+    except Exception as e:
+        st.error(f"Error during Circuit Design mathematical proofs training: {str(e)}")
+        st.write("Make sure you have valid API keys set in your environment variables.")
+        return False
+
+
+def run_grok_circuit_analysis_training():
+    """Run training on Grok Circuit Analysis"""
+    st.write("Running Grok Circuit Analysis training...")
+    
+    try:
+        # Check if we have the XAI API key
+        if not os.environ.get("XAI_API_KEY"):
+            st.error("XAI_API_KEY not found in environment variables. This training module requires the Grok API.")
+            return False
+        
+        # Import the training function from the grok circuit analysis training module
+        from components.grok_circuit_analysis_training import run_grok_circuit_analysis_training as run_gca_training
+        
+        with st.spinner("Initializing Grok Circuit Analysis training..."):
+            # Set up a progress container for updates
+            progress_container = st.empty()
+            
+            # Run the training function
+            results = run_gca_training(progress_container)
+            
+            if results:
+                # Calculate overall metrics
+                total_examples = len(results)
+                correct_examples = sum(1 for r in results if r.get("is_correct", False))
+                
+                # Calculate average scores
+                avg_confidence = sum(r.get("confidence", 0) for r in results) / total_examples if total_examples else 0
+                
+                # Show summary table
+                st.subheader("Grok Circuit Analysis Training Summary")
+                summary_data = {
+                    "Metric": ["Total Examples", "Correct Examples", "Accuracy", "Avg Confidence"],
+                    "Value": [
+                        f"{total_examples}",
+                        f"{correct_examples}",
+                        f"{correct_examples/total_examples*100:.1f}%",
+                        f"{avg_confidence:.2f}"
+                    ]
+                }
+                st.table(pd.DataFrame(summary_data))
+                
+                st.success("Grok Circuit Analysis training completed successfully!")
+                return True
+            else:
+                st.error("Training failed - no results returned")
+                return False
+                
+    except Exception as e:
+        st.error(f"Error during Grok Circuit Analysis training: {str(e)}")
+        st.write("Make sure you have the XAI_API_KEY set in your environment variables.")
+        return False
+
+
+def run_grok_circuit_analysis_proofs_training():
+    """Run training on Grok Circuit Analysis mathematical proofs"""
+    st.write("Running Grok Circuit Analysis mathematical proofs training...")
+    
+    try:
+        # Check if we have the XAI API key
+        if not os.environ.get("XAI_API_KEY"):
+            st.error("XAI_API_KEY not found in environment variables. This training module requires the Grok API.")
+            return False
+        
+        # Import the training function from the grok circuit analysis training module
+        from components.grok_circuit_analysis_training import run_grok_circuit_analysis_proofs_training as run_gca_proofs
+        
+        with st.spinner("Initializing Grok Circuit Analysis mathematical proofs training..."):
+            # Set up a progress container for updates
+            progress_container = st.empty()
+            
+            # Run the training function
+            results = run_gca_proofs(progress_container)
+            
+            if results:
+                # Calculate overall metrics
+                total_examples = len(results)
+                correct_examples = sum(1 for r in results if r.get("is_correct", False))
+                
+                # Calculate average scores
+                avg_confidence = sum(r.get("confidence", 0) for r in results) / total_examples if total_examples else 0
+                
+                # Show summary table
+                st.subheader("Grok Circuit Analysis Proofs Training Summary")
+                summary_data = {
+                    "Metric": ["Total Examples", "Correct Examples", "Accuracy", "Avg Confidence"],
+                    "Value": [
+                        f"{total_examples}",
+                        f"{correct_examples}",
+                        f"{correct_examples/total_examples*100:.1f}%",
+                        f"{avg_confidence:.2f}"
+                    ]
+                }
+                st.table(pd.DataFrame(summary_data))
+                
+                st.success("Grok Circuit Analysis mathematical proofs training completed successfully!")
+                return True
+            else:
+                st.error("Training failed - no results returned")
+                return False
+                
+    except Exception as e:
+        st.error(f"Error during Grok Circuit Analysis mathematical proofs training: {str(e)}")
+        st.write("Make sure you have the XAI_API_KEY set in your environment variables.")
+        return False
+
+
 def render_ai_training_tab():
     """Render the AI Training interface"""
     try:
@@ -2311,6 +2514,8 @@ def render_ai_training_tab():
             "Wave Fission",
             "Advanced DR Proton Config",
             "The Allspark",
+            "Circuit Design",
+            "Grok Circuit Analysis",
             "Mathematical Proofs"
         ])
         
