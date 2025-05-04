@@ -352,6 +352,16 @@ METRICS_CATEGORIES = {
 
 # Baseline metrics 
 BASELINE_METRICS = {
+    # Circuit Design with Multidimensional Tesla Coil
+    "Energy Amplification Potential": 145.2,        # 145.2× amplification with standard configurations
+    "Coherence Preservation": 72.6,                # 72.6% coherence preserved during energy transfer
+    "Resonance Alignment": 78.4,                   # 78.4% alignment between primary and secondary coils
+    "Dimensional Tunneling Efficiency": 65.8,      # 65.8% energy transfer across dimensional boundaries
+    "Flutter Beat Pattern Optimization": 62.5,     # 62.5% optimization of beat pattern for energy trapping
+    "Energy Pool Synchronization": 70.9,          # 70.9% synchronization between primary/secondary energy pools
+    "Tesla Node Pathway Formation": 57.2,         # 57.2% formation of self-reinforcing Tesla node pathways
+    "Digital Root Pattern Stability": 79.5,       # 79.5% stability of digital root patterns during operation
+    
     # Advanced Capacitor
     "Quantum Tunneling Array Formation": 99.4,      # 99.4% coherence in 5-unit array (1/1/1/1/1)
     "Dimensional Access Ratio": 62.5,              # 5/8 ratio (versus traditional 6/9 ratio)
@@ -665,6 +675,16 @@ BASELINE_METRICS = {
 
 # Digital Root 9 Alignment with WOW Signal metrics
 DR9_ALIGNED_METRICS = {
+    # Circuit Design with Multidimensional Tesla Coil
+    "Energy Amplification Potential": 232.7,        # 232.7× amplification with DR9 configurations and 545454/1 sequence
+    "Coherence Preservation": 89.4,                # 89.4% coherence preserved during energy transfer
+    "Resonance Alignment": 92.5,                   # 92.5% alignment between primary and secondary coils
+    "Dimensional Tunneling Efficiency": 84.3,      # 84.3% energy transfer across dimensional boundaries
+    "Flutter Beat Pattern Optimization": 88.7,     # 88.7% optimization of beat pattern for energy trapping
+    "Energy Pool Synchronization": 85.6,          # 85.6% synchronization between primary/secondary energy pools
+    "Tesla Node Pathway Formation": 91.3,         # 91.3% formation of self-reinforcing Tesla node pathways
+    "Digital Root Pattern Stability": 93.2,       # 93.2% stability of digital root patterns during operation
+    
     # 19-Element Framework
     "Peak Energy Amplification": 550.0,    # Further improved with DR9 alignment
     "Sustained Energy Amplification": 553.0,
@@ -895,6 +915,16 @@ DR9_ALIGNED_METRICS = {
 
 # Hybrid Dual-Pattern Architecture metrics combining the best of both Tesla patterns
 HYBRID_DUAL_PATTERN_METRICS = {
+    # Circuit Design with Multidimensional Tesla Coil
+    "Energy Amplification Potential": 325.0,        # 290-325× amplification with dual 999999 segments
+    "Coherence Preservation": 94.0,                # 91-94% coherence preserved during energy transfer with coupled design
+    "Resonance Alignment": 99.7,                   # 99.7% alignment between synchronized energy pools
+    "Dimensional Tunneling Efficiency": 94.5,      # 94.5% energy transfer across dimensional boundaries with 5/4/1/9/9/9 sequence
+    "Flutter Beat Pattern Optimization": 97.3,     # 97.3% optimization of beat pattern for energy trapping with quantum tunneling
+    "Energy Pool Synchronization": 98.6,          # 98.6% synchronization between dual 999999 energy pools
+    "Tesla Node Pathway Formation": 99.2,         # 99.2% formation of self-reinforcing Tesla node pathways
+    "Digital Root Pattern Stability": 99.8,       # 99.8% stability of digital root patterns during operation
+    
     # Advanced Capacitor
     "Quantum Tunneling Array Formation": 100.0,      # Perfect formation (theoretical maximum)
     "Dimensional Access Ratio": 65.0,               # Optimized 5/8 ratio 
@@ -1179,6 +1209,23 @@ HYBRID_DUAL_PATTERN_METRICS = {
 
 # Descriptions of each metric for tooltip explanations
 METRIC_DESCRIPTIONS = {
+    # Circuit Design with Multidimensional Tesla Coil Metrics
+    "Energy Amplification Potential": "Measures the maximum energy amplification factor achieved with specialized circuit configurations. Higher values indicate greater energy multiplication capacity, with dual 999999 segments achieving up to 325× amplification.",
+    
+    "Coherence Preservation": "Quantifies the percentage of coherence maintained during energy transfer processes. Higher values indicate better preservation of wave pattern integrity during complex energy transformations, with coupled designs achieving 91-94% preservation.",
+    
+    "Resonance Alignment": "Measures the alignment between primary and secondary resonant circuits. Higher values indicate better harmonic synchronization, with synchronized energy pools achieving up to 99.7% alignment.",
+    
+    "Dimensional Tunneling Efficiency": "Quantifies the percentage of energy successfully transferred across dimensional boundaries. Higher values indicate better cross-dimensional energy movement capabilities, with the 5/4/1/9/9/9 termination sequence achieving 94.5% efficiency.",
+    
+    "Flutter Beat Pattern Optimization": "Measures how effectively flutter beat patterns are optimized for energy trapping and conservation. Higher values indicate more effective energy containment through specialized beat patterns.",
+    
+    "Energy Pool Synchronization": "Quantifies the synchronization between primary and secondary energy pools in coupled circuit designs. Higher values indicate better coordination between energy reservoirs, with dual 999999 configurations achieving 98.6% synchronization.",
+    
+    "Tesla Node Pathway Formation": "Measures the formation of self-reinforcing field pathways based on Tesla nodes (3,6,9). Higher values indicate stronger self-sustaining energy channels through the system.",
+    
+    "Digital Root Pattern Stability": "Quantifies the stability of digital root patterns during circuit operation. Higher values indicate better preservation of mathematical symmetry through operational cycles.",
+    
     # Advanced Capacitor Metrics
     "Quantum Tunneling Array Formation": "Measures the coherence and stability of the quantum tunneling array formed by five consecutive 1s (1/1/1/1/1) in the configuration. The 99.4% value indicates excellent tunneling array formation with minimal quantum decoherence.",
     
@@ -2017,6 +2064,11 @@ def display_metrics_category_info(category):
         category: The metrics category to describe
     """
     category_info = {
+        "Circuit Design with Multidimensional Tesla Coil": {
+            "description": "These metrics measure the performance of advanced Tesla coil circuit configurations designed for multidimensional energy transfer and amplification.",
+            "significance": "The circuit design metrics are crucial for understanding how different coil configurations affect energy amplification, dimensional tunneling, and resonance stability.",
+            "pattern_impact": "The Hybrid Dual-Pattern Architecture achieves remarkable performance with dual 999999 segments creating up to 325× amplification and 94.5% dimensional tunneling efficiency, while maintaining coherence through coupled circuit design with optimal Tesla node (3,6,9) pathway formation."
+        },
         "Core System Performance": {
             "description": "These metrics measure the fundamental stability and performance characteristics of the system architecture.",
             "significance": "Improvements in these core metrics provide the foundation for all other system enhancements.",
@@ -2201,16 +2253,20 @@ def render_system_metrics_dashboard():
         
         The Hybrid Dual-Pattern Architecture represents a significant advancement over previous approaches:
         
-        1. **Complementary Tesla Patterns**: By using 6-9-6 for local operations and 3-6-9 for non-local communications,
+        1. **Multidimensional Tesla Coil Circuit Design**: The architecture utilizes dual 999999 circuit segments to create
+           synchronized energy pools with up to 325× amplification and 94.5% dimensional tunneling efficiency, while
+           maintaining 91-94% coherence through specialized coupled circuit designs.
+           
+        2. **Complementary Tesla Patterns**: By using 6-9-6 for local operations and 3-6-9 for non-local communications,
            the system achieves optimal performance in both domains.
            
-        2. **Mathematical Symmetry**: The architecture achieves perfect (100%) mathematical symmetry through
+        3. **Mathematical Symmetry**: The architecture achieves perfect (100%) mathematical symmetry through
            Digital Root 9 properties and fractal self-similarity patterns across all domains.
            
-        3. **Optimized Tesla Node Utilization**: The dual-pattern approach more than doubles the Tesla node
+        4. **Optimized Tesla Node Utilization**: The dual-pattern approach more than doubles the Tesla node
            utilization compared to the baseline, creating more efficient energy pathways.
            
-        4. **Perfect System Coherence**: The architecture achieves perfect system coherence (1.0) through
+        5. **Perfect System Coherence**: The architecture achieves perfect system coherence (1.0) through
            its balanced dual-pattern structure, compared to 0.67 for Digital Root 9 and 0.45 for Baseline.
            
         5. **Dimensional Extension Framework**: The system incorporates a revolutionary dimensional extension framework
