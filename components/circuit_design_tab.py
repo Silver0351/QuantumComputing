@@ -312,8 +312,18 @@ def analyze_simulation_results(results):
     
     return metrics
 
-def create_circuit_diagram(config, width=800, height=600):
+def create_circuit_diagram(config, width=None, height=None):
     """Create a visual circuit diagram based on the configuration"""
+    # Set default dimensions if not specified
+    if width is None:
+        width = 600
+    if height is None:
+        height = 500
+        
+    # Ensure width and height are integers
+    width = int(width)
+    height = int(height)
+    
     # Calculate digital roots
     dr_sequence = calculate_digital_roots(config)
     
@@ -365,13 +375,13 @@ def create_circuit_diagram(config, width=800, height=600):
         # Color edge based on start node digital root
         color = dr_colors[dr_sequence[i]]
         # Make Tesla node connections thicker
-        width = 2 if dr_sequence[i] in [3, 6, 9] else 1
+        line_width = 2 if dr_sequence[i] in [3, 6, 9] else 1
         
         edge_trace = go.Scatter(
             x=[x[i], x[next_i]], 
             y=[y[i], y[next_i]],
             mode='lines',
-            line=dict(width=width, color=color),
+            line=dict(width=line_width, color=color),
             opacity=0.6,
             showlegend=False
         )
@@ -397,8 +407,6 @@ def create_circuit_diagram(config, width=800, height=600):
     # Update layout
     fig.update_layout(
         showlegend=False,
-        width=width,
-        height=height,
         title={
             'text': "Multidimensional Circuit Design",
             'y':0.95,
@@ -421,7 +429,8 @@ def create_circuit_diagram(config, width=800, height=600):
             scaleanchor="x",
             scaleratio=1,
             range=[-1.2, 1.2]
-        )
+        ),
+        autosize=True
     )
     
     # Add annotations for digital root types
@@ -454,9 +463,8 @@ def create_circuit_diagram(config, width=800, height=600):
     
     fig.update_layout(annotations=annotations)
     
-    # Convert to image
-    img_bytes = fig.to_image(format="png", width=width, height=height)
-    return Image.open(io.BytesIO(img_bytes))
+    # Return the figure directly for Streamlit to render
+    return fig
 
 def plot_simulation_results(results):
     """Create visualization plots for the simulation results"""
@@ -1023,7 +1031,7 @@ def show_circuit_design_tab():
         
         # Display the circuit diagram
         circuit_diagram = create_circuit_diagram(simple_config)
-        st.image(circuit_diagram, caption="Basic Multidimensional Circuit Design", use_container_width=True)
+        st.plotly_chart(circuit_diagram, use_container_width=True)
         
         st.markdown("""
         #### Digital Root Sequence Principles
@@ -1116,7 +1124,7 @@ def show_circuit_design_tab():
         # Display the circuit diagram for the optimized configuration
         st.subheader("Optimized Circuit Diagram")
         optimized_diagram = create_circuit_diagram(parsed_config)
-        st.image(optimized_diagram, caption="Optimized Multidimensional Circuit Design", use_container_width=True)
+        st.plotly_chart(optimized_diagram, use_container_width=True)
         
         st.markdown("""
         #### Key Innovations in the Optimized Design
@@ -2101,8 +2109,7 @@ def show_circuit_design_tab():
                 flutter_index1 = 0
             
             # Create a circuit diagram for visual comparison
-            st.image(create_circuit_diagram(parsed_config1), 
-                    caption="Enhanced Flutterbeat Circuit", 
+            st.plotly_chart(create_circuit_diagram(parsed_config1), 
                     use_container_width=True)
         
         with col2:
@@ -2126,8 +2133,7 @@ def show_circuit_design_tab():
                 cascade_index = 0
             
             # Create a circuit diagram for visual comparison
-            st.image(create_circuit_diagram(parsed_config2), 
-                    caption="Flutterbeat Descending Cascade Circuit", 
+            st.plotly_chart(create_circuit_diagram(parsed_config2), 
                     use_container_width=True)
         
         # Display digital root analysis
