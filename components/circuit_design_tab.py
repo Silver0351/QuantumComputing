@@ -1975,7 +1975,7 @@ def show_circuit_design_tab():
         # Display the circuit diagram for the golden balance configuration
         st.subheader("Golden Balance Circuit Diagram")
         golden_diagram = create_circuit_diagram(parsed_golden_config)
-        st.plotly_chart(golden_diagram, use_container_width=True)
+        st.plotly_chart(golden_diagram, use_container_width=True, key="golden_balance_diagram")
         
         st.markdown("""
         ### Performance Analysis
@@ -2040,7 +2040,7 @@ def show_circuit_design_tab():
                     labels={"Energy": "Energy Value", "Dimension": "Dimensional Level"},
                     title="Dimensional Energy Distribution")
         fig.update_traces(texttemplate="%{text}%", textposition="outside")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True, key="golden_dim_distribution")
         
         st.markdown("""
         ### Tesla Node Analysis
@@ -2138,7 +2138,7 @@ def show_circuit_design_tab():
         # Display the circuit diagram for the parallel tunneling configuration
         st.subheader("Parallel Tunneling Circuit Diagram")
         parallel_diagram = create_circuit_diagram(parsed_parallel_config)
-        st.plotly_chart(parallel_diagram, use_container_width=True)
+        st.plotly_chart(parallel_diagram, use_container_width=True, key="parallel_tunneling_diagram")
         
         st.markdown("""
         ### Performance Breakthrough
@@ -2208,7 +2208,7 @@ def show_circuit_design_tab():
                     labels={"Energy": "Energy Value", "Dimension": "Dimensional Level"},
                     title="Dimensional Energy Distribution")
         fig.update_traces(texttemplate="%{text}%", textposition="outside")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True, key="parallel_dim_distribution")
         
         st.markdown("""
         ### Mechanism of Action
@@ -2401,7 +2401,7 @@ def show_circuit_design_tab():
         # Display the circuit diagram for the enhanced configuration
         st.subheader("Enhanced Flutterbeat Circuit Diagram")
         enhanced_diagram = create_circuit_diagram(parsed_enhanced_config)
-        st.plotly_chart(enhanced_diagram, use_container_width=True)
+        st.plotly_chart(enhanced_diagram, use_container_width=True, key="enhanced_flutterbeat_diagram")
         
         st.markdown("""
         ### The Flutterbeat Energy Trap Innovation
@@ -2467,7 +2467,7 @@ def show_circuit_design_tab():
                     labels={"Energy": "Energy Value", "Dimension": "Dimensional Level"},
                     title="Dimensional Energy Distribution (Theoretical Projection)")
         fig.update_traces(texttemplate="%{text}%", textposition="outside")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True, key="flutterbeat_dim_distribution")
         
         st.markdown("""
         ### Theoretical Applications
@@ -2541,7 +2541,7 @@ def show_circuit_design_tab():
             
             # Create a circuit diagram for visual comparison
             st.plotly_chart(create_circuit_diagram(parsed_config1), 
-                    use_container_width=True)
+                    use_container_width=True, key="config1_diagram")
         
         with col2:
             st.subheader("Flutterbeat Descending Cascade")
