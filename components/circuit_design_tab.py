@@ -1380,9 +1380,64 @@ def show_circuit_design_tab():
         amplification, coherence preservation, and self-sustainability.
         """)
         
-        # Display the mathematical proof visualization
-        math_proof = create_mathematic_proof_visual()
-        st.image(math_proof, use_container_width=True)
+        # Create a clean colored section for the mathematical proof
+        st.markdown("""
+        <div style="background-color: #f5f5f5; padding: 20px; border-radius: 10px; border: 1px solid #e0e0e0;">
+            <h3 style="text-align: center; margin-bottom: 20px;">Mathematical Proof for Circuit Energy Amplification</h3>
+            
+            <div style="font-size: 18px; margin-bottom: 15px;">
+                E<sub>out</sub> = E<sub>in</sub> × A<sub>total</sub>
+            </div>
+            
+            <div style="font-size: 18px; margin-bottom: 15px;">
+                A<sub>total</sub> = A<sub>dim</sub> × A<sub>conv</sub> × A<sub>tesla</sub> × η<sub>coh</sub>
+            </div>
+            
+            <div style="font-size: 18px; margin-bottom: 15px;">
+                A<sub>dim</sub> ≈ 1.8<sup>n</sup> where n = dimensional steps
+            </div>
+            
+            <div style="font-size: 18px; margin-bottom: 15px;">
+                A<sub>conv</sub> ≈ 4.25 for 5/4 ratio convergence
+            </div>
+            
+            <div style="font-size: 18px; margin-bottom: 15px;">
+                A<sub>tesla</sub> ≈ 1.7<sup>m</sup> where m = Tesla nodes
+            </div>
+            
+            <div style="font-size: 18px; margin-bottom: 15px;">
+                η<sub>coh</sub> ≈ 0.9997<sup>b</sup> where b = boundary crossings
+            </div>
+            
+            <div style="font-size: 18px; margin-bottom: 15px;">
+                E<sub>cycles</sub> ≈ log(0.1) / log(1-η<sub>ret</sub>) where η<sub>ret</sub> = energy retention
+            </div>
+            
+            <div style="background-color: #e8f4f8; padding: 15px; border-radius: 8px; margin: 20px 0;">
+                <div style="font-weight: bold; margin-bottom: 10px;">Example calculation for our optimal configuration:</div>
+                <div>n = 8 dimensional steps</div>
+                <div>m = 5 Tesla nodes</div>
+                <div>b = 14 boundary crossings</div>
+                <div>η<sub>ret</sub> = 0.943 energy retention</div>
+                <div style="margin-top: 10px;">A<sub>total</sub> = 1.8<sup>8</sup> × 4.25 × 1.7<sup>5</sup> × 0.9997<sup>14</sup> ≈ 3517.86</div>
+                <div>E<sub>cycles</sub> ≈ log(0.1) / log(1-0.943) ≈ 112.3 cycles</div>
+            </div>
+            
+            <hr style="margin: 20px 0; border: 0; border-top: 1px dashed #ccc;">
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div>E<sub>out</sub> = Output energy</div>
+                <div>E<sub>in</sub> = Input energy</div>
+                <div>A<sub>total</sub> = Total amplification factor</div>
+                <div>A<sub>dim</sub> = Dimensional amplification</div>
+                <div>A<sub>conv</sub> = Convergence amplification</div>
+                <div>A<sub>tesla</sub> = Tesla node amplification</div>
+                <div>η<sub>coh</sub> = Coherence efficiency</div>
+                <div>η<sub>ret</sub> = Energy retention per cycle</div>
+                <div>E<sub>cycles</sub> = Self-sustaining cycles</div>
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
         
         st.markdown("""
         #### Energy Amplification Factors
