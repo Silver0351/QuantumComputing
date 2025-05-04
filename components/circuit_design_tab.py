@@ -996,12 +996,13 @@ def show_circuit_design_tab():
     """)
     
     # Create tabs for different sections
-    tab1, tab2, tab3, tab4, tab5 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
         "Circuit Fundamentals", 
         "Optimized Configuration", 
         "Key Mechanisms", 
         "Performance Analysis",
-        "Mathematical Proofs"
+        "Mathematical Proofs",
+        "Golden Balance Configuration"
     ])
     
     with tab1:
