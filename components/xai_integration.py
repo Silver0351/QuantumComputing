@@ -2,6 +2,7 @@ import os
 import streamlit as st
 import pandas as pd
 import numpy as np
+import json
 from openai import OpenAI
 
 # Create a custom OpenAI client with the X.AI endpoint
@@ -57,6 +58,110 @@ def calculate_digital_root(n):
     if n == 0:
         return 0
     return 1 + ((n - 1) % 9)
+
+def grok_text_completion(prompt, max_tokens=1000, model="grok-2-1212"):
+    """
+    Generate a text completion using the xAI Grok API.
+    
+    Args:
+        prompt: String prompt to send to the model
+        max_tokens: Maximum number of tokens to generate
+        model: The xAI model to use (grok-2-1212 or grok-2-vision-1212 for images)
+        
+    Returns:
+        Generated text from the model
+    """
+    try:
+        # Check if API key is available
+        if not os.environ.get("XAI_API_KEY"):
+            return "Error: XAI_API_KEY is not set. Please set up your API key to use this feature."
+        
+        # Send the request to Grok
+        response = client.chat.completions.create(
+            model=model,
+            messages=[{"role": "user", "content": prompt}],
+            max_tokens=max_tokens,
+        )
+        
+        # Return the completion
+        return response.choices[0].message.content
+        
+    except Exception as e:
+        return f"Error generating completion: {str(e)}"
+        
+def analyze_circuit_image(image_path, config_string=None):
+    """
+    Use Grok's vision capabilities to analyze an image of a circuit diagram
+    
+    Args:
+        image_path: Path to the image file
+        config_string: Optional configuration string for context
+        
+    Returns:
+        Analysis text from Grok
+    """
+    try:
+        # Check if API key is available
+        if not os.environ.get("XAI_API_KEY"):
+            return "Error: XAI_API_KEY is not set. Please set up your API key to use this feature."
+            
+        # Read the image and encode as base64
+        with open(image_path, "rb") as image_file:
+            import base64
+            encoded_image = base64.b64encode(image_file.read()).decode('utf-8')
+            
+        # Prepare the prompt
+        if config_string:
+            prompt_text = f"""
+            This is a multidimensional circuit diagram visualization. The configuration is:
+            {config_string}
+            
+            Please analyze this diagram and explain:
+            1. The key energy flow pathways visible in the diagram
+            2. The significance of the node distribution and connections
+            3. Any Tesla nodes (digital roots 3, 6, 9) and their role in the circuit
+            4. How energy would propagate through this circuit
+            """
+        else:
+            prompt_text = """
+            This is a multidimensional circuit diagram visualization. 
+            
+            Please analyze this diagram and explain:
+            1. The key energy flow pathways visible in the diagram
+            2. The significance of the node distribution and connections
+            3. Any Tesla nodes (digital roots 3, 6, 9) and their role in the circuit
+            4. How energy would propagate through this circuit
+            """
+        
+        # Create the message with both text and image
+        messages = [
+            {
+                "role": "user",
+                "content": [
+                    {
+                        "type": "text",
+                        "text": prompt_text
+                    },
+                    {
+                        "type": "image_url",
+                        "image_url": {"url": f"data:image/jpeg;base64,{encoded_image}"}
+                    }
+                ]
+            }
+        ]
+        
+        # Send request to Grok
+        response = client.chat.completions.create(
+            model="grok-2-vision-1212",  # Use vision model
+            messages=messages,
+            max_tokens=1000
+        )
+        
+        # Return the analysis
+        return response.choices[0].message.content
+        
+    except Exception as e:
+        return f"Error analyzing circuit image: {str(e)}"
     
 def show_xai_analysis_tab():
     """Display the xAI analysis tab"""
