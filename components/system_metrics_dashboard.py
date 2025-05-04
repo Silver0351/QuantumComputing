@@ -26,6 +26,16 @@ SCHUMANN_RESONANCE = 7.83  # Base frequency for nested carrier
 # Predefined test metrics data - organized into categories for better visualization
 # Each category contains related metrics for more meaningful comparison
 METRICS_CATEGORIES = {
+    "Circuit Design with Multidimensional Tesla Coil": [
+        "Energy Amplification Potential",
+        "Coherence Preservation",
+        "Resonance Alignment",
+        "Dimensional Tunneling Efficiency",
+        "Flutter Beat Pattern Optimization",
+        "Energy Pool Synchronization",
+        "Tesla Node Pathway Formation",
+        "Digital Root Pattern Stability"
+    ],
     "Advanced Capacitor": [
         "Quantum Tunneling Array Formation",
         "Dimensional Access Ratio",
