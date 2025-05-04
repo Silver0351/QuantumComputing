@@ -317,8 +317,8 @@ def create_circuit_diagram(config, width=800, height=600):
     # Calculate digital roots
     dr_sequence = calculate_digital_roots(config)
     
-    # Create a figure
-    fig, ax = plt.subplots(figsize=(width/100, height/100), dpi=100)
+    # Create a simple diagram image using Plotly
+    # This is a simplified version that avoids matplotlib issues
     
     # Define colors for different digital roots
     dr_colors = {
@@ -333,161 +333,130 @@ def create_circuit_diagram(config, width=800, height=600):
         9: '#8e44ad'   # Dark Purple (Tesla)
     }
     
-    # Map component types to shapes
-    component_shapes = {
-        'dimensional_ascension': 'o',  # Circle
-        'pentagonal_tunnel': 'p',      # Pentagon
-        'quaternary_array': 's',       # Square
-        'quantum_tunnel': 'D',         # Diamond
-        'tesla_bridge': '*',           # Star
-        'feedback_loop': 'h',          # Hexagon
-        'discharge_sequence': 'v'      # Triangle Down
-    }
-    
-    # Identify segments
-    segments = {}
-    
-    # Try to identify the pentagonal tunnel, quaternary array, and quantum tunnel
-    pent_start = -1
-    quat_start = -1
-    quantum_start = -1
-    
-    # Look for sequences of 5s, 4s, and 1s
-    for i in range(len(dr_sequence) - 5):
-        if dr_sequence[i:i+6] == [5, 5, 5, 5, 5, 5] and pent_start == -1:
-            pent_start = i
-        elif dr_sequence[i:i+6] == [4, 4, 4, 4, 4, 4] and quat_start == -1:
-            quat_start = i
-        elif dr_sequence[i:i+6] == [1, 1, 1, 1, 1, 1] and quantum_start == -1:
-            quantum_start = i
-    
-    # If we found the key segments, divide the sequence
-    if pent_start != -1 and quat_start != -1 and quantum_start != -1:
-        segments["dimensional_ascension"] = list(range(0, pent_start))
-        segments["pentagonal_tunnel"] = list(range(pent_start, pent_start+6))
-        segments["quaternary_array"] = list(range(quat_start, quat_start+6))
-        segments["quantum_tunnel"] = list(range(quantum_start, quantum_start+6))
-        segments["tesla_bridge"] = list(range(quantum_start+6, quantum_start+13))
-        segments["feedback_loop"] = list(range(quantum_start+13, quantum_start+20))
-        segments["discharge_sequence"] = list(range(quantum_start+20, len(dr_sequence)))
-    else:
-        # Fallback segmentation if we can't find the exact patterns
-        segment_size = len(dr_sequence) // 7
-        segments["dimensional_ascension"] = list(range(0, segment_size))
-        segments["pentagonal_tunnel"] = list(range(segment_size, 2*segment_size))
-        segments["quaternary_array"] = list(range(2*segment_size, 3*segment_size))
-        segments["quantum_tunnel"] = list(range(3*segment_size, 4*segment_size))
-        segments["tesla_bridge"] = list(range(4*segment_size, 5*segment_size))
-        segments["feedback_loop"] = list(range(5*segment_size, 6*segment_size))
-        segments["discharge_sequence"] = list(range(6*segment_size, len(dr_sequence)))
-    
-    # Adjust the segment boundaries to ensure all nodes are included
-    if segments["discharge_sequence"][-1] < len(dr_sequence) - 1:
-        segments["discharge_sequence"].extend(range(segments["discharge_sequence"][-1]+1, len(dr_sequence)))
-    
     # Create node positions in a circle
-    theta = np.linspace(0, 2*np.pi, len(dr_sequence), endpoint=False)
-    radius = 10
+    num_nodes = len(dr_sequence)
+    theta = np.linspace(0, 2*np.pi, num_nodes, endpoint=False)
+    radius = 1.0
     x = radius * np.cos(theta)
     y = radius * np.sin(theta)
     
-    # Plot each segment with different shapes
-    for segment_name, indices in segments.items():
-        shape = component_shapes[segment_name]
-        for i in indices:
-            dr = dr_sequence[i]
-            color = dr_colors[dr]
-            # Adjust size based on digital root (Tesla nodes larger)
-            size = 150 if dr in [3, 6, 9] else 100
-            ax.scatter(x[i], y[i], c=color, marker=shape, s=size, edgecolor='black', linewidth=1, alpha=0.8)
-            
-            # Add digital root labels
-            ax.text(x[i], y[i], str(dr), fontsize=10, ha='center', va='center', color='white', fontweight='bold')
+    # Create data for nodes
+    node_trace = go.Scatter(
+        x=x, 
+        y=y,
+        mode='markers+text',
+        text=[str(dr) for dr in dr_sequence],
+        textposition="middle center",
+        marker=dict(
+            size=[20 if dr in [3, 6, 9] else 15 for dr in dr_sequence],
+            color=[dr_colors[dr] for dr in dr_sequence],
+            line=dict(width=2, color='black')
+        ),
+        textfont=dict(size=10, color='white'),
+        name='Nodes'
+    )
     
-    # Draw connections between nodes
-    for i in range(len(dr_sequence)):
-        next_i = (i + 1) % len(dr_sequence)
-        # Color connections based on start node digital root
+    # Create traces for edges
+    edge_traces = []
+    
+    # Draw connections between consecutive nodes
+    for i in range(num_nodes):
+        next_i = (i + 1) % num_nodes
+        # Color edge based on start node digital root
         color = dr_colors[dr_sequence[i]]
         # Make Tesla node connections thicker
-        linewidth = 2 if dr_sequence[i] in [3, 6, 9] else 1
-        ax.plot([x[i], x[next_i]], [y[i], y[next_i]], color=color, linewidth=linewidth, alpha=0.6)
+        width = 2 if dr_sequence[i] in [3, 6, 9] else 1
+        
+        edge_trace = go.Scatter(
+            x=[x[i], x[next_i]], 
+            y=[y[i], y[next_i]],
+            mode='lines',
+            line=dict(width=width, color=color),
+            opacity=0.6,
+            showlegend=False
+        )
+        edge_traces.append(edge_trace)
     
-    # Add direct connections between specific segments
-    # Connect pentagonal tunnel to quaternary array (5/4 convergence)
-    for i in segments["pentagonal_tunnel"]:
-        for j in segments["quaternary_array"]:
-            # Use a gradient color between the two nodes
-            color = mcolors.to_rgba('purple', alpha=0.3)
-            ax.plot([x[i], x[j]], [y[i], y[j]], color=color, linewidth=0.5, linestyle='--')
-    
-    # Connect Tesla nodes to each other (Tesla cascade)
+    # Connect Tesla nodes to each other
     tesla_indices = [i for i, dr in enumerate(dr_sequence) if dr in [3, 6, 9]]
     for i in tesla_indices:
         for j in tesla_indices:
             if i != j:
-                # Use a special color for Tesla connections
-                color = mcolors.to_rgba('red', alpha=0.3)
-                ax.plot([x[i], x[j]], [y[i], y[j]], color=color, linewidth=0.5, linestyle='-.')
+                edge_trace = go.Scatter(
+                    x=[x[i], x[j]], 
+                    y=[y[i], y[j]],
+                    mode='lines',
+                    line=dict(width=0.5, color='rgba(255,0,0,0.3)'),
+                    showlegend=False
+                )
+                edge_traces.append(edge_trace)
     
-    # Add segment labels
-    segment_centers = {}
-    for segment_name, indices in segments.items():
-        if indices:
-            center_x = np.mean(x[indices])
-            center_y = np.mean(y[indices])
-            segment_centers[segment_name] = (center_x, center_y)
-            
-            # Calculate angle for label placement
-            angle = np.arctan2(center_y, center_x)
-            label_x = (radius + 3) * np.cos(angle)
-            label_y = (radius + 3) * np.sin(angle)
-            
-            # Format the segment name for display
-            display_name = segment_name.replace('_', ' ').title()
-            ax.text(label_x, label_y, display_name, 
-                    fontsize=9, ha='center', va='center', 
-                    bbox=dict(facecolor='white', alpha=0.7, edgecolor='gray', boxstyle='round,pad=0.3'))
+    # Create figure
+    fig = go.Figure(data=edge_traces + [node_trace])
     
-    # Add title
-    ax.set_title('Multidimensional Circuit Design', fontsize=16, pad=20)
+    # Update layout
+    fig.update_layout(
+        showlegend=False,
+        width=width,
+        height=height,
+        title={
+            'text': "Multidimensional Circuit Design",
+            'y':0.95,
+            'x':0.5,
+            'xanchor': 'center',
+            'yanchor': 'top'
+        },
+        margin=dict(l=0, r=0, b=0, t=50),
+        plot_bgcolor='rgba(255,255,255,0.95)',
+        xaxis=dict(
+            showgrid=False, 
+            zeroline=False,
+            visible=False,
+            range=[-1.2, 1.2]
+        ),
+        yaxis=dict(
+            showgrid=False, 
+            zeroline=False,
+            visible=False,
+            scaleanchor="x",
+            scaleratio=1,
+            range=[-1.2, 1.2]
+        )
+    )
     
-    # Add legend for digital roots
-    legend_elements = []
-    for dr, color in dr_colors.items():
-        if dr in dr_sequence:  # Only include DRs that appear in the sequence
-            label = f"DR {dr}"
-            if dr in [3, 6, 9]:
-                label += " (Tesla)"
-            legend_elements.append(plt.Line2D([0], [0], marker='o', color='w', 
-                                             markerfacecolor=color, markersize=10, label=label))
+    # Add annotations for digital root types
+    annotations = []
     
-    # Add segment shape legend
-    for segment_name, shape in component_shapes.items():
-        if segment_name in segments and segments[segment_name]:  # Only include segments that exist
-            display_name = segment_name.replace('_', ' ').title()
-            legend_elements.append(plt.Line2D([0], [0], marker=shape, color='w', 
-                                             markerfacecolor='gray', markersize=10, label=display_name))
+    # Add title annotations for digital root types
+    dr_types = [
+        {"name": "Tesla Nodes", "dr": [3, 6, 9], "position": [-1.1, 1.1]},
+        {"name": "Dimensional Nodes", "dr": [1, 2, 4, 5, 7, 8], "position": [1.1, 1.1]}
+    ]
     
-    # Add the legend outside the circle
-    ax.legend(handles=legend_elements, loc='center left', bbox_to_anchor=(1, 0.5), fontsize=9)
+    for dr_type in dr_types:
+        annotations.append(dict(
+            x=dr_type["position"][0],
+            y=dr_type["position"][1],
+            xref="x",
+            yref="y",
+            text=dr_type["name"],
+            showarrow=False,
+            font=dict(
+                size=10,
+                color="black"
+            ),
+            bgcolor="white",
+            bordercolor="black",
+            borderwidth=1,
+            borderpad=2,
+            opacity=0.8
+        ))
     
-    # Remove axis ticks and make equal aspect
-    ax.set_xticks([])
-    ax.set_yticks([])
-    ax.set_aspect('equal')
-    ax.set_xlim(-radius-5, radius+5)
-    ax.set_ylim(-radius-5, radius+5)
+    fig.update_layout(annotations=annotations)
     
     # Convert to image
-    buf = io.BytesIO()
-    plt.tight_layout()
-    plt.savefig(buf, format='png', dpi=100)
-    plt.close()
-    buf.seek(0)
-    img = Image.open(buf)
-    
-    return img
+    img_bytes = fig.to_image(format="png", width=width, height=height)
+    return Image.open(io.BytesIO(img_bytes))
 
 def plot_simulation_results(results):
     """Create visualization plots for the simulation results"""
