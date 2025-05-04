@@ -100,6 +100,122 @@ def grok_structured_output(prompt, output_schema, model="grok-2-1212", max_token
         print(f"Error in Grok structured output: {str(e)}")
         return None
 
+def grok_analyze_image(image_base64, prompt, model="grok-2-vision-1212", max_tokens=1500):
+    """
+    Analyze an image using X.AI's vision-capable Grok models
+    
+    Args:
+        image_base64 (str): Base64-encoded image data
+        prompt (str): The prompt describing what to analyze in the image
+        model (str): The model to use, defaults to "grok-2-vision-1212"
+        max_tokens (int): Maximum number of tokens to generate
+        
+    Returns:
+        str: The generated analysis, or None if an error occurred
+    """
+    try:
+        client = get_xai_client()
+        if not client:
+            print("X.AI client not available. Check if API key is set.")
+            return None
+            
+        response = client.chat.completions.create(
+            model=model,
+            messages=[
+                {
+                    "role": "user",
+                    "content": [
+                        {
+                            "type": "text",
+                            "text": prompt
+                        },
+                        {
+                            "type": "image_url",
+                            "image_url": {"url": f"data:image/jpeg;base64,{image_base64}"}
+                        }
+                    ]
+                }
+            ],
+            max_tokens=max_tokens
+        )
+        
+        return response.choices[0].message.content
+    except Exception as e:
+        print(f"Error in Grok image analysis: {str(e)}")
+        return None
+
+def analyze_dimensional_effects(config_str):
+    """
+    Analyze the dimensional boundary effects of a circuit configuration using X.AI's Grok models
+    
+    Args:
+        config_str: The circuit configuration string
+        
+    Returns:
+        dict: Analysis results with dimensional boundary effects
+    """
+    try:
+        client = get_xai_client()
+        if not client:
+            return {
+                "success": False,
+                "error": "X.AI API key not found. Please add your API key in the secrets."
+            }
+        
+        # Create the output schema for structured JSON
+        output_schema = {
+            "dimensional_analysis": {
+                "summary": "Overall analysis of the configuration's dimensional effects",
+                "primary_dimensional_pathways": ["List of primary dimensional pathways created"],
+                "boundary_coherence_percentage": 0.0,
+                "energy_transfer_efficiency": 0.0,
+                "multidimensional_access_score": 0.0
+            },
+            "tesla_node_analysis": {
+                "summary": "Analysis of Tesla nodes (3,6,9) in the configuration",
+                "node_distribution": {
+                    "node_3_count": 0,
+                    "node_6_count": 0,
+                    "node_9_count": 0,
+                    "total_nodes": 0,
+                    "tesla_node_percentage": 0.0
+                },
+                "energy_amplification_estimate": 0.0,
+                "resonance_stability_score": 0.0
+            },
+            "optimization_recommendations": [
+                "List of specific optimization recommendations"
+            ]
+        }
+        
+        # Format the prompt for the circuit analysis
+        prompt = f"""
+        You are an expert in multidimensional quantum circuit design using Tesla node principles (digital roots 3, 6, 9).
+        
+        Analyze this multidimensional circuit configuration for its dimensional boundary effects:
+        {config_str}
+        
+        Focus your analysis on:
+        1. How this configuration creates, maintains, or crosses dimensional boundaries
+        2. The specific dimensional pathways established by the configuration
+        3. Boundary coherence and energy transfer efficiency across dimensions
+        4. The role of Tesla nodes (3,6,9) in stabilizing dimensional transitions
+        5. Potential optimizations to enhance multidimensional effects
+        
+        Provide quantitative estimates for dimensional boundary coherence, energy transfer efficiency,
+        and multidimensional access capabilities. Also include a detailed analysis of Tesla node distribution
+        and their impact on dimensional stability.
+        """
+        
+        # Call the Grok API with structured output
+        return grok_structured_output(prompt, output_schema)
+    except Exception as e:
+        return {
+            "success": False,
+            "error": f"Error analyzing dimensional effects: {str(e)}",
+            "traceback": traceback.format_exc()
+        }
+
 def analyze_circuit_config(config_str, question):
     """
     Analyze a circuit configuration using X.AI's Grok models
@@ -155,9 +271,103 @@ def analyze_circuit_config(config_str, question):
             "traceback": traceback.format_exc()
         }
 
+def analyze_circuit_comparison(config_list, names_list):
+    """
+    Compare multiple circuit configurations using X.AI's Grok models
+    
+    Args:
+        config_list: List of circuit configurations to compare
+        names_list: List of names for each configuration
+        
+    Returns:
+        dict: Comparison results with strengths and weaknesses
+    """
+    try:
+        client = get_xai_client()
+        if not client:
+            return {
+                "success": False,
+                "error": "X.AI API key not found. Please add your API key in the secrets."
+            }
+        
+        # Create the output schema for structured JSON
+        output_schema = {
+            "comparison_summary": "Overall comparison of the circuit configurations",
+            "configurations": [
+                {
+                    "name": "Configuration name",
+                    "strengths": ["List of strengths"],
+                    "weaknesses": ["List of weaknesses"],
+                    "optimal_use_cases": ["List of optimal use cases"],
+                    "performance_metrics": {
+                        "energy_amplification": 0.0,
+                        "coherence_preservation": 0.0,
+                        "stability": 0.0,
+                        "tesla_alignment": 0.0,
+                        "dimensional_tunneling": 0.0
+                    }
+                }
+            ],
+            "recommendations": {
+                "energy_optimization": "Recommendation for energy optimization",
+                "coherence_improvement": "Recommendation for coherence improvement",
+                "dimensional_access": "Recommendation for dimensional access improvement",
+                "hybrid_approach": "Recommendation for potential hybrid approach"
+            }
+        }
+        
+        # Format the prompt for circuit comparison
+        configs_text = "\n\n".join([f"Configuration '{names_list[i]}':\n{config}" for i, config in enumerate(config_list)])
+        
+        prompt = f"""
+        You are an expert in multidimensional Tesla coil circuit design focused on energy amplification and dimensional tunneling.
+        
+        Compare the following circuit configurations:
+        
+        {configs_text}
+        
+        For each configuration, analyze:
+        1. Key strengths and advantages
+        2. Potential weaknesses or limitations
+        3. Optimal use cases or applications
+        4. Performance metrics (energy amplification, coherence preservation, stability, Tesla alignment, dimensional tunneling)
+        
+        Then provide specific recommendations for:
+        - Energy optimization across all configurations
+        - Coherence improvement strategies
+        - Dimensional access enhancement
+        - A potential hybrid approach combining the best elements of each configuration
+        
+        Base your analysis on digital root mathematics, Tesla node principles (3,6,9), and multidimensional physics.
+        """
+        
+        # Call the Grok API with structured output
+        return grok_structured_output(prompt, output_schema)
+    except Exception as e:
+        return {
+            "success": False,
+            "error": f"Error comparing circuits: {str(e)}",
+            "traceback": traceback.format_exc()
+        }
+
 def show_coupled_design_analysis():
     """Display the Coupled Design Analysis sub-tab"""
     st.title("⚡ Multidimensional Tesla Coil Coupled Design")
+    
+    # Create tabs for different sections
+    tabs = st.tabs(["Coupled Design", "Configuration Comparison", "Grok Analysis"])
+    
+    with tabs[0]:
+        show_coupled_design_details()
+    
+    with tabs[1]:
+        show_configuration_comparison()
+        
+    with tabs[2]:
+        show_grok_analysis_interface()
+
+def show_coupled_design_details():
+    """Display details of the coupled design"""
     
     st.markdown("""
     ## Advanced Multidimensional Tesla Coil Design
@@ -443,6 +653,403 @@ def show_coupled_design_analysis():
         - **Analysis Methods**: Digital root mathematics, harmonic wave analysis, Tesla node resonance mapping
         - **Boundary Permeability Calculation**: Computed using dimensional transfer matrix with Tesla coefficient
         """)
+
+def show_configuration_comparison():
+    """Display the Configuration Comparison interface"""
+    
+    st.markdown("""
+    ## Multidimensional Tesla Coil Configuration Comparison
+    
+    This section allows you to compare different circuit configurations optimized for various applications.
+    Each configuration has specific strengths and use cases.
+    """)
+    
+    # Define preset configurations
+    preset_configs = {
+        "Parallel Tunneling": {
+            "description": "Maximizes energy amplification through parallel 999999 segments",
+            "config": "1511/28/992/813693/8/40/45/50/1/8/1/5/5/5/5/5/5/4/4/4/4/4/4/1/1/1/1/1/1/545454/1/999999/15841/8/999999/1/50/45/40/1/9/813693/8/992/8/369/28/1511/999999/999999",
+            "energy_amp": "320-325×",
+            "coherence": "91-92%",
+            "stability": "93.7%",
+            "use_case": "Maximum energy generation"
+        },
+        "Stability Master": {
+            "description": "Prioritizes coherence and stability at the expense of amplification",
+            "config": "369/369/369/999/111/999/111/999/369/369/369/5/4/5/4/5/4",
+            "energy_amp": "180-190×",
+            "coherence": "98-99%",
+            "stability": "99.5%",
+            "use_case": "Sustained low-power operation"
+        },
+        "Golden Balance": {
+            "description": "Balanced performance between amplification and coherence",
+            "config": "1511/28/992/813693/369/999/636/999/369/8/15841/999999/1/369/636/969/5/4/1/9/9/9",
+            "energy_amp": "250-260×",
+            "coherence": "95-96%",
+            "stability": "97.3%",
+            "use_case": "General purpose operation"
+        },
+        "Descending Cascade": {
+            "description": "Burst-optimized configuration with rapid energy release",
+            "config": "999999/8/7/6/5/4/3/2/1/999999/9/8/7/6/5/4/3/2/1/545454/9/9/9",
+            "energy_amp": "290-300×",
+            "coherence": "87-89%",
+            "stability": "85.2%",
+            "use_case": "High-power burst applications"
+        }
+    }
+    
+    # Create a DataFrame for easy display
+    config_data = []
+    for name, details in preset_configs.items():
+        config_data.append({
+            "Configuration": name,
+            "Description": details["description"],
+            "Energy Amplification": details["energy_amp"],
+            "Coherence": details["coherence"],
+            "Stability": details["stability"],
+            "Primary Use Case": details["use_case"]
+        })
+    
+    config_df = pd.DataFrame(config_data)
+    
+    # Display the comparison table
+    st.subheader("Preset Configurations")
+    st.dataframe(config_df, use_container_width=True)
+    
+    # Configuration comparison visualization
+    st.subheader("Performance Comparison")
+    
+    # Extract the numeric values from the ranges for visualization
+    energy_values = [float(details["energy_amp"].split("-")[1].replace("×", "")) for name, details in preset_configs.items()]
+    coherence_values = [float(details["coherence"].split("-")[1].replace("%", "")) for name, details in preset_configs.items()]
+    stability_values = [float(details["stability"].replace("%", "")) for name, details in preset_configs.items()]
+    
+    # Create radar chart comparing all configs
+    fig = go.Figure()
+    
+    categories = ['Energy Amplification', 'Coherence', 'Stability']
+    
+    # Normalize values for radar chart
+    max_energy = max(energy_values)
+    norm_energy = [val/max_energy * 100 for val in energy_values]
+    
+    # Add traces for each configuration
+    for i, name in enumerate(preset_configs.keys()):
+        fig.add_trace(go.Scatterpolar(
+            r=[norm_energy[i], coherence_values[i], stability_values[i]],
+            theta=categories,
+            fill='toself',
+            name=name
+        ))
+    
+    fig.update_layout(
+        polar=dict(
+            radialaxis=dict(
+                visible=True,
+                range=[80, 100]
+            )),
+        showlegend=True,
+        title="Configuration Performance Comparison"
+    )
+    
+    st.plotly_chart(fig, use_container_width=True)
+    
+    # Grok AI Analysis
+    st.subheader("Grok AI Configuration Analysis")
+    
+    st.markdown("""
+    Select configurations to analyze with Grok AI. The analysis will compare the selected configurations
+    and provide insights into their strengths, weaknesses, and potential hybrid approaches.
+    """)
+    
+    # Multi-select for configurations to compare
+    selected_configs = st.multiselect(
+        "Select configurations to compare:",
+        list(preset_configs.keys()),
+        default=["Parallel Tunneling", "Golden Balance"]
+    )
+    
+    if st.button("Analyze Selected Configurations", disabled=not check_api_key() or len(selected_configs) < 2):
+        if len(selected_configs) < 2:
+            st.warning("Please select at least two configurations to compare.")
+        else:
+            with st.spinner("Analyzing configurations with Grok AI..."):
+                # Prepare the configuration strings and names
+                config_list = [preset_configs[name]["config"] for name in selected_configs]
+                
+                # Call the Grok API
+                results = analyze_circuit_comparison(config_list, selected_configs)
+                
+                if results:
+                    st.success("Analysis complete!")
+                    
+                    # Display the summary
+                    st.markdown("### Analysis Summary")
+                    st.markdown(results["comparison_summary"])
+                    
+                    # Display the individual configuration analyses
+                    st.markdown("### Configuration Details")
+                    
+                    for config_analysis in results["configurations"]:
+                        st.markdown(f"#### {config_analysis['name']}")
+                        
+                        col1, col2 = st.columns(2)
+                        
+                        with col1:
+                            st.markdown("**Strengths:**")
+                            for strength in config_analysis["strengths"]:
+                                st.markdown(f"- {strength}")
+                        
+                        with col2:
+                            st.markdown("**Weaknesses:**")
+                            for weakness in config_analysis["weaknesses"]:
+                                st.markdown(f"- {weakness}")
+                        
+                        st.markdown("**Optimal Use Cases:**")
+                        for use_case in config_analysis["optimal_use_cases"]:
+                            st.markdown(f"- {use_case}")
+                        
+                        # Create metrics visualization
+                        metrics = config_analysis["performance_metrics"]
+                        metrics_col1, metrics_col2, metrics_col3 = st.columns(3)
+                        
+                        with metrics_col1:
+                            st.metric(label="Energy Amplification", value=f"{metrics['energy_amplification']}×")
+                        
+                        with metrics_col2:
+                            st.metric(label="Coherence", value=f"{metrics['coherence_preservation']}%")
+                        
+                        with metrics_col3:
+                            st.metric(label="Tesla Alignment", value=f"{metrics['tesla_alignment']}%")
+                    
+                    # Display recommendations
+                    st.markdown("### Recommendations")
+                    
+                    rec = results["recommendations"]
+                    
+                    st.markdown("**Energy Optimization:**")
+                    st.markdown(rec["energy_optimization"])
+                    
+                    st.markdown("**Coherence Improvement:**")
+                    st.markdown(rec["coherence_improvement"])
+                    
+                    st.markdown("**Dimensional Access:**")
+                    st.markdown(rec["dimensional_access"])
+                    
+                    st.markdown("**Hybrid Approach:**")
+                    st.markdown(rec["hybrid_approach"])
+                else:
+                    st.error("Failed to analyze configurations. Please check if the X.AI API key is properly set.")
+    elif not check_api_key():
+        st.warning("X.AI API key not found. Please add your API key in the secrets to enable this feature.")
+
+def show_grok_analysis_interface():
+    """Display the Grok Analysis interface for circuit analysis"""
+    
+    st.markdown("""
+    ## Grok AI Circuit Analysis
+    
+    Leverage the power of Grok AI to analyze multidimensional Tesla coil circuit configurations.
+    This feature allows you to input custom circuit configurations and ask specific questions about their properties.
+    """)
+    
+    # Check if the API key is available
+    if not check_api_key():
+        st.error("X.AI API key not found. Please add your API key to enable Grok analysis.")
+        
+        st.markdown("""
+        ### Setting up X.AI API Access
+        
+        To use the Grok AI models for circuit analysis, you need to:
+        
+        1. Create an account at [X.AI](https://api.x.ai)
+        2. Generate an API key in your account settings
+        3. Add the API key to your Replit secrets with the name `XAI_API_KEY`
+        
+        Once you've added your API key, refresh this page to continue.
+        """)
+        return
+        
+    st.success("X.AI API key detected. Grok analysis features are enabled.")
+    
+    # Create tabs for different analysis types
+    analysis_tabs = st.tabs(["Circuit Analysis", "Dimensional Effects Analysis"])
+    
+    # Circuit Analysis Tab
+    with analysis_tabs[0]:
+        st.subheader("Analyze Custom Circuit Configuration")
+        
+        # Example configurations dropdown
+        st.markdown("#### Start with an example or enter your own configuration")
+        
+        example_configs = {
+            "Empty (enter your own)": "",
+            "Parallel Tunneling": "1511/28/992/813693/8/40/45/50/1/8/1/5/5/5/5/5/5/4/4/4/4/4/4/1/1/1/1/1/1/545454/1/999999/15841/8/999999/1/50/45/40/1/9/813693/8/992/8/369/28/1511/999999/999999",
+            "Golden Balance": "1511/28/992/813693/369/999/636/999/369/8/15841/999999/1/369/636/969/5/4/1/9/9/9",
+            "Stability Master": "369/369/369/999/111/999/111/999/369/369/369/5/4/5/4/5/4"
+        }
+        
+        example_selection = st.selectbox(
+            "Choose an example configuration or 'Empty' to enter your own:",
+            list(example_configs.keys())
+        )
+        
+        # Circuit configuration input
+        circuit_config = st.text_area(
+            "Enter circuit configuration (use / as separator):",
+            value=example_configs[example_selection],
+            height=100
+        )
+        
+        # Question input
+        analysis_question = st.text_input(
+            "What would you like to know about this configuration?",
+            value="How does this configuration affect energy amplification and coherence?"
+        )
+        
+        # Analyze button
+        if st.button("Analyze with Grok AI", key="analyze_circuit", disabled=not circuit_config):
+            if not circuit_config:
+                st.warning("Please enter a circuit configuration.")
+            else:
+                with st.spinner("Analyzing with Grok AI..."):
+                    # Call the Grok API
+                    results = analyze_circuit_config(circuit_config, analysis_question)
+                    
+                    if results and results.get("success"):
+                        st.success("Analysis complete!")
+                        
+                        # Display the analysis in an expander
+                        with st.expander("View Detailed Analysis", expanded=True):
+                            st.markdown(results["analysis"])
+                    else:
+                        st.error(f"Analysis failed: {results.get('error', 'Unknown error')}")
+                        
+                        if results and results.get("traceback"):
+                            with st.expander("View Error Details"):
+                                st.code(results["traceback"])
+    
+    # Dimensional Effects Analysis Tab
+    with analysis_tabs[1]:
+        st.subheader("Analyze Dimensional Boundary Effects")
+        
+        # Example configurations dropdown
+        st.markdown("#### Analyze how a configuration affects dimensional boundaries")
+        
+        dimensional_example_configs = {
+            "Empty (enter your own)": "",
+            "Dimensional Tunneling": "999999/1/369/636/969/999999/1/5/4/1/9/9/9",
+            "Boundary Stabilizer": "369/369/369/999/111/999/111/999/369/369/369",
+            "Dimensional Bridge": "1511/28/992/813693/8/15841/999999/1/369/636/969/5/4/1/9/9/9"
+        }
+        
+        dim_example_selection = st.selectbox(
+            "Choose an example configuration or 'Empty' to enter your own:",
+            list(dimensional_example_configs.keys())
+        )
+        
+        # Circuit configuration input
+        dim_circuit_config = st.text_area(
+            "Enter circuit configuration (use / as separator):",
+            value=dimensional_example_configs[dim_example_selection],
+            height=100
+        )
+        
+        # Analyze button
+        if st.button("Analyze Dimensional Effects", key="analyze_dimensional", disabled=not dim_circuit_config):
+            if not dim_circuit_config:
+                st.warning("Please enter a circuit configuration.")
+            else:
+                with st.spinner("Analyzing dimensional effects with Grok AI..."):
+                    # Call the Grok API
+                    results = analyze_dimensional_effects(dim_circuit_config)
+                    
+                    if results:
+                        st.success("Dimensional analysis complete!")
+                        
+                        # Display the dimensional analysis
+                        st.markdown("### Dimensional Analysis Summary")
+                        st.markdown(results["dimensional_analysis"]["summary"])
+                        
+                        # Display metrics
+                        metrics_col1, metrics_col2, metrics_col3 = st.columns(3)
+                        
+                        with metrics_col1:
+                            st.metric(
+                                label="Boundary Coherence", 
+                                value=f"{results['dimensional_analysis']['boundary_coherence_percentage']:.1f}%"
+                            )
+                        
+                        with metrics_col2:
+                            st.metric(
+                                label="Energy Transfer", 
+                                value=f"{results['dimensional_analysis']['energy_transfer_efficiency']:.1f}%"
+                            )
+                        
+                        with metrics_col3:
+                            st.metric(
+                                label="Multidimensional Access", 
+                                value=f"{results['dimensional_analysis']['multidimensional_access_score']:.1f}%"
+                            )
+                        
+                        # Display dimensional pathways
+                        st.markdown("### Primary Dimensional Pathways")
+                        for i, pathway in enumerate(results["dimensional_analysis"]["primary_dimensional_pathways"]):
+                            st.markdown(f"{i+1}. {pathway}")
+                        
+                        # Display Tesla node analysis
+                        st.markdown("### Tesla Node Analysis")
+                        st.markdown(results["tesla_node_analysis"]["summary"])
+                        
+                        # Node distribution
+                        st.subheader("Node Distribution")
+                        node_dist = results["tesla_node_analysis"]["node_distribution"]
+                        
+                        # Create a pie chart of Tesla node distribution
+                        fig = go.Figure()
+                        
+                        fig.add_trace(go.Pie(
+                            labels=["Node 3", "Node 6", "Node 9", "Other Nodes"],
+                            values=[
+                                node_dist["node_3_count"],
+                                node_dist["node_6_count"],
+                                node_dist["node_9_count"],
+                                node_dist["total_nodes"] - (node_dist["node_3_count"] + node_dist["node_6_count"] + node_dist["node_9_count"])
+                            ],
+                            hole=0.4,
+                            marker_colors=['#3366CC', '#DC3912', '#FF9900', '#109618']
+                        ))
+                        
+                        fig.update_layout(
+                            title="Tesla Node Distribution",
+                            annotations=[dict(text=f"{node_dist['tesla_node_percentage']:.1f}%<br>Tesla Nodes", x=0.5, y=0.5, font_size=15, showarrow=False)]
+                        )
+                        
+                        st.plotly_chart(fig, use_container_width=True)
+                        
+                        # Display performance metrics
+                        perf_col1, perf_col2 = st.columns(2)
+                        
+                        with perf_col1:
+                            st.metric(
+                                label="Energy Amplification", 
+                                value=f"{results['tesla_node_analysis']['energy_amplification_estimate']:.1f}×"
+                            )
+                        
+                        with perf_col2:
+                            st.metric(
+                                label="Resonance Stability", 
+                                value=f"{results['tesla_node_analysis']['resonance_stability_score']:.1f}%"
+                            )
+                        
+                        # Display optimization recommendations
+                        st.markdown("### Optimization Recommendations")
+                        for i, recommendation in enumerate(results["optimization_recommendations"]):
+                            st.markdown(f"{i+1}. {recommendation}")
+                    else:
+                        st.error("Failed to analyze dimensional effects. Please check if the X.AI API key is properly set.")
     
     st.warning("""
     **Note**: This is a theoretical simulation based on our quantum framework principles. Physical implementation 
