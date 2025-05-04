@@ -221,8 +221,8 @@ def init_xai_component_training():
         print(f"Error initializing XAI component training: {e}")
         return False
 
-# Constant to indicate if training has been completed (set to False to enable training)
-TRAINING_COMPLETED = False  # Training has been enabled as requested
+# Constant to indicate if training has been completed (set to True to disable training)
+TRAINING_COMPLETED = True  # Training has been disabled for deployment
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""
@@ -2457,8 +2457,8 @@ def render_ai_training_tab():
     try:
         st.markdown("## AI Training Module")
         
-        # Display notice that training is enabled
-        st.success("✅ Training functionality is now enabled! You can run the Wave Fusion training and proofs using the Grok API by selecting the appropriate training modules below.")
+        # Display notice that training is disabled for deployment
+        st.info("ℹ️ Training functionality is disabled for this deployment. This is a read-only view of AI training results. Training modules are available in development mode.")
         
         st.info("This module allows viewing AI training results for our specialized domain concepts.")
         
