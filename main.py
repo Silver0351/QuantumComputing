@@ -1251,6 +1251,12 @@ def main():
             if st.sidebar.button("🔍 XAI Pattern Analysis", key="nav_xai", use_container_width=True):
                 st.session_state.active_tab = "XAI Pattern Analysis"
                 
+            if st.sidebar.button("⚡ Circuit Design", key="nav_circuit_design", use_container_width=True):
+                st.session_state.active_tab = "Circuit Design"
+                
+            if st.sidebar.button("🧠 Grok Analysis", key="nav_grok_analysis", use_container_width=True):
+                st.session_state.active_tab = "Grok Analysis"
+                
             # AI Training tab with full functionality
             if st.sidebar.button("🔄 AI Training", key="nav_ai_training_tab", use_container_width=True):
                 st.session_state.active_tab = "AI Training"
