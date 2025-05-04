@@ -758,6 +758,22 @@ class TrainingRunner:
     def run_allspark_proofs_iterations(self, progress_container):
         """Run all The Allspark Physical Implementation mathematical proof iterations"""
         return self.run_all_iterations(progress_container, set_number=41, max_iterations=8)
+        
+    def run_circuit_design_iterations(self, progress_container):
+        """Run all Circuit Design iterations"""
+        return self.run_all_iterations(progress_container, set_number=42, max_iterations=10)
+        
+    def run_circuit_design_proofs_iterations(self, progress_container):
+        """Run all Circuit Design mathematical proof iterations"""
+        return self.run_all_iterations(progress_container, set_number=43, max_iterations=8)
+        
+    def run_grok_circuit_analysis_iterations(self, progress_container):
+        """Run all Grok Circuit Analysis iterations"""
+        return self.run_all_iterations(progress_container, set_number=44, max_iterations=10)
+        
+    def run_grok_circuit_analysis_proofs_iterations(self, progress_container):
+        """Run all Grok Circuit Analysis mathematical proof iterations"""
+        return self.run_all_iterations(progress_container, set_number=45, max_iterations=8)
 
 
 def patch_training_runner():
