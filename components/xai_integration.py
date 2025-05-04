@@ -55,6 +55,51 @@ def grok_text_completion(prompt, model="grok-2-1212", max_tokens=1000):
         print(f"Error in Grok text completion: {str(e)}")
         return None
 
+def grok_structured_output(prompt, output_schema, model="grok-2-1212", max_tokens=1000):
+    """
+    Generate structured JSON output using X.AI's Grok models
+    
+    Args:
+        prompt (str): The prompt to generate structured output for
+        output_schema (dict): JSON schema defining the expected output structure
+        model (str): The model to use, defaults to "grok-2-1212"
+        max_tokens (int): Maximum number of tokens to generate
+        
+    Returns:
+        dict: The structured output as a Python dictionary, or None if an error occurred
+    """
+    try:
+        client = get_xai_client()
+        if not client:
+            print("X.AI client not available. Check if API key is set.")
+            return None
+            
+        # Create the structured prompt with schema instructions
+        structured_prompt = f"""
+        {prompt}
+        
+        Please provide your response in the following JSON format:
+        {json.dumps(output_schema, indent=2)}
+        
+        Ensure your response is valid JSON that matches this exact schema.
+        """
+            
+        response = client.chat.completions.create(
+            model=model,
+            messages=[{"role": "user", "content": structured_prompt}],
+            response_format={"type": "json_object"},
+            max_tokens=max_tokens
+        )
+        
+        try:
+            return json.loads(response.choices[0].message.content)
+        except json.JSONDecodeError as e:
+            print(f"Error decoding JSON response: {e}")
+            return None
+    except Exception as e:
+        print(f"Error in Grok structured output: {str(e)}")
+        return None
+
 def analyze_circuit_config(config_str, question):
     """
     Analyze a circuit configuration using X.AI's Grok models
