@@ -1921,6 +1921,16 @@ def main():
                 show_circuit_design_tab()
             except Exception as e:
                 st.warning(f"Circuit Design component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Grok Analysis":
+            try:
+                show_xai_analysis_tab()
+            except Exception as e:
+                st.warning(f"Grok Analysis component error: {str(e)}")
+                # Fallback information if there's an error
+                st.title("🧠 Grok Analysis")
+                st.info("This tab uses X.AI's Grok model to analyze multidimensional circuit configurations and provide insights into their energy dynamics.")
+                st.warning("Note: There was an error loading the Grok Analysis component. Please check the logs for details.")
 
         elif st.session_state.active_tab == "DR Configuration Tutorial":
             try:
