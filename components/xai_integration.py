@@ -9,10 +9,51 @@ import os
 from openai import OpenAI
 import traceback
 
+# Global client for X.AI API
+_xai_client = None
+
+def get_xai_client():
+    """Get or initialize the X.AI client"""
+    global _xai_client
+    if _xai_client is None:
+        api_key = os.environ.get("XAI_API_KEY")
+        if api_key:
+            _xai_client = OpenAI(base_url="https://api.x.ai/v1", api_key=api_key)
+    return _xai_client
+
 def check_api_key():
     """Check if the xAI API key is available"""
     api_key = os.environ.get("XAI_API_KEY")
     return api_key is not None and api_key != ""
+
+def grok_text_completion(prompt, model="grok-2-1212", max_tokens=1000):
+    """
+    Generate text completion using X.AI's Grok models
+    
+    Args:
+        prompt (str): The prompt to generate completion for
+        model (str): The model to use, defaults to "grok-2-1212"
+        max_tokens (int): Maximum number of tokens to generate
+        
+    Returns:
+        str: The generated text, or None if an error occurred
+    """
+    try:
+        client = get_xai_client()
+        if not client:
+            print("X.AI client not available. Check if API key is set.")
+            return None
+            
+        response = client.chat.completions.create(
+            model=model,
+            messages=[{"role": "user", "content": prompt}],
+            max_tokens=max_tokens
+        )
+        
+        return response.choices[0].message.content
+    except Exception as e:
+        print(f"Error in Grok text completion: {str(e)}")
+        return None
 
 def analyze_circuit_config(config_str, question):
     """
@@ -26,15 +67,12 @@ def analyze_circuit_config(config_str, question):
         dict: Analysis results
     """
     try:
-        api_key = os.environ.get("XAI_API_KEY")
-        if not api_key:
+        client = get_xai_client()
+        if not client:
             return {
                 "success": False,
                 "error": "X.AI API key not found. Please add your API key in the secrets."
             }
-        
-        # Create a custom OpenAI client with the X.AI endpoint
-        client = OpenAI(base_url="https://api.x.ai/v1", api_key=api_key)
         
         # Format the prompt for the circuit analysis
         prompt = f"""
