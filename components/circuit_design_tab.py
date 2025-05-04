@@ -1462,7 +1462,7 @@ def show_circuit_design_tab():
         
         # Display the circuit diagram
         circuit_diagram = create_circuit_diagram(simple_config)
-        st.plotly_chart(circuit_diagram, use_container_width=True)
+        st.plotly_chart(circuit_diagram, use_container_width=True, key="simple_circuit_diagram")
         
         st.markdown("""
         #### Digital Root Sequence Principles
@@ -1555,7 +1555,7 @@ def show_circuit_design_tab():
         # Display the circuit diagram for the optimized configuration
         st.subheader("Optimized Circuit Diagram")
         optimized_diagram = create_circuit_diagram(parsed_config)
-        st.plotly_chart(optimized_diagram, use_container_width=True)
+        st.plotly_chart(optimized_diagram, use_container_width=True, key="optimized_circuit_diagram")
         
         st.markdown("""
         #### Key Innovations in the Optimized Design
@@ -1614,7 +1614,7 @@ def show_circuit_design_tab():
         
         # Display the 5/4 convergence diagram
         convergence_diagram = create_convergence_diagram()
-        st.plotly_chart(convergence_diagram, use_container_width=True)
+        st.plotly_chart(convergence_diagram, use_container_width=True, key="convergence_diagram")
         
         st.markdown("""
         #### How 5/4 Convergence Works
@@ -1638,7 +1638,7 @@ def show_circuit_design_tab():
         
         # Display the Tesla node cascade diagram
         tesla_diagram = create_tesla_node_diagram()
-        st.plotly_chart(tesla_diagram, use_container_width=True)
+        st.plotly_chart(tesla_diagram, use_container_width=True, key="tesla_node_diagram")
         
         st.markdown("""
         #### Tesla Node Properties
@@ -1732,7 +1732,7 @@ def show_circuit_design_tab():
                 margin=dict(l=0, r=0, t=30, b=0)
             )
             
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, use_container_width=True, key="dimensional_distribution_pie")
             
             # Add Tesla node distribution
             tesla_values = [
@@ -1750,19 +1750,19 @@ def show_circuit_design_tab():
         # Display simulation results
         st.subheader("Simulation Results")
         sim_fig = plot_simulation_results(optimized_results)
-        st.plotly_chart(sim_fig, use_container_width=True)
+        st.plotly_chart(sim_fig, use_container_width=True, key="simulation_results_plot")
         
         # Display dimensional snapshot
         st.subheader("Dimensional Energy Distribution at Peak Amplification")
         peak_idx = optimized_results['Amplification'].idxmax()
         peak_time = optimized_results.loc[peak_idx, 'Time']
         snapshot_fig = plot_dimensional_snapshot(optimized_results, peak_time)
-        st.plotly_chart(snapshot_fig, use_container_width=True)
+        st.plotly_chart(snapshot_fig, use_container_width=True, key="dimensional_snapshot_plot")
         
         # Display Tesla energy flow
         st.subheader("Tesla Node Energy Flow")
         tesla_flow_fig = plot_tesla_energy_flow(optimized_results)
-        st.plotly_chart(tesla_flow_fig, use_container_width=True)
+        st.plotly_chart(tesla_flow_fig, use_container_width=True, key="tesla_energy_flow_plot")
         
         # Comparative analysis
         st.subheader("Comparative Analysis")
@@ -1772,7 +1772,7 @@ def show_circuit_design_tab():
         """)
         
         comparison_fig = create_comparison_bar_chart(original_metrics, optimized_metrics)
-        st.plotly_chart(comparison_fig, use_container_width=True)
+        st.plotly_chart(comparison_fig, use_container_width=True, key="configuration_comparison_chart")
         
         st.markdown("""
         #### Performance Highlights
@@ -1800,7 +1800,7 @@ def show_circuit_design_tab():
         
         # Display the mathematical proof visualization again
         math_proof = create_mathematic_proof_visual()
-        st.plotly_chart(math_proof, use_container_width=True)
+        st.plotly_chart(math_proof, use_container_width=True, key="mathematical_proof_visual")
         
         # Create a cleaner display using Streamlit columns and native markdown
         st.subheader("Mathematical Equations & Definitions")
