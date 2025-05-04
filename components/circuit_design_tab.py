@@ -700,7 +700,7 @@ def plot_tesla_energy_flow(results):
 def create_mathematic_proof_visual():
     """Create a visual representation of the mathematical proof for energy amplification"""
     # Create matplotlib figure with more height to avoid overlap
-    fig, ax = plt.subplots(figsize=(10, 8), dpi=100)
+    fig, ax = plt.subplots(figsize=(10, 10), dpi=100)  # Increased height
     
     # Set up equations and explanations
     equations = [
@@ -728,14 +728,14 @@ def create_mathematic_proof_visual():
     
     # Plot equations with more spacing
     for i, eq in enumerate(equations):
-        ax.text(0.05, 0.9 - i*0.08, eq, fontsize=12)
+        ax.text(0.05, 0.9 - i*0.07, eq, fontsize=12)
     
     # Add a dividing line
-    ax.axhline(y=0.3, color='gray', linestyle='--', alpha=0.7)
+    ax.axhline(y=0.48, color='gray', linestyle='--', alpha=0.7)
     
     # Plot definitions with more spacing, moved to the right side
     for i, defn in enumerate(definitions):
-        ax.text(0.6, 0.9 - i*0.055, defn, fontsize=10)
+        ax.text(0.6, 0.9 - i*0.05, defn, fontsize=10)
     
     # Add title
     ax.set_title('Mathematical Proof for Circuit Energy Amplification', fontsize=14)
@@ -751,15 +751,23 @@ def create_mathematic_proof_visual():
         r'$E_{cycles} \approx \frac{\log(0.1)}{\log(1-0.943)} \approx 112.3$ cycles'
     ]
     
-    # Create an inset axis for the calculation, moved to avoid overlap
-    ax_inset = fig.add_axes([0.05, 0.35, 0.45, 0.25])
-    for i, calc in enumerate(calculation):
-        ax_inset.text(0.05, 0.85 - i*0.12, calc, fontsize=10)
-    ax_inset.set_axis_off()
+    # Create an inset axis for the calculation - MOVED DOWN significantly
+    ax_inset = fig.add_axes([0.05, 0.12, 0.45, 0.25])  # Y position changed from 0.35 to 0.12
+    
+    # Create background for calculation
+    ax_inset.set_facecolor('#f0f5f9')  # Light blue background
     ax_inset.set_frame_on(True)
-    ax_inset.patch.set_edgecolor('gray')
-    ax_inset.patch.set_facecolor('lightgray')
-    ax_inset.patch.set_alpha(0.2)
+    ax_inset.patch.set_edgecolor('#e0e0e0')
+    ax_inset.patch.set_alpha(0.8)
+    
+    for i, calc in enumerate(calculation):
+        # Bold the first line (title)
+        if i == 0:
+            ax_inset.text(0.05, 0.85 - i*0.12, calc, fontsize=11, fontweight='bold')
+        else:
+            ax_inset.text(0.05, 0.85 - i*0.12, calc, fontsize=10)
+    
+    ax_inset.set_axis_off()
     
     # Remove axis ticks
     ax.set_xticks([])
