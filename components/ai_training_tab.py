@@ -2583,6 +2583,120 @@ def run_wardenclyffe_tower_proofs_training():
         return False
 
 
+def run_plasma_tech_training():
+    """Run the integrated plasma technology training module"""
+    st.write("Running Plasma Technology training...")
+    
+    # Import the training function from the plasma technology training module
+    try:
+        # Run the integrated training function
+        with st.spinner("Initializing Plasma Technology training..."):
+            # Run the integrated training function
+            run_plasma_technology_training()
+            st.success("Plasma Technology training interface loaded successfully!")
+            return True
+            
+    except Exception as e:
+        st.error(f"Error during Plasma Technology training: {str(e)}")
+        return False
+
+
+def run_plasma_energy_config_training():
+    """Run training on Plasma Energy Configuration"""
+    st.write("Running Plasma Energy Configuration training...")
+    
+    try:
+        # Set up a progress container for updates
+        progress_container = st.empty()
+        
+        # Run the training function
+        with st.spinner("Generating plasma energy configuration examples..."):
+            results = run_plasma_energy_training(progress_container)
+            
+            if results:
+                st.success("Plasma Energy Configuration training completed successfully!")
+                return True
+            else:
+                st.error("Training failed - no results returned")
+                return False
+                
+    except Exception as e:
+        st.error(f"Error during Plasma Energy Configuration training: {str(e)}")
+        return False
+
+
+def run_plasma_energy_proofs_training():
+    """Run training on Plasma Energy Configuration mathematical proofs"""
+    st.write("Running Plasma Energy Configuration mathematical proofs training...")
+    
+    try:
+        # Set up a progress container for updates
+        progress_container = st.empty()
+        
+        # Run the training function
+        with st.spinner("Generating plasma energy mathematical proofs..."):
+            results = run_plasma_energy_proofs_training(progress_container)
+            
+            if results:
+                st.success("Plasma Energy mathematical proofs training completed successfully!")
+                return True
+            else:
+                st.error("Training failed - no results returned")
+                return False
+                
+    except Exception as e:
+        st.error(f"Error during Plasma Energy mathematical proofs training: {str(e)}")
+        return False
+
+
+def run_temporal_well_system_training():
+    """Run training on Temporal Well Plasma Combustion System"""
+    st.write("Running Temporal Well Plasma Combustion System training...")
+    
+    try:
+        # Set up a progress container for updates
+        progress_container = st.empty()
+        
+        # Run the training function
+        with st.spinner("Generating temporal well system examples..."):
+            results = run_temporal_well_training(progress_container)
+            
+            if results:
+                st.success("Temporal Well Plasma Combustion System training completed successfully!")
+                return True
+            else:
+                st.error("Training failed - no results returned")
+                return False
+                
+    except Exception as e:
+        st.error(f"Error during Temporal Well System training: {str(e)}")
+        return False
+
+
+def run_temporal_well_proofs_training():
+    """Run training on Temporal Well Plasma Combustion System mathematical proofs"""
+    st.write("Running Temporal Well Plasma Combustion System mathematical proofs training...")
+    
+    try:
+        # Set up a progress container for updates
+        progress_container = st.empty()
+        
+        # Run the training function
+        with st.spinner("Generating temporal well mathematical proofs..."):
+            results = run_temporal_well_proofs_training(progress_container)
+            
+            if results:
+                st.success("Temporal Well mathematical proofs training completed successfully!")
+                return True
+            else:
+                st.error("Training failed - no results returned")
+                return False
+                
+    except Exception as e:
+        st.error(f"Error during Temporal Well mathematical proofs training: {str(e)}")
+        return False
+
+
 def render_ai_training_tab():
     """Render the AI Training interface"""
     try:
@@ -2648,6 +2762,7 @@ def render_ai_training_tab():
             "Circuit Design",
             "Grok Circuit Analysis",
             "Wardenclyffe Tower",
+            "Plasma Technology",
             "Mathematical Proofs"
         ])
         
