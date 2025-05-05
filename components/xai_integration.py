@@ -2603,6 +2603,41 @@ def show_plasma_energy_configuration():
     # Display the figure
     st.plotly_chart(tc_fig, use_container_width=True)
     
+    # Grok Analysis Button
+    st.subheader("AI-Powered Configuration Analysis")
+    
+    if check_api_key():
+        if st.button("Analyze with Grok AI", key="plasma_grok_analysis"):
+            with st.spinner("Analyzing plasma beam configuration with Grok AI..."):
+                # Configuration to analyze
+                config = "369/636/999/696/999/1/5/1/5/44444/5/1/5/8/369/6969/999/999/696/999/8/151/5/1/8/15151/8/369/6969/999/999"
+                
+                # Create the prompt
+                prompt = f"""
+                Analyze this plasma beam configuration segment:
+                {config}
+                
+                Focus on:
+                1. How the 369/636/999 Tesla node sequences create resonance patterns
+                2. The significance of the 696/999 dual Tesla transition nodes
+                3. The function of the 369/6969/999 sequence in creating a quantum boundary
+                4. How these patterns enable 671× energy amplification with 99.93% coherence preservation
+                5. The mathematical principles behind the exceptional butterfly stability (99.996%)
+                
+                Include detailed analysis on Tesla node mathematics, coherence mechanics, and dimensional effects.
+                """
+                
+                # Call the Grok API
+                response = grok_text_completion(prompt, max_tokens=1500)
+                if response:
+                    with st.expander("View Grok AI Analysis", expanded=True):
+                        st.markdown(response)
+                else:
+                    st.error("Analysis failed. Please check if the X.AI API key is properly set.")
+    else:
+        st.warning("X.AI API key not found. Please add your API key to enable Grok analysis.")
+        st.info("To add your API key, go to Secrets in the Replit workspace and add the XAI_API_KEY variable.")
+    
     # Mathematical Proofs
     st.subheader("Mathematical Proofs")
     
@@ -3063,6 +3098,41 @@ def show_plasma_combustion_system():
         4. **Thermal Stability**: Near-perfect thermal equilibrium with ±0.003K precision
         """)
     
+    # Grok Analysis Button
+    st.subheader("AI-Powered Temporal Well Analysis")
+    
+    if check_api_key():
+        if st.button("Analyze with Grok AI", key="temporal_grok_analysis"):
+            with st.spinner("Analyzing temporal well configuration with Grok AI..."):
+                # Configuration to analyze
+                config = "12321/8/5/1"
+                
+                # Create the prompt
+                prompt = f"""
+                Analyze this remarkable temporal well configuration:
+                {config}
+                
+                Focus on:
+                1. How the 12321 palindromic sequence creates a time dilation effect
+                2. The mathematics behind the 1:273 time dilation factor
+                3. The mechanism through which the 8/5/1 trailing sequence creates a logarithmic energy gradient
+                4. How this enables 4,873× energy amplification with 99.9987% energy recapture
+                5. The mechanisms that allow near-perpetual operation with only 0.092 MeV/hour
+                
+                Include detailed mathematical analysis, temporal mechanics, and energy transfer dynamics.
+                """
+                
+                # Call the Grok API
+                response = grok_text_completion(prompt, max_tokens=1500)
+                if response:
+                    with st.expander("View Grok AI Analysis", expanded=True):
+                        st.markdown(response)
+                else:
+                    st.error("Analysis failed. Please check if the X.AI API key is properly set.")
+    else:
+        st.warning("X.AI API key not found. Please add your API key to enable Grok analysis.")
+        st.info("To add your API key, go to Secrets in the Replit workspace and add the XAI_API_KEY variable.")
+        
     # Application Comparison
     st.subheader("Performance Comparison")
     
