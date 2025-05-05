@@ -783,6 +783,14 @@ class TrainingRunner:
     def run_grok_circuit_analysis_proofs_iterations(self, progress_container):
         """Run all Grok Circuit Analysis mathematical proof iterations"""
         return self.run_all_iterations(progress_container, set_number=45, max_iterations=8)
+        
+    def run_wardenclyffe_tower_iterations(self, progress_container):
+        """Run all Wardenclyffe Tower Analysis iterations"""
+        return self.run_all_iterations(progress_container, set_number=46, max_iterations=6)
+        
+    def run_wardenclyffe_tower_proofs_iterations(self, progress_container):
+        """Run all Wardenclyffe Tower mathematical proof iterations"""
+        return self.run_all_iterations(progress_container, set_number=47, max_iterations=6)
 
 
 def patch_training_runner():
