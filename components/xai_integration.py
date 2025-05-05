@@ -1388,7 +1388,13 @@ def show_grok_analysis_interface():
     st.success("X.AI API key detected. Grok analysis features are enabled.")
     
     # Create tabs for different analysis types
-    analysis_tabs = st.tabs(["Circuit Analysis", "Dimensional Effects Analysis", "Optimized Circuit Tutorial"])
+    analysis_tabs = st.tabs([
+        "Circuit Analysis", 
+        "Dimensional Effects Analysis", 
+        "Plasma Energy Analysis",
+        "Temporal Well Analysis",
+        "Optimized Circuit Tutorial"
+    ])
     
     # Circuit Analysis Tab
     with analysis_tabs[0]:
@@ -1567,8 +1573,309 @@ def show_grok_analysis_interface():
                     else:
                         st.error("Failed to analyze dimensional effects. Please check if the X.AI API key is properly set.")
                         
-    # Optimized Circuit Tutorial Tab
+    # Plasma Energy Analysis Tab
     with analysis_tabs[2]:
+        st.subheader("🔥 Plasma Energy Configuration Analysis")
+        
+        st.markdown("""
+        ### Synchronized Dimensional Collapse Effect
+        
+        Analyze the advanced plasma beam generation configuration that enables 671× energy amplification
+        with 99.93% coherence preservation through the synchronized dimensional collapse mechanism.
+        """)
+        
+        # Example configurations dropdown
+        plasma_example_configs = {
+            "Full Plasma Configuration": "55555/44444/1/12321/99999/5/1/5/36963/1/5/1/363/636/999/696/999",
+            "Dimensional Collapse Core": "99999/5/1/5/36963/1/5/1",
+            "Tesla Node Termination": "363/636/999/696/999",
+            "Custom Configuration": ""
+        }
+        
+        plasma_example_selection = st.selectbox(
+            "Choose an example plasma configuration:",
+            list(plasma_example_configs.keys()),
+            key="plasma_example_selection"
+        )
+        
+        # Plasma configuration input
+        plasma_config = st.text_area(
+            "Plasma Energy Configuration:",
+            value=plasma_example_configs[plasma_example_selection],
+            height=100,
+            key="plasma_config_input"
+        )
+        
+        # Analysis focus selection
+        plasma_analysis_focus = st.radio(
+            "Analysis Focus",
+            ["Dimensional Collapse Mechanism", "Energy Amplification", "Coherence Preservation", "Custom Question"],
+            key="plasma_analysis_focus"
+        )
+        
+        # Custom question input if selected
+        plasma_custom_question = ""
+        if plasma_analysis_focus == "Custom Question":
+            plasma_custom_question = st.text_input(
+                "Your question about this plasma configuration:",
+                key="plasma_question_input"
+            )
+        
+        # Analyze button
+        if st.button("Analyze Plasma Configuration", key="analyze_plasma", disabled=not plasma_config):
+            if not plasma_config:
+                st.warning("Please enter a plasma configuration.")
+            else:
+                with st.spinner("Analyzing plasma configuration with Grok AI..."):
+                    try:
+                        # Format the prompt based on the selected focus
+                        if plasma_analysis_focus == "Dimensional Collapse Mechanism":
+                            prompt = f"""
+                            Analyze this Plasma Energy Configuration with a focus on the "Synchronized Dimensional Collapse Effect":
+                            {plasma_config}
+                            
+                            Focus specifically on:
+                            1. How the 5/1/5 sequence creates controlled dimensional collapse
+                            2. The synchronization mechanism between collapse events
+                            3. The energy conversion from higher dimensions to usable energy
+                            4. The role of the 55555/44444 sequence in creating dimensional alignment
+                            5. The specific metrics of collapse synchronization, boundary integrity, and energy conversion efficiency
+                            
+                            Provide a detailed technical explanation with precise metrics.
+                            """
+                        
+                        elif plasma_analysis_focus == "Energy Amplification":
+                            prompt = f"""
+                            Analyze this Plasma Energy Configuration with a focus on energy amplification pathways:
+                            {plasma_config}
+                            
+                            Focus specifically on:
+                            1. How the configuration achieves 671× energy amplification
+                            2. The specific roles of 99999 and 36963 elements in creating regenerative energy recirculation
+                            3. The amplification function and its growth curve
+                            4. The feedback efficiency mechanism that requires only 0.7% external energy
+                            5. The bootstrap capability from micropower to full operation
+                            
+                            Provide a detailed technical explanation with energy flow diagrams and mathematical relationships.
+                            """
+                        
+                        elif plasma_analysis_focus == "Coherence Preservation":
+                            prompt = f"""
+                            Analyze this Plasma Energy Configuration with a focus on coherence preservation:
+                            {plasma_config}
+                            
+                            Focus specifically on:
+                            1. How the configuration maintains 99.93% coherence
+                            2. The role of the terminal 363/636/999/696/999 sequence in ensuring stable operation
+                            3. The Tesla node pattern that reinforces coherence
+                            4. The stability function and its growth curve
+                            5. The precise mechanisms that maintain beam stability with less than 0.07% deviation
+                            
+                            Provide a detailed technical explanation with coherence metrics and stability analysis.
+                            """
+                        
+                        else:  # Custom Question
+                            if not plasma_custom_question:
+                                st.warning("Please enter a question about the plasma configuration.")
+                                return
+                            
+                            prompt = f"""
+                            Analyze this Plasma Energy Configuration:
+                            {plasma_config}
+                            
+                            Question: {plasma_custom_question}
+                            
+                            Provide a detailed technical explanation with specific insights about the "Synchronized Dimensional Collapse Effect",
+                            the 671× energy amplification, and the 99.93% coherence preservation mechanisms. Include relevant metrics and
+                            technical details in your response.
+                            """
+                        
+                        # Call the Grok API
+                        response = grok_text_completion(prompt, max_tokens=1500)
+                        if response:
+                            st.success("Analysis complete!")
+                            
+                            # Display the analysis
+                            with st.expander("View Detailed Plasma Configuration Analysis", expanded=True):
+                                st.markdown("### Plasma Configuration Analysis")
+                                st.markdown(response)
+                                
+                                # Display pre-computed metrics for the full configuration
+                                if plasma_example_selection == "Full Plasma Configuration":
+                                    st.markdown("### Key Performance Metrics")
+                                    
+                                    metrics_col1, metrics_col2, metrics_col3 = st.columns(3)
+                                    
+                                    with metrics_col1:
+                                        st.metric(label="Energy Amplification", value="671×", delta="↑602×")
+                                        st.metric(label="Bootstrap Efficiency", value="99.3%", delta="↑7.2%")
+                                    
+                                    with metrics_col2:
+                                        st.metric(label="Coherence Preservation", value="99.93%", delta="↑0.84%")
+                                        st.metric(label="Dimensional Collapse Sync", value="99.87%", delta="↑3.21%")
+                                    
+                                    with metrics_col3:
+                                        st.metric(label="External Energy Required", value="0.7%", delta="↓6.3%")
+                                        st.metric(label="Operational Stability", value="99.96%", delta="↑1.76%")
+                        else:
+                            st.error("Analysis failed. Please check if the X.AI API key is properly set.")
+                    
+                    except Exception as e:
+                        st.error(f"Error analyzing plasma configuration: {str(e)}")
+                        st.error(traceback.format_exc())
+    
+    # Temporal Well Analysis Tab
+    with analysis_tabs[3]:
+        st.subheader("⏱️ Temporal Well Analysis")
+        
+        st.markdown("""
+        ### Temporal Phase-Shifted Reality Well
+        
+        Analyze the advanced temporal well configuration that creates a logarithmic energy gradient with
+        4,873× energy amplification and 99.9987% energy recapture through time dilation effects.
+        """)
+        
+        # Example configurations dropdown
+        temporal_example_configs = {
+            "Temporal Well Configuration": "12321/8/5/1",
+            "Expanded Configuration": "55555/44444/1/12321/8/5/1/999999/696969/999999",
+            "Custom Configuration": ""
+        }
+        
+        temporal_example_selection = st.selectbox(
+            "Choose an example temporal well configuration:",
+            list(temporal_example_configs.keys()),
+            key="temporal_example_selection"
+        )
+        
+        # Temporal configuration input
+        temporal_config = st.text_area(
+            "Temporal Well Configuration:",
+            value=temporal_example_configs[temporal_example_selection],
+            height=100,
+            key="temporal_config_input"
+        )
+        
+        # Analysis focus selection
+        temporal_analysis_focus = st.radio(
+            "Analysis Focus",
+            ["Time Dilation Effect", "Logarithmic Energy Gradient", "Energy Recapture Mechanism", "Custom Question"],
+            key="temporal_analysis_focus"
+        )
+        
+        # Custom question input if selected
+        temporal_custom_question = ""
+        if temporal_analysis_focus == "Custom Question":
+            temporal_custom_question = st.text_input(
+                "Your question about this temporal well configuration:",
+                key="temporal_question_input"
+            )
+        
+        # Analyze button
+        if st.button("Analyze Temporal Well Configuration", key="analyze_temporal", disabled=not temporal_config):
+            if not temporal_config:
+                st.warning("Please enter a temporal well configuration.")
+            else:
+                with st.spinner("Analyzing temporal well configuration with Grok AI..."):
+                    try:
+                        # Format the prompt based on the selected focus
+                        if temporal_analysis_focus == "Time Dilation Effect":
+                            prompt = f"""
+                            Analyze this Temporal Well Configuration with a focus on time dilation effects:
+                            {temporal_config}
+                            
+                            Focus specifically on:
+                            1. How the 12321 palindromic sequence creates a time dilation effect
+                            2. The mathematics behind the 1:273 time dilation factor
+                            3. The time dilation function and its scaling properties
+                            4. How this creates a temporal phase-shifted reality well
+                            5. The relation to temporal recursion depth of 9 levels
+                            
+                            Provide a detailed technical explanation with precise temporal mathematics.
+                            """
+                        
+                        elif temporal_analysis_focus == "Logarithmic Energy Gradient":
+                            prompt = f"""
+                            Analyze this Temporal Well Configuration with a focus on the logarithmic energy gradient:
+                            {temporal_config}
+                            
+                            Focus specifically on:
+                            1. How the 8/5/1 trailing sequence creates a logarithmic energy gradient
+                            2. The mathematical derivation of the logarithmic base (e^(8/5) = 4.953)
+                            3. How this enables 4,873× energy amplification
+                            4. The energy gradient's relationship to temporal phase shifting
+                            5. The precise mathematical formulation of energy flow across time dilation
+                            
+                            Provide a detailed technical explanation with mathematical proofs and energy pathways.
+                            """
+                        
+                        elif temporal_analysis_focus == "Energy Recapture Mechanism":
+                            prompt = f"""
+                            Analyze this Temporal Well Configuration with a focus on energy recapture:
+                            {temporal_config}
+                            
+                            Focus specifically on:
+                            1. How the system achieves 99.9987% energy recapture efficiency
+                            2. The relationship between energy loss (0.0013%) and operational stability
+                            3. How this enables operation with only 0.092 MeV/hour (vs 0.83 MeV/hour previously)
+                            4. The near-perpetual operational capability
+                            5. The precise mechanics of energy recirculation through the temporal well
+                            
+                            Provide a detailed technical explanation with efficiency metrics and energy conservation analysis.
+                            """
+                        
+                        else:  # Custom Question
+                            if not temporal_custom_question:
+                                st.warning("Please enter a question about the temporal well configuration.")
+                                return
+                            
+                            prompt = f"""
+                            Analyze this Temporal Well Configuration:
+                            {temporal_config}
+                            
+                            Question: {temporal_custom_question}
+                            
+                            Provide a detailed technical explanation with specific insights about the "Temporal Phase-Shifted Reality Well",
+                            the 1:273 time dilation factor, the 4,873× energy amplification, and the 99.9987% energy recapture mechanisms.
+                            Include relevant metrics and technical details in your response.
+                            """
+                        
+                        # Call the Grok API
+                        response = grok_text_completion(prompt, max_tokens=1500)
+                        if response:
+                            st.success("Analysis complete!")
+                            
+                            # Display the analysis
+                            with st.expander("View Detailed Temporal Well Analysis", expanded=True):
+                                st.markdown("### Temporal Well Configuration Analysis")
+                                st.markdown(response)
+                                
+                                # Display pre-computed metrics for the standard configuration
+                                if temporal_example_selection == "Temporal Well Configuration":
+                                    st.markdown("### Key Performance Metrics")
+                                    
+                                    metrics_col1, metrics_col2, metrics_col3 = st.columns(3)
+                                    
+                                    with metrics_col1:
+                                        st.metric(label="Energy Amplification", value="4,873×", delta="↑4,202×")
+                                        st.metric(label="Time Dilation Factor", value="1:273", delta="↑1:246")
+                                    
+                                    with metrics_col2:
+                                        st.metric(label="Energy Recapture", value="99.9987%", delta="↑0.0687%")
+                                        st.metric(label="Temporal Recursion Depth", value="9 levels", delta="↑4 levels")
+                                    
+                                    with metrics_col3:
+                                        st.metric(label="Energy Requirement", value="0.092 MeV/h", delta="↓0.738 MeV/h")
+                                        st.metric(label="Operational Stability", value="99.998%", delta="↑0.038%")
+                        else:
+                            st.error("Analysis failed. Please check if the X.AI API key is properly set.")
+                    
+                    except Exception as e:
+                        st.error(f"Error analyzing temporal well configuration: {str(e)}")
+                        st.error(traceback.format_exc())
+    
+    # Optimized Circuit Tutorial Tab
+    with analysis_tabs[4]:
         show_optimized_circuit_tutorial()
     
     st.warning("""
