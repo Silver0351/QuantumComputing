@@ -230,7 +230,7 @@ def init_xai_component_training():
         return False
 
 # Constant to indicate if training has been completed (set to True to disable training)
-TRAINING_COMPLETED = True  # Training has been disabled for deployment
+TRAINING_COMPLETED = False  # Set to False to enable training
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""
