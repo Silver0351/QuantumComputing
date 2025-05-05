@@ -297,7 +297,10 @@ class TrainingRunner:
             "circuit_design_proofs": [],
             # Grok Circuit Analysis Training
             "grok_circuit_analysis": [],
-            "grok_circuit_analysis_proofs": []
+            "grok_circuit_analysis_proofs": [],
+            # Wardenclyffe Tower Analysis Training
+            "wardenclyffe_tower": [],
+            "wardenclyffe_tower_proofs": []
         }
         self.completed_iterations = {
             "standard": [],
@@ -356,7 +359,10 @@ class TrainingRunner:
             "circuit_design_proofs": [],
             # Grok Circuit Analysis Training
             "grok_circuit_analysis": [],
-            "grok_circuit_analysis_proofs": []
+            "grok_circuit_analysis_proofs": [],
+            # Wardenclyffe Tower Analysis Training
+            "wardenclyffe_tower": [],
+            "wardenclyffe_tower_proofs": []
         }
         
         # Load any saved progress
@@ -539,7 +545,10 @@ class TrainingRunner:
             43: "circuit_design_proofs",
             # Grok Circuit Analysis Training
             44: "grok_circuit_analysis",
-            45: "grok_circuit_analysis_proofs"
+            45: "grok_circuit_analysis_proofs",
+            # Wardenclyffe Tower Analysis Training
+            46: "wardenclyffe_tower",
+            47: "wardenclyffe_tower_proofs"
         }
         return set_map.get(set_number, "standard")
     
