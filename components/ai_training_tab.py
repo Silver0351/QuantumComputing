@@ -96,6 +96,14 @@ try:
         run_dr_proton_config_training,
         run_dr_proton_config_proofs_training
     )
+    # Import the plasma technology training module
+    from components.plasma_tech_training import (
+        run_plasma_energy_training,
+        run_plasma_energy_proofs_training,
+        run_temporal_well_training,
+        run_temporal_well_proofs_training,
+        run_plasma_technology_training
+    )
     new_training_modules_available = True
     print("New training modules for advanced components have been imported.")
 except ImportError as e:
