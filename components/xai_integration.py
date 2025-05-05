@@ -8,6 +8,8 @@ import json
 import os
 from openai import OpenAI
 import traceback
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 
 # Global client for X.AI API
 _xai_client = None
@@ -439,9 +441,6 @@ def show_coupled_design_details():
     st.dataframe(dimensional_df, use_container_width=True)
     
     # Create a visualization of the dimensional boundaries
-    import plotly.graph_objects as go
-    from plotly.subplots import make_subplots
-    
     fig = make_subplots(specs=[[{"secondary_y": True}]])
     
     # Add traces
