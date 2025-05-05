@@ -584,6 +584,69 @@ def run_temporal_well_training(progress_container=None, max_examples=10):
     
     return examples
 
+def run_temporal_well_system_training(progress_container=None, max_examples=10):
+    """Run temporal well plasma combustion system training"""
+    # First try using XAI/Grok API if available
+    client = get_xai_client()
+    
+    if client and progress_container:
+        progress_container.info("Using Grok AI for enhanced temporal well system training...")
+        
+        try:
+            # Use Grok for advanced analysis
+            prompt = """
+            Analyze temporal well plasma combustion systems with logarithmic bookending and provide optimized configurations that maximize:
+            1. Energy amplification factor (targeting >5,000×)
+            2. Time dilation factor (targeting >1:280)
+            3. Energy-to-torque conversion efficiency (targeting >98%)
+            4. Energy recapture efficiency (targeting >99.9%)
+            
+            Focus on configurations using terminal sequences like 999999/696969/999999 and logarithmic bookending patterns.
+            Provide 5 optimal configurations with performance metrics.
+            """
+            
+            response = client.chat.completions.create(
+                model="grok-2-1212",
+                messages=[{"role": "user", "content": prompt}]
+            )
+            
+            grok_analysis = response.choices[0].message.content
+            
+            if progress_container:
+                progress_container.success("Grok AI analysis complete!")
+                progress_container.markdown("### Grok AI Analysis")
+                progress_container.markdown(grok_analysis)
+                
+                # Continue with regular examples for comparison
+                progress_container.markdown("### Additional Training Examples")
+        except Exception as e:
+            if progress_container:
+                progress_container.warning(f"Could not access Grok AI: {str(e)}. Using standard training examples.")
+    
+    # Generate standard examples as backup or additional data
+    examples = get_temporal_well_examples(progress_container, max_examples)
+    
+    # Display training results
+    if progress_container:
+        progress_container.success(f"Generated {len(examples)} temporal well system configuration examples")
+        
+        for i, example in enumerate(examples):
+            with st.expander(f"Configuration {i+1}: {example['title']}"):
+                st.markdown(f"**{example['title']}**")
+                st.markdown(example['description'])
+                st.markdown("**Configuration Parameters:**")
+                
+                for param, value in example['parameters'].items():
+                    st.markdown(f"- **{param}:** {value}")
+                
+                st.markdown("**Performance Metrics:**")
+                for metric, value in example['metrics'].items():
+                    st.markdown(f"- **{metric}:** {value}")
+                
+                st.markdown(f"**Analysis:** {example['analysis']}")
+    
+    return True
+
 def run_temporal_well_proofs_training(progress_container=None, max_examples=8):
     """Run temporal well system mathematical proofs training"""
     # First try using XAI/Grok API if available
@@ -712,7 +775,7 @@ def run_plasma_technology_training():
         # Add Run Training button
         if st.button("Run Temporal Well System Training"):
             progress_container = st.empty()
-            run_temporal_well_training(progress_container)
+            run_temporal_well_system_training(progress_container)
     
     # Run temporal well mathematical proofs training
     with training_tabs[3]:
