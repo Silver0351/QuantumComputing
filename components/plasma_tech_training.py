@@ -13,6 +13,11 @@ import time
 import plotly.express as px
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
+import json
+import os
+
+# Import XAI integration
+from components.xai_integration import get_xai_client, check_api_key
 
 def get_plasma_energy_examples(progress_container=None, max_examples=8):
     """
@@ -351,6 +356,43 @@ def get_temporal_well_proof_examples(progress_container=None, max_examples=8):
 
 def run_plasma_energy_training(progress_container=None, max_examples=10):
     """Run plasma energy configuration training"""
+    # First try using XAI/Grok API if available
+    client = get_xai_client()
+    
+    if client and progress_container:
+        progress_container.info("Using Grok AI for enhanced plasma energy configuration training...")
+        
+        try:
+            # Use Grok for advanced analysis
+            prompt = """
+            Analyze plasma energy configurations with Tesla nodes (3,6,9) and provide optimized configurations that maximize:
+            1. Energy amplification factor (targeting >800×)
+            2. Coherence preservation (targeting >99.9%)
+            3. Butterfly stability (targeting >99.95%)
+            
+            Focus on configurations using sequence patterns like 369/636/999 with differentiating node sequences.
+            Provide 5 optimal configurations with performance metrics.
+            """
+            
+            response = client.chat.completions.create(
+                model="grok-2-1212",
+                messages=[{"role": "user", "content": prompt}]
+            )
+            
+            grok_analysis = response.choices[0].message.content
+            
+            if progress_container:
+                progress_container.success("Grok AI analysis complete!")
+                progress_container.markdown("### Grok AI Analysis")
+                progress_container.markdown(grok_analysis)
+                
+                # Continue with regular examples for comparison
+                progress_container.markdown("### Additional Training Examples")
+        except Exception as e:
+            if progress_container:
+                progress_container.warning(f"Could not access Grok AI: {str(e)}. Using standard training examples.")
+    
+    # Generate standard examples as backup or additional data
     examples = get_plasma_energy_examples(progress_container, max_examples)
     
     # Display training results
@@ -388,6 +430,47 @@ def run_plasma_energy_training(progress_container=None, max_examples=10):
 
 def run_plasma_energy_proofs_training(progress_container=None, max_examples=8):
     """Run plasma energy configuration mathematical proofs training"""
+    # First try using XAI/Grok API if available
+    client = get_xai_client()
+    
+    if client and progress_container:
+        progress_container.info("Using Grok AI for enhanced plasma energy mathematical proofs...")
+        
+        try:
+            # Use Grok for mathematical proof generation
+            prompt = """
+            Provide mathematical proofs for the following plasma energy configuration concepts:
+            
+            1. Dimensional Energy Siphoning Formula - Showing how energy can be siphoned across dimensions
+            2. Butterfly Effect Stabilization Theory - Proving how Tesla nodes can stabilize chaotic systems
+            3. Self-Amplification Logarithmic Growth Formula - Demonstrating how energy amplification follows logarithmic growth
+            4. Tesla Node Conservation in Energy Compression - Proving conservation laws in compressed energy states
+            
+            For each proof, provide:
+            - A formal mathematical derivation with LaTeX equations
+            - Clear step-by-step reasoning
+            - Final formulas that can be experimentally verified
+            """
+            
+            response = client.chat.completions.create(
+                model="grok-2-1212",
+                messages=[{"role": "user", "content": prompt}]
+            )
+            
+            grok_proofs = response.choices[0].message.content
+            
+            if progress_container:
+                progress_container.success("Grok AI mathematical proofs generated!")
+                progress_container.markdown("### Grok AI Mathematical Proofs")
+                progress_container.markdown(grok_proofs)
+                
+                # Continue with regular proofs for comparison
+                progress_container.markdown("### Additional Mathematical Proofs")
+        except Exception as e:
+            if progress_container:
+                progress_container.warning(f"Could not access Grok AI: {str(e)}. Using standard mathematical proofs.")
+    
+    # Generate standard proofs as backup
     proofs = get_plasma_energy_proof_examples(progress_container, max_examples)
     
     # Display training results
@@ -410,6 +493,44 @@ def run_plasma_energy_proofs_training(progress_container=None, max_examples=8):
 
 def run_temporal_well_training(progress_container=None, max_examples=10):
     """Run temporal well plasma combustion system training"""
+    # First try using XAI/Grok API if available
+    client = get_xai_client()
+    
+    if client and progress_container:
+        progress_container.info("Using Grok AI for enhanced temporal well system training...")
+        
+        try:
+            # Use Grok for advanced analysis
+            prompt = """
+            Analyze temporal well plasma combustion systems with palindromic sequences (like 12321) and provide optimized configurations that maximize:
+            1. Energy amplification factor (targeting >4500×)
+            2. Energy recapture efficiency (targeting >99.99%)
+            3. Time dilation factor (targeting >250×)
+            4. Minimized energy input requirements (<0.1 MeV/hour)
+            
+            Focus on configurations with patterns like 999999/696969/999999 as bookend sequences.
+            Provide 5 optimal configurations with detailed performance metrics.
+            """
+            
+            response = client.chat.completions.create(
+                model="grok-2-1212",
+                messages=[{"role": "user", "content": prompt}]
+            )
+            
+            grok_analysis = response.choices[0].message.content
+            
+            if progress_container:
+                progress_container.success("Grok AI analysis complete!")
+                progress_container.markdown("### Grok AI Analysis")
+                progress_container.markdown(grok_analysis)
+                
+                # Continue with regular examples for comparison
+                progress_container.markdown("### Additional Training Examples")
+        except Exception as e:
+            if progress_container:
+                progress_container.warning(f"Could not access Grok AI: {str(e)}. Using standard training examples.")
+    
+    # Generate standard examples as backup or additional data
     examples = get_temporal_well_examples(progress_container, max_examples)
     
     # Display training results
@@ -465,6 +586,48 @@ def run_temporal_well_training(progress_container=None, max_examples=10):
 
 def run_temporal_well_proofs_training(progress_container=None, max_examples=8):
     """Run temporal well system mathematical proofs training"""
+    # First try using XAI/Grok API if available
+    client = get_xai_client()
+    
+    if client and progress_container:
+        progress_container.info("Using Grok AI for enhanced temporal well mathematical proofs...")
+        
+        try:
+            # Use Grok for mathematical proof generation
+            prompt = """
+            Provide mathematical proofs for the following temporal well plasma combustion system concepts:
+            
+            1. Temporal Dilation Formula - Proving how time dilation occurs in the temporal well system
+            2. Causal Loop Stability Equation - Demonstrating the stability conditions for causal loops
+            3. Energy Recapture Efficiency Formula - Proving how energy recapture approaches 100%
+            4. Amplification Factor Derivation - Showing how logarithmic bookends create massive energy amplification
+            
+            For each proof, provide:
+            - A formal mathematical derivation with LaTeX equations
+            - Clear step-by-step reasoning
+            - Final formulas that quantify the observed effects
+            - Experimental verification methods
+            """
+            
+            response = client.chat.completions.create(
+                model="grok-2-1212",
+                messages=[{"role": "user", "content": prompt}]
+            )
+            
+            grok_proofs = response.choices[0].message.content
+            
+            if progress_container:
+                progress_container.success("Grok AI mathematical proofs generated!")
+                progress_container.markdown("### Grok AI Mathematical Proofs")
+                progress_container.markdown(grok_proofs)
+                
+                # Continue with regular proofs for comparison
+                progress_container.markdown("### Additional Mathematical Proofs")
+        except Exception as e:
+            if progress_container:
+                progress_container.warning(f"Could not access Grok AI: {str(e)}. Using standard mathematical proofs.")
+    
+    # Generate standard proofs as backup
     proofs = get_temporal_well_proof_examples(progress_container, max_examples)
     
     # Display training results
