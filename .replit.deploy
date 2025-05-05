@@ -1,3 +1,19 @@
 # Deployment configuration for Replit
-run = "streamlit run main.py --server.port=5000 --server.address=0.0.0.0 --server.headless true --server.enableCORS=false --server.enableXsrfProtection=false"
-build = "./build.sh"
+# This file controls deployment settings for the Replit platform
+
+# Build command to prepare the application for deployment
+build = ["bash", "-c", "./build.sh"]
+
+# Run command to start the application after deployment
+run = ["bash", "-c", "streamlit run main.py --server.port=5000 --server.address=0.0.0.0 --server.headless true --server.enableCORS=false --server.enableXsrfProtection=false"]
+
+# Deployment environment variables
+[env]
+DEPLOYMENT_MODE = "production"
+TRAINING_COMPLETED = "true"
+PORT = "5000"
+
+# Health check settings
+[healthChecks]
+path = "/"
+port = 5000
