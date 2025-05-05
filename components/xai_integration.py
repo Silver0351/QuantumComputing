@@ -1924,7 +1924,7 @@ def show_xai_analysis_tab():
     st.title("🧠 Circuit Analysis with X.AI's Grok")
     
     # Create tabs for different analyses
-    tab1, tab2, tab3, tab4 = st.tabs(["Circuit Analysis", "Coupled Design Analysis", "Wardenclyffe Tower", "Plasma Energy Configuration"])
+    tab1, tab2, tab3, tab4, tab5 = st.tabs(["Circuit Analysis", "Coupled Design Analysis", "Wardenclyffe Tower", "Plasma Energy Configuration", "Plasma Combustion System"])
     
     # Check if API key is available
     api_key_available = check_api_key()
@@ -1936,6 +1936,10 @@ def show_xai_analysis_tab():
     # Show the Plasma Energy Configuration tab regardless of API key status
     with tab4:
         show_plasma_energy_configuration()
+        
+    # Show the Plasma Combustion System tab regardless of API key status
+    with tab5:
+        show_plasma_combustion_system()
     
     if not api_key_available:
         with tab1:
