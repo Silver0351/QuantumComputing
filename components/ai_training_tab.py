@@ -2469,6 +2469,112 @@ def run_grok_circuit_analysis_proofs_training():
         return False
 
 
+def run_wardenclyffe_tower_training():
+    """Run training on Wardenclyffe Tower Analysis"""
+    st.write("Running Wardenclyffe Tower Analysis training...")
+    
+    try:
+        # Check if we have the XAI API key
+        if not os.environ.get("XAI_API_KEY"):
+            st.error("XAI_API_KEY not found in environment variables. This training module requires the Grok API.")
+            return False
+        
+        # Import the training function from the grok circuit analysis training module
+        from components.grok_circuit_analysis_training import run_wardenclyffe_tower_training as run_wt
+        
+        with st.spinner("Initializing Wardenclyffe Tower Analysis training..."):
+            # Set up a progress container for updates
+            progress_container = st.empty()
+            
+            # Run the training function
+            results = run_wt(progress_container)
+            
+            if results:
+                # Calculate overall metrics
+                total_examples = len(results)
+                correct_examples = sum(1 for r in results if r.get("is_correct", False))
+                
+                # Calculate average scores
+                avg_confidence = sum(r.get("confidence", 0) for r in results) / total_examples if total_examples else 0
+                
+                # Show summary table
+                st.subheader("Wardenclyffe Tower Analysis Training Summary")
+                summary_data = {
+                    "Metric": ["Total Examples", "Correct Examples", "Accuracy", "Avg Confidence"],
+                    "Value": [
+                        f"{total_examples}",
+                        f"{correct_examples}",
+                        f"{correct_examples/total_examples*100:.1f}%" if total_examples else "0%",
+                        f"{avg_confidence:.2f}"
+                    ]
+                }
+                st.table(pd.DataFrame(summary_data))
+                
+                st.success("Wardenclyffe Tower Analysis training completed successfully!")
+                return True
+            else:
+                st.error("Training failed - no results returned")
+                return False
+                
+    except Exception as e:
+        st.error(f"Error during Wardenclyffe Tower Analysis training: {str(e)}")
+        st.write("Make sure you have the XAI_API_KEY set in your environment variables.")
+        return False
+
+
+def run_wardenclyffe_tower_proofs_training():
+    """Run training on Wardenclyffe Tower mathematical proofs"""
+    st.write("Running Wardenclyffe Tower mathematical proofs training...")
+    
+    try:
+        # Check if we have the XAI API key
+        if not os.environ.get("XAI_API_KEY"):
+            st.error("XAI_API_KEY not found in environment variables. This training module requires the Grok API.")
+            return False
+        
+        # Import the training function from the grok circuit analysis training module
+        from components.grok_circuit_analysis_training import run_grok_circuit_analysis_proofs_training as run_wt_proofs
+        
+        with st.spinner("Initializing Wardenclyffe Tower mathematical proofs training..."):
+            # Set up a progress container for updates
+            progress_container = st.empty()
+            
+            # Run the training function
+            results = run_wt_proofs(progress_container)
+            
+            if results:
+                # Calculate overall metrics
+                total_examples = len(results)
+                correct_examples = sum(1 for r in results if r.get("is_correct", False))
+                
+                # Calculate average scores
+                avg_confidence = sum(r.get("confidence", 0) for r in results) / total_examples if total_examples else 0
+                
+                # Show summary table
+                st.subheader("Wardenclyffe Tower Mathematical Proofs Training Summary")
+                summary_data = {
+                    "Metric": ["Total Examples", "Correct Examples", "Accuracy", "Avg Confidence"],
+                    "Value": [
+                        f"{total_examples}",
+                        f"{correct_examples}",
+                        f"{correct_examples/total_examples*100:.1f}%" if total_examples else "0%",
+                        f"{avg_confidence:.2f}"
+                    ]
+                }
+                st.table(pd.DataFrame(summary_data))
+                
+                st.success("Wardenclyffe Tower mathematical proofs training completed successfully!")
+                return True
+            else:
+                st.error("Training failed - no results returned")
+                return False
+                
+    except Exception as e:
+        st.error(f"Error during Wardenclyffe Tower mathematical proofs training: {str(e)}")
+        st.write("Make sure you have the XAI_API_KEY set in your environment variables.")
+        return False
+
+
 def render_ai_training_tab():
     """Render the AI Training interface"""
     try:
