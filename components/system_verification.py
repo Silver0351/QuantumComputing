@@ -46,6 +46,8 @@ COHERENCE_DATA = {
         'ESP32 Initializer Implementation', 
         'Logarithmic Gravitational Resonance Theory',
         'Wave Fusion Framework',
+        'Plasma Energy Configuration',
+        'Temporal Well Plasma Combustion System',
         'Overall System'
     ],
     'Coherence': [
