@@ -2601,6 +2601,14 @@ def run_plasma_tech_training():
         return False
 
 
+# Import plasma technology training functions
+from components.plasma_tech_training import (
+    run_plasma_energy_training,
+    run_plasma_energy_proofs_training as run_plasma_energy_proofs_impl,
+    run_temporal_well_training,
+    run_temporal_well_proofs_training as run_temporal_well_proofs_impl
+)
+
 def run_plasma_energy_config_training():
     """Run training on Plasma Energy Configuration"""
     st.write("Running Plasma Energy Configuration training...")
@@ -2635,7 +2643,7 @@ def run_plasma_energy_proofs_training():
         
         # Run the training function
         with st.spinner("Generating plasma energy mathematical proofs..."):
-            results = run_plasma_energy_proofs_training(progress_container)
+            results = run_plasma_energy_proofs_impl(progress_container)
             
             if results:
                 st.success("Plasma Energy mathematical proofs training completed successfully!")
@@ -2683,7 +2691,7 @@ def run_temporal_well_proofs_training():
         
         # Run the training function
         with st.spinner("Generating temporal well mathematical proofs..."):
-            results = run_temporal_well_proofs_training(progress_container)
+            results = run_temporal_well_proofs_impl(progress_container)
             
             if results:
                 st.success("Temporal Well mathematical proofs training completed successfully!")
