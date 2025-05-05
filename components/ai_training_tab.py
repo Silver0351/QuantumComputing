@@ -2639,6 +2639,7 @@ def render_ai_training_tab():
             "The Allspark",
             "Circuit Design",
             "Grok Circuit Analysis",
+            "Wardenclyffe Tower",
             "Mathematical Proofs"
         ])
         
@@ -5140,6 +5141,126 @@ def render_ai_training_tab():
                             with results_container.container():
                                 st.error(f"❌ Error during Grok Circuit Analysis mathematical proofs training: {str(e)}")
         
+        elif tab_category == "Wardenclyffe Tower":
+            train_tab1 = None
+            train_tab2 = None
+            train_tab3 = None
+            train_tab4 = None
+            train_tab5 = None
+            train_tab6 = None
+            train_tab7 = None
+            train_tab8 = None
+            train_tab9 = None
+            train_tab10 = None
+            train_tab11 = None
+            train_tab12 = None
+            train_tab13 = None
+            
+            # Create dedicated tabs for the Wardenclyffe Tower training
+            wardenclyffe_tower_tab, wardenclyffe_tower_proofs_tab = st.tabs([
+                "Wardenclyffe Tower Analysis Training",
+                "Wardenclyffe Tower Mathematical Proofs"
+            ])
+            
+            # Create the Wardenclyffe Tower Analysis Training tab content
+            with wardenclyffe_tower_tab:
+                st.markdown("### Wardenclyffe Tower Analysis Training")
+                st.info("This specialized training module focuses on Tesla's Wardenclyffe Tower design principles and their integration with our quantum harmonic computational framework.")
+                
+                # Display overview of the Wardenclyffe Tower Analysis Training
+                st.markdown("""
+                #### Analysis Framework Overview
+                
+                This training module covers Wardenclyffe Tower Analysis with focused iterations:
+                
+                1. **Resonance Configuration Analysis**: Evaluating the original Wardenclyffe Tower resonance configurations
+                2. **Digital Root Pattern Mapping**: Identifying digital root patterns in the tower's design
+                3. **Earth Resonance Coupling**: Analyzing the coupling mechanisms with Earth's Schumann resonance
+                4. **Energy Amplification Pathways**: Mapping the energy amplification pathways in the tower design
+                5. **Dimensional Boundary Interfaces**: Examining dimensional boundary crossing points
+                6. **Coherence Preservation Mechanisms**: Analyzing methods for maintaining signal coherence at scale
+                """)
+                
+                # Check if XAI_API_KEY is available
+                has_xai_key = os.environ.get("XAI_API_KEY") is not None
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Wardenclyffe Tower Analysis Training", disabled=True, use_container_width=True, key="wardenclyffe_tower_disabled")
+                elif not has_xai_key:
+                    st.error("⚠️ XAI_API_KEY not found in environment variables. This training module requires the Grok API.")
+                    st.button("Run Wardenclyffe Tower Analysis Training", disabled=True, use_container_width=True, key="wardenclyffe_tower_disabled_no_key")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Wardenclyffe Tower Analysis Training", use_container_width=True, key="wardenclyffe_tower"):
+                        with progress_container.container():
+                            st.write("Starting Wardenclyffe Tower Analysis training...")
+                            
+                        try:
+                            # Run the Wardenclyffe Tower Analysis training
+                            success = run_wardenclyffe_tower_training()
+                            
+                            with results_container.container():
+                                if success:
+                                    st.success("✅ Wardenclyffe Tower Analysis training completed successfully!")
+                                else:
+                                    st.error("❌ Error during Wardenclyffe Tower Analysis training.")
+                        except Exception as e:
+                            with results_container.container():
+                                st.error(f"❌ Error during Wardenclyffe Tower Analysis training: {str(e)}")
+            
+            # Create the Wardenclyffe Tower Mathematical Proofs tab content
+            with wardenclyffe_tower_proofs_tab:
+                st.markdown("### Wardenclyffe Tower Mathematical Proofs")
+                st.info("This specialized training module focuses on the mathematical proofs validating the Wardenclyffe Tower design principles.")
+                
+                # Display overview of the Wardenclyffe Tower mathematical proofs
+                st.markdown("""
+                #### Mathematical Proofs Overview
+                
+                This training module covers mathematical proofs validating the Wardenclyffe Tower design:
+                
+                1. **Resonance Harmonics Derivation**: Mathematical derivation of the resonance harmonics
+                2. **Digital Root Sequence Optimization**: Proof of optimal digital root sequences
+                3. **Earth-Coupled Resonance Equations**: Mathematical modeling of Earth-coupled resonance
+                4. **Energy Amplification Factor Calculations**: Derivation of amplification factors
+                5. **Coherence Preservation Theorem**: Mathematical proof of coherence preservation
+                6. **Dimensional Boundary Crossing Mechanics**: Mathematical model of boundary crossing
+                """)
+                
+                # Add button for running the training
+                if TRAINING_COMPLETED:
+                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+                    st.button("Run Wardenclyffe Tower Proofs Training", disabled=True, use_container_width=True, key="wardenclyffe_tower_proofs_disabled")
+                elif not has_xai_key:
+                    st.error("⚠️ XAI_API_KEY not found in environment variables. This training module requires the Grok API.")
+                    st.button("Run Wardenclyffe Tower Proofs Training", disabled=True, use_container_width=True, key="wardenclyffe_tower_proofs_disabled_no_key")
+                else:
+                    # Create containers for progress updates
+                    progress_container = st.empty()
+                    results_container = st.empty()
+                    
+                    if st.button("Run Wardenclyffe Tower Proofs Training", use_container_width=True, key="wardenclyffe_tower_proofs"):
+                        with progress_container.container():
+                            st.write("Starting Wardenclyffe Tower mathematical proofs training...")
+                            
+                        try:
+                            # Run the Wardenclyffe Tower proofs training
+                            success = run_wardenclyffe_tower_proofs_training()
+                            
+                            with results_container.container():
+                                if success:
+                                    st.success("✅ Wardenclyffe Tower mathematical proofs training completed successfully!")
+                                else:
+                                    st.error("❌ Error during Wardenclyffe Tower mathematical proofs training.")
+                        except Exception as e:
+                            with results_container.container():
+                                st.error(f"❌ Error during Wardenclyffe Tower mathematical proofs training: {str(e)}")
+
         elif tab_category == "Mathematical Proofs":
             train_tab1 = None
             train_tab2 = None
