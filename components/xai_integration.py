@@ -874,7 +874,7 @@ def show_grok_analysis_interface():
     st.success("X.AI API key detected. Grok analysis features are enabled.")
     
     # Create tabs for different analysis types
-    analysis_tabs = st.tabs(["Circuit Analysis", "Dimensional Effects Analysis"])
+    analysis_tabs = st.tabs(["Circuit Analysis", "Dimensional Effects Analysis", "Optimized Circuit Tutorial"])
     
     # Circuit Analysis Tab
     with analysis_tabs[0]:
@@ -1052,6 +1052,10 @@ def show_grok_analysis_interface():
                             st.markdown(f"{i+1}. {recommendation}")
                     else:
                         st.error("Failed to analyze dimensional effects. Please check if the X.AI API key is properly set.")
+                        
+    # Optimized Circuit Tutorial Tab
+    with analysis_tabs[2]:
+        show_optimized_circuit_tutorial()
     
     st.warning("""
     **Note**: This is a theoretical simulation based on our quantum framework principles. Physical implementation 
