@@ -9,6 +9,7 @@ import os
 from openai import OpenAI
 import traceback
 import plotly.graph_objects as go
+import plotly.express as px
 from plotly.subplots import make_subplots
 
 # Global client for X.AI API
