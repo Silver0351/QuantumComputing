@@ -100,7 +100,7 @@ try:
     from components.plasma_tech_training import (
         run_plasma_energy_training,
         run_plasma_energy_proofs_training,
-        run_temporal_well_training,
+        run_temporal_well_system_training,
         run_temporal_well_proofs_training,
         run_plasma_technology_training
     )
