@@ -1199,21 +1199,28 @@ def show_optimized_circuit_tutorial():
     """)
     
     # Create a parallel strings visualization using a heatmap
-    import numpy as np
-    
     # Generate sample data for the dimensional string amplification
     dimensions = 15
     time_steps = 20
-    z = np.zeros((dimensions, time_steps))
     
-    # Create amplification pattern across dimensions
-    base_amp = 10
+    # Import math for calculations
+    import math
+    
+    # Create 2D array with initial values
+    z = []
     for d in range(dimensions):
+        row = []
         factor = 1.7 + (d * 0.03)  # Each dimension amplifies slightly more
+        base_amp = 10
+        
         for t in range(time_steps):
-            z[d, t] = base_amp * (factor ** d) * (1 + 0.1 * t)
+            # Calculate base value
+            val = base_amp * (factor ** d) * (1 + 0.1 * t)
             # Add oscillation pattern
-            z[d, t] *= 1 + 0.2 * np.sin(t * np.pi / 4) * (1 + d/10)
+            val *= 1 + 0.2 * math.sin(t * math.pi / 4) * (1 + d/10)
+            row.append(val)
+        
+        z.append(row)
     
     # Create heatmap
     fig = go.Figure(data=go.Heatmap(
@@ -1244,11 +1251,11 @@ def show_optimized_circuit_tutorial():
     """)
     
     # Create a visualization of the pressure gradient
-    x_range = np.linspace(0, 10, 100)
+    x_range = [i/10 for i in range(101)]  # 0 to 10 in steps of 0.1
     
-    forward_pressure = 10 + 2 * np.sin(x_range) + x_range/2
-    backward_pressure = 8 + 1.5 * np.sin(x_range + np.pi/2) + (10-x_range)/3
-    gradient = forward_pressure - backward_pressure
+    forward_pressure = [10 + 2 * math.sin(x) + x/2 for x in x_range]
+    backward_pressure = [8 + 1.5 * math.sin(x + math.pi/2) + (10-x)/3 for x in x_range]
+    gradient = [f - b for f, b in zip(forward_pressure, backward_pressure)]
     
     # Create pressure gradient visualization
     fig = go.Figure()
