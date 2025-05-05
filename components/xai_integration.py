@@ -899,13 +899,15 @@ def show_grok_analysis_interface():
         circuit_config = st.text_area(
             "Enter circuit configuration (use / as separator):",
             value=example_configs[example_selection],
-            height=100
+            height=100,
+            key="circuit_config_input"
         )
         
         # Question input
         analysis_question = st.text_input(
             "What would you like to know about this configuration?",
-            value="How does this configuration affect energy amplification and coherence?"
+            value="How does this configuration affect energy amplification and coherence?",
+            key="analysis_question_input"
         )
         
         # Analyze button
@@ -953,7 +955,8 @@ def show_grok_analysis_interface():
         dim_circuit_config = st.text_area(
             "Enter circuit configuration (use / as separator):",
             value=dimensional_example_configs[dim_example_selection],
-            height=100
+            height=100,
+            key="dim_circuit_config_input"
         )
         
         # Analyze button
@@ -1129,7 +1132,8 @@ def show_xai_analysis_tab():
         if example_selection == "Custom Configuration":
             config_str = st.text_input(
                 "Enter your circuit configuration",
-                placeholder="Example: 369369-999999"
+                placeholder="Example: 369369-999999",
+                key="custom_config_input"
             )
         else:
             config_str = config_examples[example_selection]
@@ -1158,7 +1162,8 @@ def show_xai_analysis_tab():
         if question_selection == "Custom question...":
             question = st.text_input(
                 "Enter your custom question",
-                placeholder="What would you like to know about this circuit?"
+                placeholder="What would you like to know about this circuit?",
+                key="custom_question_input"
             )
         else:
             question = question_selection
