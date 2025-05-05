@@ -2702,10 +2702,8 @@ def render_ai_training_tab():
     try:
         st.markdown("## AI Training Module")
         
-        # Display notice that training is disabled for deployment
-        st.info("ℹ️ Training functionality is disabled for this deployment. This is a read-only view of AI training results. Training modules are available in development mode.")
-        
-        st.info("This module allows viewing AI training results for our specialized domain concepts.")
+        # Enable training for development mode
+        st.info("This module allows training and viewing AI training results for our specialized domain concepts.")
         
         # Apply training fixes if needed
         apply_training_fixes()
@@ -5429,33 +5427,26 @@ def render_ai_training_tab():
                 """)
                 
                 # Add button for running the training
-                if TRAINING_COMPLETED:
-                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
-                    st.button("Run Plasma Energy Configuration Training", disabled=True, use_container_width=True, key="plasma_energy_disabled")
-                elif os.environ.get("DEPLOYMENT_MODE") == "production":
-                    st.info("ℹ️ Training is disabled in production deployment.")
-                    st.button("Run Plasma Energy Configuration Training", disabled=True, use_container_width=True, key="plasma_energy_disabled_no_key")
-                else:
-                    # Create containers for progress updates
-                    progress_container = st.empty()
-                    results_container = st.empty()
-                    
-                    if st.button("Run Plasma Energy Configuration Training", use_container_width=True, key="plasma_energy"):
-                        with progress_container.container():
-                            st.write("Starting Plasma Energy Configuration training...")
-                            
-                        try:
-                            # Run the plasma energy configuration training
-                            success = run_plasma_energy_config_training()
-                            
-                            with results_container.container():
-                                if success:
-                                    st.success("✅ Plasma Energy Configuration training completed successfully!")
-                                else:
-                                    st.error("❌ Error during Plasma Energy Configuration training.")
-                        except Exception as e:
-                            with results_container.container():
-                                st.error(f"❌ Error during Plasma Energy Configuration training: {str(e)}")
+                # Create containers for progress updates
+                progress_container = st.empty()
+                results_container = st.empty()
+                
+                if st.button("Run Plasma Energy Configuration Training", use_container_width=True, key="plasma_energy"):
+                    with progress_container.container():
+                        st.write("Starting Plasma Energy Configuration training...")
+                        
+                    try:
+                        # Run the plasma energy configuration training
+                        success = run_plasma_energy_config_training()
+                        
+                        with results_container.container():
+                            if success:
+                                st.success("✅ Plasma Energy Configuration training completed successfully!")
+                            else:
+                                st.error("❌ Error during Plasma Energy Configuration training.")
+                    except Exception as e:
+                        with results_container.container():
+                            st.error(f"❌ Error during Plasma Energy Configuration training: {str(e)}")
             
             # Create the Plasma Energy Mathematical Proofs tab content
             with plasma_energy_proofs_tab:
