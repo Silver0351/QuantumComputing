@@ -5614,6 +5614,28 @@ def render_ai_training_tab():
                             with results_container.container():
                                 st.error(f"❌ Error during Temporal Well mathematical proofs training: {str(e)}")
 
+        elif tab_category == "Differential Coupling OAM":
+            train_tab1 = None
+            train_tab2 = None
+            train_tab3 = None
+            train_tab4 = None
+            train_tab5 = None
+            train_tab6 = None
+            train_tab7 = None
+            train_tab8 = None
+            train_tab9 = None
+            train_tab10 = None
+            train_tab11 = None
+            train_tab12 = None
+            train_tab13 = None
+            
+            # Import and use the Differential Coupling OAM tab renderer
+            try:
+                from components.differential_coupling_oam_tab import render_differential_coupling_oam_tabs
+                render_differential_coupling_oam_tabs()
+            except Exception as e:
+                st.error(f"Error loading Differential Coupling OAM training module: {str(e)}")
+
         elif tab_category == "Mathematical Proofs":
             train_tab1 = None
             train_tab2 = None

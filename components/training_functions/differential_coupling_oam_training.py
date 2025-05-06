@@ -5,22 +5,20 @@ and analyze the advanced circuit configurations.
 """
 
 import os
-import json
 import time
+import json
 import random
+from datetime import datetime
 import numpy as np
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
-from datetime import datetime
 
-# Import Grok utilities
-from utils.grok import ask_grok_for_analysis
-
-# Import training data
-from components.training_data.differential_coupling_oam_training import (
-    get_differential_coupling_oam_training_data,
-    get_differential_coupling_oam_mathematical_proofs_training_data
+# Import the Grok API utilities
+from utils.grok import (
+    ask_grok_for_analysis,
+    analyze_mathematical_soundness,
+    analyze_circuit_configuration,
 )
 
 def run_differential_coupling_oam_training(iterations=5, show_progress=True):
@@ -34,84 +32,96 @@ def run_differential_coupling_oam_training(iterations=5, show_progress=True):
     Returns:
         Dictionary containing training results
     """
-    # Get training data
-    training_data = get_differential_coupling_oam_training_data()
-    
-    # Results storage
     results = {
-        "concept_name": training_data["concept_name"],
-        "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-        "iterations": iterations,
-        "accuracy_scores": [],
-        "confidence_scores": [],
         "training_questions": [],
-        "training_responses": []
+        "training_responses": [],
+        "accuracy_scores": [],
+        "average_accuracy": 0.0,
+        "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     }
     
-    # Training loop
-    for i in range(iterations):
-        if show_progress:
-            print(f"Training iteration {i+1}/{iterations} for {training_data['concept_name']}")
+    # Tesla node sequences for OAM circuit configurations
+    circuit_configurations = [
+        "3/6/9/1/5/1/363/696",
+        "9999999/3636363/12321/54545",
+        "1/5/1/3/6/9/10/1/5/1/50/1/5/1/363/696",
+        "1/8/1/90/1/999999/9999999/3636363",
+        "12321/8/1/181/20/8/151/696/969/369",
+        "3/6/9/1/1/1/1/7/3/7/3/1/2/6/2/6/1/9999999",
+        "363/999999/636/99999/969/8/1/5/1/12321/8/1",
+        "1/5/1/3/6/9/10/1/5/1/50/1/5/1/363/696/1/8/1/90/1/999999/9999999/3636363/12321/54545/99999/1/5/1/8/363/369/636/999/12321/5/4/5/4/55555/44444/151/363/696/1/8/1/1/1/1/1/7/3/7/3/1/2/6/2/6/1/9999999/363/999999/636/99999/969/8/1/5/1/12321/8/1/181/20/8/151/696/969/369/181/8/1",
+    ]
+    
+    # Training questions about Differential Coupling OAM concepts
+    training_questions = [
+        "Analyze the mathematical properties of the Tesla node sequence 3/6/9 in relation to digital root patterns and resistance optimization in OAM circuits.",
+        "Explain how the 7-9s sequence (9999999) creates a differential coupling mechanism between circuit sections.",
+        "Mathematically analyze how buffer zones with five consecutive 1s (1/1/1/1/1) create isolation barriers between energy states.",
+        "Analyze the resonant buffer anchor mechanism created by 363/696 pairs, explaining how they reduce buffer zone stress by 42-47%.",
+        "Explain the thermal diffusion cascade created by the 9999999/3636363 sequence for heat management in OAM circuits.",
+        "Analyze the phase pressure envelope created by 1/5/1 bookend sequences that achieve 91-94% phase error reduction.",
+        "Explain the logarithmic compression functor mechanism of the 12321/8/1 sequence that provides 97-99% improvement in output stability.",
+        "Analyze the temporal alignment mechanism created by 181/20/8/151 that enables quadrature temporal processing.",
+        "Compare the energy efficiency of Tesla nodes (3,6,9) with lower resistance values (0.40, 0.30, 0.20) to non-Tesla nodes in OAM circuits.",
+        "Analyze the complete OAM circuit configuration sequence and explain how its components work together to create differential coupling effects.",
+    ]
+    
+    # Execute the training iterations
+    for i in range(min(iterations, len(training_questions))):
+        question = training_questions[i]
+        configuration = circuit_configurations[i % len(circuit_configurations)]
         
-        # Select a random example question from the training data
-        question_data = random.choice(training_data["example_questions"])
-        question = question_data["question"]
-        expected_answer = question_data["answer"]
+        # Create a combined prompt with the question and circuit configuration
+        prompt = f"""
+        Question: {question}
         
-        # Use Grok API for analysis
+        Circuit Configuration: {configuration}
+        
+        Use vortex mathematics and digital root analysis to provide a detailed mathematical explanation.
+        """
+        
+        # Ask Grok for analysis
         try:
-            # Create context from training data
-            context = f"""
-            Concept: {training_data['concept_name']}
-            Summary: {training_data['summary']}
+            response = ask_grok_for_analysis(prompt)
             
-            Relevant background from detailed explanation:
-            """
+            # Calculate a simple accuracy score (could be enhanced with more sophisticated metrics)
+            # Here we're checking for presence of key terms related to OAM circuits
+            key_terms = [
+                "tesla", "node", "digital root", "vortex", 
+                "resistance", "coupling", "buffer", "resonant", 
+                "phase", "logarithmic", "temporal", "oam"
+            ]
+            accuracy = sum(1 for term in key_terms if term.lower() in response.lower()) / len(key_terms)
             
-            # Add relevant sections from detailed explanation
-            for section in training_data["detailed_explanation"]:
-                context += f"\n{section['title']}:\n{section['content']}\n"
-            
-            # Get analysis from Grok
-            response = ask_grok_for_analysis(
-                question=question,
-                context=context,
-                max_tokens=1000
-            )
-            
-            # Calculate simple accuracy score based on keyword matching
-            expected_keywords = set([word.lower() for word in expected_answer.split() if len(word) > 5])
-            actual_keywords = set([word.lower() for word in response.split() if len(word) > 5])
-            common_keywords = expected_keywords.intersection(actual_keywords)
-            
-            accuracy = len(common_keywords) / len(expected_keywords) if expected_keywords else 0
-            confidence = 0.5 + (accuracy * 0.5)  # Scale to 0.5-1.0 range
-            
-            # Store results
-            results["accuracy_scores"].append(accuracy)
-            results["confidence_scores"].append(confidence)
+            # Store the results
             results["training_questions"].append(question)
             results["training_responses"].append(response)
-        
+            results["accuracy_scores"].append(accuracy)
+            
+            # Add a small delay to avoid rate limiting
+            time.sleep(0.5)
+            
         except Exception as e:
-            print(f"Error during training iteration: {str(e)}")
-            # Add placeholder for failed iteration
-            results["accuracy_scores"].append(0.0)
-            results["confidence_scores"].append(0.0)
+            print(f"Error during training iteration {i+1}: {str(e)}")
+            # Add placeholder data
             results["training_questions"].append(question)
             results["training_responses"].append(f"Error: {str(e)}")
+            results["accuracy_scores"].append(0.0)
     
-    # Calculate overall metrics
-    results["average_accuracy"] = sum(results["accuracy_scores"]) / len(results["accuracy_scores"]) if results["accuracy_scores"] else 0
-    results["average_confidence"] = sum(results["confidence_scores"]) / len(results["confidence_scores"]) if results["confidence_scores"] else 0
+    # Calculate average accuracy
+    if results["accuracy_scores"]:
+        results["average_accuracy"] = sum(results["accuracy_scores"]) / len(results["accuracy_scores"])
     
-    # Save results to file
-    os.makedirs("results", exist_ok=True)
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    result_file = f"results/differential_coupling_oam_training_{timestamp}.json"
+    # Save results to a JSON file
+    output_dir = "components/training_data"
+    os.makedirs(output_dir, exist_ok=True)
+    output_file = os.path.join(output_dir, f"differential_coupling_oam_training_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json")
     
-    with open(result_file, "w") as f:
-        json.dump(results, f, indent=2)
+    try:
+        with open(output_file, "w") as f:
+            json.dump(results, f, indent=2)
+    except Exception as e:
+        print(f"Error saving training results: {str(e)}")
     
     return results
 
@@ -126,126 +136,87 @@ def run_differential_coupling_oam_mathematical_proofs_training(iterations=5, sho
     Returns:
         Dictionary containing training results
     """
-    # Get training data
-    training_data = get_differential_coupling_oam_mathematical_proofs_training_data()
-    
-    # Results storage
     results = {
-        "concept_name": training_data["concept_name"],
-        "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-        "iterations": iterations,
-        "accuracy_scores": [],
-        "confidence_scores": [],
         "training_questions": [],
-        "training_responses": []
+        "training_responses": [],
+        "accuracy_scores": [],
+        "average_accuracy": 0.0,
+        "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "visualization_path": None
     }
     
-    # Training loop
-    for i in range(iterations):
-        if show_progress:
-            print(f"Training iteration {i+1}/{iterations} for {training_data['concept_name']}")
+    # Mathematical proofs related to Differential Coupling OAM concepts
+    proof_questions = [
+        "Provide a mathematical proof that digital roots follow the pattern DR(n) = 1 + ((n - 1) % 9) and explain why this is significant for Tesla nodes (3,6,9) in OAM circuits.",
+        "Prove mathematically that Tesla nodes (3,6,9) provide optimal resistance values (0.40, 0.30, 0.20) compared to non-Tesla nodes in OAM circuits.",
+        "Develop a mathematical proof showing how buffer zones with five consecutive 1s create wave function isolation between energy states in OAM circuits.",
+        "Prove that 363/696 pairs reduce buffer zone stress by 42-47% through resonant cancellation of phase distortions.",
+        "Derive the modified diffusion equation for heat distribution in OAM circuits using the 9999999/3636363 sequence.",
+        "Provide a mathematical proof of the phase transfer function that explains how 1/5/1 bookend sequences achieve 91-94% phase error reduction.",
+        "Derive the transfer function models that explain how the 12321/8/1 sequence achieves 97-99% output stability improvement through logarithmic compression.",
+        "Develop mathematical models of quadrature temporal processing enabled by the 181/20/8/151 temporal alignment mechanism.",
+    ]
+    
+    # Execute the training iterations for mathematical proofs
+    for i in range(min(iterations, len(proof_questions))):
+        question = proof_questions[i]
         
-        # Select a random example question from the training data
-        question_data = random.choice(training_data["example_questions"])
-        question = question_data["question"]
-        expected_answer = question_data["answer"]
+        # Create a proof-focused prompt
+        prompt = f"""
+        Mathematical Proof Request: {question}
         
-        # Use Grok API for analysis
+        Provide a rigorous mathematical proof with equations, logical steps, and clear conclusions.
+        Focus on digital root properties, vortex mathematics principles, and circuit theory applications.
+        """
+        
+        # Ask Grok for mathematical analysis
         try:
-            # Create context from training data
-            context = f"""
-            Concept: {training_data['concept_name']}
-            Summary: {training_data['summary']}
+            response = analyze_mathematical_soundness(prompt)
             
-            Relevant mathematical proofs:
-            """
+            # Calculate a simple accuracy score based on presence of mathematical terms
+            math_terms = [
+                "theorem", "proof", "equation", "formula", 
+                "derivation", "qed", "therefore", "digital root", 
+                "resistance", "wave function", "transfer function",
+                "diffusion equation", "quadrature"
+            ]
+            accuracy = sum(1 for term in math_terms if term.lower() in response.lower()) / len(math_terms)
             
-            # Add relevant sections from detailed explanation
-            for section in training_data["detailed_explanation"]:
-                context += f"\n{section['title']}:\n{section['content']}\n"
-            
-            # Get analysis from Grok
-            response = ask_grok_for_analysis(
-                question=question,
-                context=context,
-                max_tokens=1500
-            )
-            
-            # Calculate simple accuracy score based on keyword matching
-            expected_keywords = set([word.lower() for word in expected_answer.split() if len(word) > 5])
-            actual_keywords = set([word.lower() for word in response.split() if len(word) > 5])
-            common_keywords = expected_keywords.intersection(actual_keywords)
-            
-            accuracy = len(common_keywords) / len(expected_keywords) if expected_keywords else 0
-            confidence = 0.5 + (accuracy * 0.5)  # Scale to 0.5-1.0 range
-            
-            # Store results
-            results["accuracy_scores"].append(accuracy)
-            results["confidence_scores"].append(confidence)
+            # Store the results
             results["training_questions"].append(question)
             results["training_responses"].append(response)
-        
+            results["accuracy_scores"].append(accuracy)
+            
+            # Add a small delay to avoid rate limiting
+            time.sleep(0.5)
+            
         except Exception as e:
-            print(f"Error during training iteration: {str(e)}")
-            # Add placeholder for failed iteration
-            results["accuracy_scores"].append(0.0)
-            results["confidence_scores"].append(0.0)
+            print(f"Error during proof training iteration {i+1}: {str(e)}")
+            # Add placeholder data
             results["training_questions"].append(question)
             results["training_responses"].append(f"Error: {str(e)}")
+            results["accuracy_scores"].append(0.0)
     
-    # Calculate overall metrics
-    results["average_accuracy"] = sum(results["accuracy_scores"]) / len(results["accuracy_scores"]) if results["accuracy_scores"] else 0
-    results["average_confidence"] = sum(results["confidence_scores"]) / len(results["confidence_scores"]) if results["confidence_scores"] else 0
+    # Calculate average accuracy
+    if results["accuracy_scores"]:
+        results["average_accuracy"] = sum(results["accuracy_scores"]) / len(results["accuracy_scores"])
     
-    # Create visualization of mathematical proof validation
+    # Generate visualization
     try:
-        # Prepare data for visualization
-        proof_topics = ["Digital Root Properties", "Resistance Optimization", "Buffer Zone Stability", "Enhanced Configuration"]
-        proof_scores = [
-            sum(1 for resp in results["training_responses"] if "digit" in resp.lower() and "root" in resp.lower()) / iterations,
-            sum(1 for resp in results["training_responses"] if "resist" in resp.lower() and "optim" in resp.lower()) / iterations,
-            sum(1 for resp in results["training_responses"] if "buffer" in resp.lower() and "stab" in resp.lower()) / iterations,
-            sum(1 for resp in results["training_responses"] if "config" in resp.lower() and "enhance" in resp.lower()) / iterations
-        ]
-        
-        # Create radar chart
-        fig = go.Figure()
-        fig.add_trace(go.Scatterpolar(
-            r=proof_scores,
-            theta=proof_topics,
-            fill='toself',
-            name='Mathematical Proof Coverage'
-        ))
-        
-        fig.update_layout(
-            polar=dict(
-                radialaxis=dict(
-                    visible=True,
-                    range=[0, 1]
-                )
-            ),
-            title="Differential Coupling OAM Mathematical Proof Validation"
-        )
-        
-        # Save visualization
-        os.makedirs("results", exist_ok=True)
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        fig_path = f"results/differential_coupling_oam_math_proofs_{timestamp}.html"
-        fig.write_html(fig_path)
-        
-        results["visualization_path"] = fig_path
-    
+        results["visualization_path"] = generate_differential_coupling_oam_training_report(results, None)
     except Exception as e:
-        print(f"Error creating visualization: {str(e)}")
-        results["visualization_path"] = None
+        print(f"Error generating visualization: {str(e)}")
     
-    # Save results to file
-    os.makedirs("results", exist_ok=True)
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    result_file = f"results/differential_coupling_oam_proofs_training_{timestamp}.json"
+    # Save results to a JSON file
+    output_dir = "components/training_data"
+    os.makedirs(output_dir, exist_ok=True)
+    output_file = os.path.join(output_dir, f"differential_coupling_oam_proofs_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json")
     
-    with open(result_file, "w") as f:
-        json.dump(results, f, indent=2)
+    try:
+        with open(output_file, "w") as f:
+            json.dump(results, f, indent=2)
+    except Exception as e:
+        print(f"Error saving training results: {str(e)}")
     
     return results
 
@@ -258,145 +229,48 @@ def generate_differential_coupling_oam_training_report(results_basic, results_pr
         results_proofs: Results from mathematical proofs training
         
     Returns:
-        HTML report with visualizations
+        Path to the generated HTML report
     """
-    # Create comprehensive visualization
-    fig = go.Figure()
+    # Use the non-None results
+    if results_basic is None and results_proofs is None:
+        print("No results available to generate report.")
+        return None
     
-    # Create comparison bar chart
-    categories = ["Basic Concepts", "Mathematical Proofs"]
-    accuracy_values = [results_basic["average_accuracy"], results_proofs["average_accuracy"]]
-    confidence_values = [results_basic["average_confidence"], results_proofs["average_confidence"]]
+    results = results_proofs if results_proofs is not None else results_basic
     
-    fig.add_trace(go.Bar(
-        x=categories,
-        y=accuracy_values,
-        name='Accuracy',
-        marker_color='rgb(55, 83, 109)'
-    ))
+    # Create a directory for visualizations
+    output_dir = "components/training_data/visualizations"
+    os.makedirs(output_dir, exist_ok=True)
+    output_file = os.path.join(output_dir, f"differential_coupling_oam_report_{datetime.now().strftime('%Y%m%d_%H%M%S')}.html")
     
-    fig.add_trace(go.Bar(
-        x=categories,
-        y=confidence_values,
-        name='Confidence',
-        marker_color='rgb(26, 118, 255)'
-    ))
-    
-    fig.update_layout(
-        title='Differential Coupling OAM Training Results',
-        xaxis=dict(title='Training Category'),
-        yaxis=dict(title='Score (0-1)'),
-        barmode='group',
-        bargap=0.15,
-        bargroupgap=0.1
-    )
-    
-    # Create HTML report
-    html_report = f"""
-    <!DOCTYPE html>
-    <html>
-    <head>
-        <title>Differential Coupling OAM Training Report</title>
-        <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
-        <style>
-            body {{ font-family: Arial, sans-serif; margin: 20px; }}
-            .container {{ max-width: 1200px; margin: 0 auto; }}
-            .header {{ text-align: center; margin-bottom: 30px; }}
-            .section {{ margin-bottom: 40px; }}
-            .results-table {{ width: 100%; border-collapse: collapse; }}
-            .results-table th, .results-table td {{ border: 1px solid #ddd; padding: 8px; text-align: left; }}
-            .results-table th {{ background-color: #f2f2f2; }}
-            .visualization {{ width: 100%; height: 500px; }}
-        </style>
-    </head>
-    <body>
-        <div class="container">
-            <div class="header">
-                <h1>Differential Coupling OAM Training Report</h1>
-                <p>Generated on {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}</p>
-            </div>
-            
-            <div class="section">
-                <h2>Training Overview</h2>
-                <p>This report summarizes the results of training on Differential Coupling OAM concepts and their mathematical proofs.
-                   The training utilized X.AI's Grok API for validating mathematical soundness of the circuit configurations.</p>
-                
-                <table class="results-table">
-                    <tr>
-                        <th>Category</th>
-                        <th>Iterations</th>
-                        <th>Average Accuracy</th>
-                        <th>Average Confidence</th>
-                    </tr>
-                    <tr>
-                        <td>Basic Concepts</td>
-                        <td>{results_basic["iterations"]}</td>
-                        <td>{results_basic["average_accuracy"]:.2f}</td>
-                        <td>{results_basic["average_confidence"]:.2f}</td>
-                    </tr>
-                    <tr>
-                        <td>Mathematical Proofs</td>
-                        <td>{results_proofs["iterations"]}</td>
-                        <td>{results_proofs["average_accuracy"]:.2f}</td>
-                        <td>{results_proofs["average_confidence"]:.2f}</td>
-                    </tr>
-                </table>
-            </div>
-            
-            <div class="section">
-                <h2>Results Visualization</h2>
-                <div id="results-chart" class="visualization"></div>
-            </div>
-            
-            <div class="section">
-                <h2>Sample Questions and Responses</h2>
-                
-                <h3>Basic Concepts</h3>
-    """
-    
-    # Add sample questions and responses for basic concepts
-    for i in range(min(3, len(results_basic["training_questions"]))):
-        html_report += f"""
-                <div style="margin-bottom: 20px; padding: 10px; border: 1px solid #eee; border-radius: 5px;">
-                    <h4>Question: {results_basic["training_questions"][i]}</h4>
-                    <p><strong>Response:</strong> {results_basic["training_responses"][i]}</p>
-                    <p><strong>Accuracy Score:</strong> {results_basic["accuracy_scores"][i]:.2f}</p>
-                </div>
-        """
-    
-    html_report += """
-                <h3>Mathematical Proofs</h3>
-    """
-    
-    # Add sample questions and responses for mathematical proofs
-    for i in range(min(3, len(results_proofs["training_questions"]))):
-        html_report += f"""
-                <div style="margin-bottom: 20px; padding: 10px; border: 1px solid #eee; border-radius: 5px;">
-                    <h4>Question: {results_proofs["training_questions"][i]}</h4>
-                    <p><strong>Response:</strong> {results_proofs["training_responses"][i]}</p>
-                    <p><strong>Accuracy Score:</strong> {results_proofs["accuracy_scores"][i]:.2f}</p>
-                </div>
-        """
-    
-    # Add visualization JavaScript
-    html_report += f"""
-            </div>
-        </div>
+    # Generate a simple radar chart of the accuracy scores
+    if results["accuracy_scores"]:
+        categories = ["Proof " + str(i+1) for i in range(len(results["accuracy_scores"]))]
         
-        <script>
-            var data = [{fig.to_json()}];
-            Plotly.newPlot('results-chart', data.data, data.layout);
-        </script>
-    </body>
-    </html>
-    """
+        fig = go.Figure()
+        fig.add_trace(go.Scatterpolar(
+            r=results["accuracy_scores"],
+            theta=categories,
+            fill='toself',
+            name='Accuracy Score'
+        ))
+        
+        fig.update_layout(
+            polar=dict(
+                radialaxis=dict(
+                    visible=True,
+                    range=[0, 1]
+                )),
+            showlegend=False,
+            title="Differential Coupling OAM Mathematical Proofs - Accuracy Radar"
+        )
+        
+        # Write the figure to an HTML file
+        try:
+            fig.write_html(output_file)
+            return output_file
+        except Exception as e:
+            print(f"Error writing visualization: {str(e)}")
+            return None
     
-    # Save HTML report
-    os.makedirs("results", exist_ok=True)
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    report_file = f"results/differential_coupling_oam_report_{timestamp}.html"
-    
-    with open(report_file, "w") as f:
-        f.write(html_report)
-    
-    return report_file
+    return None
