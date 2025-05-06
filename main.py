@@ -13,6 +13,10 @@ st.set_page_config(
     layout="wide"
 )
 
+# Set session state for training
+if "TRAINING_COMPLETED" not in st.session_state:
+    st.session_state["TRAINING_COMPLETED"] = False
+
 # Apply training runner fixes for robust error handling across all specialized training methods
 try:
     from fix_training_integration import initialize_fixes
