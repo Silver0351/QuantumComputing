@@ -104,6 +104,12 @@ try:
         run_temporal_well_proofs_training,
         run_plasma_technology_training
     )
+    # Import the Differential Coupling OAM training module
+    from components.training_functions.differential_coupling_oam_training import (
+        run_differential_coupling_oam_training,
+        run_differential_coupling_oam_mathematical_proofs_training,
+        generate_differential_coupling_oam_training_report
+    )
     new_training_modules_available = True
     print("New training modules for advanced components have been imported.")
 except ImportError as e:
@@ -230,7 +236,7 @@ def init_xai_component_training():
         return False
 
 # Constant to indicate if training has been completed (set to True to disable training)
-TRAINING_COMPLETED = True  # Set to True to disable training for deployment
+TRAINING_COMPLETED = False  # Set to False to enable training
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""
@@ -308,7 +314,10 @@ class TrainingRunner:
             "grok_circuit_analysis_proofs": [],
             # Wardenclyffe Tower Analysis Training
             "wardenclyffe_tower": [],
-            "wardenclyffe_tower_proofs": []
+            "wardenclyffe_tower_proofs": [],
+            # Differential Coupling OAM Analysis Training
+            "differential_coupling_oam": [],
+            "differential_coupling_oam_proofs": [],
         }
         self.completed_iterations = {
             "standard": [],
@@ -366,6 +375,9 @@ class TrainingRunner:
             "circuit_design": [],
             "circuit_design_proofs": [],
             # Grok Circuit Analysis Training
+            # Differential Coupling OAM Analysis Training
+            "differential_coupling_oam": [],
+            "differential_coupling_oam_proofs": [],
             "grok_circuit_analysis": [],
             "grok_circuit_analysis_proofs": [],
             # Wardenclyffe Tower Analysis Training
@@ -556,7 +568,10 @@ class TrainingRunner:
             45: "grok_circuit_analysis_proofs",
             # Wardenclyffe Tower Analysis Training
             46: "wardenclyffe_tower",
-            47: "wardenclyffe_tower_proofs"
+            47: "wardenclyffe_tower_proofs",
+            # Differential Coupling OAM Analysis Training
+            48: "differential_coupling_oam",
+            49: "differential_coupling_oam_proofs"
         }
         return set_map.get(set_number, "standard")
     
@@ -799,6 +814,14 @@ class TrainingRunner:
     def run_wardenclyffe_tower_proofs_iterations(self, progress_container):
         """Run all Wardenclyffe Tower mathematical proof iterations"""
         return self.run_all_iterations(progress_container, set_number=47, max_iterations=6)
+        
+    def run_differential_coupling_oam_iterations(self, progress_container):
+        """Run all Differential Coupling OAM Analysis iterations"""
+        return self.run_all_iterations(progress_container, set_number=48, max_iterations=10)
+        
+    def run_differential_coupling_oam_proofs_iterations(self, progress_container):
+        """Run all Differential Coupling OAM Analysis mathematical proof iterations"""
+        return self.run_all_iterations(progress_container, set_number=49, max_iterations=8)
 
 
 def patch_training_runner():
