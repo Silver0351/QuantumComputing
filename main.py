@@ -1959,6 +1959,12 @@ def main():
             except Exception as e:
                 st.warning(f"Circuit Design component is not available: {str(e)}")
                 
+        elif st.session_state.active_tab == "Differential Coupling OAM":
+            try:
+                render_differential_coupling_oam_tab()
+            except Exception as e:
+                st.warning(f"Differential Coupling OAM component is not available: {str(e)}")
+                
         elif st.session_state.active_tab == "Grok Analysis":
             try:
                 show_xai_analysis_tab()
