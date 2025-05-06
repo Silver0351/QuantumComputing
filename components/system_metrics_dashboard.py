@@ -321,6 +321,16 @@ METRICS_CATEGORIES = {
         "Harmonic-Gravitational Ratio Balance",
         "Musical Notation Conversion Fidelity"
     ],
+    "Differential Coupling OAM Circuits": [
+        "Energy Efficiency",
+        "Field Coherence",
+        "Coupling Efficiency",
+        "Temporal Resolution",
+        "Component Tolerance Range",
+        "Heat Distribution Uniformity",
+        "Self-Calibration Capability",
+        "Quadrature Processing Precision"
+    ],
     "Harmonic Flux Tunneling Metrics": [
         "Flux Field Gradient Optimization",
         "Harmonic Channel Formation Efficiency",
