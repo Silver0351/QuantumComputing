@@ -6685,3 +6685,66 @@ def run_dr_proton_config_proofs_training_with_xai():
     except Exception as e:
         st.error(f"Error running DR Proton Config proofs training with XAI: {e}")
         return []
+
+# Differential Coupling OAM training functions
+def run_differential_coupling_oam_training_function():
+    """Run training on the Differential Coupling OAM circuits"""
+    runner = st.session_state.get("training_runner")
+    if not runner:
+        runner = TrainingRunner()
+        st.session_state["training_runner"] = runner
+    
+    # Set up a progress container for updates
+    progress_container = st.empty()
+    
+    # Run the training process
+    st.write("Starting Differential Coupling OAM circuits training...")
+    
+    try:
+        # Import and run the specific training function
+        from components.training_functions.differential_coupling_oam_training import run_differential_coupling_oam_training
+        
+        # Run the training
+        results = run_differential_coupling_oam_training(progress_container)
+        
+        if results:
+            st.success("Differential Coupling OAM circuits training completed successfully!")
+            return results
+        else:
+            st.error("Differential Coupling OAM circuits training failed")
+            return []
+    except Exception as e:
+        st.error(f"Error during Differential Coupling OAM circuits training: {e}")
+        st.write("Make sure you have the necessary components installed correctly.")
+        return []
+
+def run_differential_coupling_oam_proofs_training_function():
+    """Run training on the Differential Coupling OAM circuits mathematical proofs"""
+    runner = st.session_state.get("training_runner")
+    if not runner:
+        runner = TrainingRunner()
+        st.session_state["training_runner"] = runner
+    
+    # Set up a progress container for updates
+    progress_container = st.empty()
+    
+    # Run the training process
+    st.write("Starting Differential Coupling OAM circuits mathematical proofs training...")
+    
+    try:
+        # Import and run the specific training function
+        from components.training_functions.differential_coupling_oam_training import run_differential_coupling_oam_mathematical_proofs_training
+        
+        # Run the training
+        results = run_differential_coupling_oam_mathematical_proofs_training(progress_container)
+        
+        if results:
+            st.success("Differential Coupling OAM circuits mathematical proofs training completed successfully!")
+            return results
+        else:
+            st.error("Differential Coupling OAM circuits mathematical proofs training failed")
+            return []
+    except Exception as e:
+        st.error(f"Error during Differential Coupling OAM circuits mathematical proofs training: {e}")
+        st.write("Make sure you have the necessary components installed correctly.")
+        return []
