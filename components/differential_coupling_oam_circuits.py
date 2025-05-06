@@ -18,6 +18,9 @@ import io
 import base64
 import math
 
+# Import enhanced configuration module
+from components.enhanced_configuration import render_enhanced_configuration_section
+
 def digital_root(n):
     """Calculate the digital root of a number"""
     if n == 0:
