@@ -13,6 +13,7 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 import matplotlib.colors as colors
 from matplotlib.colors import LinearSegmentedColormap
+from scipy.signal import hilbert
 import io
 import base64
 import math
@@ -1099,8 +1100,8 @@ def create_phase_differential_chart():
         else:
             y[i] = y3[i]
             
-    # Calculate instantaneous phase
-    analytic_signal = np.abs(y) * np.exp(1j * np.unwrap(np.angle(y + 1j*np.imag(np.fft.hilbert(y)))))
+    # Calculate instantaneous phase using scipy's hilbert transform
+    analytic_signal = hilbert(y)
     instantaneous_phase = np.unwrap(np.angle(analytic_signal))
     
     # Calculate phase derivative
