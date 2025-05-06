@@ -42,12 +42,13 @@ def render_differential_coupling_oam_tab():
     """)
     
     # Create tabs for different aspects of the framework
-    tab1, tab2, tab3, tab4, tab5 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
         "📚 Fundamentals", 
         "🌀 OAM Generation", 
         "🔄 Differential Coupling", 
         "🔬 Design Patterns", 
-        "📊 Performance Metrics"
+        "📊 Performance Metrics",
+        "⚡ Enhanced Configuration"
     ])
     
     with tab1:
@@ -64,6 +65,9 @@ def render_differential_coupling_oam_tab():
         
     with tab5:
         render_performance_metrics_section()
+        
+    with tab6:
+        render_enhanced_configuration_section()
 
 def render_fundamentals_section():
     """Render the fundamentals of differential coupling OAM circuits"""
