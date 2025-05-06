@@ -201,3 +201,71 @@ def analyze_image_with_grok(base64_image, analysis_prompt):
             )
         else:
             return f"Error accessing X.AI API: {error_message}"
+# Added functions for OAM circuit analysis
+def analyze_oam_circuit_config(circuit_sequence, detail_level="high"):
+    """
+    Analyze an OAM circuit configuration sequence for mathematical properties and optimization.
+    
+    Args:
+        circuit_sequence: The OAM circuit sequence to analyze
+        detail_level: Level of detail for the analysis (low, medium, high)
+        
+    Returns:
+        Detailed analysis of the OAM circuit configuration
+    """
+    prompt = (
+        f"Analyze the following Differential Coupling OAM circuit configuration sequence:\n\n"
+        f"{circuit_sequence}\n\n"
+        "Please provide a detailed analysis addressing:\n"
+        "1. Mathematical properties of the Tesla nodes (3, 6, 9) in this configuration\n"
+        "2. Buffer zone effectiveness with consecutive 1s\n"
+        "3. Resonant buffer anchor mechanisms (363/696 pairs)\n"
+        "4. Thermal diffusion properties of 9999999/3636363 sequences\n"
+        "5. Phase pressure envelope created by 1/5/1 bookends\n"
+        "6. Logarithmic compression functor mechanisms (12321/8/1)\n"
+        "7. Temporal alignment mechanisms (181/20/8/151)\n"
+        "8. Overall differential coupling effectiveness\n"
+    )
+    
+    # Adjust detail level
+    if detail_level.lower() == "medium":
+        prompt += "\nProvide a moderately detailed analysis focusing on the most critical components."
+    elif detail_level.lower() == "low":
+        prompt += "\nProvide a high-level summary of the key mathematical properties."
+    else:  # high detail (default)
+        prompt += "\nProvide a comprehensive mathematical analysis with detailed insights on all components."
+    
+    return ask_grok_for_analysis(prompt)
+
+def get_oam_optimization_suggestions(circuit_sequence, known_issues=None):
+    """
+    Get optimization suggestions for an OAM circuit configuration.
+    
+    Args:
+        circuit_sequence: The OAM circuit sequence to optimize
+        known_issues: Optional description of known issues with the circuit
+        
+    Returns:
+        Optimization suggestions for the OAM circuit
+    """
+    prompt = (
+        f"Analyze and optimize the following Differential Coupling OAM circuit configuration:\n\n"
+        f"{circuit_sequence}\n\n"
+    )
+    
+    if known_issues:
+        prompt += f"Known issues with this configuration:\n{known_issues}\n\n"
+    
+    prompt += (
+        "Please provide optimization suggestions addressing:\n"
+        "1. Buffer zone stress reduction\n"
+        "2. Enhanced thermal management\n"
+        "3. Phase error reduction\n"
+        "4. Output stability improvement\n"
+        "5. Temporal resolution enhancement\n"
+        "6. Tesla node resonance optimization\n"
+        "7. Differential coupling mechanisms\n"
+        "8. Specific sequence modifications with justifications\n"
+    )
+    
+    return ask_grok_for_analysis(prompt)
