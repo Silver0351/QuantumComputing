@@ -74,6 +74,7 @@ from components.wave_fission_tab import render_wave_fission_tab
 from components.multidimensional_capacitor_tab import render_multidimensional_capacitor_tab
 from components.enhanced_capacitor_tab import render_enhanced_capacitor_tab
 from components.circuit_design_tab import show_circuit_design_tab
+from components.differential_coupling_oam_circuits import render_differential_coupling_oam_tab
 
 # Import new fractal adaptive nodes components
 try:
@@ -977,6 +978,10 @@ def main():
         if st.sidebar.button("🔋 Circuit Design", key="nav_circuit_design", use_container_width=True,
                            help="Advanced multidimensional circuit design tutorial and simulator"):
             st.session_state.active_tab = "Circuit Design"
+            
+        if st.sidebar.button("🔄 Differential Coupling OAM", key="nav_differential_coupling", use_container_width=True,
+                           help="Design and analyze resonant circuits with orbital angular momentum and differential coupling"):
+            st.session_state.active_tab = "Differential Coupling OAM"
             
         if st.sidebar.button("🧠 Grok Circuit Analysis", key="nav_grok_analysis", use_container_width=True,
                            help="Use X.AI's Grok to analyze circuit configurations"):
