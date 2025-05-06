@@ -2769,6 +2769,7 @@ def render_ai_training_tab():
             "Grok Circuit Analysis",
             "Wardenclyffe Tower",
             "Plasma Technology",
+            "Differential Coupling OAM",
             "Mathematical Proofs"
         ])
         
