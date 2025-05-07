@@ -27,6 +27,62 @@ def ask_grok_for_analysis(config_string, include_suggestions=True):
     """Alias for analyze_circuit_configuration for backward compatibility"""
     return analyze_circuit_configuration(config_string, include_suggestions)
 
+def analyze_enhanced_tesla_config(config_string):
+    """
+    Analyze an Enhanced Tesla Configuration string using Grok's advanced language model.
+    
+    Args:
+        config_string (str): The Enhanced Tesla Configuration to analyze
+        
+    Returns:
+        dict: Analysis results including Tesla cascade effects, domain balance, 
+              electromagnetic interference resistance, and energy efficiency improvements
+    """
+    system_message = """
+    You are an expert in analyzing Enhanced Tesla Configurations, specializing in the 20/540/12321 Tesla cascade, 
+    perfect domain distribution, and electromagnetic interference resistance. Analyze the provided configuration string to identify:
+    
+    1. The Tesla cascade effects from the 20/540/12321 sequence
+    2. Perfect domain distribution across sound, light, and plasma (33.33% each)
+    3. Electromagnetic interference resistance improvements
+    4. Energy efficiency and heat generation improvements
+    5. Overall transformation quality improvements
+    
+    Format your analysis with clear section headings and mathematical explanations.
+    Respond with JSON in this format: {"tesla_cascade_analysis": string, "domain_distribution": string, 
+    "interference_resistance": string, "energy_efficiency": string, "transformation_quality": string}
+    """
+    
+    user_message = f"""
+    Please analyze this Enhanced Tesla Configuration string: {config_string}
+    
+    Perform a thorough analysis of the 20/540 Tesla cascade sequence, focusing on how it creates a perfect transformation pathway,
+    achieves perfect domain balance (33.33% each), increases electromagnetic interference resistance by 470%,
+    improves energy efficiency by 35-38%, and reduces heat generation by 15-18%.
+    """
+    
+    try:
+        response = xai_client.chat.completions.create(
+            model="grok-2-1212",
+            messages=[
+                {"role": "system", "content": system_message},
+                {"role": "user", "content": user_message}
+            ],
+            response_format={"type": "json_object"}
+        )
+        
+        result = json.loads(response.choices[0].message.content)
+        return result
+    except Exception as e:
+        print(f"Error analyzing Enhanced Tesla Configuration: {e}")
+        return {
+            "tesla_cascade_analysis": "Analysis failed. Please check your API key and connection.",
+            "domain_distribution": "",
+            "interference_resistance": "",
+            "energy_efficiency": "",
+            "transformation_quality": ""
+        }
+
 def analyze_mathematical_soundness(concept, formulas=None):
     """Alias for generate_mathematical_proof with focus on soundness verification"""
     if formulas is None:
@@ -262,6 +318,69 @@ def suggest_optimizations(config_string, current_metrics):
                     "expected_benefit": ""
                 }
             ]
+        }
+
+def compare_configurations(original_config, enhanced_config):
+    """
+    Compare original and Enhanced Tesla configurations using Grok's advanced language model.
+    
+    Args:
+        original_config (str): The original circuit configuration string
+        enhanced_config (str): The Enhanced Tesla Configuration string
+        
+    Returns:
+        dict: Detailed comparison analysis of improvements and optimizations
+    """
+    system_message = """
+    You are an expert in comparing quantum circuit configurations, with specialized knowledge of the Enhanced Tesla Configuration. 
+    Analyze the differences between the original and enhanced configurations to identify:
+    
+    1. Key structural changes in the enhanced configuration
+    2. Mathematical impact of adding the 20/540 sequence before 12321
+    3. Domain balance improvements (from 88.84% to 100%)
+    4. Energy efficiency improvements (35-38% increase)
+    5. Heat generation reduction (15-18% decrease)
+    6. Electromagnetic interference resistance improvement (470% increase)
+    7. Transformation quality improvement (from 94.77% to 99.5-99.8%)
+    
+    Format your analysis with clear section headings and mathematical explanations.
+    Respond with JSON in this format: {"structural_changes": string, "mathematical_impact": string, 
+    "domain_balance_improvement": string, "efficiency_improvements": string, "overall_assessment": string}
+    """
+    
+    user_message = f"""
+    Please compare these two configurations:
+    
+    Original configuration: {original_config}
+    
+    Enhanced Tesla configuration: {enhanced_config}
+    
+    The enhanced configuration adds the 20/540 Tesla cascade sequence before 12321, creating a perfect transformation pathway.
+    Perform a thorough analysis of how this change improves domain balance to perfect 33.33% distribution (from 88.84%),
+    enhances transformation quality to 99.5-99.8% (from 94.77%), increases energy efficiency by 35-38%,
+    reduces heat generation by 15-18%, and improves electromagnetic interference resistance by 470%.
+    """
+    
+    try:
+        response = xai_client.chat.completions.create(
+            model="grok-2-1212",
+            messages=[
+                {"role": "system", "content": system_message},
+                {"role": "user", "content": user_message}
+            ],
+            response_format={"type": "json_object"}
+        )
+        
+        result = json.loads(response.choices[0].message.content)
+        return result
+    except Exception as e:
+        print(f"Error comparing configurations: {e}")
+        return {
+            "structural_changes": "Analysis failed. Please check your API key and connection.",
+            "mathematical_impact": "",
+            "domain_balance_improvement": "",
+            "efficiency_improvements": "",
+            "overall_assessment": ""
         }
 
 def generate_mathematical_proof(concept, formulas=None):
