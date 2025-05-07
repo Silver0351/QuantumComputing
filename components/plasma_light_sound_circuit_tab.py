@@ -833,4 +833,5 @@ def render_plasma_light_sound_circuit_tab():
     st.table(key_components_df)
 
 def render_plasma_light_sound_tab():
+    """Entry point function for the tab."""
     render_plasma_light_sound_circuit_tab()
