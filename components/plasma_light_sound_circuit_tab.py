@@ -332,12 +332,12 @@ def render_plasma_light_sound_circuit_tab():
         st.markdown(f"""
         The original plasma-light-sound transformation circuit achieves exceptional performance with:
         
-        - **Transformation Quality**: {metrics['transformation_quality']:.2f}%
-        - **Stability**: {metrics['stability']:.2f}% with variance of only {metrics['stability_variance']:.6f}
-        - **Efficiency**: {metrics['efficiency']:.2f}%
-        - **Domain Distribution**: Sound {metrics['domain_distribution']['sound']:.2f}% / Light {metrics['domain_distribution']['light']:.2f}% / Plasma {metrics['domain_distribution']['plasma']:.2f}%
-        - **Domain Balance**: {metrics['domain_balance']:.2f}%
-        - **Overall Rating**: {metrics['rating']}
+        - **Transformation Quality**: {original_metrics['transformation_quality']:.2f}%
+        - **Stability**: {original_metrics['stability']:.2f}% with variance of only {original_metrics['stability_variance']:.6f}
+        - **Efficiency**: {original_metrics['efficiency']:.2f}%
+        - **Domain Distribution**: Sound {original_metrics['domain_distribution']['sound']:.2f}% / Light {original_metrics['domain_distribution']['light']:.2f}% / Plasma {original_metrics['domain_distribution']['plasma']:.2f}%
+        - **Domain Balance**: {original_metrics['domain_balance']:.2f}%
+        - **Overall Rating**: {original_metrics['rating']}
         
         This configuration enables unprecedented transformation of resonant fields into the plasma-light-sound domains with exceptional stability, precision, and efficiency.
         """)
@@ -361,8 +361,8 @@ def render_plasma_light_sound_circuit_tab():
         st.markdown(f"""
         The Enhanced Tesla Configuration of the plasma-light-sound circuit achieves optimal performance with:
         
-        - **Transformation Quality**: {enhanced_metrics['transformation_quality']:.2f}% (+{enhanced_metrics['transformation_quality'] - metrics['transformation_quality']:.2f}%)
-        - **Stability**: {enhanced_metrics['stability']:.2f}% with variance of only {enhanced_metrics['stability_variance']:.6f} ({(1 - enhanced_metrics['stability_variance']/metrics['stability_variance']) * 100:.1f}% improvement)
+        - **Transformation Quality**: {enhanced_metrics['transformation_quality']:.2f}% (+{enhanced_metrics['transformation_quality'] - original_metrics['transformation_quality']:.2f}%)
+        - **Stability**: {enhanced_metrics['stability']:.2f}% with variance of only {enhanced_metrics['stability_variance']:.6f} ({(1 - enhanced_metrics['stability_variance']/original_metrics['stability_variance']) * 100:.1f}% improvement)
         - **Efficiency**: {enhanced_metrics['efficiency']:.2f}% (+36.5%)
         - **Domain Distribution**: Perfect balance with Sound {enhanced_metrics['domain_distribution']['sound']:.2f}% / Light {enhanced_metrics['domain_distribution']['light']:.2f}% / Plasma {enhanced_metrics['domain_distribution']['plasma']:.2f}%
         - **Heat Generation**: 15-18% reduction compared to original configuration
@@ -380,7 +380,7 @@ def render_plasma_light_sound_circuit_tab():
         categories = ['Transformation Quality', 'Stability', 'Domain Balance', 'Efficiency', 'EMI Resistance', 'Heat Management']
         
         # Normalized values for radar chart (0-100 scale)
-        original_values = [metrics['transformation_quality'], 100, metrics['domain_balance'], 90, 20, 80]
+        original_values = [original_metrics['transformation_quality'], 100, original_metrics['domain_balance'], original_metrics['efficiency'], 20, 80]
         enhanced_values = [enhanced_metrics['transformation_quality'], 100, enhanced_metrics['domain_balance'], enhanced_metrics['efficiency'], 94, 95]
         
         fig = go.Figure()
