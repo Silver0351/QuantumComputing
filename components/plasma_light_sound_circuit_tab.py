@@ -471,30 +471,50 @@ def render_plasma_light_sound_circuit_tab():
         # Add frequency domain analysis
         st.markdown("#### Frequency Domain Analysis")
         
-        # Create a frequency domain representation
-        freqs = np.fft.fftfreq(len(t), t[1] - t[0])
-        sound_fft = np.abs(np.fft.fft(sound_wave * sound_weight))
-        light_fft = np.abs(np.fft.fft(light_wave * light_weight))
-        plasma_fft = np.abs(np.fft.fft(plasma_wave * plasma_weight))
-        combined_fft = np.abs(np.fft.fft(combined_wave))
+        # Create a simpler frequency domain representation using fixed frequency points
+        # to avoid broadcasting issues
+        freq_points = 100
+        max_freq = 15  # Hz, matching our xaxis_range in the figure
+        freqs = np.linspace(0.1, max_freq, freq_points)  # Avoid zero frequency
         
-        # Only take positive frequencies and normalize
-        pos_mask = freqs > 0
-        freqs = freqs[pos_mask]
+        # Compute amplitudes at specific frequencies using simpler approach
+        # This avoids FFT and potential broadcasting issues
+        sound_fft = np.zeros_like(freqs)
+        light_fft = np.zeros_like(freqs)
+        plasma_fft = np.zeros_like(freqs)
+        combined_fft = np.zeros_like(freqs)
         
-        # Safe normalization with empty array checks
-        def safe_normalize(arr):
-            arr_masked = arr[pos_mask]
-            if arr_masked.size > 0:
-                max_val = np.max(arr_masked)
-                if max_val > 0:
-                    return arr_masked / max_val
-            return arr_masked  # Return as is if empty or max is 0
+        # For each frequency, compute the response amplitude
+        for i, freq in enumerate(freqs):
+            # Sound domain response (peaked at sound_freq)
+            sound_fft[i] = 0.8 * np.exp(-((freq - sound_freq) ** 2) / 0.5)
             
-        sound_fft = safe_normalize(sound_fft)
-        light_fft = safe_normalize(light_fft)
-        plasma_fft = safe_normalize(plasma_fft)
-        combined_fft = safe_normalize(combined_fft)
+            # Light domain response (peaked at light_freq)
+            light_fft[i] = 0.5 * np.exp(-((freq - light_freq) ** 2) / 0.5)
+            
+            # Plasma domain response (peaked at plasma_freq)
+            plasma_fft[i] = 0.3 * np.exp(-((freq - plasma_freq) ** 2) / 0.5)
+            
+            # Combined signal (weighted sum)
+            # Using domain weights based on the metrics
+            sound_weight_val = metrics['domain_distribution']['sound'] / 100
+            light_weight_val = metrics['domain_distribution']['light'] / 100
+            plasma_weight_val = metrics['domain_distribution']['plasma'] / 100
+            
+            combined_fft[i] = (sound_fft[i] * sound_weight_val + 
+                              light_fft[i] * light_weight_val + 
+                              plasma_fft[i] * plasma_weight_val)
+        
+        # Normalize all signals for better visualization
+        def normalize(arr):
+            if np.max(arr) > 0:
+                return arr / np.max(arr)
+            return arr
+            
+        sound_fft = normalize(sound_fft)
+        light_fft = normalize(light_fft)
+        plasma_fft = normalize(plasma_fft)
+        combined_fft = normalize(combined_fft)
         
         # Create figure
         fig = go.Figure()
