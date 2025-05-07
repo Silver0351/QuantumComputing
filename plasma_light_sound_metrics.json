@@ -1,0 +1,18 @@
+{
+  "tesla_ratio": 0.37373737373737376,
+  "buffer_ratio": 0.26262626262626265,
+  "domain_distribution": {
+    "sound": 47.474747474747474,
+    "light": 20.2020202020202,
+    "plasma": 32.323232323232325
+  },
+  "domain_balance": 88.84306967960882,
+  "symmetry_score": 25.0,
+  "stress_points": 2,
+  "stability": 100,
+  "stability_variance": 8.354562678931897e-05,
+  "temperature": 0,
+  "efficiency": 90.0,
+  "transformation_quality": 94.76861393592176,
+  "rating": "EXCEPTIONAL"
+}
