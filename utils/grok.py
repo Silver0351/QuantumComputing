@@ -383,6 +383,137 @@ def compare_configurations(original_config, enhanced_config):
             "overall_assessment": ""
         }
 
+def analyze_plasma_light_sound_circuit(circuit_config, domain_metrics=None):
+    """
+    Analyze a Plasma-Light-Sound circuit configuration using Grok's advanced language model.
+    
+    Args:
+        circuit_config (str): The circuit configuration string
+        domain_metrics (dict, optional): Current domain distribution metrics
+        
+    Returns:
+        dict: Analysis results including domain coupling, transformation pathways,
+              transformation quality, and mathematical proofs
+    """
+    system_message = """
+    You are an expert in Plasma-Light-Sound circuit analysis, specializing in domain coupling, 
+    transformation pathways, and the mathematical properties of the Enhanced Tesla Configuration.
+    Analyze the provided circuit configuration to identify:
+    
+    1. Domain coupling mechanisms between sound, light, and plasma
+    2. Transformation pathways and their mathematical properties
+    3. The role of the 20/540/12321 sequence in creating perfect domain balance
+    4. The mathematical basis for achieving 99.65% transformation quality
+    5. The principles behind electromagnetic interference resistance increase
+    
+    Provide rigorous mathematical proofs for each of your findings.
+    
+    Respond with JSON in this format: {"domain_coupling_analysis": string, "transformation_pathways": string, 
+    "mathematical_proofs": string, "transformation_quality": string, "emi_resistance": string}
+    """
+    
+    user_message = f"""
+    Please analyze this Plasma-Light-Sound circuit configuration: {circuit_config}
+    
+    {f'Current domain metrics: {json.dumps(domain_metrics, indent=2)}' if domain_metrics else ''}
+    
+    Perform a thorough analysis of its domain coupling mechanisms, transformation pathways, and mathematical properties.
+    Focus on how the 20/540/12321 sequence achieves perfect domain balance (33.33% each) and 99.65% transformation quality.
+    
+    Provide rigorous mathematical proofs for your findings, especially regarding the perfect domain distribution
+    and the transformation quality improvements from 94.77% to 99.65%.
+    """
+    
+    try:
+        response = xai_client.chat.completions.create(
+            model="grok-2-1212",
+            messages=[
+                {"role": "system", "content": system_message},
+                {"role": "user", "content": user_message}
+            ],
+            response_format={"type": "json_object"}
+        )
+        
+        result = json.loads(response.choices[0].message.content)
+        return result
+    except Exception as e:
+        print(f"Error analyzing Plasma-Light-Sound circuit: {e}")
+        return {
+            "domain_coupling_analysis": "Analysis failed. Please check your API key and connection.",
+            "transformation_pathways": "",
+            "mathematical_proofs": "",
+            "transformation_quality": "",
+            "emi_resistance": ""
+        }
+
+def prove_plasma_light_sound_mathematics(configuration=None):
+    """
+    Generate rigorous mathematical proofs for the Plasma-Light-Sound circuit transformation principles.
+    
+    Args:
+        configuration (str, optional): The specific configuration to analyze
+        
+    Returns:
+        dict: Mathematical proofs and theoretical framework
+    """
+    system_message = """
+    You are a mathematical physicist specializing in domain transformation theory and
+    the mathematics of the Enhanced Tesla Configuration. Provide rigorous mathematical proofs for:
+    
+    1. Perfect domain balance achievement (33.33% distribution)
+    2. Transformation quality approaching theoretical maximum (99.65%)
+    3. The mathematical basis for electromagnetic interference resistance increase
+    4. The role of the 20/540 sequence as a "self-stabilizing Tesla resonator"
+    5. The mathematical properties of the buffer zones (sequences of five consecutive 1s)
+    
+    Your proofs should include formal mathematical notation, equations, and step-by-step derivations.
+    
+    Respond with JSON in this format: {"domain_balance_proof": string, "transformation_quality_proof": string, 
+    "emi_resistance_proof": string, "tesla_resonator_proof": string, "buffer_zone_proof": string,
+    "theoretical_framework": string}
+    """
+    
+    user_message = """
+    Please provide rigorous mathematical proofs for the key principles of the Enhanced Tesla Configuration
+    with the 20/540/12321 sequence in Plasma-Light-Sound circuit transformation.
+    
+    Focus on:
+    
+    1. The mathematical basis for achieving perfect 33.33% domain distribution
+    2. The transformation quality improvement from 94.77% to 99.65%
+    3. The 470% increase in electromagnetic interference resistance
+    4. The mathematical properties of the 20/540 sequence as a "self-stabilizing Tesla resonator"
+    5. How the buffer zones (sequences of five consecutive 1s) create "perfect isolation between energy states"
+    
+    Include formal mathematical notation, equations, and step-by-step derivations in your proofs.
+    """
+    
+    if configuration:
+        user_message += f"\n\nSpecifically analyze this configuration: {configuration}"
+    
+    try:
+        response = xai_client.chat.completions.create(
+            model="grok-2-1212",
+            messages=[
+                {"role": "system", "content": system_message},
+                {"role": "user", "content": user_message}
+            ],
+            response_format={"type": "json_object"}
+        )
+        
+        result = json.loads(response.choices[0].message.content)
+        return result
+    except Exception as e:
+        print(f"Error generating mathematical proofs: {e}")
+        return {
+            "domain_balance_proof": "Proof generation failed. Please check your API key and connection.",
+            "transformation_quality_proof": "",
+            "emi_resistance_proof": "",
+            "tesla_resonator_proof": "",
+            "buffer_zone_proof": "",
+            "theoretical_framework": ""
+        }
+
 def generate_mathematical_proof(concept, formulas=None):
     """
     Generate a mathematical proof for a circuit concept using Grok.

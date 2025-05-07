@@ -15,7 +15,7 @@ st.set_page_config(
 
 # Set session state for training
 if "TRAINING_COMPLETED" not in st.session_state:
-    st.session_state["TRAINING_COMPLETED"] = True  # Set to True to disable training for deployment
+    st.session_state["TRAINING_COMPLETED"] = False  # Set to False to enable training functionality
 
 # Apply training runner fixes for robust error handling across all specialized training methods
 try:
