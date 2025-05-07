@@ -3234,10 +3234,12 @@ def render_system_verification():
             
         with col2:
             # Display pre-computed coherence metrics
-            coherence_df = pd.DataFrame(COHERENCE_DATA)
-            
-            st.markdown("### Measured Coherence by Component")
-            st.dataframe(coherence_df.style.format({'Coherence': '{:.3f}%'}))
+            try:
+                coherence_df = pd.DataFrame(COHERENCE_DATA)
+                st.markdown("### Measured Coherence by Component")
+                st.dataframe(coherence_df.style.format({'Coherence': '{:.3f}%'}))
+            except Exception as e:
+                st.error(f"Error displaying coherence data: {str(e)}")
             
             st.markdown("""
             The coherence metrics confirm that each component maintains exceptional stability, with the overall system achieving 99.994% coherence preservation.
@@ -3279,10 +3281,12 @@ def render_system_verification():
         
         with col2:
             # Display pre-computed transition matrix
-            transition_df = pd.DataFrame(TRANSITION_DATA)
-            
-            st.markdown("### Cross-Domain Transition Accuracy")
-            st.dataframe(transition_df.style.format({col: '{:.2f}%' for col in transition_df.columns if col != 'From\\To'}))
+            try:
+                transition_df = pd.DataFrame(TRANSITION_DATA)
+                st.markdown("### Cross-Domain Transition Accuracy")
+                st.dataframe(transition_df.style.format({col: '{:.2f}%' for col in transition_df.columns if col != 'From\\To'}))
+            except Exception as e:
+                st.error(f"Error displaying transition data: {str(e)}")
             
             st.markdown("""
             The transition matrix demonstrates near-perfect accuracy for all cross-domain operations, with an average accuracy of 99.97%.
@@ -3311,13 +3315,15 @@ def render_system_verification():
         """)
         
         # Display pre-computed performance metrics
-        metrics_df = pd.DataFrame(PERFORMANCE_METRICS)
-        
-        st.markdown("### Performance Comparison to Theoretical Model")
-        st.dataframe(metrics_df.style.format({
-            'Theoretical Target': '{:.3f}%',
-            'Measured Performance': '{:.3f}%'
-        }))
+        try:
+            metrics_df = pd.DataFrame(PERFORMANCE_METRICS)
+            st.markdown("### Performance Comparison to Theoretical Model")
+            st.dataframe(metrics_df.style.format({
+                'Theoretical Target': '{:.3f}%',
+                'Measured Performance': '{:.3f}%'
+            }))
+        except Exception as e:
+            st.error(f"Error displaying performance metrics: {str(e)}")
         
         st.markdown("""
         These performance metrics validate the mathematical framework and system design of the Quantum Harmonic Symphony platform, confirming that all components work together in perfect harmony.
@@ -3352,9 +3358,11 @@ def render_system_verification():
         """)
         
         # Display component integration status
-        component_df = pd.DataFrame(COMPONENT_INTEGRATION)
-        
-        st.dataframe(component_df)
+        try:
+            component_df = pd.DataFrame(COMPONENT_INTEGRATION)
+            st.dataframe(component_df)
+        except Exception as e:
+            st.error(f"Error displaying component integration data: {str(e)}")
         
         st.markdown("""
         The component integration verification confirms that all parts of the system work together seamlessly, with an average integration level of 99.98%.
