@@ -23,11 +23,12 @@ from utils.grok import (
     compare_configurations
 )
 
-def run_plasma_light_sound_training(iterations=5, show_progress=True):
+def run_plasma_light_sound_training(progress_container=None, iterations=5, show_progress=True):
     """
     Run training on Plasma-Light-Sound Circuit concepts and Enhanced Tesla Configuration.
     
     Args:
+        progress_container: Streamlit container for showing progress
         iterations: Number of training iterations to run
         show_progress: Whether to show progress bar
         
@@ -98,13 +99,25 @@ def run_plasma_light_sound_training(iterations=5, show_progress=True):
     progress_placeholder = None
     progress_bar = None
     
-    if show_progress:
+    if progress_container:
+        # Use the provided progress container
+        with progress_container.container():
+            st.write("Starting Plasma Light Sound Circuit training...")
+            progress_bar = st.progress(0)
+    elif show_progress:
+        # Create our own progress tracking
         progress_placeholder = st.empty()
         progress_bar = st.progress(0)
     
     # Run the iterations
     for i in range(iterations):
-        if show_progress:
+        if progress_container:
+            # Update the provided progress container
+            with progress_container.container():
+                st.write(f"Training iteration {i+1}/{iterations}")
+                progress_bar.progress((i+1)/iterations)
+        elif show_progress:
+            # Update our own progress tracking
             progress_placeholder.text(f"Training iteration {i+1}/{iterations}")
             progress_bar.progress((i+1)/iterations)
         
@@ -171,7 +184,8 @@ def run_plasma_light_sound_training(iterations=5, show_progress=True):
         results["average_accuracy"] = sum(results["accuracy_scores"]) / len(results["accuracy_scores"])
     
     # Clean up progress display
-    if show_progress:
+    if progress_container is None and show_progress:
+        # Only clean up if we created our own progress tracking
         progress_placeholder.empty()
         progress_bar.empty()
     

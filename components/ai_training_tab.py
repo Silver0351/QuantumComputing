@@ -5739,11 +5739,25 @@ def render_ai_training_tab():
                             
                         try:
                             # Run the Plasma Light Sound Circuit training
-                            success = run_plasma_light_sound_training_function()
+                            results = run_plasma_light_sound_training_function()
                             
                             with results_container.container():
-                                if success:
+                                if results:
                                     st.success("✅ Plasma Light Sound Circuit training completed successfully!")
+                                    
+                                    # Display summary metrics
+                                    if "average_accuracy" in results:
+                                        st.metric("Average Accuracy", f"{results['average_accuracy']:.2f}")
+                                    
+                                    # If we have visualizations, display them
+                                    if "training_responses" in results and results["training_responses"]:
+                                        # Import visualization function
+                                        from components.training_functions import visualize_training_results
+                                        figures = visualize_training_results(results)
+                                        
+                                        # Display the visualizations
+                                        for fig_name, fig in figures.items():
+                                            st.plotly_chart(fig, use_container_width=True)
                                 else:
                                     st.error("❌ Error during Plasma Light Sound Circuit training.")
                         except Exception as e:
@@ -5786,11 +5800,39 @@ def render_ai_training_tab():
                             
                         try:
                             # Run the Plasma Light Sound proofs training
-                            success = run_plasma_light_sound_proofs_training_function()
+                            results = run_plasma_light_sound_proofs_training_function()
                             
                             with results_container.container():
-                                if success:
+                                if results:
                                     st.success("✅ Plasma Light Sound Circuit mathematical proofs training completed successfully!")
+                                    
+                                    # Display results overview
+                                    if len(results) > 0:
+                                        # Calculate average scores
+                                        avg_math_score = sum(result.get("mathematical_score", 0) for result in results) / len(results)
+                                        avg_theory_score = sum(result.get("theoretical_score", 0) for result in results) / len(results)
+                                        avg_notation_score = sum(result.get("notational_score", 0) for result in results) / len(results)
+                                        
+                                        # Display score metrics
+                                        col1, col2, col3 = st.columns(3)
+                                        with col1:
+                                            st.metric("Mathematical Score", f"{avg_math_score:.2f}")
+                                        with col2:
+                                            st.metric("Theoretical Score", f"{avg_theory_score:.2f}")
+                                        with col3:
+                                            st.metric("Notational Score", f"{avg_notation_score:.2f}")
+                                        
+                                        # Show expandable sections for each proof
+                                        st.subheader("Mathematical Proofs")
+                                        for i, result in enumerate(results):
+                                            with st.expander(f"Proof {i+1}: {['Domain Transformation', 'Enhanced Tesla Config', 'Domain Balance', 'Tesla Resonator', 'Oscillation Dampening', 'Transformation Quality', 'Interference Resistance', 'Energy Efficiency'][i % 8]}"):
+                                                st.markdown(f"**Mathematical Score:** {result.get('mathematical_score', 0):.2f}")
+                                                st.markdown(f"**Theoretical Score:** {result.get('theoretical_score', 0):.2f}")
+                                                st.markdown(f"**Notational Score:** {result.get('notational_score', 0):.2f}")
+                                                
+                                                # Display the proof content
+                                                st.markdown("---")
+                                                st.markdown(result.get("proof_content", {}).get("proof_text", "No proof content available"))
                                 else:
                                     st.error("❌ Error during Plasma Light Sound Circuit mathematical proofs training.")
                         except Exception as e:
