@@ -1988,6 +1988,12 @@ def main():
             except Exception as e:
                 st.warning(f"Differential Coupling OAM component is not available: {str(e)}")
                 
+        elif st.session_state.active_tab == "Plasma Light Sound Circuit":
+            try:
+                render_plasma_light_sound_tab()
+            except Exception as e:
+                st.warning(f"Plasma Light Sound Circuit component is not available: {str(e)}")
+                
         elif st.session_state.active_tab == "Grok Analysis":
             try:
                 show_xai_analysis_tab()
