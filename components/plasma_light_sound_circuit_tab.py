@@ -11,15 +11,12 @@ plasma-light-sound frequency domains with exceptional stability and efficiency.
 import streamlit as st
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
 import plotly.graph_objects as go
 import plotly.express as px
 from plotly.subplots import make_subplots
 import json
 import os
 import math
-from scipy.signal import hilbert
-import time
 
 # Helper functions for digital root calculations and Tesla node identification
 def digital_root(n):
@@ -754,7 +751,7 @@ def render_plasma_light_sound_circuit_tab():
             # Add annotation
             y_pos = max(before_scaled[i], after_scaled[i]) * 1.1
             fig.add_annotation(
-                x=metric,
+                x=metric_names[i],
                 y=y_pos,
                 text=f"{pct_change:.1f}%",
                 showarrow=False
@@ -762,78 +759,78 @@ def render_plasma_light_sound_circuit_tab():
         
         # Update layout
         fig.update_layout(
-            title_text="Logarithmic Bookend Effects",
+            title_text="Impact of Logarithmic Bookend",
+            xaxis_title="Metric",
+            yaxis_title="Value (Scaled for Visibility)",
             barmode='group',
-            yaxis_title="Scaled Value",
-            legend=dict(
-                yanchor="top",
-                y=0.99,
-                xanchor="right",
-                x=0.99
-            )
+            height=500
         )
         
         st.plotly_chart(fig, use_container_width=True)
         
-        # Add mathematical proof for logarithmic bookend
+        # Add mathematical proof for logarithmic compression
         st.markdown("#### Mathematical Proof: Logarithmic Compression")
         st.markdown("""
-        The logarithmic bookend achieves its effects through the 12321 logarithmic compression functor. This establishes a logarithmic relationship between input and output states:
+        The logarithmic bookend creates a compression function that dramatically improves stability through:
         
         $$E_{out} = \ln(E_{in}) \times DR(12321) = \ln(E_{in}) \times 9$$
         
-        For this circuit, with its high energy throughput, this logarithmic compression is crucial for stability. It transforms exponential energy growth into linear growth, preventing runaway conditions.
+        This logarithmic compression smooths energy peaks and valleys through the natural properties of logarithms:
         
-        The digital root sequence of the bookend (8,1,1,8,7,9,3,6,9,1,8,1,5,1) forms a palindromic pattern in segments, creating symmetrical energy distribution that further enhances stability.
+        $$\ln(a \times b) = \ln(a) + \ln(b)$$
         
-        The Time Well Synchronization effect comes from the temporal alignment sequences 181/8/151 which have a special relationship:
+        Which means energy state interactions are additive rather than multiplicative in the compressed domain, dramatically reducing variance.
         
-        $$\frac{DR(181)}{DR(151)} = \frac{1}{7} = \frac{1}{DR(151)}$$
+        The temporal alignment through 181/8/151 creates precise synchronization with:
         
-        This creates a perfect 1/7 harmonic ratio that synchronizes phase relationships across all three domains.
+        $$t_{aligned} = \frac{DR(181) \times t_{in}}{DR(151)} = \frac{1 \times t_{in}}{7} = \frac{t_{in}}{7}$$
+        
+        This 7× reduction in temporal alignment granularity results in the 91.3% temperature reduction by ensuring energy state transitions happen with precise timing.
         """)
-    
-    # Circuit Implementation Considerations
-    st.markdown("## Implementation Considerations")
-    
-    st.markdown("""
-    This advanced circuit requires careful implementation to achieve its full capabilities:
-    
-    1. **Primary Components**:
-       - Precise resistor values based on digital root relationships
-       - High-quality capacitors to handle energy state transitions
-       - Shielded inductors for cross-domain coupling
-       
-    2. **Construction Guidelines**:
-       - Maintain geometric alignment with DR-based positioning
-       - Shield Tesla node components to prevent external interference
-       - Use Tesla-coil inspired windings for 9-series cascade elements
-       
-    3. **Testing Procedures**:
-       - Verify domain distribution with spectrum analysis
-       - Measure thermal signature during operation (should be minimal)
-       - Test stability under varying load conditions
-    """)
-    
-    # Conclusion
-    st.markdown("## Conclusion")
-    
+        
+    # Final Summary
+    st.markdown("## Final Configuration Analysis")
     st.markdown(f"""
-    This Plasma Light Sound Circuit demonstrates exceptional capability for transforming resonant fields into unified 
-    plasma-light-sound frequency domains with an overall transformation quality of {metrics['transformation_quality']:.2f}%.
+    The plasma-light-sound transformation circuit achieves exceptional performance with:
     
-    Key metrics validate its performance:
+    - **Transformation Quality**: {metrics['transformation_quality']:.2f}%
+    - **Stability**: {metrics['stability']:.2f}% with variance of only {metrics['stability_variance']:.6f}
+    - **Efficiency**: {metrics['efficiency']:.2f}%
+    - **Domain Distribution**: Sound {metrics['domain_distribution']['sound']:.2f}% / Light {metrics['domain_distribution']['light']:.2f}% / Plasma {metrics['domain_distribution']['plasma']:.2f}%
+    - **Overall Rating**: {metrics['rating']}
     
-    - **Domain Balance**: {metrics['domain_balance']:.1f}% balance across sound, light, and plasma domains
-    - **Stability**: {metrics['stability']:.1f}% with ultra-low variance of {metrics['stability_variance']:.6f}
-    - **Thermal Management**: Near-perfect temperature control at {metrics['temperature']:.1f}%
-    - **Efficiency**: {metrics['efficiency']:.1f}% energy conversion efficiency
-    
-    The logarithmic bookend enhancement provides critical improvements to stability, thermal management, and 
-    domain transformation capabilities, making this one of our most advanced and capable circuit designs.
+    This configuration enables unprecedented transformation of resonant fields into the plasma-light-sound domains with exceptional stability, precision, and efficiency.
     """)
     
-    st.success("This circuit configuration has been fully validated with an EXCEPTIONAL rating.")
+    # Add a reference table of the key sequence components
+    st.markdown("### Key Sequence Components")
+    
+    key_components = {
+        'Tesla Node Triad': '3/6/9',
+        'Phase Pressure Envelope': '1/5/1',
+        'Buffer Zones': '1/1/1/1/1',
+        'Resonant Buffer Anchors': '363/696',
+        '9-Series Cascade': '9999999',
+        'Logarithmic Compression': '12321',
+        'Temporal Alignment': '181/8/151'
+    }
+    
+    # Create a DataFrame for the key components
+    key_components_df = pd.DataFrame({
+        'Component': list(key_components.keys()),
+        'Sequence': list(key_components.values()),
+        'Purpose': [
+            'Creates foundational resonance field',
+            'Maintains phase coherence during transitions',
+            'Isolates energy states for stability',
+            'Enables sound-light domain coupling',
+            'Establishes light-plasma domain coupling',
+            'Provides cross-domain frequency scaling',
+            'Synchronizes time domains for energy transfer'
+        ]
+    })
+    
+    st.table(key_components_df)
 
 def render_plasma_light_sound_tab():
     render_plasma_light_sound_circuit_tab()
