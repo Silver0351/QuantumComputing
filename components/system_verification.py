@@ -80,7 +80,9 @@ COHERENCE_DATA = {
         99.85, 
         90.00, 
         99.98,
-        99.996
+        99.996,
+        99.93,   # Plasma Energy Configuration
+        99.994   # Temporal Well Plasma Combustion System
     ]
 }
 
