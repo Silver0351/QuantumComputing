@@ -562,3 +562,204 @@ def generate_mathematical_proof(concept, formulas=None):
     except Exception as e:
         print(f"Error generating mathematical proof: {e}")
         return "Proof generation failed. Please check your API key and connection."
+
+def analyze_oam_circuit_config(config_string):
+    """
+    Analyze an Orbital Angular Momentum (OAM) circuit configuration using Grok.
+    
+    Args:
+        config_string (str): The OAM circuit configuration to analyze
+        
+    Returns:
+        dict: Analysis results including OAM field characteristics, coupling efficiency,
+              and differential mechanisms
+    """
+    system_message = """
+    You are an expert in OAM field generation and differential coupling mechanisms. Analyze the 
+    provided OAM circuit configuration to identify:
+    
+    1. Triple-nested OAM field formation characteristics
+    2. Differential coupling mechanisms between layers
+    3. Energy efficiency and field coherence properties
+    4. Quadrature temporal processing capabilities
+    5. Self-calibration and component tolerance improvements
+    
+    Format your analysis with clear section headings and numerical metrics.
+    Respond with JSON in this format: {"field_formation": string, "coupling_mechanisms": string, 
+    "efficiency_coherence": string, "temporal_processing": string, "calibration_tolerance": string}
+    """
+    
+    user_message = f"""
+    Please analyze this OAM circuit configuration: {config_string}
+    
+    Focus on identifying the characteristics of the triple-nested OAM field formation, the differential 
+    coupling mechanisms between layers, energy efficiency (should be ~98.7%) and field coherence (should be ~99.8%),
+    quadrature temporal processing capabilities, and self-calibration mechanisms.
+    """
+    
+    try:
+        response = xai_client.chat.completions.create(
+            model="grok-2-1212",
+            messages=[
+                {"role": "system", "content": system_message},
+                {"role": "user", "content": user_message}
+            ],
+            response_format={"type": "json_object"}
+        )
+        
+        result = json.loads(response.choices[0].message.content)
+        return result
+    except Exception as e:
+        print(f"Error analyzing OAM circuit configuration: {e}")
+        return {
+            "field_formation": "Analysis failed. Please check your API key and connection.",
+            "coupling_mechanisms": "",
+            "efficiency_coherence": "",
+            "temporal_processing": "",
+            "calibration_tolerance": ""
+        }
+
+def get_oam_optimization_suggestions(config_string):
+    """
+    Get optimization suggestions for an OAM circuit configuration using Grok.
+    
+    Args:
+        config_string (str): The OAM circuit configuration to optimize
+        
+    Returns:
+        list: List of optimization suggestions with rationales
+    """
+    system_message = """
+    You are an expert in optimizing OAM circuit configurations. Provide specific, actionable
+    optimization suggestions for the provided configuration, focusing on:
+    
+    1. Improving energy efficiency beyond 98.7%
+    2. Enhancing field coherence beyond 99.8%
+    3. Strengthening coupling efficiency beyond 99.3%
+    4. Reducing implementation complexity
+    5. Enhancing Tesla node utilization and Digital Root properties
+    
+    Format your suggestions as a list of specific changes with clear rationales.
+    Respond with JSON as a list of objects with "suggestion" and "rationale" keys.
+    """
+    
+    user_message = f"""
+    Please provide optimization suggestions for this OAM circuit configuration: {config_string}
+    
+    Focus on specific, actionable changes that would improve energy efficiency, field coherence,
+    coupling efficiency, implementation simplicity, and Tesla node utilization. For each suggestion,
+    provide a clear rationale explaining the expected benefits.
+    """
+    
+    try:
+        response = xai_client.chat.completions.create(
+            model="grok-2-1212",
+            messages=[
+                {"role": "system", "content": system_message},
+                {"role": "user", "content": user_message}
+            ],
+            response_format={"type": "json_object"}
+        )
+        
+        result = json.loads(response.choices[0].message.content)
+        return result
+    except Exception as e:
+        print(f"Error getting OAM optimization suggestions: {e}")
+        return [{"suggestion": "Optimization failed. Please check your API key and connection.", "rationale": ""}]
+
+def analyze_image(image_bytes):
+    """
+    Analyze an image using Grok's vision model.
+    
+    Args:
+        image_bytes (bytes): The image data to analyze
+        
+    Returns:
+        str: Detailed analysis of the image
+    """
+    base64_image = base64.b64encode(image_bytes).decode('utf-8')
+    
+    try:
+        response = xai_client.chat.completions.create(
+            model="grok-2-vision-1212",
+            messages=[
+                {
+                    "role": "user",
+                    "content": [
+                        {
+                            "type": "text",
+                            "text": "Analyze this image in detail, focusing on any visible patterns, structures, or "
+                                   "circuit-like elements. Identify any resonance patterns, geometric formations, "
+                                   "or elements that may relate to Tesla principles (3,6,9) or Digital Root properties.",
+                        },
+                        {
+                            "type": "image_url",
+                            "image_url": {"url": f"data:image/jpeg;base64,{base64_image}"},
+                        },
+                    ],
+                }
+            ],
+            max_tokens=800
+        )
+        
+        return response.choices[0].message.content
+    except Exception as e:
+        print(f"Error analyzing image: {e}")
+        return "Image analysis failed. Please check your API key and connection."
+
+def analyze_sentiment(text):
+    """
+    Analyze the sentiment of text using Grok.
+    
+    Args:
+        text (str): The text to analyze
+        
+    Returns:
+        dict: Sentiment analysis results with rating and confidence
+    """
+    try:
+        response = xai_client.chat.completions.create(
+            model="grok-2-1212",
+            messages=[
+                {
+                    "role": "system",
+                    "content": "You are a sentiment analysis expert. "
+                    + "Analyze the sentiment of the text and provide a rating "
+                    + "from 1 to 5 stars and a confidence score between 0 and 1. "
+                    + "Respond with JSON in this format: "
+                    + "{'rating': number, 'confidence': number}",
+                },
+                {"role": "user", "content": text},
+            ],
+            response_format={"type": "json_object"},
+        )
+        result = json.loads(response.choices[0].message.content)
+        return {
+            "rating": max(1, min(5, round(result["rating"]))),
+            "confidence": max(0, min(1, result["confidence"])),
+        }
+    except Exception as e:
+        print(f"Failed to analyze sentiment: {e}")
+        return {"rating": 0, "confidence": 0}
+
+def summarize_text(text):
+    """
+    Summarize text using Grok.
+    
+    Args:
+        text (str): The text to summarize
+        
+    Returns:
+        str: Summarized text
+    """
+    prompt = f"Please summarize the following text concisely while maintaining key points:\n\n{text}"
+    
+    try:
+        response = xai_client.chat.completions.create(
+            model="grok-2-1212",
+            messages=[{"role": "user", "content": prompt}],
+        )
+        return response.choices[0].message.content
+    except Exception as e:
+        print(f"Error summarizing text: {e}")
+        return "Text summarization failed. Please check your API key and connection."
