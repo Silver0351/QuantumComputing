@@ -39,6 +39,11 @@ import anthropic
 # Import training functions from the training_functions module
 # The specific training functions for new components have been removed as requested
 import components.training_functions
+from components.training_functions import (
+    run_plasma_light_sound_training,
+    visualize_training_results,
+    save_training_results
+)
 from components.new_training_functions import (
     run_solid_state_wave_calculus_training_new,
     run_solid_state_wave_calculus_proofs_training_new,
@@ -235,8 +240,8 @@ def init_xai_component_training():
         print(f"Error initializing XAI component training: {e}")
         return False
 
-# Constant to indicate if training has been completed (set to True to disable training)
-TRAINING_COMPLETED = True  # Set to True to disable training for deployment
+# Constant to indicate if training has been completed (set to False to enable training)
+TRAINING_COMPLETED = False  # Set to False to enable training
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""
@@ -318,6 +323,9 @@ class TrainingRunner:
             # Differential Coupling OAM Analysis Training
             "differential_coupling_oam": [],
             "differential_coupling_oam_proofs": [],
+            # Plasma Light Sound Circuit Training
+            "plasma_light_sound": [],
+            "plasma_light_sound_proofs": [],
         }
         self.completed_iterations = {
             "standard": [],
@@ -375,14 +383,17 @@ class TrainingRunner:
             "circuit_design": [],
             "circuit_design_proofs": [],
             # Grok Circuit Analysis Training
-            # Differential Coupling OAM Analysis Training
-            "differential_coupling_oam": [],
-            "differential_coupling_oam_proofs": [],
             "grok_circuit_analysis": [],
             "grok_circuit_analysis_proofs": [],
             # Wardenclyffe Tower Analysis Training
             "wardenclyffe_tower": [],
-            "wardenclyffe_tower_proofs": []
+            "wardenclyffe_tower_proofs": [],
+            # Differential Coupling OAM Analysis Training
+            "differential_coupling_oam": [],
+            "differential_coupling_oam_proofs": [],
+            # Plasma Light Sound Circuit Training
+            "plasma_light_sound": [],
+            "plasma_light_sound_proofs": [],
         }
         
         # Load any saved progress
@@ -571,7 +582,10 @@ class TrainingRunner:
             47: "wardenclyffe_tower_proofs",
             # Differential Coupling OAM Analysis Training
             48: "differential_coupling_oam",
-            49: "differential_coupling_oam_proofs"
+            49: "differential_coupling_oam_proofs",
+            # Plasma Light Sound Circuit Training
+            50: "plasma_light_sound",
+            51: "plasma_light_sound_proofs"
         }
         return set_map.get(set_number, "standard")
     
