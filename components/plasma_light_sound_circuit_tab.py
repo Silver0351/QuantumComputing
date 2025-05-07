@@ -484,10 +484,20 @@ def render_plasma_light_sound_circuit_tab():
         # Only take positive frequencies and normalize
         pos_mask = freqs > 0
         freqs = freqs[pos_mask]
-        sound_fft = sound_fft[pos_mask] / np.max(sound_fft[pos_mask])
-        light_fft = light_fft[pos_mask] / np.max(light_fft[pos_mask])
-        plasma_fft = plasma_fft[pos_mask] / np.max(plasma_fft[pos_mask])
-        combined_fft = combined_fft[pos_mask] / np.max(combined_fft[pos_mask])
+        
+        # Safe normalization with empty array checks
+        def safe_normalize(arr):
+            arr_masked = arr[pos_mask]
+            if arr_masked.size > 0:
+                max_val = np.max(arr_masked)
+                if max_val > 0:
+                    return arr_masked / max_val
+            return arr_masked  # Return as is if empty or max is 0
+            
+        sound_fft = safe_normalize(sound_fft)
+        light_fft = safe_normalize(light_fft)
+        plasma_fft = safe_normalize(plasma_fft)
+        combined_fft = safe_normalize(combined_fft)
         
         # Create figure
         fig = go.Figure()
