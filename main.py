@@ -79,6 +79,7 @@ from components.multidimensional_capacitor_tab import render_multidimensional_ca
 from components.enhanced_capacitor_tab import render_enhanced_capacitor_tab
 from components.circuit_design_tab import show_circuit_design_tab
 from components.differential_coupling_oam_circuits import render_differential_coupling_oam_tab
+from components.plasma_light_sound_circuit_tab import render_plasma_light_sound_tab
 
 # Import new fractal adaptive nodes components
 try:
@@ -1000,6 +1001,10 @@ def main():
         if st.sidebar.button("🔄 Differential Coupling OAM", key="nav_differential_coupling", use_container_width=True,
                            help="Design and analyze resonant circuits with orbital angular momentum and differential coupling"):
             st.session_state.active_tab = "Differential Coupling OAM"
+            
+        if st.sidebar.button("🔆 Plasma Light Sound Circuit", key="nav_plasma_light_sound", use_container_width=True,
+                           help="Explore plasma-light-sound transformation circuits with exceptional stability and efficiency"):
+            st.session_state.active_tab = "Plasma Light Sound Circuit"
             
         if st.sidebar.button("🧠 Grok Circuit Analysis", key="nav_grok_analysis", use_container_width=True,
                            help="Use X.AI's Grok to analyze circuit configurations"):
