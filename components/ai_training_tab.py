@@ -115,6 +115,16 @@ try:
         run_differential_coupling_oam_mathematical_proofs_training,
         generate_differential_coupling_oam_training_report
     )
+    # Import the Temporal Energy Circuits training module
+    from components.temporal_energy_circuits_training import (
+        auto_train_temporal_energy_circuits,
+        train_specific_concepts as train_specific_temporal_concepts
+    )
+    # Import the Conjugate Circuits training module
+    from components.conjugate_circuits_training import (
+        auto_train_conjugate_circuits,
+        train_specific_concepts as train_specific_conjugate_concepts
+    )
     new_training_modules_available = True
     print("New training modules for advanced components have been imported.")
 except ImportError as e:
@@ -2816,6 +2826,8 @@ def render_ai_training_tab():
             "Plasma Technology",
             "Differential Coupling OAM",
             "Plasma Light Sound Circuit",
+            "Temporal Energy Circuits",
+            "Conjugate Circuits",
             "Mathematical Proofs"
         ])
         
