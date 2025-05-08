@@ -2112,6 +2112,12 @@ def main():
             except Exception as e:
                 st.warning(f"Conjugate Circuits component is not available: {str(e)}")
                 
+        elif st.session_state.active_tab == "Enneagonal Circuit Optimization":
+            try:
+                render_enneagonal_circuit_optimization()
+            except Exception as e:
+                st.warning(f"Enneagonal Circuit Optimization component is not available: {str(e)}")
+                
         elif st.session_state.active_tab == "Grok Analysis":
             try:
                 show_xai_analysis_tab()
