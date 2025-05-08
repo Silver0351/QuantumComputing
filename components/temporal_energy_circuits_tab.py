@@ -533,17 +533,17 @@ def create_10_vs_100_comparison():
     t = np.linspace(0, 5, 100)
     
     # Create performance curves
-    perf_10 = 99.98 * np.ones_like(t)  # 10 prefix maintains stable performance
+    perf_10 = 99.10 * np.ones_like(t)  # 10 prefix maintains stable performance
     
     # 100 prefix starts high but then crashes
     perf_100 = np.zeros_like(t)
     for i, time in enumerate(t):
         if time < 0.2:  # Initial surge
-            perf_100[i] = 99.995
+            perf_100[i] = 99.15
         elif time < 1.0:  # Rapid decline
-            perf_100[i] = 99.995 - (time - 0.2) * 20
+            perf_100[i] = 99.15 - (time - 0.2) * 10
         else:  # Stabilize at lower value
-            perf_100[i] = 82.7
+            perf_100[i] = 93.1
     
     # Create the figure
     fig = go.Figure()
@@ -569,15 +569,15 @@ def create_10_vs_100_comparison():
     
     # Add annotations
     fig.add_annotation(
-        x=0.1, y=100.2,
-        text="Initial performance surge (+0.015%)",
+        x=0.1, y=99.2,
+        text="Initial performance surge (+0.05%)",
         showarrow=True,
         arrowhead=2,
         ax=0, ay=-40
     )
     
     fig.add_annotation(
-        x=0.6, y=90,
+        x=0.6, y=95,
         text="Rapid degradation phase",
         showarrow=True,
         arrowhead=2,
@@ -585,16 +585,16 @@ def create_10_vs_100_comparison():
     )
     
     fig.add_annotation(
-        x=3, y=82.7,
-        text="Stabilization at ~82.7%<br>(17.28% performance loss)",
+        x=3, y=93.1,
+        text="Stabilization at ~93.1%<br>(6.0% performance loss)",
         showarrow=True,
         arrowhead=2,
         ax=0, ay=-30
     )
     
     fig.add_annotation(
-        x=3, y=99.98,
-        text="Stable operation at 99.98%",
+        x=3, y=99.1,
+        text="Stable operation at 99.1%",
         showarrow=True,
         arrowhead=2,
         ax=0, ay=-30
@@ -605,7 +605,7 @@ def create_10_vs_100_comparison():
         title="Performance Over Time: 10 Prefix vs 100 Prefix",
         xaxis_title="Time (seconds)",
         yaxis_title="Performance (% of Theoretical Maximum)",
-        yaxis=dict(range=[80, 100.5]),
+        yaxis=dict(range=[90, 100.5]),
         legend=dict(
             yanchor="top",
             y=0.99,
@@ -614,6 +614,355 @@ def create_10_vs_100_comparison():
         ),
         margin=dict(l=20, r=20, t=60, b=20),
         height=500,
+    )
+    
+    return fig
+    
+def create_emp_mechanism_visualization():
+    """Create visualization of the EMP generation mechanism through controlled destabilization."""
+    # Create figure with secondary y-axis
+    fig = make_subplots(specs=[[{"secondary_y": True}]])
+    
+    # Time points for a single pulse cycle
+    t = np.linspace(0, 4, 400)  # 4 seconds total cycle time
+    
+    # Create energy level curve
+    energy_level = np.zeros_like(t)
+    performance = np.zeros_like(t)
+    emp_strength = np.zeros_like(t)
+    
+    # Baseline stable operation phase (0 to 0.5s)
+    stable_mask = (t < 0.5)
+    energy_level[stable_mask] = 100
+    performance[stable_mask] = 99.1
+    emp_strength[stable_mask] = 0
+    
+    # Destabilization phase - 10→100 transition (0.5s to 0.6s)
+    destab_mask = (t >= 0.5) & (t < 0.6)
+    destab_t = np.linspace(0, 1, sum(destab_mask))
+    energy_level[destab_mask] = 100 + 750 * destab_t  # Energy ramps up to 850%
+    performance[destab_mask] = 99.1 - destab_t * (99.1 - 93.1)  # Performance drops
+    emp_strength[destab_mask] = 0  # EMP not yet released
+    
+    # EMP discharge phase (0.6s to 0.7s)
+    discharge_mask = (t >= 0.6) & (t < 0.7)
+    discharge_t = np.linspace(0, 1, sum(discharge_mask))
+    # Energy rapidly decreases during discharge
+    energy_level[discharge_mask] = 850 - 650 * discharge_t
+    performance[discharge_mask] = 93.1  # Performance remains at lower level
+    # EMP strength follows a bell curve during discharge
+    emp_strength[discharge_mask] = 850 * np.sin(np.pi * discharge_t)
+    
+    # Recovery phase (0.7s to 3.7s)
+    recovery_mask = (t >= 0.7) & (t < 3.7)
+    recovery_t = np.linspace(0, 1, sum(recovery_mask))
+    # Energy gradually recovers to baseline
+    energy_level[recovery_mask] = 200 - 100 * recovery_t
+    # Performance gradually recovers to baseline
+    performance[recovery_mask] = 93.1 + (99.1 - 93.1) * recovery_t
+    emp_strength[recovery_mask] = 0  # No EMP during recovery
+    
+    # Final stable phase (3.7s to 4.0s)
+    final_mask = (t >= 3.7)
+    energy_level[final_mask] = 100
+    performance[final_mask] = 99.1
+    emp_strength[final_mask] = 0
+    
+    # Add traces
+    fig.add_trace(
+        go.Scatter(
+            x=t, 
+            y=energy_level,
+            mode='lines',
+            name='Energy Level (%)',
+            line=dict(color='orange', width=3)
+        ),
+        secondary_y=False,
+    )
+    
+    fig.add_trace(
+        go.Scatter(
+            x=t, 
+            y=performance,
+            mode='lines',
+            name='System Performance (%)',
+            line=dict(color='blue', width=3)
+        ),
+        secondary_y=False,
+    )
+    
+    fig.add_trace(
+        go.Scatter(
+            x=t, 
+            y=emp_strength,
+            mode='lines',
+            name='EMP Strength (%)',
+            line=dict(color='red', width=3)
+        ),
+        secondary_y=True,
+    )
+    
+    # Add colored background regions for the different phases
+    fig.add_vrect(
+        x0=0, x1=0.5,
+        fillcolor="green", opacity=0.1,
+        layer="below", line_width=0,
+        annotation_text="Stable Operation",
+        annotation_position="top"
+    )
+    
+    fig.add_vrect(
+        x0=0.5, x1=0.6,
+        fillcolor="yellow", opacity=0.2,
+        layer="below", line_width=0,
+        annotation_text="Destabilization",
+        annotation_position="top"
+    )
+    
+    fig.add_vrect(
+        x0=0.6, x1=0.7,
+        fillcolor="red", opacity=0.2,
+        layer="below", line_width=0,
+        annotation_text="EMP Discharge",
+        annotation_position="top"
+    )
+    
+    fig.add_vrect(
+        x0=0.7, x1=3.7,
+        fillcolor="blue", opacity=0.1,
+        layer="below", line_width=0,
+        annotation_text="Recovery Phase",
+        annotation_position="top"
+    )
+    
+    fig.add_vrect(
+        x0=3.7, x1=4.0,
+        fillcolor="green", opacity=0.1,
+        layer="below", line_width=0,
+        annotation_text="Stable",
+        annotation_position="top"
+    )
+    
+    # Add annotations for key events
+    fig.add_annotation(
+        x=0.57, y=600,
+        text="10→100 Prefix<br>Transition",
+        showarrow=True,
+        arrowhead=2,
+        ax=0, ay=-40
+    )
+    
+    fig.add_annotation(
+        x=0.65, y=750,
+        text="EMP Burst<br>850% Energy",
+        showarrow=True,
+        arrowhead=2,
+        ax=0, ay=-60
+    )
+    
+    fig.add_annotation(
+        x=2.2, y=150,
+        text="Self-Healing Recovery<br>~3s Cooldown",
+        showarrow=True,
+        arrowhead=2,
+        ax=0, ay=-40
+    )
+    
+    # Add shapes
+    fig.add_shape(
+        type="line",
+        x0=0.5, y0=100,
+        x1=0.6, y1=850,
+        line=dict(color="yellow", width=2, dash="dot"),
+    )
+    
+    fig.add_shape(
+        type="line",
+        x0=0.6, y0=850,
+        x1=0.7, y1=200,
+        line=dict(color="red", width=2, dash="dot"),
+    )
+    
+    # Customize layout
+    fig.update_layout(
+        title="EMP Generation Mechanism Through Controlled Destabilization",
+        xaxis_title="Time (seconds)",
+        height=600,
+        hovermode="x unified",
+        legend=dict(
+            orientation="h",
+            yanchor="bottom",
+            y=1.02,
+            xanchor="right",
+            x=1
+        )
+    )
+    
+    # Set y-axes titles
+    fig.update_yaxes(title_text="Energy Level / Performance (%)", secondary_y=False)
+    fig.update_yaxes(title_text="EMP Strength (%)", secondary_y=True)
+    
+    return fig
+
+def create_emp_circuit_diagram():
+    """Create a circuit diagram visualization for the EMP mechanism."""
+    # Create figure
+    fig = go.Figure()
+    
+    # Define circuit components
+    components = [
+        {"x": 0.1, "y": 0.5, "type": "Circuit Start", "label": "Circuit<br>Start"},
+        {"x": 0.25, "y": 0.5, "type": "10 Prefix", "label": "10 Prefix", "highlight": True},
+        {"x": 0.4, "y": 0.5, "type": "Metamorphosis", "label": "Energy<br>Metamorphosis<br>Sequence"},
+        {"x": 0.55, "y": 0.5, "type": "Temporal Vortex", "label": "Temporal<br>Vortex<br>10/2/7/2/7/10"},
+        {"x": 0.7, "y": 0.5, "type": "Energy Buffer", "label": "Energy<br>Buffer"},
+        {"x": 0.85, "y": 0.5, "type": "Output", "label": "Circuit<br>Output"},
+        
+        # EMP Components
+        {"x": 0.25, "y": 0.3, "type": "Pulse Controller", "label": "Pulse<br>Controller"},
+        {"x": 0.4, "y": 0.2, "type": "EMP Capacitor", "label": "EMP<br>Capacitor"},
+        {"x": 0.55, "y": 0.2, "type": "Discharge Circuit", "label": "Directional<br>Discharge<br>Circuit"},
+        {"x": 0.7, "y": 0.2, "type": "EMP Output", "label": "EMP<br>Output"}
+    ]
+    
+    # Draw components
+    for comp in components:
+        # Draw component box
+        color = "rgba(255, 165, 0, 0.7)" if comp.get("highlight") else "rgba(0, 0, 255, 0.3)"
+        size = 0.08
+        
+        fig.add_shape(
+            type="rect",
+            x0=comp["x"] - size, y0=comp["y"] - size,
+            x1=comp["x"] + size, y1=comp["y"] + size,
+            line=dict(color="black", width=1),
+            fillcolor=color,
+        )
+        
+        # Add component label
+        fig.add_annotation(
+            x=comp["x"], y=comp["y"],
+            text=comp["label"],
+            showarrow=False,
+            font=dict(color="black", size=10),
+        )
+    
+    # Draw connection lines
+    # Main circuit flow
+    for i in range(len(components) - 1):
+        if components[i]["y"] == 0.5 and components[i+1]["y"] == 0.5:
+            fig.add_shape(
+                type="line",
+                x0=components[i]["x"] + 0.08, y0=components[i]["y"],
+                x1=components[i+1]["x"] - 0.08, y1=components[i+1]["y"],
+                line=dict(color="blue", width=2),
+            )
+    
+    # Draw EMP circuit connections
+    fig.add_shape(
+        type="line",
+        x0=0.25, y0=0.42,
+        x1=0.25, y1=0.38,
+        line=dict(color="red", width=2),
+    )
+    
+    fig.add_shape(
+        type="line",
+        x0=0.25, y0=0.3,
+        x1=0.25, y1=0.22,
+        line=dict(color="red", width=2),
+    )
+    
+    fig.add_shape(
+        type="line",
+        x0=0.25, y0=0.22,
+        x1=0.4, y1=0.22,
+        line=dict(color="red", width=2),
+    )
+    
+    fig.add_shape(
+        type="line",
+        x0=0.4, y0=0.2,
+        x1=0.55, y1=0.2,
+        line=dict(color="red", width=2),
+    )
+    
+    fig.add_shape(
+        type="line",
+        x0=0.55, y0=0.2,
+        x1=0.7, y1=0.2,
+        line=dict(color="red", width=2),
+    )
+    
+    # Add feedback line
+    fig.add_shape(
+        type="path",
+        path="M 0.7 0.28 L 0.7 0.35 L 0.8 0.35 L 0.8 0.65 L 0.2 0.65 L 0.2 0.35 L 0.25 0.35 L 0.25 0.32",
+        line=dict(color="green", width=2, dash="dash"),
+    )
+    
+    # Add arrow for the EMP output
+    fig.add_annotation(
+        x=0.75, y=0.2,
+        text="",
+        showarrow=True,
+        arrowhead=2,
+        arrowsize=1.5,
+        arrowwidth=2,
+        arrowcolor="red",
+        ax=30,
+        ay=0
+    )
+    
+    # Add labels for the different circuit components
+    fig.add_annotation(
+        x=0.5, y=0.8,
+        text="Main Temporal Energy Circuit",
+        showarrow=False,
+        font=dict(size=16),
+    )
+    
+    fig.add_annotation(
+        x=0.5, y=0.1,
+        text="EMP Generation Circuit",
+        showarrow=False,
+        font=dict(size=16),
+    )
+    
+    fig.add_annotation(
+        x=0.25, y=0.4,
+        text="10→100",
+        showarrow=False,
+        font=dict(color="red", size=10),
+    )
+    
+    fig.add_annotation(
+        x=0.8, y=0.55,
+        text="Stabilization Feedback",
+        showarrow=False,
+        font=dict(color="green", size=10),
+    )
+    
+    # Customize layout
+    fig.update_layout(
+        title="EMP Generation Circuit Diagram",
+        showlegend=False,
+        xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
+        yaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
+        margin=dict(l=20, r=20, t=60, b=20),
+        height=500,
+        plot_bgcolor='rgba(240, 240, 240, 0.8)',
+    )
+    
+    # Make sure the aspect ratio is equal
+    fig.update_layout(
+        width=800, 
+        height=500, 
+        autosize=False,
+        yaxis=dict(
+            scaleanchor="x",
+            scaleratio=1,
+        )
     )
     
     return fig
@@ -638,9 +987,10 @@ def render_tab():
     - **Energy metamorphosis** - The complete transformation of energy signatures while preserving information content
     - **Hyperbolic field stabilization** - Creating self-reinforcing energy fields with exceptional stability
     - **Node 10 triangulation** - Establishing resonant triangulation patterns for system-wide synchronization
+    - **Controlled energy pulsing** - Generating defensive EMP bursts through controlled destabilization
     
     These circuits achieve performance levels approaching the theoretical maximum capability possible within 
-    the mathematical framework, with the optimized configuration demonstrating 99.98% efficiency.
+    the mathematical framework, with the optimized configuration demonstrating 99.10% efficiency.
     """)
     
     # Create tabs for different circuit aspects
@@ -650,7 +1000,8 @@ def render_tab():
         "Energy Metamorphosis", 
         "Temporal Drag", 
         "Performance Metrics",
-        "10 vs 100 Prefix Analysis"
+        "10 vs 100 Prefix Analysis",
+        "EMP Generation Mechanism"
     ])
     
     # Tab 1: Optimized Configuration
