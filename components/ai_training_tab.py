@@ -5851,6 +5851,52 @@ def render_ai_training_tab():
                             with results_container.container():
                                 st.error(f"❌ Error during Plasma Light Sound Circuit mathematical proofs training: {str(e)}")
 
+        
+
+        elif tab_category == "Temporal Energy Circuits":
+            train_tab1 = None
+            train_tab2 = None
+            train_tab3 = None
+            train_tab4 = None
+            train_tab5 = None
+            train_tab6 = None
+            train_tab7 = None
+            train_tab8 = None
+            train_tab9 = None
+            train_tab10 = None
+            train_tab11 = None
+            train_tab12 = None
+            train_tab13 = None
+            
+            # Import and use the Temporal Energy Circuits tab renderer
+            try:
+                from components.temporal_energy_tab import render_temporal_energy_tabs
+                render_temporal_energy_tabs()
+            except Exception as e:
+                st.error(f"Error loading Temporal Energy Circuits training module: {str(e)}")
+                
+        elif tab_category == "Conjugate Circuits":
+            train_tab1 = None
+            train_tab2 = None
+            train_tab3 = None
+            train_tab4 = None
+            train_tab5 = None
+            train_tab6 = None
+            train_tab7 = None
+            train_tab8 = None
+            train_tab9 = None
+            train_tab10 = None
+            train_tab11 = None
+            train_tab12 = None
+            train_tab13 = None
+            
+            # Import and use the Conjugate Circuits tab renderer
+            try:
+                from components.conjugate_circuits_training_tab import render_conjugate_circuits_tabs
+                render_conjugate_circuits_tabs()
+            except Exception as e:
+                st.error(f"Error loading Conjugate Circuits training module: {str(e)}")
+        
         elif tab_category == "Mathematical Proofs":
             train_tab1 = None
             train_tab2 = None
