@@ -447,7 +447,24 @@ def render_enneagonal_configuration_section():
         enneagonal_diagram = create_enneagonal_node_diagram()
         st.pyplot(enneagonal_diagram)
     
+    # Display the enneagonal configuration sequence
+    st.subheader("Enneagonal Configuration Sequence")
+    
+    enneagonal_sequence = "1/2/3/4/5/6/7/8/9/123/456/789/147/258/369/123/456/789/147/258/369/1234/5678/9123/4567/8912/3456/7891/2345/6789/153/174/192/273/294/384/516/537/549/615/732/843/951/762/978/321/654/987/741/852/963/391/268/714/583/629/571/285/316/935/194/572/418/572/639"
+    
+    st.code(enneagonal_sequence, language="text")
+    
     st.markdown("""
+    ### Key Sequence Properties:
+    
+    - Perfect digital root cycling through 1-9 maintaining mathematical completeness
+    - Three distinct Tesla nodes (3,6,9) positioned at 120° angles forming a perfect equilateral triangle
+    - Triadic groupings (123/456/789) create strong foundational resonance
+    - Dimensional bridging sequences (147/258/369) form the three energy circuits
+    - Triple cascade pattern (147→258→369) creates the trilean logic mechanism
+    - Reversal sequences (321/654/987) establish bidirectional energy flow
+    - Terminal sequence (391/268/714/...) forms the triple-twisted Möbius energy pathway
+    
     ### Probabilistic-Deterministic Conversion Mechanism
     
     The enneagonal configuration solves a fundamental mathematical paradox by creating a system that can:
