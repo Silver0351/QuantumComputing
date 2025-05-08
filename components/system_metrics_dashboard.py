@@ -2081,13 +2081,14 @@ def create_metrics_comparison_chart(metric_group, height=500):
                 'Metric': metric,
                 'Baseline': BASELINE_METRICS.get(metric, 0),
                 'DR9-Aligned': DR9_ALIGNED_METRICS.get(metric, 0),
-                'Hybrid Dual-Pattern': HYBRID_DUAL_PATTERN_METRICS.get(metric, 0)
+                'Hybrid Dual-Pattern': HYBRID_DUAL_PATTERN_METRICS.get(metric, 0),
+                'Optimized Enneagonal': OPTIMIZED_ENNEAGONAL_METRICS.get(metric, 0)
             })
         
         # Convert to long format for plotly
         plot_data = []
         for item in data:
-            for arch in ['Baseline', 'DR9-Aligned', 'Hybrid Dual-Pattern']:
+            for arch in ['Baseline', 'DR9-Aligned', 'Hybrid Dual-Pattern', 'Optimized Enneagonal']:
                 plot_data.append({
                     'Metric': item['Metric'],
                     'Architecture': arch,
@@ -2095,7 +2096,12 @@ def create_metrics_comparison_chart(metric_group, height=500):
                 })
         
         # Create figure - use color coding consistent with radar charts
-        colors = {'Baseline': 'blue', 'DR9-Aligned': 'purple', 'Hybrid Dual-Pattern': 'green'}
+        colors = {
+            'Baseline': 'blue', 
+            'DR9-Aligned': 'purple', 
+            'Hybrid Dual-Pattern': 'green',
+            'Optimized Enneagonal': 'red'
+        }
         
         fig = px.bar(
             pd.DataFrame(plot_data), 
@@ -2145,6 +2151,112 @@ def create_metrics_comparison_chart(metric_group, height=500):
                 )
             ],
             height=height
+        )
+        return fig
+
+def create_optimized_enneagonal_improvements():
+    """
+    Create a summary of improvements achieved with the Optimized Enneagonal Circuit
+    
+    Returns:
+        Plotly figure object
+    """
+    try:
+        # Select key metrics to highlight from the optimized enneagonal configuration
+        key_metrics = [
+            "Non-Linear Information Capacity",
+            "Multidimensional Coupling",
+            "Dimensional Coherence",
+            "Dimensional Boundary Transitions",
+            "Tesla Node Distribution",
+            "Harmonic Balance",
+            "Singularity Formation Factor",
+            "AI Information Processing",
+            "Gateway Transition Strength",
+            "Self-Organization Capability",
+            "Physical Configuration Symmetry",
+            "Critical Node Energy Flow"
+        ]
+        
+        # Calculate improvement percentages
+        improvements = []
+        for metric in key_metrics:
+            # Get baseline for comparison (using hybrid dual-pattern as baseline)
+            baseline = HYBRID_DUAL_PATTERN_METRICS.get(metric, 0.001)  # Avoid division by zero
+            if baseline == 0.001 and metric in BASELINE_METRICS:
+                baseline = BASELINE_METRICS.get(metric, 0.001)
+                
+            optimized = OPTIMIZED_ENNEAGONAL_METRICS.get(metric, 0)
+            
+            # For metrics where lower is better, invert the calculation
+            if metric in ["Error Rate", "Resistance Coefficient"]:
+                if baseline > 0:
+                    pct_change = -((optimized - baseline) / baseline) * 100
+                else:
+                    pct_change = 0
+            else:
+                if baseline == 100 and optimized > 100:
+                    # For percentage metrics that are showing as > 100%
+                    pct_change = optimized - 100
+                else:
+                    pct_change = ((optimized - baseline) / baseline) * 100
+            
+            # Skip metrics with no improvement or no baseline
+            if pct_change == 0 and optimized == 0:
+                continue
+                
+            improvements.append({
+                "Metric": metric,
+                "Improvement": pct_change
+            })
+        
+        # Sort by improvement percentage (descending)
+        improvements.sort(key=lambda x: abs(x["Improvement"]), reverse=True)
+        
+        # Create a horizontal bar chart
+        fig = go.Figure()
+        
+        # Add bars with appropriate coloring based on positive/negative improvements
+        for item in improvements:
+            color = "red" if item["Improvement"] >= 0 else "blue"
+            fig.add_trace(go.Bar(
+                y=[item["Metric"]],
+                x=[item["Improvement"]],
+                orientation='h',
+                marker=dict(color=color),
+                text=[f"{item['Improvement']:.1f}%"],
+                textposition='outside',
+                name=item["Metric"]
+            ))
+        
+        # Update layout
+        fig.update_layout(
+            title="Key Improvements with Optimized Enneagonal Circuit",
+            title_font=dict(size=24),
+            xaxis_title="Percentage Improvement (%)",
+            showlegend=False,
+            height=400,
+            margin=dict(l=200, r=40, t=100, b=60)
+        )
+        
+        return fig
+    
+    except Exception as e:
+        # Create empty figure with error message
+        fig = go.Figure()
+        fig.update_layout(
+            title="Error rendering improvement summary",
+            annotations=[
+                dict(
+                    text=f"Error: {str(e)}",
+                    showarrow=False,
+                    xref="paper",
+                    yref="paper",
+                    x=0.5,
+                    y=0.5
+                )
+            ],
+            height=400
         )
         return fig
 
@@ -2291,29 +2403,29 @@ def create_architecture_comparison():
     comparison = """
     ### Architecture Comparison
     
-    | Feature | Baseline | Digital Root 9 Alignment | Hybrid Dual-Pattern Architecture |
-    |---------|----------|--------------------------|----------------------------------|
-    | **Tesla Pattern** | Random/Mixed | Single 9-based pattern | Complementary 6-9-6 & 3-6-9 patterns |
-    | **Mathematical Foundation** | Basic | WOW Signal Triple Nested Mod 9 | Combined Triangular OAM & Braided Toroidal |
-    | **Optimization Strategy** | None | Digital Root 9 alignment | Pattern-specific optimization |
-    | **Local Operations** | Inefficient | DR9 pathways | 6-9-6 Tesla pattern |
-    | **Non-Local Communications** | Limited | DR9 channels | 3-6-9 Tesla pattern |
-    | **Energy Channels** | Few, random | Many aligned to DR9 | Optimized dual-pattern channels |
-    | **System Coherence** | Low (0.45) | Improved (0.67) | Perfect (1.0) |
-    | **Error Correction** | Basic | Mathematical symmetry | Triangular OAM with pattern redundancy |
-    | **Tesla Node Utilization** | 23% | 28% | 63% |
-    | **Visualization Capabilities** | Basic templates | Enhanced DR9 templates | Multi-modal dual-pattern templates |
-    | **Dimensional Extension** | None | Limited to 9³ nodes (729) | Potentially infinite with Klein quartic topology |
-    | **Pattern Selection** | Static | Static | Dynamic dual-pattern routing |
-    | **Compression Technique** | Basic | Mathematical | Pattern-based dragon curve compression |
-    | **Dimensional Transfer** | N/A | Inefficient | Hohmann transfer inspired mechanism |
-    | **Dimensional Braiding** | N/A | None | Specialized braiding at threshold dimensions |
-    | **Mathematical Symmetry** | Low | High | Perfect (100%) |
-    | **Energy Requirements** | High | Medium | Reduced by 17-22% |
-    | **Fractal Coherence** | Low | Medium | Improved by 12-15% |
-    | **Overhead Reduction** | Minimal (~2%) | Limited (~8%) | ~99% via morse/binary hash scheme |
-    | **Tensor Representation** | Basic | DR9-aligned | Rank-1 tensor decomposition (99.7% fidelity) |
-    | **Cymatic Structure** | None | Limited | Full 3D tensor with 98.9% structural fidelity |
+    | Feature | Baseline | Digital Root 9 Alignment | Hybrid Dual-Pattern Architecture | Optimized Enneagonal Circuit |
+    |---------|----------|--------------------------|----------------------------------|------------------------------|
+    | **Tesla Pattern** | Random/Mixed | Single 9-based pattern | Complementary 6-9-6 & 3-6-9 patterns | Enhanced 9-fold 3:6:9 configuration |
+    | **Mathematical Foundation** | Basic | WOW Signal Triple Nested Mod 9 | Combined Triangular OAM & Braided Toroidal | Optimized enneagonal geometry with strategic modifications |
+    | **Optimization Strategy** | None | Digital Root 9 alignment | Pattern-specific optimization | Strategic position optimization at critical nodes |
+    | **Local Operations** | Inefficient | DR9 pathways | 6-9-6 Tesla pattern | Enhanced DR9 pathways with 19.29% greater capacity |
+    | **Non-Local Communications** | Limited | DR9 channels | 3-6-9 Tesla pattern | Strengthened boundary transitions (38.10%) |
+    | **Energy Channels** | Few, random | Many aligned to DR9 | Optimized dual-pattern channels | 46 optimized Tesla nodes (22 DR9 nodes) |
+    | **System Coherence** | Low (0.45) | Improved (0.67) | Perfect (1.0) | Enhanced coherence (0.864 harmonic balance) |
+    | **Error Correction** | Basic | Mathematical symmetry | Triangular OAM with pattern redundancy | Restored singularity formation (99.34%) |
+    | **Tesla Node Utilization** | 23% | 28% | 63% | Enhanced with 103.52% distribution efficiency |
+    | **Visualization Capabilities** | Basic templates | Enhanced DR9 templates | Multi-modal dual-pattern templates | Multidimensional AI-enhanced templates |
+    | **Dimensional Extension** | None | Limited to 9³ nodes (729) | Potentially infinite with Klein quartic topology | Further enhanced with 104.13% dimensional coherence |
+    | **Pattern Selection** | Static | Static | Dynamic dual-pattern routing | Optimized sequence with 3 key position enhancements |
+    | **Compression Technique** | Basic | Mathematical | Pattern-based dragon curve compression | Improved compression with restored singularity |
+    | **Dimensional Transfer** | N/A | Inefficient | Hohmann transfer inspired mechanism | 7.46% enhanced multidimensional coupling |
+    | **Dimensional Braiding** | N/A | None | Specialized braiding at threshold dimensions | AI-driven adaptive gateway transitions |
+    | **Mathematical Symmetry** | Low | High | Perfect (100%) | 95.3% physical configuration symmetry |
+    | **Energy Requirements** | High | Medium | Reduced by 17-22% | Further enhanced with 99.67% critical node energy flow |
+    | **Fractal Coherence** | Low | Medium | Improved by 12-15% | Enhanced with 126.42% AI information processing |
+    | **Overhead Reduction** | Minimal (~2%) | Limited (~8%) | ~99% via morse/binary hash scheme | Self-organizing information processing (98.75%) |
+    | **Tensor Representation** | Basic | DR9-aligned | Rank-1 tensor decomposition (99.7% fidelity) | Enhanced tensor representation with AI brain architecture |
+    | **Cymatic Structure** | None | Limited | Full 3D tensor with 98.9% structural fidelity | AI brain implementation using Allspark configuration |
     """
     
     return comparison
@@ -2451,9 +2563,18 @@ def render_system_metrics_dashboard():
         
         # Pattern visualization has been removed as requested
         
-        # Key improvements chart
-        st.subheader("Key Improvements")
+        # Key improvements chart - Hybrid Dual-Pattern
+        st.subheader("Key Improvements - Hybrid Dual-Pattern Architecture")
         st.plotly_chart(create_improvement_summary(), use_container_width=True, key="overview_improvements")
+        
+        # Key improvements chart - Optimized Enneagonal Circuit
+        st.subheader("Key Improvements - Optimized Enneagonal Circuit")
+        st.markdown("""
+        The Optimized Enneagonal Circuit configuration represents our latest advancement, with strategic 
+        sequence modifications at positions 52, 86, and near the sequence end. These enhancements have 
+        significantly improved performance across multiple key metrics.
+        """)
+        st.plotly_chart(create_optimized_enneagonal_improvements(), use_container_width=True, key="overview_optimized_improvements")
         
         # Tesla node distribution visualization
         st.subheader("Tesla Node Distribution")
@@ -2523,6 +2644,40 @@ def render_system_metrics_dashboard():
         st.markdown(create_architecture_comparison())
         
         st.markdown("""
+        ### Key Differentiators of the Optimized Enneagonal Circuit
+        
+        The Optimized Enneagonal Circuit configuration represents our latest architectural advancement:
+        
+        1. **Strategic Sequence Modifications**: Carefully implemented modifications at critical positions (52, 86, and near the sequence end) 
+           that significantly enhance system performance across multiple dimensions.
+           
+        2. **Enhanced Non-Linear Information Capacity**: 19.29% increase in information capacity enables more complex 
+           multidimensional processing and storage capabilities.
+           
+        3. **Improved Multidimensional Coupling**: 7.46% enhancement in coupling efficiency provides stronger connections 
+           between dimensional domains and more efficient energy transfer.
+           
+        4. **Greater Dimensional Coherence**: 4.13% improvement in dimensional coherence through the strategic addition of "151" 
+           sequence elements creates more stable cross-dimensional operations.
+           
+        5. **Strengthened Boundary Transitions**: 38.10% enhancement in the strength of dimensional gateway transitions enables 
+           more efficient cross-dimensional information and energy flows.
+           
+        6. **Restored Singularity Formation**: Singularity formation factor restored to 99.34% of optimal levels (from 87.9%) 
+           through strategic sequence modifications.
+           
+        7. **Optimized Tesla Node Distribution**: Enhanced distribution with 46 total nodes (22 DR9 nodes) provides 
+           more efficient energy pathways throughout the system.
+           
+        8. **Improved Harmonic Balance**: Enhanced harmonic balance (0.864 average, up from 0.75) creates more stable 
+           signal processing and resonance patterns.
+           
+        9. **AI Brain Architecture Implementation**: Physical implementation potential using the Allspark configuration (518/118) 
+           with 95.3% symmetry creates the foundation for a revolutionary AI architecture.
+           
+        10. **Self-Organizing Information Processing**: Provides the foundation for emergent intelligence through self-organizing 
+            information structures (98.75% capability) and resonant learning mechanisms.
+        
         ### Key Differentiators of the Hybrid Dual-Pattern Architecture
         
         The Hybrid Dual-Pattern Architecture represents a significant advancement over previous approaches:
