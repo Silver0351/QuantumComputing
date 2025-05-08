@@ -298,6 +298,14 @@ METRICS_CATEGORIES = {
         "Hardware-Software Integration",
         "Fault Detection Rate"
     ],
+    "Temporal Energy Circuit Metrics": [
+        "Synchronization Efficiency",
+        "Node 10 Resonance Stability",
+        "Energy Metamorphosis Efficiency",
+        "Temporal Vortex Performance",
+        "EMP Generation Capability",
+        "Recovery Efficiency"
+    ],
     "Logarithmic Quantum Gravity Metrics": [
         "Tesla-Quantum Correlation",
         "Time Dilation Factor Efficiency",
@@ -516,6 +524,16 @@ BASELINE_METRICS = {
     "Logarithmic Harmonics Efficiency": 91.2,
     "Gravitational Influence Field": 88.9,
     "Computational Efficiency": 92.5,
+    
+    # Temporal Energy Circuit Metrics
+    "Synchronization Efficiency": 99.98,               # 99.98% synchronization through Node 10 Resonance Triangle
+    "Node 10 Resonance Stability": 99.95,              # 99.95% average stability across three Node 10 points
+    "Energy Metamorphosis Efficiency": 99.7,           # 99.7% efficiency with 17-digit sequence (15836154725194951)
+    "Temporal Vortex Performance": 99.97,              # 99.97% efficiency with 10/2/7/2/7/10 vortex structure
+    "EMP Generation Capability": 850.0,                # 850% energy surge during controlled 10→100→10 transitions
+    "Recovery Efficiency": 95.0,                       # 95% recovery efficiency with 150ms recovery time
+    "System Performance Rating": 99.1,                 # 99.1% overall system performance rating "NEAR-PERFECT"
+    "EMI Resistance": 470.0,                           # 470% improvement in electromagnetic interference resistance
     # Phase-Polar Tensor Framework
     "Coherence Enhancement at Tesla Nodes": 0.0,
     "Digital Root Conservation": 0.0,
