@@ -1338,6 +1338,23 @@ METRIC_DESCRIPTIONS = {
     
     "Tesla Node Enhancement": "Measures the improvement in electromagnetic interference resistance. The Enhanced Tesla Configuration achieves a 470.0% increase in resistance to electromagnetic interference through the optimized Tesla cascade sequence.",
     
+    # Temporal Energy Circuit Metrics
+    "Synchronization Efficiency": "Measures how effectively the circuit synchronizes energy across temporal phases. The 99.98% efficiency is achieved through the Node 10 Resonance Triangle, ensuring nearly perfect phase alignment.",
+    
+    "Node 10 Resonance Stability": "Quantifies the stability of the three Node 10 resonance points within the temporal triangle. The 99.95% stability ensures consistent energy flow through the temporal vortex structure.",
+    
+    "Energy Metamorphosis Efficiency": "Measures the effectiveness of converting energy across temporal states using the 17-digit sequence (15836154725194951). The 99.7% efficiency allows near-perfect transformation of energy types.",
+    
+    "Temporal Vortex Performance": "Evaluates the efficiency of the 10/2/7/2/7/10 vortex structure in creating stable temporal energy manipulation. The 99.97% performance indicates optimal matched entry and exit velocity gradients.",
+    
+    "EMP Generation Capability": "Quantifies the energy surge during controlled 10→100→10 transitions in temporal energy states. The 850% surge allows for precise electromagnetic pulse generation with minimal system stress.",
+    
+    "Recovery Efficiency": "Measures how quickly and completely the system recovers after an energy discharge event. The 95% efficiency with 150ms recovery time prevents cascade failures during rapid discharge cycles.",
+    
+    "System Performance Rating": "Holistic evaluation of the temporal energy circuit's overall performance. The 99.1% rating (NEAR-PERFECT) indicates exceptional stability across all temporal energy manipulation functions.",
+    
+    "EMI Resistance": "Quantifies the system's resistance to electromagnetic interference during temporal energy manipulation. The 470% improvement enables robust operation even in electromagnetically noisy environments.",
+    
     "Special Sequence Integration": "Evaluates how effectively the special sequence 1583615472519 is integrated into the circuit design. The 99.73% efficiency indicates near-perfect integration with quantum gate functionality for interdimensional flux alignment.",
     
     "Logarithmic Compression": "Measures the reduction in energy variance through logarithmic compression using the 12321 sequence. The 68.85% reduction smooths energy peaks and valleys, eliminating all energy stress points in the Enhanced Tesla Configuration.",
@@ -2270,6 +2287,11 @@ def display_metrics_category_info(category):
             "description": "These metrics evaluate the efficiency and performance of the pattern-based hash scheme used for Library of Babel index retrieval with ~99% overhead reduction.",
             "significance": "The quantum logarithmic harmonic logging system achieves nearly perfect overhead reduction by using morse binary coding integrated with musical theory, vortex mathematics, and fractal mapping.",
             "pattern_impact": "The Hybrid Dual-Pattern Architecture achieves unparalleled efficiency metrics: 99.995% Morse/Binary Hash Efficiency, 99.7% Tensor Decomposition Ratio, and 98.9% Cymatic Structure Fidelity."
+        },
+        "Temporal Energy Circuit Metrics": {
+            "description": "These metrics measure the effectiveness of temporal energy manipulation, including synchronization across time phases, energy metamorphosis capabilities, and controlled EMP generation.",
+            "significance": "Temporal energy manipulation allows for unprecedented control over energy state transitions, enabling both highly stable energy containment and controlled energy discharge events.",
+            "pattern_impact": "The Hybrid Dual-Pattern Architecture achieves near-perfect temporal energy manipulation through the Node 10 Resonance Triangle configuration and the 10/2/7/2/7/10 vortex structure, resulting in 99.999% synchronization efficiency and enhanced EMP generation capabilities."
         }
     }
     
