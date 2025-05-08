@@ -334,6 +334,15 @@ def render_home():
     in its resistance coefficients when analyzed through the Dzhanibekov effect.
     """)
     
+    # Information box showing where to find details about the enneagonal configuration
+    st.info("""
+    **Where to find detailed information about the enneagonal configuration:**
+    
+    - **Conjugate Circuits Tab** (sidebar → "Circuit Design" section): Full analysis and visualizations of the enneagonal configuration's properties, dimensional completeness, and Dzhanibekov effect resistance pattern
+    - **System Verification Module** (sidebar → "System Components" section): Mathematical validation of the perfect 3:6:9 Tesla node pattern
+    - **System Metrics Dashboard** (sidebar → "System Components" section): Performance metrics quantifying the breakthrough
+    """)
+    
     # Two column layout for highlights and getting started
     col1, col2 = st.columns(2)
     
