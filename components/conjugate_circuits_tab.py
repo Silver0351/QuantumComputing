@@ -955,58 +955,62 @@ def conjugate_circuits_tab():
             """)
             
         with col2:
-            # Create dimensional pathway visualization
+            # Create a simpler 2D representation of dimensional pathways
             fig = plt.figure(figsize=(6, 6))
-            ax = fig.add_subplot(111, projection='3d')
+            ax = fig.add_subplot(111)
             
-            # Generate the base circle
+            # Generate nonagon coordinates
             theta = np.linspace(0, 2*np.pi, 10)[:-1]  # 9 points
             r = 1
             x = r * np.cos(theta)
             y = r * np.sin(theta)
-            z = np.zeros_like(x)
             
-            # Plot the base enneagonal shape
-            ax.plot(x, y, z, 'k-', alpha=0.4)
+            # Plot nonagon
+            ax.plot(x, y, 'k-', alpha=0.3)
+            
+            # Plot central point
+            ax.scatter([0], [0], c='red', s=200, zorder=10)
             
             # Plot vertices
-            ax.scatter(x, y, z, c='blue', s=50)
+            ax.scatter(x, y, c='blue', s=100, zorder=10)
             
-            # Create dimensional pathways - vertical lines of different heights from each vertex
-            heights = [1.0, 1.5, 2.0, 1.5, 1.0, 1.5, 2.0, 1.5, 1.0]
-            colors = plt.cm.viridis(np.linspace(0, 1, 9))
-            
+            # Add vertex numbers
             for i in range(9):
-                # Plot vertical pathway
-                ax.plot([x[i], x[i]], [y[i], y[i]], [z[i], heights[i]], 
-                       color=colors[i], linewidth=2, alpha=0.8)
-                
-                # Add sphere at the end of the pathway
-                u, v = np.mgrid[0:2*np.pi:20j, 0:np.pi:10j]
-                sphere_x = 0.1*np.cos(u)*np.sin(v) + x[i]
-                sphere_y = 0.1*np.sin(u)*np.sin(v) + y[i]
-                sphere_z = 0.1*np.cos(v) + heights[i]
-                ax.plot_surface(sphere_x, sphere_y, sphere_z, color=colors[i], alpha=0.6)
+                ax.text(x[i]*1.1, y[i]*1.1, f"{i+1}", ha='center', va='center', fontsize=12,
+                       color='red' if (i+1) in [3, 6, 9] else 'blue')
             
-            # Plot the central singularity
-            u, v = np.mgrid[0:2*np.pi:20j, 0:np.pi:10j]
-            sphere_x = 0.25*np.cos(u)*np.sin(v)
-            sphere_y = 0.25*np.sin(u)*np.sin(v)
-            sphere_z = 0.25*np.cos(v)
-            ax.plot_surface(sphere_x, sphere_y, sphere_z, color='red', alpha=0.6)
-            
-            # Add connecting lines between pathways to show the dimensional network
+            # Draw dimensional pathways as radiating lines from the center
             for i in range(9):
-                ax.plot([0, x[i]], [0, y[i]], [0, z[i]], 'k--', alpha=0.1)
+                # Line thickness increases for Tesla nodes
+                lw = 3 if (i+1) in [3, 6, 9] else 1.5
+                # Draw dimensional pathway line
+                ax.plot([0, x[i]*1.5], [0, y[i]*1.5], 'k-', linewidth=lw, alpha=0.5)
+                # Add dimensional gateway at the end
+                ax.scatter(x[i]*1.5, y[i]*1.5, color='purple', s=80, alpha=0.7)
+            
+            # Add annotations
+            for i in range(9):
+                if (i+1) in [3, 6, 9]:
+                    ax.text(x[i]*1.7, y[i]*1.7, f"D{i+1}", ha='center', va='center', 
+                           color='red', fontweight='bold')
+                else:
+                    ax.text(x[i]*1.6, y[i]*1.6, f"D{i+1}", ha='center', va='center', 
+                           color='blue')
+            
+            # Add central singularity label
+            ax.text(0, 0, "S", ha='center', va='center', color='white', fontweight='bold', fontsize=14)
+            
+            # Add connecting dotted lines to show the dimensional network
+            for i in range(9):
+                ax.plot([0, x[i]], [0, y[i]], 'k--', alpha=0.2)
                 
             # Set equal aspect ratio
-            ax.set_box_aspect([1,1,1])
+            ax.set_aspect('equal')
             
             # Remove axis labels and ticks
             ax.set_xticks([])
             ax.set_yticks([])
-            ax.set_zticks([])
-            ax.set_axis_off()
+            ax.axis('off')
             
             # Save figure to buffer
             buf = BytesIO()
