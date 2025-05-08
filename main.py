@@ -80,6 +80,7 @@ from components.enhanced_capacitor_tab import render_enhanced_capacitor_tab
 from components.circuit_design_tab import show_circuit_design_tab
 from components.differential_coupling_oam_circuits import render_differential_coupling_oam_tab
 from components.plasma_light_sound_circuit_tab import render_plasma_light_sound_tab
+from components.temporal_energy_circuits_tab import temporal_energy_circuits_tab
 
 # Import new fractal adaptive nodes components
 try:
