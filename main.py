@@ -1107,6 +1107,14 @@ def main():
                            help="Use X.AI's Grok to analyze circuit configurations"):
             st.session_state.active_tab = "Grok Analysis"
             
+        if st.sidebar.button("⚡ Enhanced Configuration", key="nav_enhanced_config", use_container_width=True,
+                           help="Enhanced configuration with 363 parallel energy tap for hyperbolic energy function"):
+            st.session_state.active_tab = "Enhanced Configuration"
+            
+        if st.sidebar.button("🔮 Enneagonal Configuration", key="nav_enneagonal_config", use_container_width=True,
+                           help="Breakthrough enneagonal (9-fold) configuration solving the probabilistic-deterministic paradox"):
+            st.session_state.active_tab = "Enneagonal Configuration"
+            
         if st.sidebar.button("⚡ The Allspark", key="nav_allspark", use_container_width=True,
                            help="Physical implementation of Digital Root configurations using metallurgy and cymatics"):
             st.session_state.active_tab = "Allspark"
@@ -2112,6 +2120,35 @@ def main():
                 st.title("🧠 Grok Analysis")
                 st.info("This tab uses X.AI's Grok model to analyze multidimensional circuit configurations and provide insights into their energy dynamics.")
                 st.warning("Note: There was an error loading the Grok Analysis component. Please check the logs for details.")
+                
+        elif st.session_state.active_tab == "Enhanced Configuration":
+            try:
+                st.title("⚡ Enhanced Configuration with Parallel Energy Tap")
+                st.markdown("""
+                This tab demonstrates the enhanced circuit configuration with the 363 parallel energy tap,
+                which creates a hyperbolic energy function and dramatic improvement in dimensional coupling strength.
+                """)
+                render_enhanced_configuration_section()
+            except Exception as e:
+                st.warning(f"Enhanced Configuration component error: {str(e)}")
+                st.title("⚡ Enhanced Configuration")
+                st.info("This tab demonstrates the enhanced circuit configuration with the 363 parallel energy tap.")
+                st.warning("Note: There was an error loading the Enhanced Configuration component. Please check the logs for details.")
+                
+        elif st.session_state.active_tab == "Enneagonal Configuration":
+            try:
+                st.title("🔮 Enneagonal Configuration Breakthrough")
+                st.markdown("""
+                This tab presents our breakthrough discovery: the enneagonal (9-fold) configuration that solves
+                the probabilistic-deterministic paradox and bridges Einstein's deterministic worldview with
+                quantum mechanics' probabilistic nature.
+                """)
+                render_enneagonal_configuration_section()
+            except Exception as e:
+                st.warning(f"Enneagonal Configuration component error: {str(e)}")
+                st.title("🔮 Enneagonal Configuration Breakthrough")
+                st.info("This tab presents our breakthrough discovery in probabilistic-deterministic computational paradigms.")
+                st.warning("Note: There was an error loading the Enneagonal Configuration component. Please check the logs for details.")
 
         elif st.session_state.active_tab == "DR Configuration Tutorial":
             try:
