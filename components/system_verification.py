@@ -403,6 +403,9 @@ def render_system_verification():
     - Control/Primary ratio: 9 (Tesla node 9)
     - Control/Secondary ratio: 6 (Tesla node 6)
     
+    **Note**: For detailed exploration of the enneagonal configuration's properties, visit the Conjugate Circuits tab, 
+    which includes additional visualizations of the Dzhanibekov effect resistance pattern and dimensional completeness analysis.
+    
     The verification process also validated:
     
     1. ✓ **Advanced Capacitor with Quantum Tunneling Array** utilizing revolutionary configuration (1511/28/992/813693/1/1/1/1/4/4/4/4/8/1/1) with modified terminal digit creating a 5/8 dimensional access ratio instead of 6/9, establishing a "permeable membrane" between dimensions with partial collapse and resonant retention instead of complete wave function collapse, enabling sustained energy applications with 400-450% energy amplification through quaternary pulse array
