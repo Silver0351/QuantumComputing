@@ -583,16 +583,19 @@ def auto_train_conjugate_circuits():
                 
                 print(f"  Processing question {question_idx}: {question_text[:50]}...")
                 
-                # Get AI response
-                response = trainer.get_ai_response(question_text)
+                # Get AI response directly from Grok API
+                response = call_grok_api(question_text)
+                if not response:
+                    print(f"  Failed to get response from Grok API for question {question_idx}")
+                    continue
+                    
+                # Evaluate the response using our local functions
+                mathematical_score = evaluate_response_quality(response, "mathematical", min_mathematical)
+                theoretical_score = evaluate_response_quality(response, "theoretical", min_theoretical)
+                notational_score = evaluate_response_quality(response, "notational", min_notational)
                 
-                # Evaluate the response
-                mathematical_score = trainer.evaluate_response(response, "mathematical", min_mathematical)
-                theoretical_score = trainer.evaluate_response(response, "theoretical", min_theoretical)
-                notational_score = trainer.evaluate_response(response, "notational", min_notational)
-                
-                # Evaluate topic coverage
-                topic_coverage = trainer.evaluate_topic_coverage(response, expected_topics)
+                # Evaluate topic coverage using our local function
+                topic_coverage = evaluate_topic_coverage(response, expected_topics)
                 
                 # Update running totals
                 total_mathematical += mathematical_score
@@ -619,10 +622,11 @@ def auto_train_conjugate_circuits():
             
             # Calculate averages
             num_questions = len(concept_iteration)
-            concept_results["mathematical_score_avg"] = total_mathematical / num_questions
-            concept_results["theoretical_score_avg"] = total_theoretical / num_questions
-            concept_results["notational_score_avg"] = total_notational / num_questions
-            concept_results["topics_coverage_avg"] = total_coverage / num_questions
+            if num_questions > 0:  # Avoid division by zero
+                concept_results["mathematical_score_avg"] = total_mathematical / num_questions
+                concept_results["theoretical_score_avg"] = total_theoretical / num_questions
+                concept_results["notational_score_avg"] = total_notational / num_questions
+                concept_results["topics_coverage_avg"] = total_coverage / num_questions
             
             # Add to results
             results.append(concept_results)
@@ -653,7 +657,7 @@ def auto_train_conjugate_circuits():
 
 def train_specific_concepts(concept_numbers):
     """
-    Train on specific conjugate circuits concepts by their numbers.
+    Train on specific conjugate circuits concepts by their numbers using the xAI/Grok API directly.
     
     Args:
         concept_numbers: List of concept numbers to train on (1-based indexing)
@@ -662,13 +666,14 @@ def train_specific_concepts(concept_numbers):
         Results for the specified concepts
     """
     try:
-        from components.training_runner import TrainingRunner
-        from fix_training_integration import initialize_fixes
-        
-        # Apply the fixes to ensure robust training
-        initialize_fixes()
-        
-        trainer = TrainingRunner()
+        # Ensure API key is available
+        api_key = os.environ.get("XAI_API_KEY")
+        if not api_key:
+            print("XAI API key not found in environment variables.")
+            print("Please make sure the XAI_API_KEY environment variable is set.")
+            return False
+            
+        print("XAI API key found. Initializing specific concept training...")
         
         # Get all iterations
         all_iterations = get_conjugate_circuits_iterations()
@@ -721,16 +726,19 @@ def train_specific_concepts(concept_numbers):
                 
                 print(f"  Processing question {question_idx}: {question_text[:50]}...")
                 
-                # Get AI response
-                response = trainer.get_ai_response(question_text)
+                # Get AI response directly from Grok API
+                response = call_grok_api(question_text)
+                if not response:
+                    print(f"  Failed to get response from Grok API for question {question_idx}")
+                    continue
+                    
+                # Evaluate the response using our local functions
+                mathematical_score = evaluate_response_quality(response, "mathematical", min_mathematical)
+                theoretical_score = evaluate_response_quality(response, "theoretical", min_theoretical)
+                notational_score = evaluate_response_quality(response, "notational", min_notational)
                 
-                # Evaluate the response
-                mathematical_score = trainer.evaluate_response(response, "mathematical", min_mathematical)
-                theoretical_score = trainer.evaluate_response(response, "theoretical", min_theoretical)
-                notational_score = trainer.evaluate_response(response, "notational", min_notational)
-                
-                # Evaluate topic coverage
-                topic_coverage = trainer.evaluate_topic_coverage(response, expected_topics)
+                # Evaluate topic coverage using our local function
+                topic_coverage = evaluate_topic_coverage(response, expected_topics)
                 
                 # Update running totals
                 total_mathematical += mathematical_score
@@ -757,10 +765,11 @@ def train_specific_concepts(concept_numbers):
             
             # Calculate averages
             num_questions = len(concept_iteration)
-            concept_results["mathematical_score_avg"] = total_mathematical / num_questions
-            concept_results["theoretical_score_avg"] = total_theoretical / num_questions
-            concept_results["notational_score_avg"] = total_notational / num_questions
-            concept_results["topics_coverage_avg"] = total_coverage / num_questions
+            if num_questions > 0:  # Avoid division by zero
+                concept_results["mathematical_score_avg"] = total_mathematical / num_questions
+                concept_results["theoretical_score_avg"] = total_theoretical / num_questions
+                concept_results["notational_score_avg"] = total_notational / num_questions
+                concept_results["topics_coverage_avg"] = total_coverage / num_questions
             
             # Add to results
             results.append(concept_results)
