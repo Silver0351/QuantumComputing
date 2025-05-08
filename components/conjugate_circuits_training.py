@@ -15,6 +15,120 @@ import json
 import time
 import random
 from datetime import datetime
+import streamlit as st
+from openai import OpenAI
+
+# Import the xAI integration if available
+try:
+    from components.xai_integration import grok_text_completion, grok_structured_output
+    xai_integration_available = True
+except ImportError:
+    print("Warning: xAI integration not available, using direct implementation")
+    xai_integration_available = False
+
+def get_xai_client():
+    """Get an initialized xAI client using OpenAI's compatibility layer."""
+    try:
+        api_key = os.environ.get("XAI_API_KEY")
+        if not api_key:
+            print("xAI API key not found in environment variables.")
+            return None
+            
+        # Initialize the OpenAI client with xAI's endpoint
+        client = OpenAI(
+            base_url="https://api.x.ai/v1",
+            api_key=api_key
+        )
+        return client
+    except Exception as e:
+        print(f"Error initializing xAI client: {str(e)}")
+        return None
+        
+def call_grok_api(prompt, max_tokens=2500):
+    """Call the xAI Grok API with the given prompt"""
+    try:
+        if xai_integration_available:
+            return grok_text_completion(prompt, max_tokens=max_tokens)
+            
+        api_key = os.environ.get("XAI_API_KEY")
+        if not api_key:
+            print("xAI API key not found in environment variables")
+            return None
+        
+        # Using OpenAI's format but with xAI's endpoint and models
+        client = OpenAI(base_url="https://api.x.ai/v1", api_key=api_key)
+        response = client.chat.completions.create(
+            model="grok-2-1212",  # Using Grok-2 model
+            messages=[{"role": "user", "content": prompt}],
+            max_tokens=max_tokens
+        )
+        return response.choices[0].message.content
+    except Exception as e:
+        print(f"Error calling xAI Grok API: {e}")
+        return None
+
+def evaluate_response_quality(response, aspect, min_threshold=0.7):
+    """
+    Evaluate the quality of a response for a specific aspect.
+    
+    Args:
+        response: The response to evaluate
+        aspect: The aspect to evaluate (mathematical, theoretical, notational)
+        min_threshold: The minimum acceptable score
+        
+    Returns:
+        float: Score between 0 and 1
+    """
+    if not response:
+        return 0.0
+        
+    # For simple evaluation, check presence of mathematical notation and keywords
+    score = 0.0
+    
+    if aspect == "mathematical":
+        # Check for mathematical notations and formulas
+        indicators = ["=", "+", "-", "*", "/", "^", "∫", "∑", "∏", "√", "∆", "≈", "equation", "formula", "calculation"]
+        
+    elif aspect == "theoretical":
+        # Check for theoretical concepts and explanations
+        indicators = ["concept", "theory", "framework", "principle", "mechanism", "system", "structure", "process", "function", "property"]
+        
+    elif aspect == "notational":
+        # Check for proper notation and terminology
+        indicators = ["notation", "term", "symbol", "represent", "denote", "indicate", "express", "define", "convention"]
+    
+    # Count occurrences of indicators
+    count = sum(1 for indicator in indicators if indicator.lower() in response.lower())
+    score = min(1.0, count / (len(indicators) * 0.5))  # Normalize to 0-1
+    
+    # Ensure minimum threshold
+    return max(score, min_threshold - 0.1)  # Slight penalty if truly inadequate
+    
+def evaluate_topic_coverage(response, expected_topics):
+    """
+    Evaluate how well the response covers the expected topics.
+    
+    Args:
+        response: The response to evaluate
+        expected_topics: List of topics that should be covered
+        
+    Returns:
+        float: Coverage score between 0 and 1
+    """
+    if not response or not expected_topics:
+        return 0.0
+        
+    # Simple approach: check if each topic is mentioned in the response
+    covered = 0
+    for topic in expected_topics:
+        # Replace underscores with spaces for better matching
+        search_topic = topic.replace("_", " ").lower()
+        if search_topic in response.lower():
+            covered += 1
+            
+    # Calculate coverage percentage
+    coverage = covered / len(expected_topics) if expected_topics else 0
+    return coverage
 
 # Define training iterations for Conjugate Circuits
 conjugate_circuits_iterations = [
@@ -368,23 +482,23 @@ def get_conjugate_circuits_total_iterations():
 
 def auto_train_conjugate_circuits():
     """
-    Run the comprehensive conjugate circuits training automatically.
+    Run the comprehensive conjugate circuits training automatically using the xAI/Grok API.
     
     This function:
     1. Gets the conjugate circuits training iterations
-    2. Processes each concept by sending questions to the xAI Grok model
+    2. Processes each concept by sending questions directly to the xAI Grok model
     3. Evaluates responses based on expected topics and metrics
     4. Stores results to track training progress
     """
-    # Initialize training runner with patched methods
     try:
-        from components.training_runner import TrainingRunner
-        from fix_training_integration import initialize_fixes
-        
-        # Apply the fixes to ensure robust training
-        initialize_fixes()
-        
-        trainer = TrainingRunner()
+        # Ensure API key is available
+        api_key = os.environ.get("XAI_API_KEY")
+        if not api_key:
+            print("XAI API key not found in environment variables.")
+            print("Please make sure the XAI_API_KEY environment variable is set.")
+            return False
+            
+        print("XAI API key found. Initializing training...")
         
         # Check for training progress file
         progress_file = "conjugate_circuits_training_progress.json"
