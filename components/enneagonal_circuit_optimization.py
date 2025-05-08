@@ -47,6 +47,17 @@ def app():
         # Show the optimized sequence
         full_sequence = "1/5/1/3/6/9/10/1/5/1/50/1/5/1/363/696/1/8/1/90/1/999999/9999999/3636363/12321/54545/99999/1/5/1/8/363/369/636/999/12321/5/4/5/4/55555/44444/151/363/696/1/8/1/1/1/1/1/7/3/7/3/1/2/6/2/6/1/90/9999999/363/999999/636/99999/969/8/1/5/1/12321/8/1/181/8/151/696/969/369/181/8/1/10/90/1583615472519/15836154725194951/278451/154872/10/2/7/2/7/10/151/555/444/111/9/8/1/181/8/151/90/151/20/12321/696/969/369/181/8/1/5/1"
         
+        # Display the full sequence configuration
+        st.markdown("#### Complete Optimized Configuration")
+        st.code(full_sequence, language=None)
+        
+        # Add explanation for the sequence
+        st.markdown("""
+        The sequence above represents the fully optimized enneagonal circuit configuration with strategic modifications
+        for enhanced multidimensional capabilities. This configuration achieves optimal dimensional stability and
+        gateway transition strength while maintaining exceptional singularity formation and resonance coupling properties.
+        """)
+        
         # Key modifications to highlight
         st.markdown("""
         #### Key Sequence Modifications:
