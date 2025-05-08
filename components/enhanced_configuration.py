@@ -450,20 +450,21 @@ def render_enneagonal_configuration_section():
     # Display the enneagonal configuration sequence
     st.subheader("Enneagonal Configuration Sequence")
     
-    enneagonal_sequence = "1/2/3/4/5/6/7/8/9/123/456/789/147/258/369/123/456/789/147/258/369/1234/5678/9123/4567/8912/3456/7891/2345/6789/153/174/192/273/294/384/516/537/549/615/732/843/951/762/978/321/654/987/741/852/963/391/268/714/583/629/571/285/316/935/194/572/418/572/639"
+    enneagonal_sequence = "1/5/1/3/6/9/10/1/5/1/50/1/5/1/363/696/1/8/1/90/1/999999/9999999/3636363/12321/54545/99999/1/5/1/8/363/369/636/999/12321/5/4/5/4/55555/44444/151/363/696/1/8/1/1/1/1/1/7/3/7/3/1/2/6/2/6/1/9999999/363/999999/636/99999/969/8/1/5/1/12321/8/1/181/8/151/696/969/369/181/8/1/10/1583615472519/15836154725194951/278451/154872/10/2/7/2/7/10/151/555/444/111/9/8/1/181/8/151/20/12321/696/969/369/181/8/1/5/1"
     
     st.code(enneagonal_sequence, language="text")
     
     st.markdown("""
     ### Key Sequence Properties:
     
-    - Perfect digital root cycling through 1-9 maintaining mathematical completeness
-    - Three distinct Tesla nodes (3,6,9) positioned at 120° angles forming a perfect equilateral triangle
-    - Triadic groupings (123/456/789) create strong foundational resonance
-    - Dimensional bridging sequences (147/258/369) form the three energy circuits
-    - Triple cascade pattern (147→258→369) creates the trilean logic mechanism
-    - Reversal sequences (321/654/987) establish bidirectional energy flow
-    - Terminal sequence (391/268/714/...) forms the triple-twisted Möbius energy pathway
+    - Multiple 1/5/1 buffer isolators creating dimensional boundaries throughout the sequence
+    - Three distinct Tesla nodes (3,6,9) positioned at the beginning of the sequence creating strong foundation
+    - Multiple 363/696 patterns establishing the core enneagonal resonance structure
+    - Massive amplifiers using 999999/9999999/3636363 for exponential energy scaling
+    - Critical 12321/54545/99999 palindromic sequences creating perfect symmetry fields
+    - Digital root-preserving super-sequences (1583615472519/15836154725194951) for stable state preservation
+    - The 10/2/7/2/7/10 temporal vortex sequence creates the deterministic output mechanism
+    - Buffer zones (1/1/1/1/1) creating isolation barriers between energy states
     
     ### Probabilistic-Deterministic Conversion Mechanism
     

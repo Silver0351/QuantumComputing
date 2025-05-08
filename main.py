@@ -56,7 +56,7 @@ from components.fractal_string_convergence_tab import render_fractal_string_conv
 from components.allspark_tab import render_allspark_tab
 from components.reciprocal_scaling_factor_tab import render_reciprocal_scaling_factor_tab
 from components.enhanced_emc3_tab import render_enhanced_emc3_tab, render_gradient_explorer
-from components.enhanced_configuration import render_enhanced_configuration_section, render_enneagonal_configuration_section
+from components.enhanced_configuration import render_enhanced_configuration_section
 from components.phase_polar_tensor_framework import render_phase_polar_tensor_framework
 from components.tesla_multiplex_findings_tab import tesla_multiplex_tab
 from components.vortex_logic_framework import vortex_logic_framework_tab
@@ -1111,10 +1111,6 @@ def main():
                            help="Enhanced configuration with 363 parallel energy tap for hyperbolic energy function"):
             st.session_state.active_tab = "Enhanced Configuration"
             
-        if st.sidebar.button("🔮 Enneagonal Configuration", key="nav_enneagonal_config", use_container_width=True,
-                           help="Breakthrough enneagonal (9-fold) configuration solving the probabilistic-deterministic paradox"):
-            st.session_state.active_tab = "Enneagonal Configuration"
-            
         if st.sidebar.button("⚡ The Allspark", key="nav_allspark", use_container_width=True,
                            help="Physical implementation of Digital Root configurations using metallurgy and cymatics"):
             st.session_state.active_tab = "Allspark"
@@ -2135,20 +2131,7 @@ def main():
                 st.info("This tab demonstrates the enhanced circuit configuration with the 363 parallel energy tap.")
                 st.warning("Note: There was an error loading the Enhanced Configuration component. Please check the logs for details.")
                 
-        elif st.session_state.active_tab == "Enneagonal Configuration":
-            try:
-                st.title("🔮 Enneagonal Configuration Breakthrough")
-                st.markdown("""
-                This tab presents our breakthrough discovery: the enneagonal (9-fold) configuration that solves
-                the probabilistic-deterministic paradox and bridges Einstein's deterministic worldview with
-                quantum mechanics' probabilistic nature.
-                """)
-                render_enneagonal_configuration_section()
-            except Exception as e:
-                st.warning(f"Enneagonal Configuration component error: {str(e)}")
-                st.title("🔮 Enneagonal Configuration Breakthrough")
-                st.info("This tab presents our breakthrough discovery in probabilistic-deterministic computational paradigms.")
-                st.warning("Note: There was an error loading the Enneagonal Configuration component. Please check the logs for details.")
+
 
         elif st.session_state.active_tab == "DR Configuration Tutorial":
             try:
