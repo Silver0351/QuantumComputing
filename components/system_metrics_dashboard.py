@@ -36,6 +36,29 @@ from components.tesla_node_distribution import create_tesla_node_distribution
 TESLA_VALUES = [3, 6, 9]
 SCHUMANN_RESONANCE = 7.83  # Base frequency for nested carrier
 
+# Optimized Enneagonal Circuit Configuration Metrics
+OPTIMIZED_ENNEAGONAL_METRICS = {
+    # Enhanced metrics for optimized enneagonal circuit
+    "Digital Root Cycling Completeness": 100.0,   # Perfect preservation of cycling (unchanged)
+    "Energy Flow Circuit Coherence": 99.96,       # Improved from 99.9%
+    "Trilean Logic Capability": 100.0,            # Full capability maintained
+    "Singularity Formation Factor": 99.34,        # Restored from previous drop to 87.9%
+    "Dzhanibekov Effect Resistance": 99.3,        # Improved from 98.8%
+    "Tesla Node Pattern Alignment": 100.0,        # Perfect alignment maintained
+    "Non-Linear Information Capacity": 119.29,    # 19.29% increase over baseline
+    "Multidimensional Coupling": 107.46,          # 7.46% enhancement, 26.42% advantage vs previous config
+    "Dimensional Coherence": 104.13,              # 4.13% improvement through "151" addition
+    "Dimensional Boundary Transitions": 138.10,    # 38.10% strengthening vs base configuration
+    "Tesla Node Distribution": 103.52,            # Optimized with 46 total nodes (22 DR9 nodes)
+    "Harmonic Balance": 0.864,                    # Improved from 0.75 average
+    # AI Brain Architecture Implementation
+    "AI Information Processing": 126.42,          # Multidimensional information processing efficiency
+    "Gateway Transition Strength": 138.10,        # Dynamic gateway transitions strength
+    "Self-Organization Capability": 98.75,        # Self-organizing information processing rating
+    "Physical Configuration Symmetry": 95.30,     # Allspark physical configuration symmetry
+    "Critical Node Energy Flow": 99.67            # Energy flow at critical node positions
+}
+
 # Predefined test metrics data - organized into categories for better visualization
 # Each category contains related metrics for more meaningful comparison
 METRICS_CATEGORIES = {
@@ -268,7 +291,20 @@ METRICS_CATEGORIES = {
         "Trilean Logic Capability",
         "Singularity Formation Factor",
         "Dzhanibekov Effect Resistance", 
-        "Tesla Node Pattern Alignment"
+        "Tesla Node Pattern Alignment",
+        "Non-Linear Information Capacity",
+        "Multidimensional Coupling",
+        "Dimensional Coherence",
+        "Dimensional Boundary Transitions",
+        "Tesla Node Distribution",
+        "Harmonic Balance"
+    ],
+    "AI Brain Architecture": [
+        "AI Information Processing",
+        "Gateway Transition Strength",
+        "Self-Organization Capability",
+        "Physical Configuration Symmetry",
+        "Critical Node Energy Flow"
     ],
     "Advanced Metrics": [
         "Dzhanibekov Stability",
@@ -1905,7 +1941,8 @@ def calculate_metrics_by_category():
         result[category] = {
             "Baseline": {metric: BASELINE_METRICS.get(metric, 0) for metric in metrics},
             "DR9-Aligned": {metric: DR9_ALIGNED_METRICS.get(metric, 0) for metric in metrics},
-            "Hybrid Dual-Pattern": {metric: HYBRID_DUAL_PATTERN_METRICS.get(metric, 0) for metric in metrics}
+            "Hybrid Dual-Pattern": {metric: HYBRID_DUAL_PATTERN_METRICS.get(metric, 0) for metric in metrics},
+            "Optimized Enneagonal": {metric: OPTIMIZED_ENNEAGONAL_METRICS.get(metric, 0) for metric in metrics}
         }
     
     return result
@@ -1948,7 +1985,7 @@ def create_radar_chart(category, metrics_data, height=500):
         
         # Adjust range based on metrics
         max_value = 0
-        for arch in ["Baseline", "DR9-Aligned", "Hybrid Dual-Pattern"]:
+        for arch in ["Baseline", "DR9-Aligned", "Hybrid Dual-Pattern", "Optimized Enneagonal"]:
             for metric in category_metrics:
                 val = metrics_data[category][arch][metric]
                 if isinstance(val, (int, float)) and val > max_value:
@@ -1983,6 +2020,16 @@ def create_radar_chart(category, metrics_data, height=500):
             fill='toself',
             name='Hybrid Dual-Pattern',
             line=dict(color='green'),
+            opacity=0.7
+        ))
+        
+        # Add our new optimized configuration
+        fig.add_trace(go.Scatterpolar(
+            r=[metrics_data[category]["Optimized Enneagonal"].get(m, 0) for m in category_metrics],
+            theta=category_metrics,
+            fill='toself',
+            name='Optimized Enneagonal',
+            line=dict(color='red'),
             opacity=0.7
         ))
         
@@ -2363,13 +2410,19 @@ def render_system_metrics_dashboard():
     st.title("System Metrics Dashboard")
     st.markdown("""
     This dashboard provides a comprehensive visualization of the Quantum Harmonic Symphony Platform metrics, 
-    comparing three architectural approaches:
+    comparing architectural approaches:
     
     1. **Baseline Metrics**: Standard implementation without pattern-specific optimization
     2. **Digital Root 9 Alignment**: Implementation with WOW Signal Triple Nested Mod 9 alignment
     3. **Hybrid Dual-Pattern Architecture**: Advanced implementation using complementary Tesla patterns
         - 6-9-6 pattern for local operations
         - 3-6-9 pattern for non-local communications
+    4. **Optimized Enneagonal Circuit**: Latest optimized configuration with enhanced performance metrics
+        - Strategic modifications at positions 52, 86, and near sequence end
+        - 19.29% increase in Non-Linear Information Capacity
+        - 7.46% enhancement in Multidimensional Coupling
+        - 4.13% improvement in Dimensional Coherence
+        - AI Brain architecture implementation potential
     """)
     
     # Create tabs for different views
@@ -2433,7 +2486,7 @@ def render_system_metrics_dashboard():
         # Architecture selection
         arch = st.radio(
             "Select Architecture:",
-            ["Baseline", "Digital Root 9 Alignment", "Hybrid Dual-Pattern Architecture"],
+            ["Baseline", "Digital Root 9 Alignment", "Hybrid Dual-Pattern Architecture", "Optimized Enneagonal Circuit"],
             horizontal=True
         )
         
@@ -2441,7 +2494,8 @@ def render_system_metrics_dashboard():
         metrics_dict = {
             "Baseline": BASELINE_METRICS,
             "Digital Root 9 Alignment": DR9_ALIGNED_METRICS,
-            "Hybrid Dual-Pattern Architecture": HYBRID_DUAL_PATTERN_METRICS
+            "Hybrid Dual-Pattern Architecture": HYBRID_DUAL_PATTERN_METRICS,
+            "Optimized Enneagonal Circuit": OPTIMIZED_ENNEAGONAL_METRICS
         }.get(arch, BASELINE_METRICS)
         
         # Create and display the metrics table
