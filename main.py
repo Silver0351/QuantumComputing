@@ -1068,6 +1068,10 @@ def main():
                            help="Explore plasma-light-sound transformation circuits with exceptional stability and efficiency"):
             st.session_state.active_tab = "Plasma Light Sound Circuit"
             
+        if st.sidebar.button("⏱️ Temporal Energy Circuits", key="nav_temporal_energy", use_container_width=True,
+                           help="Advanced temporal energy manipulation circuit design with time slip drag operations"):
+            st.session_state.active_tab = "Temporal Energy Circuits"
+            
         if st.sidebar.button("🧠 Grok Circuit Analysis", key="nav_grok_analysis", use_container_width=True,
                            help="Use X.AI's Grok to analyze circuit configurations"):
             st.session_state.active_tab = "Grok Analysis"
@@ -2055,6 +2059,12 @@ def main():
                 render_plasma_light_sound_tab()
             except Exception as e:
                 st.warning(f"Plasma Light Sound Circuit component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Temporal Energy Circuits":
+            try:
+                temporal_energy_circuits_tab()
+            except Exception as e:
+                st.warning(f"Temporal Energy Circuits component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Grok Analysis":
             try:
