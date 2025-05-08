@@ -675,7 +675,7 @@ def create_emp_mechanism_visualization():
             y=energy_level,
             mode='lines',
             name='Energy Level (%)',
-            line=dict(color='orange', width=3)
+            line=dict(color='orange', width=4)
         ),
         secondary_y=False,
     )
@@ -686,7 +686,7 @@ def create_emp_mechanism_visualization():
             y=performance,
             mode='lines',
             name='System Performance (%)',
-            line=dict(color='blue', width=3)
+            line=dict(color='blue', width=4)
         ),
         secondary_y=False,
     )
@@ -697,7 +697,7 @@ def create_emp_mechanism_visualization():
             y=emp_strength,
             mode='lines',
             name='EMP Strength (%)',
-            line=dict(color='red', width=3)
+            line=dict(color='red', width=4)
         ),
         secondary_y=True,
     )
@@ -745,19 +745,21 @@ def create_emp_mechanism_visualization():
     
     # Add annotations for key events
     fig.add_annotation(
-        x=0.57, y=600,
+        x=0.56, y=450,
         text="10→100 Prefix<br>Transition",
         showarrow=True,
         arrowhead=2,
-        ax=0, ay=-40
+        ax=-40, ay=-40,
+        font=dict(color="black", size=12)
     )
     
     fig.add_annotation(
-        x=0.65, y=750,
+        x=0.64, y=600,
         text="EMP Burst<br>850% Energy",
         showarrow=True,
         arrowhead=2,
-        ax=0, ay=-60
+        ax=30, ay=-60,
+        font=dict(color="black", size=12)
     )
     
     fig.add_annotation(
@@ -765,7 +767,8 @@ def create_emp_mechanism_visualization():
         text="Self-Healing Recovery<br>~3s Cooldown",
         showarrow=True,
         arrowhead=2,
-        ax=0, ay=-40
+        ax=0, ay=-40,
+        font=dict(color="black", size=12)
     )
     
     # Add shapes
@@ -783,10 +786,17 @@ def create_emp_mechanism_visualization():
         line=dict(color="red", width=2, dash="dot"),
     )
     
+    # Set axis ranges explicitly
+    fig.update_xaxes(range=[0, 4])
+    fig.update_yaxes(range=[0, 900], secondary_y=False)
+    fig.update_yaxes(range=[0, 900], secondary_y=True)
+    
     # Customize layout
     fig.update_layout(
         title="EMP Generation Mechanism Through Controlled Destabilization",
+        title_font=dict(size=18),
         xaxis_title="Time (seconds)",
+        xaxis_title_font=dict(size=14),
         height=600,
         hovermode="x unified",
         legend=dict(
@@ -794,13 +804,25 @@ def create_emp_mechanism_visualization():
             yanchor="bottom",
             y=1.02,
             xanchor="right",
-            x=1
-        )
+            x=1,
+            font=dict(size=12)
+        ),
+        plot_bgcolor='rgba(240, 240, 240, 0.9)',
     )
     
     # Set y-axes titles
-    fig.update_yaxes(title_text="Energy Level / Performance (%)", secondary_y=False)
-    fig.update_yaxes(title_text="EMP Strength (%)", secondary_y=True)
+    fig.update_yaxes(
+        title_text="Energy Level / Performance (%)", 
+        title_font=dict(size=14),
+        secondary_y=False,
+        gridcolor='rgba(200, 200, 200, 0.2)'
+    )
+    
+    fig.update_yaxes(
+        title_text="EMP Strength (%)", 
+        title_font=dict(size=14),
+        secondary_y=True
+    )
     
     return fig
 
@@ -811,25 +833,25 @@ def create_emp_circuit_diagram():
     
     # Define circuit components
     components = [
-        {"x": 0.1, "y": 0.5, "type": "Circuit Start", "label": "Circuit<br>Start"},
-        {"x": 0.25, "y": 0.5, "type": "10 Prefix", "label": "10 Prefix", "highlight": True},
-        {"x": 0.4, "y": 0.5, "type": "Metamorphosis", "label": "Energy<br>Metamorphosis<br>Sequence"},
-        {"x": 0.55, "y": 0.5, "type": "Temporal Vortex", "label": "Temporal<br>Vortex<br>10/2/7/2/7/10"},
-        {"x": 0.7, "y": 0.5, "type": "Energy Buffer", "label": "Energy<br>Buffer"},
-        {"x": 0.85, "y": 0.5, "type": "Output", "label": "Circuit<br>Output"},
+        {"x": 0.1, "y": 0.6, "type": "Circuit Start", "label": "Circuit<br>Start"},
+        {"x": 0.25, "y": 0.6, "type": "10 Prefix", "label": "10 Prefix", "highlight": True},
+        {"x": 0.4, "y": 0.6, "type": "Metamorphosis", "label": "Energy<br>Metamorphosis<br>Sequence"},
+        {"x": 0.55, "y": 0.6, "type": "Temporal Vortex", "label": "Temporal<br>Vortex<br>10/2/7/2/7/10"},
+        {"x": 0.7, "y": 0.6, "type": "Energy Buffer", "label": "Energy<br>Buffer"},
+        {"x": 0.85, "y": 0.6, "type": "Output", "label": "Circuit<br>Output"},
         
         # EMP Components
         {"x": 0.25, "y": 0.3, "type": "Pulse Controller", "label": "Pulse<br>Controller"},
-        {"x": 0.4, "y": 0.2, "type": "EMP Capacitor", "label": "EMP<br>Capacitor"},
-        {"x": 0.55, "y": 0.2, "type": "Discharge Circuit", "label": "Directional<br>Discharge<br>Circuit"},
-        {"x": 0.7, "y": 0.2, "type": "EMP Output", "label": "EMP<br>Output"}
+        {"x": 0.4, "y": 0.3, "type": "EMP Capacitor", "label": "EMP<br>Capacitor"},
+        {"x": 0.55, "y": 0.3, "type": "Discharge Circuit", "label": "Directional<br>Discharge<br>Circuit"},
+        {"x": 0.7, "y": 0.3, "type": "EMP Output", "label": "EMP<br>Output"}
     ]
     
     # Draw components
     for comp in components:
         # Draw component box
         color = "rgba(255, 165, 0, 0.7)" if comp.get("highlight") else "rgba(0, 0, 255, 0.3)"
-        size = 0.08
+        size = 0.05
         
         fig.add_shape(
             type="rect",
@@ -847,63 +869,42 @@ def create_emp_circuit_diagram():
             font=dict(color="black", size=10),
         )
     
-    # Draw connection lines
-    # Main circuit flow
-    for i in range(len(components) - 1):
-        if components[i]["y"] == 0.5 and components[i+1]["y"] == 0.5:
-            fig.add_shape(
-                type="line",
-                x0=components[i]["x"] + 0.08, y0=components[i]["y"],
-                x1=components[i+1]["x"] - 0.08, y1=components[i+1]["y"],
-                line=dict(color="blue", width=2),
-            )
+    # Draw connection lines - Main circuit flow (top row)
+    for i in range(5):
+        fig.add_shape(
+            type="line",
+            x0=components[i]["x"] + 0.05, y0=components[i]["y"],
+            x1=components[i+1]["x"] - 0.05, y1=components[i+1]["y"],
+            line=dict(color="blue", width=2),
+        )
     
-    # Draw EMP circuit connections
+    # Draw EMP circuit connections - Connection from 10 Prefix to Pulse Controller
     fig.add_shape(
         type="line",
-        x0=0.25, y0=0.42,
-        x1=0.25, y1=0.38,
+        x0=0.25, y0=0.55,
+        x1=0.25, y1=0.35,
         line=dict(color="red", width=2),
     )
     
-    fig.add_shape(
-        type="line",
-        x0=0.25, y0=0.3,
-        x1=0.25, y1=0.22,
-        line=dict(color="red", width=2),
-    )
+    # Connections between EMP components (bottom row)
+    for i in range(6, 9):
+        fig.add_shape(
+            type="line",
+            x0=components[i]["x"] + 0.05, y0=components[i]["y"],
+            x1=components[i+1]["x"] - 0.05, y1=components[i+1]["y"],
+            line=dict(color="red", width=2),
+        )
     
-    fig.add_shape(
-        type="line",
-        x0=0.25, y0=0.22,
-        x1=0.4, y1=0.22,
-        line=dict(color="red", width=2),
-    )
-    
-    fig.add_shape(
-        type="line",
-        x0=0.4, y0=0.2,
-        x1=0.55, y1=0.2,
-        line=dict(color="red", width=2),
-    )
-    
-    fig.add_shape(
-        type="line",
-        x0=0.55, y0=0.2,
-        x1=0.7, y1=0.2,
-        line=dict(color="red", width=2),
-    )
-    
-    # Add feedback line
+    # Add feedback line from EMP output back to main circuit
     fig.add_shape(
         type="path",
-        path="M 0.7 0.28 L 0.7 0.35 L 0.8 0.35 L 0.8 0.65 L 0.2 0.65 L 0.2 0.35 L 0.25 0.35 L 0.25 0.32",
+        path=f"M 0.7 0.35 L 0.7 0.45 L 0.85 0.45 L 0.85 0.75 L 0.1 0.75 L 0.1 0.65",
         line=dict(color="green", width=2, dash="dash"),
     )
     
     # Add arrow for the EMP output
     fig.add_annotation(
-        x=0.75, y=0.2,
+        x=0.78, y=0.3,
         text="",
         showarrow=True,
         arrowhead=2,
@@ -916,28 +917,28 @@ def create_emp_circuit_diagram():
     
     # Add labels for the different circuit components
     fig.add_annotation(
-        x=0.5, y=0.8,
+        x=0.5, y=0.85,
         text="Main Temporal Energy Circuit",
         showarrow=False,
         font=dict(size=16),
     )
     
     fig.add_annotation(
-        x=0.5, y=0.1,
+        x=0.5, y=0.2,
         text="EMP Generation Circuit",
         showarrow=False,
         font=dict(size=16),
     )
     
     fig.add_annotation(
-        x=0.25, y=0.4,
+        x=0.25, y=0.45,
         text="10→100",
         showarrow=False,
         font=dict(color="red", size=10),
     )
     
     fig.add_annotation(
-        x=0.8, y=0.55,
+        x=0.45, y=0.75,
         text="Stabilization Feedback",
         showarrow=False,
         font=dict(color="green", size=10),
@@ -947,22 +948,21 @@ def create_emp_circuit_diagram():
     fig.update_layout(
         title="EMP Generation Circuit Diagram",
         showlegend=False,
-        xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
-        yaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
-        margin=dict(l=20, r=20, t=60, b=20),
-        height=500,
-        plot_bgcolor='rgba(240, 240, 240, 0.8)',
-    )
-    
-    # Make sure the aspect ratio is equal
-    fig.update_layout(
-        width=800, 
-        height=500, 
-        autosize=False,
+        xaxis=dict(
+            showgrid=False, 
+            zeroline=False, 
+            showticklabels=False,
+            range=[0, 1]
+        ),
         yaxis=dict(
-            scaleanchor="x",
-            scaleratio=1,
-        )
+            showgrid=False, 
+            zeroline=False, 
+            showticklabels=False,
+            range=[0, 1]
+        ),
+        margin=dict(l=20, r=20, t=60, b=20),
+        height=600,
+        plot_bgcolor='rgba(240, 240, 240, 0.8)',
     )
     
     return fig
