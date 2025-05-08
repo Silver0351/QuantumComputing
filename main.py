@@ -1084,6 +1084,10 @@ def main():
                            help="Advanced temporal energy manipulation circuit design with time slip drag operations"):
             st.session_state.active_tab = "Temporal Energy Circuits"
             
+        if st.sidebar.button("🔄 Conjugate Circuits", key="nav_conjugate_circuits", use_container_width=True,
+                           help="Ellipsoid, septinary, and hexa conjugate sequence circuits for temporal yin-yang well formation"):
+            st.session_state.active_tab = "Conjugate Circuits"
+            
         if st.sidebar.button("🧠 Grok Circuit Analysis", key="nav_grok_analysis", use_container_width=True,
                            help="Use X.AI's Grok to analyze circuit configurations"):
             st.session_state.active_tab = "Grok Analysis"
@@ -2077,6 +2081,12 @@ def main():
                 temporal_energy_circuits_tab()
             except Exception as e:
                 st.warning(f"Temporal Energy Circuits component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Conjugate Circuits":
+            try:
+                conjugate_circuits_tab()
+            except Exception as e:
+                st.warning(f"Conjugate Circuits component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Grok Analysis":
             try:

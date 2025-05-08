@@ -309,7 +309,8 @@ def conjugate_circuits_tab():
             for pos in tesla_positions:
                 ax.plot(theta[pos], r[pos], 'ro', ms=10)
             
-            ax.set_rticks([])
+            # Remove radial ticks
+            ax.set_yticks([])
             ax.set_title("Septinary Configuration")
             
             # Save figure to buffer
@@ -374,7 +375,8 @@ def conjugate_circuits_tab():
             r_circle = np.ones(100) * 0.5
             ax.plot(theta_circle, r_circle, 'r--')
             
-            ax.set_rticks([])
+            # Remove radial ticks
+            ax.set_yticks([])
             ax.set_title("Hexa Configuration")
             
             # Save figure to buffer
