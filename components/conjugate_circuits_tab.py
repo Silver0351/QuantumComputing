@@ -105,13 +105,14 @@ def conjugate_circuits_tab():
     """)
     
     # Main tabs for different aspects
-    tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
         "Conjugate Sequence Architecture", 
         "Geometric Configurations", 
         "Performance Metrics", 
         "Theoretical Foundations",
         "Octal Piezoelectric Design",
-        "Enneagonal Configuration"
+        "Enneagonal Configuration",
+        "Simulation Results"
     ])
     
     with tab1:
