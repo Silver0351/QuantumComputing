@@ -63,7 +63,7 @@ def create_node10_triangle_plot():
         x=x + [x[0]],
         y=y + [y[0]],
         mode='lines',
-        line=dict(color='blue', width=2),
+        line=dict(color='blue', width=3),
         hoverinfo='none'
     ))
     
@@ -71,13 +71,35 @@ def create_node10_triangle_plot():
     fig.add_trace(go.Scatter(
         x=x,
         y=y,
-        mode='markers',
-        marker=dict(color='blue', size=12),
-        text=["Node 10 (Circuit Start)", "Node 10 (Before Metamorphosis)", "Node 10 (Temporal Vortex)"],
-        hoverinfo='text'
+        mode='markers+text',
+        marker=dict(color='blue', size=14, line=dict(width=2, color='white')),
+        text=["Node 10<br>Circuit Start", "Node 10<br>Pre-Metamorphosis", "Node 10<br>Temporal Vortex"],
+        textposition=['bottom center', 'bottom center', 'top center'],
+        textfont=dict(size=12, color='black'),
+        hoverinfo='text',
+        hovertext=["Circuit Start Node 10: Establishes initial reference frequency", 
+                  "Pre-Metamorphosis Node 10: Creates amplification gateway", 
+                  "Temporal Vortex Node 10: Stabilizes bidirectional flow"]
+    ))
+    
+    # Create transparent fill for the triangle
+    fig.add_trace(go.Scatter(
+        x=x + [x[0]],
+        y=y + [y[0]],
+        mode='lines',
+        fill='toself',
+        fillcolor='rgba(0, 0, 255, 0.05)',
+        line=dict(width=0),
+        hoverinfo='none'
     ))
     
     # Add resonance lines
+    resonance_labels = [
+        "Resonance Point 1: Energy Initialization (99.97%)", 
+        "Resonance Point 2: Energy Transformation (99.92%)", 
+        "Resonance Point 3: Energy Circulation (99.95%)"
+    ]
+    
     for i in range(3):
         j = (i + 1) % 3
         
@@ -86,7 +108,7 @@ def create_node10_triangle_plot():
             x=[x[i], x[j]],
             y=[y[i], y[j]],
             mode='lines',
-            line=dict(color='red', width=1, dash='dash'),
+            line=dict(color='red', width=2, dash='dash'),
             hoverinfo='none'
         ))
         
@@ -97,37 +119,75 @@ def create_node10_triangle_plot():
         fig.add_trace(go.Scatter(
             x=[midx],
             y=[midy],
-            mode='markers',
-            marker=dict(color='purple', size=8),
-            text=[f"Resonance Point {i+1}"],
-            hoverinfo='text'
+            mode='markers+text',
+            marker=dict(color='purple', size=10, symbol='diamond'),
+            text=[f"RP{i+1}"],
+            textposition='middle center',
+            textfont=dict(size=9, color='white'),
+            hoverinfo='text',
+            hovertext=[resonance_labels[i]]
         ))
     
-    # Add center text
+    # Add center text with white background box
+    fig.add_shape(
+        type="rect",
+        x0=0.35, y0=0.22,
+        x1=0.65, y1=0.36,
+        line=dict(color="rgba(0,0,0,0)"),
+        fillcolor="rgba(255, 255, 255, 0.9)",
+    )
+    
     fig.add_annotation(
         x=0.5,
         y=0.289,
         text="99.98%<br>System<br>Synchronization",
         showarrow=False,
-        font=dict(size=14),
-        bgcolor="rgba(255, 255, 255, 0.7)"
+        font=dict(size=14, color='black'),
+        align='center',
+    )
+    
+    # Add explanatory annotations around the triangle
+    fig.add_annotation(
+        x=0.5, y=-0.1,
+        text="Node 10 Elements (Digital Root 1)<br>Create Perfect Triangulation Pattern",
+        showarrow=False,
+        font=dict(size=13),
+        align='center',
+    )
+    
+    fig.add_annotation(
+        x=0.5, y=1.0,
+        text="Resonance Field Creates 99.98% System-Wide Synchronization",
+        showarrow=False,
+        font=dict(size=13),
+        align='center',
     )
     
     # Set layout
     fig.update_layout(
         title="Node 10 Resonance Triangle",
+        title_font=dict(size=18),
         showlegend=False,
-        xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
-        yaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
-        margin=dict(l=20, r=20, t=50, b=20),
-        plot_bgcolor='rgba(240, 240, 240, 0.8)',
+        xaxis=dict(
+            showgrid=False, 
+            zeroline=False, 
+            showticklabels=False,
+            range=[-0.2, 1.2]
+        ),
+        yaxis=dict(
+            showgrid=False, 
+            zeroline=False, 
+            showticklabels=False,
+            range=[-0.15, 1.1]
+        ),
+        margin=dict(l=20, r=20, t=50, b=30),
+        plot_bgcolor='rgba(240, 240, 240, 0.9)',
+        height=600,
+        width=750,
     )
     
     # Make sure the aspect ratio is equal
     fig.update_layout(
-        width=600, 
-        height=550, 
-        autosize=False,
         yaxis=dict(
             scaleanchor="x",
             scaleratio=1,
