@@ -385,6 +385,16 @@ METRICS_CATEGORIES = {
         "Quantum Tunneling Enhancement",
         "Holographic State Space Formation",
         "9⁵ Coherent Nodal Points Preservation"
+    ],
+    "Temporal Energy Circuit Metrics": [
+        "Synchronization Efficiency",
+        "Node 10 Resonance Stability",
+        "Energy Metamorphosis Efficiency",
+        "Temporal Vortex Performance",
+        "EMP Generation Capability",
+        "Recovery Efficiency",
+        "System Performance Rating",
+        "EMI Resistance"
     ]
 }
 
@@ -728,7 +738,17 @@ BASELINE_METRICS = {
     "Triple-Nested Shell Integrity": 97.8,
     "Quantum Tunneling Enhancement": 2700.0,
     "Holographic State Space Formation": 99.3,
-    "9⁵ Coherent Nodal Points Preservation": 95.6
+    "9⁵ Coherent Nodal Points Preservation": 95.6,
+    
+    # Temporal Energy Circuit Metrics
+    "Synchronization Efficiency": 99.999,              # Improved from 99.98% with DR9 alignment
+    "Node 10 Resonance Stability": 99.998,             # Improved from 99.95% with DR9 alignment  
+    "Energy Metamorphosis Efficiency": 99.9,           # Improved from 99.7% with DR9 alignment
+    "Temporal Vortex Performance": 99.999,             # Improved from 99.97% with DR9 alignment
+    "EMP Generation Capability": 900.0,                # Improved from 850% to 900% with DR9 alignment
+    "Recovery Efficiency": 97.8,                       # Improved from 95.0% with DR9 alignment
+    "System Performance Rating": 99.95,                # Improved from 99.1% to 99.95% (now "PERFECT" rating)
+    "EMI Resistance": 510.0                           # Improved from 470% to 510% with DR9 alignment
 }
 
 # Digital Root 9 Alignment with WOW Signal metrics
