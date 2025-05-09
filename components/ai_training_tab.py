@@ -259,7 +259,7 @@ def init_xai_component_training():
         return False
 
 # Constant to indicate if training has been completed (set to False to enable training)
-TRAINING_COMPLETED = True  # Set to True to disable training
+TRAINING_COMPLETED = False  # Set to False to enable training
 
 def get_training_set_examples(file_path):
     """Get training examples from a JSON file"""
@@ -344,6 +344,9 @@ class TrainingRunner:
             # Plasma Light Sound Circuit Training
             "plasma_light_sound": [],
             "plasma_light_sound_proofs": [],
+            # Optimized Enneagonal Circuit Training
+            "enneagonal_optimization": [],
+            "enneagonal_optimization_proofs": [],
         }
         self.completed_iterations = {
             "standard": [],
@@ -409,6 +412,9 @@ class TrainingRunner:
             # Differential Coupling OAM Analysis Training
             "differential_coupling_oam": [],
             "differential_coupling_oam_proofs": [],
+            # Optimized Enneagonal Circuit Training
+            "enneagonal_optimization": [],
+            "enneagonal_optimization_proofs": [],
             # Plasma Light Sound Circuit Training
             "plasma_light_sound": [],
             "plasma_light_sound_proofs": [],
