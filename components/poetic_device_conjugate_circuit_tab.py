@@ -350,13 +350,81 @@ def render_poetic_device_conjugate_circuit_tab():
     # Primary configuration section
     st.markdown("## Primary Configuration Analysis")
     
+    # Display complete sequence
+    st.markdown("### Complete Palindromic Sequence")
+    
+    st.code("""1584851/1584851/2736372/1584851/1584851/1584851/2736372/1584851/8263628/8263628/1736371/8263628/1584851/1584851/2736372/1584851/1583615472519/51615/51615/47274/51615/1584851/999""", language="text")
+    
+    # Add sequence structure analysis
+    with st.expander("Complete Sequence Structure Analysis", expanded=True):
+        st.markdown("""
+        ### Sequence Structure Analysis
+        
+        The complete sequence can be broken down into structural components, each with a specific function:
+        
+        #### 1. Primary Gateway Segments (Entries 1-8)
+        ```
+        1584851/1584851/2736372/1584851/1584851/1584851/2736372/1584851
+        ```
+        - **Function**: Creates dual palindromic limerick structures that establish the primary dimensional gateway
+        - **Digital Root Pattern**: 5-5-3-5-5-5-3-5 (Tesla nodes at centers)
+        
+        #### 2. Inverted Reflection Segments (Entries 9-12)
+        ```
+        8263628/8263628/1736371/8263628
+        ```
+        - **Function**: Generates phase-inverted mirror pattern that creates harmonic resonance with primary segments
+        - **Digital Root Pattern**: 8-8-1-8 (Singularity at center with gateway portals)
+        
+        #### 3. Harmonic Stabilization Segments (Entries 13-16)
+        ```
+        1584851/1584851/2736372/1584851
+        ```
+        - **Function**: Reinforces primary pattern and creates stable harmonic bridge between inverted and control segments
+        - **Digital Root Pattern**: 5-5-3-5 (Matching the original limerick structure)
+        
+        #### 4. Expanded Control Mechanism (Entries 17-23)
+        ```
+        1583615472519/51615/51615/47274/51615/1584851/999
+        ```
+        - **Function**: Advanced control appendix with temporal stabilization and singularity management capabilities
+        - **Digital Root Pattern**: 9-9-9-6-9-5-9 (Triple Tesla nodes leading to central control module)
+        
+        The entire sequence creates a multi-dimensional gateway system with precise control mechanisms and 
+        exceptional stability characteristics, enabling the remarkable metrics observed in simulation testing.
+        """)
+        
+        # Add a simplified sequence diagram
+        st.markdown("### Sequence Flow Diagram")
+        
+        # Create a simple diagram showing the sequence flow
+        diagram_html = """
+        <div style="text-align: center; padding: 20px; font-family: monospace;">
+            <div style="display: inline-block; border: 2px solid #ddd; border-radius: 10px; padding: 15px; background-color: #f9f9f9;">
+                <div style="color: blue; font-weight: bold;">Primary Gateway Structure</div>
+                <div>↓</div>
+                <div style="color: purple; font-weight: bold;">Inverted Reflection Structure</div>
+                <div>↓</div>
+                <div style="color: blue; font-weight: bold;">Harmonic Stabilization Structure</div>
+                <div>↓</div>
+                <div style="color: red; font-weight: bold;">Expanded Control Mechanism</div>
+                <div style="margin-top: 20px; border-top: 1px dashed #999; padding-top: 10px;">
+                    <span style="color: red; font-weight: bold;">Tesla Nodes (3,6,9)</span> at strategic positions 
+                    create resonance pathways throughout the entire sequence
+                </div>
+            </div>
+        </div>
+        """
+        
+        st.markdown(diagram_html, unsafe_allow_html=True)
+    
     col1, col2 = st.columns([3, 1])
     
     with col1:
         st.markdown("""
-        ### Palindromic Limerick Sequence
+        ### Palindromic Limerick Sequence Structure
         
-        The base configuration follows a limerick-inspired pattern:
+        The base configuration follows a limerick-inspired pattern for each segment:
         
         ```
         1584851 / 1584851 / 2736372 / 1584851
@@ -485,17 +553,68 @@ def render_poetic_device_conjugate_circuit_tab():
     # Polar representation
     st.markdown("## Circuit Visualization")
     
-    col1, col2 = st.columns(2)
+    # Define the full sequence
+    full_sequence = "1584851158485127363721584851158485115848512736372158485182636288263628173637182636281584851158485127363721584851158361547251951615516154727451615158485199"
     
-    with col1:
-        sequence = "1584851273637215848513996959"
-        polar_fig = generate_polar_plot(sequence, "Full Circuit Configuration (with Control Appendix)")
-        st.plotly_chart(polar_fig, use_container_width=True)
+    # Create tabs for different visualizations
+    tabs = st.tabs(["Full Sequence Visualization", "Base Circuit", "Digital Root Representation"])
     
-    with col2:
-        dr_sequence = convert_to_dr_string(sequence)
-        dr_polar_fig = generate_polar_plot(dr_sequence, "Digital Root Representation", digital_roots=True)
-        st.plotly_chart(dr_polar_fig, use_container_width=True)
+    with tabs[0]:
+        st.markdown("### Complete Palindromic Circuit Visualization")
+        
+        # Create a more concise visualization suitable for the long sequence
+        try:
+            full_polar_fig = generate_polar_plot(full_sequence, "Complete Palindromic Circuit Visualization")
+            st.plotly_chart(full_polar_fig, use_container_width=True)
+        except Exception as e:
+            st.warning(f"Could not generate full sequence visualization due to complexity. Error: {str(e)}")
+            st.info("Using a simplified subset visualization instead.")
+            
+            # If the full sequence is too complex, use a subset
+            simplified_sequence = "158485127363721584851"
+            simplified_polar_fig = generate_polar_plot(simplified_sequence, "Simplified Circuit Pattern (Representative Subset)")
+            st.plotly_chart(simplified_polar_fig, use_container_width=True)
+    
+    with tabs[1]:
+        col1, col2 = st.columns(2)
+        with col1:
+            sequence = "1584851273637215848513996959"
+            polar_fig = generate_polar_plot(sequence, "Base Circuit Configuration (with Control Appendix)")
+            st.plotly_chart(polar_fig, use_container_width=True)
+        
+        with col2:
+            st.markdown("""
+            ### Base Circuit Pattern
+            
+            This visualization shows the fundamental circuit pattern that serves as the building block 
+            for the complete palindromic sequence. The base pattern contains:
+            
+            - The initial 1584851/2736372/1584851 pattern
+            - The 3996959 control appendix
+            
+            Tesla nodes (digital roots of 3, 6, 9) are highlighted in red.
+            """)
+    
+    with tabs[2]:
+        col1, col2 = st.columns(2)
+        with col1:
+            dr_sequence = convert_to_dr_string(sequence)
+            dr_polar_fig = generate_polar_plot(dr_sequence, "Digital Root Representation", digital_roots=True)
+            st.plotly_chart(dr_polar_fig, use_container_width=True)
+            
+        with col2:
+            # Show the digital root values
+            st.markdown("""
+            ### Digital Root Pattern
+            
+            The digital root representation reveals the underlying mathematical pattern:
+            
+            - The 5-5-3-5 pattern of the limerick structure
+            - The 3-9-9-6-9-5-9 pattern of the control appendix
+            
+            Tesla nodes (3, 6, 9) are highlighted in red, showing their strategic positioning
+            in the circuit design.
+            """)
     
     # Applications section
     st.markdown("## Advanced Applications")
