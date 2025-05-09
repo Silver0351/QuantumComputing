@@ -51,26 +51,35 @@ def generate_polar_plot(sequence, title="Sequence Polar Representation", digital
         values = [int(c) for c in sequence if c.isdigit()]
     
     n = len(values)
-    angles = [i * (2 * np.pi / n) for i in range(n)]
-    
-    # Close the loop
-    values.append(values[0])
-    angles.append(angles[0])
+    # Distribute points evenly around the circle
+    angles = [i * (360 / n) for i in range(n)]
     
     fig = go.Figure()
     
-    # Add the sequence line
+    # Define colors for nodes
+    node_colors = ['red' if is_tesla_node(v) else 'blue' for v in values]
+    
+    # Add the sequence as markers
     fig.add_trace(go.Scatterpolar(
         r=values,
         theta=angles,
-        mode='lines+markers',
+        mode='markers',
         name='Sequence',
-        line=dict(width=2, color='blue'),
-        marker=dict(size=10, color=['red' if is_tesla_node(v) else 'blue' for v in values])
+        marker=dict(size=10, color=node_colors)
+    ))
+    
+    # Add connecting lines between adjacent points
+    fig.add_trace(go.Scatterpolar(
+        r=values,
+        theta=angles,
+        mode='lines',
+        name='Connections',
+        line=dict(width=1, color='rgba(0,0,255,0.5)'),
+        showlegend=False
     ))
     
     # Add the reference circle
-    reference = [5] * (n+1)  # Middle value for reference
+    reference = [5] * n  # Middle value for reference
     fig.add_trace(go.Scatterpolar(
         r=reference,
         theta=angles,
@@ -80,7 +89,7 @@ def generate_polar_plot(sequence, title="Sequence Polar Representation", digital
     ))
     
     # Highlight Tesla nodes
-    tesla_nodes = [i for i, v in enumerate(values[:-1]) if is_tesla_node(v)]
+    tesla_nodes = [i for i, v in enumerate(values) if is_tesla_node(v)]
     tesla_values = [values[i] for i in tesla_nodes]
     tesla_angles = [angles[i] for i in tesla_nodes]
     
@@ -99,6 +108,12 @@ def generate_polar_plot(sequence, title="Sequence Polar Representation", digital
             radialaxis=dict(
                 visible=True,
                 range=[0, 10]
+            ),
+            angularaxis=dict(
+                direction='clockwise',
+                tickmode='array',
+                tickvals=[0, 45, 90, 135, 180, 225, 270, 315],
+                ticktext=['0°', '45°', '90°', '135°', '180°', '225°', '270°', '315°']
             )
         ),
         showlegend=True
