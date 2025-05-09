@@ -19,6 +19,21 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 
+# Import enneagonal optimization training functions
+try:
+    from components.enneagonal_optimization_training import (
+        auto_train_enneagonal_optimization,
+        auto_train_enneagonal_proofs,
+        train_specific_enneagonal_concepts,
+        visualize_enneagonal_optimization_metrics,
+        visualize_tesla_node_distribution,
+        check_xai_api_key,
+        check_openai_api_key
+    )
+    print("Enneagonal optimization training functions imported successfully")
+except ImportError as e:
+    print(f"Error importing enneagonal optimization training functions: {e}")
+
 # Import DR training functions
 try:
     from components.dr_training_functions import (
