@@ -370,6 +370,8 @@ COMPONENT_INTEGRATION = {
         '90.00%',
         '99.97%',
         '99.996%',
+        '99.94%',  # Digital Root Configuration Components
+        '99.89%',  # Fractal Energy Root Transition
         '99.93%',  # Plasma Energy Configuration
         '99.987%', # Temporal Well Plasma Combustion System
         '99.998%'  # System-Wide Integration
