@@ -125,6 +125,14 @@ try:
         auto_train_conjugate_circuits,
         train_specific_concepts as train_specific_conjugate_concepts
     )
+    # Import the Optimized Enneagonal Circuit training module
+    from components.enneagonal_optimization_training import (
+        auto_train_enneagonal_optimization,
+        auto_train_enneagonal_proofs,
+        train_specific_enneagonal_concepts,
+        visualize_enneagonal_optimization_metrics,
+        visualize_tesla_node_distribution
+    )
     new_training_modules_available = True
     print("New training modules for advanced components have been imported.")
 except ImportError as e:
