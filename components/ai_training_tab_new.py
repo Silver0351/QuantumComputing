@@ -15,8 +15,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from datetime import datetime
 
-# Training state
-TRAINING_COMPLETED = False
+# Training state - set to True to disable all training buttons
+TRAINING_COMPLETED = True
 
 # Define function signatures for the training functions
 def run_enneagonal_optimization_training_function():
