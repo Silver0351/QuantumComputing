@@ -84,6 +84,7 @@ from components.plasma_light_sound_circuit_tab import render_plasma_light_sound_
 from components.temporal_energy_circuits_tab import temporal_energy_circuits_tab
 from components.conjugate_circuits_tab import conjugate_circuits_tab
 from components.poetic_device_conjugate_circuit_tab import poetic_device_conjugate_circuit_tab
+from components.custom_sequence_analyzer_tab import custom_sequence_analyzer_tab
 from components.enneagonal_circuit_optimization import app as render_enneagonal_circuit_optimization
 
 # Import new fractal adaptive nodes components
@@ -2147,6 +2148,12 @@ def main():
                 render_enneagonal_circuit_optimization()
             except Exception as e:
                 st.warning(f"Enneagonal Circuit Optimization component is not available: {str(e)}")
+        
+        elif st.session_state.active_tab == "Custom Sequence Analyzer":
+            try:
+                custom_sequence_analyzer_tab()
+            except Exception as e:
+                st.warning(f"Custom Sequence Analyzer component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Grok Analysis":
             try:
