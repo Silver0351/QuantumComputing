@@ -83,6 +83,7 @@ from components.differential_coupling_oam_circuits import render_differential_co
 from components.plasma_light_sound_circuit_tab import render_plasma_light_sound_tab
 from components.temporal_energy_circuits_tab import temporal_energy_circuits_tab
 from components.conjugate_circuits_tab import conjugate_circuits_tab
+from components.poetic_device_conjugate_circuit_tab import poetic_device_conjugate_circuit_tab
 from components.enneagonal_circuit_optimization import app as render_enneagonal_circuit_optimization
 
 # Import new fractal adaptive nodes components
@@ -1119,6 +1120,10 @@ def main():
                            help="Ellipsoid, septinary, and hexa conjugate sequence circuits for temporal yin-yang well formation"):
             st.session_state.active_tab = "Conjugate Circuits"
             
+        if st.sidebar.button("📜 Poetic Device Conjugate Circuit", key="nav_poetic_device_circuit", use_container_width=True,
+                           help="Palindromic limerick conjugate circuit with dimensional gateway and precise control mechanisms"):
+            st.session_state.active_tab = "Poetic Device Conjugate Circuit"
+            
         if st.sidebar.button("🔮 Enneagonal Circuit Optimization", key="nav_enneagonal_optimization", use_container_width=True,
                            help="Detailed analysis and optimization of the Enneagonal Circuit configuration"):
             st.session_state.active_tab = "Enneagonal Circuit Optimization"
@@ -2126,6 +2131,12 @@ def main():
                 conjugate_circuits_tab()
             except Exception as e:
                 st.warning(f"Conjugate Circuits component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Poetic Device Conjugate Circuit":
+            try:
+                poetic_device_conjugate_circuit_tab()
+            except Exception as e:
+                st.warning(f"Poetic Device Conjugate Circuit component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Enneagonal Circuit Optimization":
             try:
