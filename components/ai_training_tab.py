@@ -610,6 +610,9 @@ class TrainingRunner:
             # Plasma Light Sound Circuit Training
             50: "plasma_light_sound",
             51: "plasma_light_sound_proofs"
+            , # Optimized Enneagonal Circuit Training
+            52: "enneagonal_optimization",
+            53: "enneagonal_optimization_proofs"
         }
         return set_map.get(set_number, "standard")
     
