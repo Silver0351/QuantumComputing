@@ -1128,6 +1128,10 @@ def main():
                            help="Detailed analysis and optimization of the Enneagonal Circuit configuration"):
             st.session_state.active_tab = "Enneagonal Circuit Optimization"
             
+        if st.sidebar.button("🔍 Custom Sequence Analyzer", key="nav_custom_sequence", use_container_width=True,
+                           help="Analyze custom numerical sequences with digital root mathematics and pattern recognition"):
+            st.session_state.active_tab = "Custom Sequence Analyzer"
+            
         if st.sidebar.button("🧠 Grok Circuit Analysis", key="nav_grok_analysis", use_container_width=True,
                            help="Use X.AI's Grok to analyze circuit configurations"):
             st.session_state.active_tab = "Grok Analysis"
