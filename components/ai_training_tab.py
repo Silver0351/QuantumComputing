@@ -7095,3 +7095,176 @@ def run_plasma_light_sound_proofs_training_function():
         st.error(f"Error during Plasma Light Sound Circuit mathematical proofs training: {e}")
         st.write("Make sure you have the necessary components installed correctly.")
         return []
+# Optimized Enneagonal Circuit Training Functions
+def run_enneagonal_optimization_training_function():
+    """Run training on the Optimized Enneagonal Circuit configuration"""
+    runner = st.session_state.get("training_runner")
+    if not runner:
+        runner = TrainingRunner()
+        st.session_state["training_runner"] = runner
+    
+    # Set up a progress container for updates
+    progress_container = st.empty()
+    
+    # Run the training process
+    st.write("Starting Optimized Enneagonal Circuit training...")
+    
+    try:
+        # Check if XAI API key is available
+        use_xai = os.environ.get("XAI_API_KEY") is not None
+        api_type = "XAI/Grok" if use_xai else "OpenAI"
+        st.write(f"Using {api_type} API for training")
+        
+        # Set up metadata
+        metadata = {
+            "training_type": "enneagonal_optimization",
+            "timestamp": datetime.now().isoformat()
+        }
+        
+        # Run the training
+        results = []
+        with st.spinner("Running Enneagonal Optimization training..."):
+            for i in range(8):  # Run 8 training iterations
+                st.write(f"Running training iteration {i+1}/8...")
+                
+                # Choose a focus for this iteration
+                focuses = [
+                    "non_linear_information_capacity",
+                    "multidimensional_coupling",
+                    "dimensional_coherence",
+                    "dimensional_boundary_transitions",
+                    "singularity_formation",
+                    "tesla_node_distribution",
+                    "harmonic_balance",
+                    "ai_brain_architecture"
+                ]
+                focus = focuses[i % len(focuses)]
+                
+                # Run specific concept training
+                result = train_specific_enneagonal_concepts(focus, iterations=1, use_xai=use_xai)
+                results.append(result)
+                
+                # Update progress indicator
+                progress_container.progress((i + 1) / 8)
+        
+        # Display results summary
+        if results:
+            st.subheader("Training Results Summary")
+            
+            # Calculate average score
+            scores = []
+            for result in results:
+                if isinstance(result, list) and len(result) > 0:
+                    for item in result:
+                        if "evaluation" in item and "overall_score" in item["evaluation"]:
+                            scores.append(item["evaluation"]["overall_score"])
+                elif isinstance(result, dict) and "evaluation" in result and "overall_score" in result["evaluation"]:
+                    scores.append(result["evaluation"]["overall_score"])
+            
+            if scores:
+                avg_score = sum(scores) / len(scores)
+                st.write(f"Average Score: {avg_score:.2f}")
+                
+                # Create a visualization of metrics
+                try:
+                    metrics_chart = visualize_enneagonal_optimization_metrics()
+                    st.plotly_chart(metrics_chart)
+                except Exception as e:
+                    st.error(f"Error creating metrics visualization: {e}")
+            
+            st.success("Optimized Enneagonal Circuit training completed successfully!")
+            return True
+        else:
+            st.error("No training results were generated")
+            return False
+    except Exception as e:
+        st.error(f"Error during Optimized Enneagonal Circuit training: {e}")
+        st.write("Make sure you have the necessary API keys and components installed correctly.")
+        return False
+
+def run_enneagonal_optimization_proofs_training_function():
+    """Run mathematical proofs training for the Optimized Enneagonal Circuit"""
+    runner = st.session_state.get("training_runner")
+    if not runner:
+        runner = TrainingRunner()
+        st.session_state["training_runner"] = runner
+    
+    # Set up a progress container for updates
+    progress_container = st.empty()
+    
+    # Run the training process
+    st.write("Starting Optimized Enneagonal Circuit mathematical proofs training...")
+    
+    try:
+        # Check if XAI API key is available
+        use_xai = os.environ.get("XAI_API_KEY") is not None
+        api_type = "XAI/Grok" if use_xai else "OpenAI"
+        st.write(f"Using {api_type} API for training")
+        
+        # Set up metadata
+        metadata = {
+            "training_type": "enneagonal_optimization_proofs",
+            "timestamp": datetime.now().isoformat()
+        }
+        
+        # Run the training
+        results = []
+        with st.spinner("Running Enneagonal Optimization mathematical proofs..."):
+            for i in range(8):  # Run 8 proof iterations
+                st.write(f"Running proof iteration {i+1}/8...")
+                
+                # Choose a focus for this iteration
+                proof_focuses = [
+                    "sequence_modification_proofs",
+                    "information_capacity_proofs",
+                    "coupling_enhancement_proofs", 
+                    "dimensional_coherence_proofs",
+                    "boundary_transition_proofs",
+                    "singularity_formation_proofs",
+                    "tesla_node_distribution_proofs",
+                    "ai_brain_implementation_proofs"
+                ]
+                focus = proof_focuses[i % len(proof_focuses)]
+                
+                # Run specific concept training
+                concept_name = focus.replace("_proofs", "") + "_proofs"
+                result = train_specific_enneagonal_concepts(concept_name, iterations=1, use_xai=use_xai)
+                results.append(result)
+                
+                # Update progress indicator
+                progress_container.progress((i + 1) / 8)
+        
+        # Display results summary
+        if results:
+            st.subheader("Mathematical Proofs Results Summary")
+            
+            # Calculate average score
+            scores = []
+            for result in results:
+                if isinstance(result, list) and len(result) > 0:
+                    for item in result:
+                        if "evaluation" in item and "overall_score" in item["evaluation"]:
+                            scores.append(item["evaluation"]["overall_score"])
+                elif isinstance(result, dict) and "evaluation" in result and "overall_score" in result["evaluation"]:
+                    scores.append(result["evaluation"]["overall_score"])
+            
+            if scores:
+                avg_score = sum(scores) / len(scores)
+                st.write(f"Average Proof Score: {avg_score:.2f}")
+                
+                # Create a visualization of Tesla node distribution
+                try:
+                    tesla_chart = visualize_tesla_node_distribution()
+                    st.plotly_chart(tesla_chart)
+                except Exception as e:
+                    st.error(f"Error creating Tesla node visualization: {e}")
+            
+            st.success("Optimized Enneagonal Circuit mathematical proofs training completed successfully!")
+            return True
+        else:
+            st.error("No proof training results were generated")
+            return False
+    except Exception as e:
+        st.error(f"Error during Optimized Enneagonal Circuit mathematical proofs training: {e}")
+        st.write("Make sure you have the necessary API keys and components installed correctly.")
+        return False
