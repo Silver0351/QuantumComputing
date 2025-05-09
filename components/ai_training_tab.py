@@ -283,6 +283,8 @@ class TrainingRunner:
             "mathematical": [],
             "vortex": [],
             "sequential_design": [],
+            "enneagonal_optimization": [],
+            "enneagonal_optimization_proofs": [],
             "binary_wave": [],
             "fractal_string": [],
             "fractal_cymatic_blending": [],
