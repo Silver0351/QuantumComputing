@@ -2862,6 +2862,7 @@ def render_ai_training_tab():
             "Plasma Light Sound Circuit",
             "Temporal Energy Circuits",
             "Conjugate Circuits",
+            "Optimized Enneagonal Circuit",
             "Mathematical Proofs"
         ])
         
@@ -5924,14 +5925,7 @@ def render_ai_training_tab():
             train_tab12 = None
             train_tab13 = None
             
-            # Import and use the Conjugate Circuits tab renderer
-            try:
-                from components.conjugate_circuits_training_tab import render_conjugate_circuits_tabs
-                render_conjugate_circuits_tabs()
-            except Exception as e:
-                st.error(f"Error loading Conjugate Circuits training module: {str(e)}")
-        
-        elif tab_category == "Mathematical Proofs":
+        elif tab_category == "Optimized Enneagonal Circuit":
             train_tab1 = None
             train_tab2 = None
             train_tab3 = None
@@ -5946,167 +5940,13 @@ def render_ai_training_tab():
             train_tab12 = None
             train_tab13 = None
             
-            # Create dedicated tabs for the various mathematical proofs
-            all_proofs_tab, new_proofs_tab = st.tabs([
-                "All Mathematical Proofs",
-                "New Proofs (33-34)"
-            ])
-            
-            # Create the All Mathematical Proofs tab content
-            with all_proofs_tab:
-                st.markdown("### All Mathematical Proofs Training")
-                st.info("This module allows training on all 34 mathematical proofs that validate the theoretical framework.")
-                
-                # Display overview of the mathematical proofs
-                st.markdown("""
-                #### Mathematical Proofs Overview
-                
-                This training covers all 34 mathematical proofs that validate the theoretical framework, including:
-                
-                - Proofs 1-10: Core Digital Root and Tesla Node Properties
-                - Proofs 11-20: Harmonic Framework and Wave Modulation
-                - Proofs 21-30: Gravitational Resonance and Coherence
-                - Proofs 31-34: Advanced Tensor Operations and Tesla Multiplexing
-                
-                Each proof is rigorously validated across multiple dimensions including:
-                - Mathematical consistency
-                - Theoretical alignment
-                - Experimental validation
-                - Computational efficiency
-                """)
-                
-                # Add button for running the training
-                if TRAINING_COMPLETED:
-                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
-                    st.button("Run All Mathematical Proofs Training", disabled=True, use_container_width=True, key="all_proofs_disabled")
-                else:
-                    # Create containers for progress updates
-                    progress_container = st.empty()
-                    results_container = st.empty()
-                    
-                    if st.button("Run All Mathematical Proofs Training", use_container_width=True, key="all_proofs"):
-                        with progress_container.container():
-                            st.write("Starting training on all 34 mathematical proofs...")
-                            
-                        try:
-                            # Run the mathematical proofs training
-                            success = run_mathematical_proofs_training()
-                            
-                            with results_container.container():
-                                if success:
-                                    st.success("✅ All mathematical proofs training completed successfully!")
-                                else:
-                                    st.error("❌ Error during mathematical proofs training.")
-                        except Exception as e:
-                            with results_container.container():
-                                st.error(f"❌ Error during mathematical proofs training: {str(e)}")
-            
-            # Create the New Proofs tab content
-            with new_proofs_tab:
-                st.markdown("### New Proofs (33-34) Training")
-                st.info("This module focuses on training the newest mathematical proofs (33-34) related to Tesla Multiplexing.")
-                
-                # Display overview of the new proofs
-                st.markdown("""
-                #### New Proofs Overview
-                
-                This training focuses on the latest mathematical proofs that validate the Tesla Multiplex System:
-                
-                - **Proof 33: Triple-Offset Computational String Theorems**
-                  - Formalization of triple-offset computational strings
-                  - Proof of 100% Tesla node coverage
-                  - Mathematical basis for holographic redundancy
-                
-                - **Proof 34: Exponential Efficiency Scaling Laws**
-                  - Mathematical derivation of efficiency scaling
-                  - Proof of efficiency gains across matrix sizes
-                  - Theoretical upper bounds on computational acceleration
-                """)
-                
-                # Add button for running the training
-                if TRAINING_COMPLETED:
-                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
-                    st.button("Train New Proofs (33-34)", disabled=True, use_container_width=True, key="new_proofs_disabled")
-                else:
-                    # Create containers for progress updates
-                    progress_container = st.empty()
-                    results_container = st.empty()
-                    
-                    if st.button("Train New Proofs (33-34)", use_container_width=True, key="new_proofs"):
-                        with progress_container.container():
-                            st.write("Starting training on new proofs (33-34)...")
-                            
-                        try:
-                            # Run the new proofs training
-                            success = train_new_mathematical_proofs()
-                            
-                            with results_container.container():
-                                if success:
-                                    st.success("✅ New proofs (33-34) training completed successfully!")
-                                else:
-                                    st.error("❌ Error during new proofs training.")
-                        except Exception as e:
-                            with results_container.container():
-                                st.error(f"❌ Error during new proofs training: {str(e)}")
-        
-        # Only show these tabs if we're in Core Frameworks category
-        if tab_category == "Core Frameworks" and train_tab1 is not None:
-            with train_tab1:
-                st.markdown("### Standard Training Set")
-                st.info("This training set covers the fundamental concepts and principles of the framework.")
-                
-                # Create a button to run all iterations in the set
-                if TRAINING_COMPLETED:
-                    st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
-                    st.button("Run All Iterations", disabled=True, key="standard_all_disabled")
-                else:
-                    # Create containers for progress updates
-                    progress_container = st.empty()
-                    results_container = st.empty()
-                    
-                    if st.button("Run All Iterations", key="standard_all"):
-                        with progress_container.container():
-                            st.write("Running all standard training iterations...")
-                            
-                        try:
-                            # Run all iterations
-                            runner = TrainingRunner()
-                            results = runner.run_all_iterations(progress_container, set_number=1)
-                            
-                            with results_container.container():
-                                # Calculate metrics
-                                passed_count = sum(1 for r in results if r.get("pass_rate", 0) >= 0.8)
-                                avg_pass_rate = sum(r.get("pass_rate", 0) for r in results) / len(results) if results else 0
-                                
-                                st.success(f"✅ Completed all standard training iterations! Pass rate: {avg_pass_rate*100:.1f}%")
-                        except Exception as e:
-                            with results_container.container():
-                                st.error(f"❌ Error during standard training: {str(e)}")
-                
-                # Option to run individual iterations
-                st.subheader("Run Individual Iterations")
-                
-                runner = TrainingRunner()
-                completed_iterations = runner.get_completed_iterations().get("standard", [])
-                
-                col1, col2 = st.columns(2)
-                
-                with col1:
-                    for i in range(1, 11):
-                        # Show check marks for completed iterations
-                        label = f"Iteration {i}" + (" ✓" if i in completed_iterations else "")
-                        
-                        # Disable buttons if training is completed
-                        if TRAINING_COMPLETED:
-                            st.button(label, disabled=True, key=f"standard_{i}_disabled")
-                        else:
-                            if st.button(label, key=f"standard_{i}"):
-                                # Create containers for progress updates
-                                progress_container = st.empty()
-                                results_container = st.empty()
-                                
-                                with progress_container.container():
-                                    st.write(f"Running standard training iteration {i}...")
+            # Import and use the optimized enneagonal circuit renderer
+            try:
+                from optimize_enneagonal import render_optimized_enneagonal_circuit_tabs
+                render_optimized_enneagonal_circuit_tabs()
+            except ImportError as e:
+                st.error(f"Error importing optimized enneagonal circuit module: {e}")
+                st.write("Please make sure the optimize_enneagonal.py file exists and is correct.")
                                     
                                 try:
                                     # Run the iteration
@@ -7285,3 +7125,4 @@ def run_enneagonal_optimization_proofs_training_function():
         st.error(f"Error during Optimized Enneagonal Circuit mathematical proofs training: {e}")
         st.write("Make sure you have the necessary API keys and components installed correctly.")
         return False
+
