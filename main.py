@@ -86,6 +86,7 @@ from components.conjugate_circuits_tab import conjugate_circuits_tab
 from components.poetic_device_conjugate_circuit_tab import poetic_device_conjugate_circuit_tab
 from components.custom_sequence_analyzer_tab import custom_sequence_analyzer_tab
 from components.enneagonal_circuit_optimization import app as render_enneagonal_circuit_optimization
+from components.e9_extension_tab import render_tab as render_e9_extension_tab
 
 # Import new fractal adaptive nodes components
 try:
@@ -1125,6 +1126,10 @@ def main():
                            help="Palindromic limerick conjugate circuit with dimensional gateway and precise control mechanisms"):
             st.session_state.active_tab = "Poetic Device Conjugate Circuit"
             
+        if st.sidebar.button("🔮 E9 Lie Group Extension", key="nav_e9_extension", use_container_width=True,
+                           help="E9 Lie Group dimensional extension of the enneagonal framework with temporal and quantum computing capabilities"):
+            st.session_state.active_tab = "E9 Lie Group Extension"
+            
         if st.sidebar.button("🔮 Enneagonal Circuit Optimization", key="nav_enneagonal_optimization", use_container_width=True,
                            help="Detailed analysis and optimization of the Enneagonal Circuit configuration"):
             st.session_state.active_tab = "Enneagonal Circuit Optimization"
@@ -2142,6 +2147,12 @@ def main():
                 poetic_device_conjugate_circuit_tab()
             except Exception as e:
                 st.warning(f"Poetic Device Conjugate Circuit component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "E9 Lie Group Extension":
+            try:
+                render_e9_extension_tab()
+            except Exception as e:
+                st.warning(f"E9 Lie Group Extension component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Enneagonal Circuit Optimization":
             try:
