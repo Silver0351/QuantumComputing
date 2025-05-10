@@ -572,7 +572,7 @@ def render_poetic_device_conjugate_circuit_tab():
     full_sequence = "1584851158485127363721584851158485115848512736372158485182636288263628173637182636281584851158485127363721584851158361547251951615516154727451615158485199"
     
     # Create tabs for different visualizations
-    tabs = st.tabs(["Full Sequence Visualization", "Base Circuit", "Digital Root Representation"])
+    tabs = st.tabs(["Full Sequence Visualization", "Base Circuit", "Digital Root Representation", "Logarithmic Bookended Configuration"])
     
     with tabs[0]:
         st.markdown("### Complete Palindromic Circuit Visualization")
@@ -630,6 +630,10 @@ def render_poetic_device_conjugate_circuit_tab():
             Tesla nodes (3, 6, 9) are highlighted in red, showing their strategic positioning
             in the circuit design.
             """)
+            
+    with tabs[3]:
+        # Call our new function to render the Logarithmic Bookended Configuration subtab
+        render_logarithmic_bookended_configuration_subtab()
     
     # Applications section
     st.markdown("## Advanced Applications")
