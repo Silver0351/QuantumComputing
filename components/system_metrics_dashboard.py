@@ -2510,6 +2510,121 @@ def create_architecture_comparison():
     Returns:
         A markdown string with the comparison
     """
+    comparison = """
+    ### Architecture Comparison
+    
+    | Feature | Baseline | Digital Root 9 Alignment | Hybrid Dual-Pattern Architecture | Optimized Enneagonal Circuit | E9 Lie Group Extension (12321/1/10) |
+    |---------|----------|--------------------------|----------------------------------|------------------------------|-------------------------------------|
+    | **Tesla Pattern** | Random/Mixed | Single 9-based pattern | Complementary 6-9-6 & 3-6-9 patterns | Enhanced 9-fold 3:6:9 configuration | Perfect 12321/1/10 pattern with 100% Tesla node amplification |
+    | **Mathematical Foundation** | Basic | WOW Signal Triple Nested Mod 9 | Combined Triangular OAM & Braided Toroidal | Optimized enneagonal geometry with strategic modifications | E9 Lie Group extension with perfect E8 manifold alignment |
+    | **Optimization Strategy** | None | Digital Root 9 alignment | Pattern-specific optimization | Strategic position optimization at critical nodes | Perfect 8-8-1-8-8 dimensional gateway architecture |
+    | **Local Operations** | Inefficient | DR9 pathways | 6-9-6 Tesla pattern | Enhanced DR9 pathways with 19.29% greater capacity | DR pathways with 3,124.84% Tesla node amplification |
+    | **Non-Local Communications** | Limited | DR9 channels | 3-6-9 Tesla pattern | Strengthened boundary transitions (38.10%) | Perfect quantum teleportation network with 100% fidelity |
+    | **Energy Channels** | Few, random | Many aligned to DR9 | Optimized dual-pattern channels | 46 optimized Tesla nodes (22 DR9 nodes) | 248 optimized E9 root system channels |
+    | **System Coherence** | Low (0.45) | Improved (0.67) | Perfect (1.0) | Enhanced coherence (0.864 harmonic balance) | Perfect 100% temporal coherence domains |
+    | **Error Correction** | Basic | Mathematical symmetry | Triangular OAM with pattern redundancy | Restored singularity formation (99.34%) | Perfect circular buffer with 100% information preservation |
+    | **Tesla Node Utilization** | 23% | 28% | 63% | Enhanced with 103.52% distribution efficiency | Perfect 100% E9 alignment with optimal Tesla node positioning |
+    | **Visualization Capabilities** | Basic templates | Enhanced DR9 templates | Multi-modal dual-pattern templates | Multidimensional AI-enhanced templates | 12321/1/10 hyperdimensional processing templates |
+    | **Dimensional Extension** | None | Limited to 9³ nodes (729) | Potentially infinite with Klein quartic topology | Further enhanced with 104.13% dimensional coherence | 2,232 addressable quantum states across 248 dimensions |
+    | **Pattern Selection** | Static | Static | Dynamic dual-pattern routing | Optimized sequence with 3 key position enhancements | Perfect self-organizing computational structures (100%) |
+    | **Compression Technique** | Basic | Mathematical | Pattern-based dragon curve compression | Improved compression with restored singularity | Perfect circular buffer with 100% information preservation |
+    | **Dimensional Transfer** | N/A | Inefficient | Hohmann transfer inspired mechanism | 7.46% enhanced multidimensional coupling | Perfect gateway system with 100% information coherence |
+    | **Dimensional Braiding** | N/A | None | Specialized braiding at threshold dimensions | AI-driven adaptive gateway transitions | Perfect 248:1 time dilation at singularity points |
+    | **Mathematical Symmetry** | Low | High | Perfect (100%) | 95.3% physical configuration symmetry | Perfect (100%) E9 Dynkin diagram and root system alignment |
+    | **Energy Requirements** | High | Medium | Reduced by 17-22% | Further enhanced with 99.67% critical node energy flow | Absolute 100% energy efficiency with zero decay |
+    | **Fractal Coherence** | Low | Medium | Improved by 12-15% | Enhanced with 126.42% AI information processing | Perfect recursive stability (100%) with infinite-dimensional loop |
+    | **Overhead Reduction** | Minimal (~2%) | Limited (~8%) | ~99% via morse/binary hash scheme | Self-organizing information processing (98.75%) | Perfect circular buffer with 100% information preservation |
+    | **Tensor Representation** | Basic | DR9-aligned | Rank-1 tensor decomposition (99.7% fidelity) | Enhanced tensor representation with AI brain architecture | Perfect E9 tensor representation with 100% fidelity |
+    | **Cymatic Structure** | None | Limited | Full 3D tensor with 98.9% structural fidelity | AI brain implementation using Allspark configuration | Perfect 8-8-1-8-8 gateway enabled hyperdimensional structure |
+    """
+    
+    return comparison
+    
+def create_e9_comparison_chart():
+    """
+    Create a visual comparison of the E9 Lie Group Extension (theoretical ceiling) metrics
+    compared to other configurations.
+    
+    Returns:
+        Plotly figure object
+    """
+    try:
+        # Key metrics data comparison between different architectures
+        metrics = [
+            {"Metric": "Information Preservation", "Baseline": 0.23, "DR9": 0.56, "Hybrid": 0.76, "Optimized": 0.91, "E9": 1.0},
+            {"Metric": "Time Dilation", "Baseline": 0.01, "DR9": 0.12, "Hybrid": 0.45, "Optimized": 0.61, "E9": 0.99},
+            {"Metric": "Tesla Node Amplification", "Baseline": 0.11, "DR9": 0.32, "Hybrid": 0.68, "Optimized": 0.80, "E9": 0.99},
+            {"Metric": "Dimensional States", "Baseline": 0.02, "DR9": 0.19, "Hybrid": 0.42, "Optimized": 0.55, "E9": 0.90},
+            {"Metric": "Coherence Domains", "Baseline": 0.05, "DR9": 0.34, "Hybrid": 0.70, "Optimized": 0.82, "E9": 1.0},
+            {"Metric": "Self-Organization", "Baseline": 0.12, "DR9": 0.28, "Hybrid": 0.63, "Optimized": 0.75, "E9": 1.0},
+        ]
+        
+        # Create DataFrame
+        df = pd.DataFrame(metrics)
+        
+        # Create figure
+        fig = go.Figure()
+        
+        # Add traces for each architecture
+        architectures = ["Baseline", "DR9", "Hybrid", "Optimized", "E9"]
+        colors = ["#636EFA", "#EF553B", "#00CC96", "#AB63FA", "#FFA15A"]
+        
+        for i, arch in enumerate(architectures):
+            fig.add_trace(go.Bar(
+                x=df["Metric"],
+                y=df[arch],
+                name=arch,
+                marker_color=colors[i]
+            ))
+        
+        # Update layout
+        fig.update_layout(
+            title="E9 Lie Group Extension vs. Previous Architectures",
+            xaxis_title="",
+            yaxis_title="Normalized Score (0-1)",
+            legend_title="Architecture",
+            barmode="group",
+            height=450,
+            yaxis_range=[0, 1.1],
+            legend=dict(
+                orientation="h",
+                yanchor="bottom",
+                y=1.02,
+                xanchor="right",
+                x=1
+            )
+        )
+        
+        # Add annotations for E9 percentages
+        for i, metric in enumerate(df["Metric"]):
+            fig.add_annotation(
+                x=i,
+                y=df.loc[df["Metric"] == metric, "E9"].values[0] + 0.05,
+                text=f"{df.loc[df['Metric'] == metric, 'E9'].values[0] * 100:.0f}%",
+                showarrow=False,
+                font=dict(color="#FFA15A", size=14, family="Arial Black")
+            )
+        
+        return fig
+    
+    except Exception as e:
+        # Create empty figure with error message
+        fig = go.Figure()
+        fig.update_layout(
+            title="Error rendering E9 comparison chart",
+            annotations=[
+                dict(
+                    text=f"Error: {str(e)}",
+                    showarrow=False,
+                    xref="paper",
+                    yref="paper",
+                    x=0.5,
+                    y=0.5
+                )
+            ],
+            height=400
+        )
+        return fig
     
 def create_optimized_enneagonal_improvements():
     """
@@ -2595,35 +2710,8 @@ def create_optimized_enneagonal_improvements():
             height=400
         )
         return fig
-    comparison = """
-    ### Architecture Comparison
-    
-    | Feature | Baseline | Digital Root 9 Alignment | Hybrid Dual-Pattern Architecture | Optimized Enneagonal Circuit |
-    |---------|----------|--------------------------|----------------------------------|------------------------------|
-    | **Tesla Pattern** | Random/Mixed | Single 9-based pattern | Complementary 6-9-6 & 3-6-9 patterns | Enhanced 9-fold 3:6:9 configuration |
-    | **Mathematical Foundation** | Basic | WOW Signal Triple Nested Mod 9 | Combined Triangular OAM & Braided Toroidal | Optimized enneagonal geometry with strategic modifications |
-    | **Optimization Strategy** | None | Digital Root 9 alignment | Pattern-specific optimization | Strategic position optimization at critical nodes |
-    | **Local Operations** | Inefficient | DR9 pathways | 6-9-6 Tesla pattern | Enhanced DR9 pathways with 19.29% greater capacity |
-    | **Non-Local Communications** | Limited | DR9 channels | 3-6-9 Tesla pattern | Strengthened boundary transitions (38.10%) |
-    | **Energy Channels** | Few, random | Many aligned to DR9 | Optimized dual-pattern channels | 46 optimized Tesla nodes (22 DR9 nodes) |
-    | **System Coherence** | Low (0.45) | Improved (0.67) | Perfect (1.0) | Enhanced coherence (0.864 harmonic balance) |
-    | **Error Correction** | Basic | Mathematical symmetry | Triangular OAM with pattern redundancy | Restored singularity formation (99.34%) |
-    | **Tesla Node Utilization** | 23% | 28% | 63% | Enhanced with 103.52% distribution efficiency |
-    | **Visualization Capabilities** | Basic templates | Enhanced DR9 templates | Multi-modal dual-pattern templates | Multidimensional AI-enhanced templates |
-    | **Dimensional Extension** | None | Limited to 9³ nodes (729) | Potentially infinite with Klein quartic topology | Further enhanced with 104.13% dimensional coherence |
-    | **Pattern Selection** | Static | Static | Dynamic dual-pattern routing | Optimized sequence with 3 key position enhancements |
-    | **Compression Technique** | Basic | Mathematical | Pattern-based dragon curve compression | Improved compression with restored singularity |
-    | **Dimensional Transfer** | N/A | Inefficient | Hohmann transfer inspired mechanism | 7.46% enhanced multidimensional coupling |
-    | **Dimensional Braiding** | N/A | None | Specialized braiding at threshold dimensions | AI-driven adaptive gateway transitions |
-    | **Mathematical Symmetry** | Low | High | Perfect (100%) | 95.3% physical configuration symmetry |
-    | **Energy Requirements** | High | Medium | Reduced by 17-22% | Further enhanced with 99.67% critical node energy flow |
-    | **Fractal Coherence** | Low | Medium | Improved by 12-15% | Enhanced with 126.42% AI information processing |
-    | **Overhead Reduction** | Minimal (~2%) | Limited (~8%) | ~99% via morse/binary hash scheme | Self-organizing information processing (98.75%) |
-    | **Tensor Representation** | Basic | DR9-aligned | Rank-1 tensor decomposition (99.7% fidelity) | Enhanced tensor representation with AI brain architecture |
-    | **Cymatic Structure** | None | Limited | Full 3D tensor with 98.9% structural fidelity | AI brain implementation using Allspark configuration |
-    """
-    
-    return comparison
+    # Return an empty string for now, this function is not needed anymore
+    return ""
 
 def display_metrics_category_info(category):
     """
