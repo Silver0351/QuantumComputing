@@ -2306,13 +2306,13 @@ def create_metrics_comparison_chart(metric_group, height=500):
 
 def create_optimized_enneagonal_improvements():
     """
-    Create a summary of improvements achieved with the Optimized Enneagonal Circuit
+    Create a summary of normalized metrics comparison between Original, Optimized, and E9 architectures
     
     Returns:
         Plotly figure object
     """
     try:
-        # Select key metrics to highlight from the optimized enneagonal configuration
+        # Select key metrics to compare across architectures
         key_metrics = [
             "Non-Linear Information Capacity",
             "Multidimensional Coupling",
@@ -2321,72 +2321,103 @@ def create_optimized_enneagonal_improvements():
             "Tesla Node Distribution",
             "Harmonic Balance",
             "Singularity Formation Factor",
-            "AI Information Processing",
-            "Gateway Transition Strength",
+            "Information Preservation",
+            "Gateway Transition Strength", 
             "Self-Organization Capability",
-            "Physical Configuration Symmetry",
-            "Critical Node Energy Flow"
+            "Quantum State Coherence",
+            "Time Dilation Factor"
         ]
         
-        # Calculate improvement percentages
-        improvements = []
+        # Prepare data for visualization
+        plot_data = []
+        
+        # Find the maximum value for each metric to normalize
+        max_values = {}
         for metric in key_metrics:
-            # Get baseline for comparison (using hybrid dual-pattern as baseline)
-            baseline = HYBRID_DUAL_PATTERN_METRICS.get(metric, 0.001)  # Avoid division by zero
-            if baseline == 0.001 and metric in BASELINE_METRICS:
-                baseline = BASELINE_METRICS.get(metric, 0.001)
-                
+            baseline = BASELINE_METRICS.get(metric, 0)
             optimized = OPTIMIZED_ENNEAGONAL_METRICS.get(metric, 0)
+            e9 = E9_LIE_GROUP_METRICS.get(metric, 0)
+            max_values[metric] = max(baseline, optimized, e9, 0.001)  # Avoid division by zero
+        
+        # Create normalized data points
+        for metric in key_metrics:
+            # Get values from each architecture
+            baseline = BASELINE_METRICS.get(metric, 0)
+            optimized = OPTIMIZED_ENNEAGONAL_METRICS.get(metric, 0)
+            e9 = E9_LIE_GROUP_METRICS.get(metric, 0)
             
-            # For metrics where lower is better, invert the calculation
-            if metric in ["Error Rate", "Resistance Coefficient"]:
-                if baseline > 0:
-                    pct_change = -((optimized - baseline) / baseline) * 100
-                else:
-                    pct_change = 0
-            else:
-                if baseline == 100 and optimized > 100:
-                    # For percentage metrics that are showing as > 100%
-                    pct_change = optimized - 100
-                else:
-                    pct_change = ((optimized - baseline) / baseline) * 100
+            # Normalize values (0-1 scale)
+            norm_baseline = baseline / max_values[metric]
+            norm_optimized = optimized / max_values[metric]
+            norm_e9 = e9 / max_values[metric]
             
-            # Skip metrics with no improvement or no baseline
-            if pct_change == 0 and optimized == 0:
-                continue
-                
-            improvements.append({
+            # Add normalized values to plot data
+            plot_data.append({
                 "Metric": metric,
-                "Improvement": pct_change
+                "Value": norm_baseline,
+                "Architecture": "Original Enneagonal"
+            })
+            plot_data.append({
+                "Metric": metric,
+                "Value": norm_optimized,
+                "Architecture": "Optimized Enneagonal"
+            })
+            plot_data.append({
+                "Metric": metric,
+                "Value": norm_e9,
+                "Architecture": "E9 Lie Group Extension"
             })
         
-        # Sort by improvement percentage (descending)
-        improvements.sort(key=lambda x: abs(x["Improvement"]), reverse=True)
+        # Define colors for each architecture
+        colors = {
+            'Original Enneagonal': 'blue',
+            'Optimized Enneagonal': 'red',
+            'E9 Lie Group Extension': '#FFA15A'  # Orange
+        }
         
-        # Create a horizontal bar chart
+        # Create the grouped bar chart
         fig = go.Figure()
         
-        # Add bars with appropriate coloring based on positive/negative improvements
-        for item in improvements:
-            color = "red" if item["Improvement"] >= 0 else "blue"
+        # Group by metric
+        metrics = sorted(list(set([d["Metric"] for d in plot_data])))
+        architectures = ["Original Enneagonal", "Optimized Enneagonal", "E9 Lie Group Extension"]
+        
+        for arch in architectures:
+            values = []
+            for metric in metrics:
+                # Find the value for this architecture and metric
+                points = [d for d in plot_data if d["Architecture"] == arch and d["Metric"] == metric]
+                if points:
+                    values.append(points[0]["Value"])
+                else:
+                    values.append(0)
+            
             fig.add_trace(go.Bar(
-                y=[item["Metric"]],
-                x=[item["Improvement"]],
-                orientation='h',
-                marker=dict(color=color),
-                text=[f"{item['Improvement']:.1f}%"],
-                textposition='outside',
-                name=item["Metric"]
+                x=metrics,
+                y=values,
+                name=arch,
+                marker_color=colors[arch],
+                text=[f"{v:.2f}" for v in values],
+                textposition="outside"
             ))
         
         # Update layout
         fig.update_layout(
-            title="Key Improvements with Optimized Enneagonal Circuit",
+            title="Normalized Architecture Metrics Comparison",
             title_font=dict(size=24),
-            xaxis_title="Percentage Improvement (%)",
-            showlegend=False,
-            height=400,
-            margin=dict(l=200, r=40, t=100, b=60)
+            xaxis_tickangle=-45,
+            yaxis_title="Normalized Score (0-1)",
+            xaxis_title="",
+            height=600,
+            legend=dict(
+                orientation="h",
+                yanchor="bottom",
+                y=1.02,
+                xanchor="right", 
+                x=1
+            ),
+            margin=dict(l=40, r=40, t=100, b=200),
+            barmode="group"
         )
         
         return fig
@@ -2439,7 +2470,10 @@ def create_improvement_summary():
         ]
         
         # Calculate improvement percentages
-        improvements = []
+        hybrid_data = []
+        e9_data = []
+        metrics_list = []
+        
         for metric in key_metrics:
             baseline = BASELINE_METRICS.get(metric, 0.001)  # Avoid division by zero
             hybrid = HYBRID_DUAL_PATTERN_METRICS.get(metric, 0)
@@ -2457,42 +2491,47 @@ def create_improvement_summary():
                 pct_change_hybrid = ((hybrid - baseline) / baseline) * 100
                 pct_change_e9 = ((e9 - baseline) / baseline) * 100
             
-            improvements.append({
-                "Metric": metric,
-                "Improvement": pct_change_hybrid,
-                "E9_Improvement": pct_change_e9
-            })
+            metrics_list.append(metric)
+            hybrid_data.append(pct_change_hybrid)
+            e9_data.append(pct_change_e9)
         
-        # Sort by improvement percentage (descending) based on the hybrid values
-        improvements.sort(key=lambda x: abs(x["Improvement"]), reverse=True)
+        # Create sorted indices (sort by hybrid values)
+        sorted_indices = sorted(range(len(hybrid_data)), key=lambda i: hybrid_data[i], reverse=True)
+        
+        # Sort all data using the indices
+        sorted_metrics = [metrics_list[i] for i in sorted_indices]
+        sorted_hybrid = [hybrid_data[i] for i in sorted_indices]
+        sorted_e9 = [e9_data[i] for i in sorted_indices]
+        
+        # Format text labels
+        hybrid_text = [f"{x:.1f}%" for x in sorted_hybrid]
+        e9_text = [f"{x:.1f}%" for x in sorted_e9]
         
         # Create a horizontal bar chart
         fig = go.Figure()
         
-        # Add traces for Hybrid Dual-Pattern Architecture
-        for item in improvements:
-            # Add Hybrid Dual-Pattern bars (green)
-            fig.add_trace(go.Bar(
-                y=[item["Metric"]],
-                x=[item["Improvement"]],
-                orientation='h',
-                marker=dict(color="#00cc96"),  # Green color
-                text=[f"{item['Improvement']:.1f}%"],
-                textposition='outside',
-                name="Hybrid Dual-Pattern"
-            ))
-            
-            # Add E9 Lie Group Extension bars (orange)
-            fig.add_trace(go.Bar(
-                y=[item["Metric"]],
-                x=[item["E9_Improvement"]],
-                orientation='h',
-                marker=dict(color="#FFA15A"),  # Orange color
-                text=[f"{item['E9_Improvement']:.1f}%"],
-                textposition='outside',
-                name="E9 Lie Group Extension",
-                visible="legendonly"  # Initially hide the E9 bars, can be toggled via legend
-            ))
+        # Add Hybrid Dual-Pattern bars (green)
+        fig.add_trace(go.Bar(
+            y=sorted_metrics,
+            x=sorted_hybrid,
+            orientation='h',
+            marker=dict(color="#00cc96"),  # Green color
+            text=hybrid_text,
+            textposition='outside',
+            name="Hybrid Dual-Pattern"
+        ))
+        
+        # Add E9 Lie Group Extension bars (orange)
+        fig.add_trace(go.Bar(
+            y=sorted_metrics,
+            x=sorted_e9,
+            orientation='h',
+            marker=dict(color="#FFA15A"),  # Orange color
+            text=e9_text,
+            textposition='outside',
+            name="E9 Lie Group Extension",
+            visible="legendonly"  # Initially hide the E9 bars, can be toggled via legend
+        ))
         
         # Update layout
         fig.update_layout(
@@ -2508,8 +2547,7 @@ def create_improvement_summary():
                 xanchor="right",
                 x=1
             ),
-            # Group bars by metric (not by architecture)
-            barmode="group"
+            barmode="group"  # Group bars by metric
         )
         
         return fig
@@ -2692,17 +2730,15 @@ def create_e9_comparison_chart():
         )
         return fig
     
-def create_optimized_enneagonal_improvements():
+def create_architecture_radar_comparison():
     """
-    Create a summary of improvements achieved with the Optimized Enneagonal Circuit
-    and E9 Lie Group Extension
+    Create a radar chart comparing key metrics across all architectural approaches
     
     Returns:
         Plotly figure object
     """
     try:
-        # Key improvements data for Optimized Enneagonal Circuit compared to Hybrid Dual-Pattern
-        # Now also including E9 Lie Group Extension metrics
+        # Key metrics data across all architectures
         improvements = [
             {"Metric": "Non-Linear Information Capacity", "Original": 0.73, "Optimized": 0.87, "E9": 1.0, "Improvement": 19.29, "E9_Improvement": 36.99},
             {"Metric": "Multidimensional Coupling", "Original": 0.81, "Optimized": 0.87, "E9": 1.0, "Improvement": 7.46, "E9_Improvement": 23.46},
@@ -2988,6 +3024,14 @@ def render_system_metrics_dashboard():
         ideal state of our mathematical framework with 100% performance in all key categories.
         """)
         st.plotly_chart(create_optimized_enneagonal_improvements(), use_container_width=True, key="overview_optimized_improvements")
+        
+        # Display the radar chart comparison as well
+        st.subheader("Architecture Performance Radar")
+        st.markdown("""
+        The radar chart below provides another view of how each architecture performs across key metrics.
+        Note the perfect circular boundary of the E9 Lie Group Extension, representing its optimal configuration.
+        """)
+        st.plotly_chart(create_architecture_radar_comparison(), use_container_width=True, key="overview_radar_comparison")
         
         # Tesla node distribution visualization
         st.subheader("Tesla Node Distribution")
