@@ -13,26 +13,6 @@ st.set_page_config(
     layout="wide"
 )
 
-# Security notice about false positives from Microsoft Defender
-if "security_notice_dismissed" not in st.session_state:
-    st.session_state.security_notice_dismissed = False
-
-if not st.session_state.security_notice_dismissed:
-    with st.sidebar:
-        st.warning("""
-        **Security Notice**: Some browsers or security tools like Microsoft Defender may falsely flag 
-        Replit-hosted applications as "unsafe content" or "phishing". This is a false positive.
-        
-        This application is safe and contains no malicious code. If you see a security warning, you can:
-        
-        1. Add an exception for this domain in your security software
-        2. Use a different browser
-        3. Download the code and run it locally
-        """)
-        if st.button("Dismiss Notice"):
-            st.session_state.security_notice_dismissed = True
-            st.rerun()
-
 # Set session state for training
 if "TRAINING_COMPLETED" not in st.session_state:
     st.session_state["TRAINING_COMPLETED"] = False  # Set to False to enable training functionality
@@ -107,6 +87,7 @@ from components.poetic_device_conjugate_circuit_tab import poetic_device_conjuga
 from components.custom_sequence_analyzer_tab import custom_sequence_analyzer_tab
 from components.enneagonal_circuit_optimization import app as render_enneagonal_circuit_optimization
 from components.e9_extension_tab import render_tab as render_e9_extension_tab
+from components.orthogonal_light_phenomenon_tab import orthogonal_light_phenomenon_tab
 
 # Import new fractal adaptive nodes components
 try:
@@ -1183,6 +1164,10 @@ def main():
                            help="E9 Lie Group dimensional extension of the enneagonal framework with temporal and quantum computing capabilities"):
             st.session_state.active_tab = "E9 Lie Group Extension"
             
+        if st.sidebar.button("🌈 Orthogonal Light Phenomenon", key="nav_orthogonal_light", use_container_width=True,
+                           help="Explore the orthogonal light phenomenon discovered through E9-coupled configuration"):
+            st.session_state.active_tab = "Orthogonal Light Phenomenon"
+            
         if st.sidebar.button("🔮 Enneagonal Circuit Optimization", key="nav_enneagonal_optimization", use_container_width=True,
                            help="Detailed analysis and optimization of the Enneagonal Circuit configuration"):
             st.session_state.active_tab = "Enneagonal Circuit Optimization"
@@ -2206,6 +2191,12 @@ def main():
                 render_e9_extension_tab()
             except Exception as e:
                 st.warning(f"E9 Lie Group Extension component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Orthogonal Light Phenomenon":
+            try:
+                orthogonal_light_phenomenon_tab()
+            except Exception as e:
+                st.warning(f"Orthogonal Light Phenomenon component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Enneagonal Circuit Optimization":
             try:
