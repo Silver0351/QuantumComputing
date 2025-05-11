@@ -107,7 +107,6 @@ from components.poetic_device_conjugate_circuit_tab import poetic_device_conjuga
 from components.custom_sequence_analyzer_tab import custom_sequence_analyzer_tab
 from components.enneagonal_circuit_optimization import app as render_enneagonal_circuit_optimization
 from components.e9_extension_tab import render_tab as render_e9_extension_tab
-from components.orthogonal_light_tab import orthogonal_light_tab
 
 # Import new fractal adaptive nodes components
 try:
@@ -1184,10 +1183,6 @@ def main():
                            help="E9 Lie Group dimensional extension of the enneagonal framework with temporal and quantum computing capabilities"):
             st.session_state.active_tab = "E9 Lie Group Extension"
             
-        if st.sidebar.button("🌈 Orthogonal Light Phenomenon", key="nav_orthogonal_light", use_container_width=True,
-                           help="Explore the orthogonal light phenomenon discovered through E9-coupled configuration"):
-            st.session_state.active_tab = "Orthogonal Light Phenomenon"
-            
         if st.sidebar.button("🔮 Enneagonal Circuit Optimization", key="nav_enneagonal_optimization", use_container_width=True,
                            help="Detailed analysis and optimization of the Enneagonal Circuit configuration"):
             st.session_state.active_tab = "Enneagonal Circuit Optimization"
@@ -2211,12 +2206,6 @@ def main():
                 render_e9_extension_tab()
             except Exception as e:
                 st.warning(f"E9 Lie Group Extension component is not available: {str(e)}")
-                
-        elif st.session_state.active_tab == "Orthogonal Light Phenomenon":
-            try:
-                orthogonal_light_tab()
-            except Exception as e:
-                st.warning(f"Orthogonal Light Phenomenon component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Enneagonal Circuit Optimization":
             try:
