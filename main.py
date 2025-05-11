@@ -31,7 +31,7 @@ if not st.session_state.security_notice_dismissed:
         """)
         if st.button("Dismiss Notice"):
             st.session_state.security_notice_dismissed = True
-            st.experimental_rerun()
+            st.rerun()
 
 # Set session state for training
 if "TRAINING_COMPLETED" not in st.session_state:
@@ -107,7 +107,7 @@ from components.poetic_device_conjugate_circuit_tab import poetic_device_conjuga
 from components.custom_sequence_analyzer_tab import custom_sequence_analyzer_tab
 from components.enneagonal_circuit_optimization import app as render_enneagonal_circuit_optimization
 from components.e9_extension_tab import render_tab as render_e9_extension_tab
-from components.orthogonal_light_phenomenon_tab import orthogonal_light_phenomenon_tab
+from components.orthogonal_light_tab import orthogonal_light_tab
 
 # Import new fractal adaptive nodes components
 try:
@@ -2214,7 +2214,7 @@ def main():
                 
         elif st.session_state.active_tab == "Orthogonal Light Phenomenon":
             try:
-                orthogonal_light_phenomenon_tab()
+                orthogonal_light_tab()
             except Exception as e:
                 st.warning(f"Orthogonal Light Phenomenon component is not available: {str(e)}")
                 
