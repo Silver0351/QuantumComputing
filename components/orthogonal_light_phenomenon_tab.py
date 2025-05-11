@@ -2779,7 +2779,176 @@ def render_visual_exploration():
                 """)
                 
                 # Create a visualization of this interaction
-                st.image("https://placehold.co/800x400/black/white?text=Fluorescent+Material+Interaction+Visualization", use_column_width=True)
+                # Create visualization of fluorescent material interaction
+                fig = go.Figure()
+                
+                # Create a fluorescent material representation
+                # Material boundaries
+                x_material = [0.2, 0.2, 0.8, 0.8, 0.2]
+                y_material = [0.2, 0.8, 0.8, 0.2, 0.2]
+                
+                # Add material outline
+                fig.add_trace(go.Scatter(
+                    x=x_material, 
+                    y=y_material,
+                    mode='lines',
+                    line=dict(color='green', width=2),
+                    fill='toself',
+                    fillcolor='rgba(0, 255, 0, 0.1)',
+                    name='Fluorescent Material'
+                ))
+                
+                # Add material label
+                fig.add_annotation(
+                    x=0.5, y=0.85,
+                    text="Fluorescent Material",
+                    showarrow=False,
+                    font=dict(size=14)
+                )
+                
+                # Create incoming light rays (standard component)
+                x_in_std = np.linspace(0, 0.2, 10)
+                y_in_std = np.ones_like(x_in_std) * 0.6
+                
+                # Create incoming light rays (orthogonal component)
+                x_in_orth = np.linspace(0, 0.2, 10)
+                y_in_orth = np.ones_like(x_in_orth) * 0.4
+                
+                # Create fluorescence patterns (standard)
+                n_rays = 12
+                angles_std = np.linspace(0, 2*np.pi, n_rays)
+                ray_length = 0.3
+                
+                # Create fluorescence patterns (orthogonal - "hidden")
+                n_rays_orth = 8
+                angles_orth = np.linspace(0, 2*np.pi, n_rays_orth)
+                ray_length_orth = 0.25
+                
+                # Add incoming rays
+                # Standard component
+                fig.add_trace(go.Scatter(
+                    x=x_in_std, y=y_in_std,
+                    mode='lines',
+                    line=dict(color='blue', width=3),
+                    name='Standard Component (76.89%)'
+                ))
+                
+                # Orthogonal component
+                fig.add_trace(go.Scatter(
+                    x=x_in_orth, y=y_in_orth,
+                    mode='lines',
+                    line=dict(color='purple', width=3, dash='dash'),
+                    name='Orthogonal Component (23.11%)'
+                ))
+                
+                # Add standard fluorescence rays
+                center_x, center_y = 0.5, 0.6
+                for angle in angles_std:
+                    end_x = center_x + ray_length * np.cos(angle)
+                    end_y = center_y + ray_length * np.sin(angle)
+                    
+                    fig.add_trace(go.Scatter(
+                        x=[center_x, end_x],
+                        y=[center_y, end_y],
+                        mode='lines',
+                        line=dict(
+                            color='rgba(0, 100, 255, 0.7)', 
+                            width=2
+                        ),
+                        showlegend=False
+                    ))
+                
+                # Add orthogonal fluorescence rays (different color)
+                center_x_orth, center_y_orth = 0.5, 0.4
+                for angle in angles_orth:
+                    end_x = center_x_orth + ray_length_orth * np.cos(angle)
+                    end_y = center_y_orth + ray_length_orth * np.sin(angle)
+                    
+                    fig.add_trace(go.Scatter(
+                        x=[center_x_orth, end_x],
+                        y=[center_y_orth, end_y],
+                        mode='lines',
+                        line=dict(
+                            color='rgba(255, 0, 255, 0.7)', 
+                            width=2,
+                            dash='dash'
+                        ),
+                        showlegend=False
+                    ))
+                
+                # Add fluorescence centers
+                fig.add_trace(go.Scatter(
+                    x=[center_x],
+                    y=[center_y],
+                    mode='markers',
+                    marker=dict(
+                        size=15,
+                        color='blue',
+                        symbol='circle',
+                        line=dict(color='darkblue', width=2)
+                    ),
+                    name='Standard Fluorescence'
+                ))
+                
+                fig.add_trace(go.Scatter(
+                    x=[center_x_orth],
+                    y=[center_y_orth],
+                    mode='markers',
+                    marker=dict(
+                        size=15,
+                        color='purple',
+                        symbol='circle',
+                        line=dict(color='darkviolet', width=2)
+                    ),
+                    name='Orthogonal Fluorescence'
+                ))
+                
+                # Add labels
+                fig.add_annotation(
+                    x=0.7, y=0.65,
+                    text="Standard Fluorescence<br>Normal wavelength",
+                    showarrow=True,
+                    arrowhead=2,
+                    arrowcolor="blue",
+                    ax=-30, ay=0
+                )
+                
+                fig.add_annotation(
+                    x=0.8, y=0.4,
+                    text="'Hidden' Fluorescence<br>Novel spectral properties",
+                    showarrow=True,
+                    arrowhead=2,
+                    arrowcolor="purple",
+                    ax=-40, ay=0
+                )
+                
+                # Format the layout
+                fig.update_layout(
+                    title="Orthogonal Light Interaction with Fluorescent Materials",
+                    xaxis=dict(
+                        showticklabels=False,
+                        showgrid=False,
+                        zeroline=False,
+                        range=[0, 1],
+                    ),
+                    yaxis=dict(
+                        showticklabels=False,
+                        showgrid=False,
+                        zeroline=False,
+                        range=[0, 1],
+                    ),
+                    plot_bgcolor="white",
+                    height=400,
+                    margin=dict(l=20, r=20, t=50, b=20),
+                    legend=dict(
+                        x=0.01,
+                        y=0.99,
+                        xanchor="left",
+                        yanchor="top"
+                    )
+                )
+                
+                st.plotly_chart(fig, use_container_width=True)
                 
                 st.markdown("""
                 The practical effect would be that fluorescent materials could show enhanced brightness,
@@ -2805,7 +2974,212 @@ def render_visual_exploration():
                 """)
                 
                 # Create a visualization of this interaction
-                st.image("https://placehold.co/800x400/black/white?text=Birefringent+Material+Interaction+Visualization", use_column_width=True)
+                # Create visualization of birefringent material interaction
+                fig = go.Figure()
+                
+                # Create a birefringent material representation
+                # Material boundaries
+                x_material = [0.3, 0.3, 0.7, 0.7, 0.3]
+                y_material = [0.2, 0.8, 0.8, 0.2, 0.2]
+                
+                # Add material outline
+                fig.add_trace(go.Scatter(
+                    x=x_material, 
+                    y=y_material,
+                    mode='lines',
+                    line=dict(color='cyan', width=2),
+                    fill='toself',
+                    fillcolor='rgba(0, 255, 255, 0.1)',
+                    name='Birefringent Material'
+                ))
+                
+                # Add polarization indicators inside material
+                for i in range(6):
+                    y_pos = 0.3 + i * 0.1
+                    # Horizontal lines (fast axis)
+                    fig.add_shape(
+                        type="line",
+                        x0=0.35, y0=y_pos, 
+                        x1=0.65, y1=y_pos,
+                        line=dict(color='rgba(0,0,255,0.5)', width=1),
+                    )
+                    # Vertical lines (slow axis) 
+                    x_pos = 0.35 + i * 0.06
+                    fig.add_shape(
+                        type="line",
+                        x0=x_pos, y0=0.25, 
+                        x1=x_pos, y1=0.75,
+                        line=dict(color='rgba(255,0,0,0.5)', width=1),
+                    )
+                
+                # Add material label
+                fig.add_annotation(
+                    x=0.5, y=0.85,
+                    text="Birefringent Material",
+                    showarrow=False,
+                    font=dict(size=14)
+                )
+                
+                # Create incoming light ray
+                x_in = np.linspace(0, 0.3, 20)
+                y_in = np.ones_like(x_in) * 0.5
+                
+                # Create ordinary ray (standard component)
+                x_ord = np.linspace(0.3, 0.7, 20)
+                y_ord = np.ones_like(x_ord) * 0.45
+                
+                # Create extraordinary ray (standard component)
+                x_ext = np.linspace(0.3, 0.7, 20)
+                y_ext = np.ones_like(x_ext) * 0.55
+                
+                # Create orthogonal component ray
+                x_orth = np.linspace(0.3, 0.7, 20)
+                y_orth = np.ones_like(x_orth) * 0.5
+                
+                # Add rays exiting material
+                x_ord_out = np.linspace(0.7, 1.0, 20)
+                y_ord_out = np.linspace(0.45, 0.35, 20)
+                
+                x_ext_out = np.linspace(0.7, 1.0, 20)
+                y_ext_out = np.linspace(0.55, 0.65, 20)
+                
+                x_orth_out = np.linspace(0.7, 1.0, 20)
+                y_orth_out = np.ones_like(x_orth_out) * 0.5
+                
+                # Add incoming ray
+                fig.add_trace(go.Scatter(
+                    x=x_in, y=y_in,
+                    mode='lines',
+                    line=dict(color='gold', width=4),
+                    name='Incoming Light'
+                ))
+                
+                # Add ordinary ray inside material
+                fig.add_trace(go.Scatter(
+                    x=x_ord, y=y_ord,
+                    mode='lines',
+                    line=dict(color='blue', width=3),
+                    name='Ordinary Ray (38.45%)'
+                ))
+                
+                # Add extraordinary ray inside material
+                fig.add_trace(go.Scatter(
+                    x=x_ext, y=y_ext,
+                    mode='lines',
+                    line=dict(color='red', width=3),
+                    name='Extraordinary Ray (38.45%)'
+                ))
+                
+                # Add orthogonal component
+                fig.add_trace(go.Scatter(
+                    x=x_orth, y=y_orth,
+                    mode='lines',
+                    line=dict(color='purple', width=3, dash='dash'),
+                    name='Orthogonal Component (23.11%)'
+                ))
+                
+                # Add rays exiting material
+                fig.add_trace(go.Scatter(
+                    x=x_ord_out, y=y_ord_out,
+                    mode='lines',
+                    line=dict(color='blue', width=3),
+                    showlegend=False
+                ))
+                
+                fig.add_trace(go.Scatter(
+                    x=x_ext_out, y=y_ext_out,
+                    mode='lines',
+                    line=dict(color='red', width=3),
+                    showlegend=False
+                ))
+                
+                fig.add_trace(go.Scatter(
+                    x=x_orth_out, y=y_orth_out,
+                    mode='lines',
+                    line=dict(color='purple', width=3, dash='dash'),
+                    showlegend=False
+                ))
+                
+                # Add polarization indicators where rays exit
+                # Ordinary wave polarization (horizontal)
+                fig.add_shape(
+                    type="line",
+                    x0=0.8, y0=0.33, 
+                    x1=0.8, y1=0.37,
+                    line=dict(color='blue', width=3),
+                )
+                
+                # Extraordinary wave polarization (vertical)
+                fig.add_shape(
+                    type="line",
+                    x0=0.79, y0=0.65, 
+                    x1=0.81, y1=0.65,
+                    line=dict(color='red', width=3),
+                )
+                
+                # Orthogonal component (unaffected)
+                fig.add_shape(
+                    type="path",
+                    path="M 0.78,0.48 C 0.78,0.52 0.82,0.52 0.82,0.48 Z",
+                    fillcolor="purple",
+                    line=dict(color='purple', width=2, dash='dash'),
+                )
+                
+                # Add labels
+                fig.add_annotation(
+                    x=0.9, y=0.35,
+                    text="Ordinary Ray<br>(horizontally polarized)",
+                    showarrow=True,
+                    arrowhead=2,
+                    arrowcolor="blue",
+                    ax=-30, ay=0
+                )
+                
+                fig.add_annotation(
+                    x=0.9, y=0.65,
+                    text="Extraordinary Ray<br>(vertically polarized)",
+                    showarrow=True,
+                    arrowhead=2,
+                    arrowcolor="red",
+                    ax=-30, ay=0
+                )
+                
+                fig.add_annotation(
+                    x=0.85, y=0.5,
+                    text="Orthogonal Component<br>(unaffected by material)",
+                    showarrow=True,
+                    arrowhead=2,
+                    arrowcolor="purple",
+                    ax=-20, ay=0
+                )
+                
+                # Format the layout
+                fig.update_layout(
+                    title="Orthogonal Light Interaction with Birefringent Materials",
+                    xaxis=dict(
+                        showticklabels=False,
+                        showgrid=False,
+                        zeroline=False,
+                        range=[0, 1],
+                    ),
+                    yaxis=dict(
+                        showticklabels=False,
+                        showgrid=False,
+                        zeroline=False,
+                        range=[0, 1],
+                    ),
+                    plot_bgcolor="white",
+                    height=400,
+                    margin=dict(l=20, r=20, t=50, b=20),
+                    legend=dict(
+                        x=0.01,
+                        y=0.99,
+                        xanchor="left",
+                        yanchor="top"
+                    )
+                )
+                
+                st.plotly_chart(fig, use_container_width=True)
                 
                 st.markdown("""
                 The practical effect would be that birefringent materials could show enhanced splitting
