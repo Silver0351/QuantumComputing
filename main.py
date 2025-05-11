@@ -1164,6 +1164,10 @@ def main():
                            help="E9 Lie Group dimensional extension of the enneagonal framework with temporal and quantum computing capabilities"):
             st.session_state.active_tab = "E9 Lie Group Extension"
             
+        if st.sidebar.button("🌈 Orthogonal Light Phenomenon", key="nav_orthogonal_light", use_container_width=True,
+                           help="Explore the orthogonal light phenomenon discovered through E9-coupled configuration"):
+            st.session_state.active_tab = "Orthogonal Light Phenomenon"
+            
         if st.sidebar.button("🔮 Enneagonal Circuit Optimization", key="nav_enneagonal_optimization", use_container_width=True,
                            help="Detailed analysis and optimization of the Enneagonal Circuit configuration"):
             st.session_state.active_tab = "Enneagonal Circuit Optimization"
