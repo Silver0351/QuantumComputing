@@ -2437,7 +2437,141 @@ def render_visual_exploration():
                 """)
                 
                 # Create a visualization of this interaction
-                st.image("https://placehold.co/800x400/black/white?text=Transparent+Material+Interaction+Visualization", use_column_width=True)
+                # Create interactive visualization of transparent material interaction
+                fig = go.Figure()
+                
+                # Create a transparent material representation
+                # Material boundaries
+                x_material = [0.3, 0.3, 0.7, 0.7, 0.3]
+                y_material = [0.1, 0.9, 0.9, 0.1, 0.1]
+                
+                # Add material outline
+                fig.add_trace(go.Scatter(
+                    x=x_material, 
+                    y=y_material,
+                    mode='lines',
+                    line=dict(color='lightblue', width=2),
+                    fill='toself',
+                    fillcolor='rgba(173, 216, 230, 0.3)',
+                    name='Transparent Material'
+                ))
+                
+                # Add material label
+                fig.add_annotation(
+                    x=0.5, y=0.95,
+                    text="Transparent Material",
+                    showarrow=False,
+                    font=dict(size=14)
+                )
+                
+                # Create incoming light ray
+                x_in = np.linspace(0, 0.3, 20)
+                y_in = np.ones_like(x_in) * 0.5
+                
+                # Create standard component (refracted)
+                x_std = np.linspace(0.3, 0.7, 20)
+                y_std = np.ones_like(x_std) * 0.48
+                
+                # Create standard component (exiting)
+                x_std_out = np.linspace(0.7, 1.0, 20)
+                y_std_out = np.ones_like(x_std_out) * 0.46
+                
+                # Create orthogonal component (passing through)
+                x_orth = np.linspace(0.3, 0.7, 20)
+                y_orth = np.ones_like(x_orth) * 0.53
+                
+                # Create orthogonal component (exiting)
+                x_orth_out = np.linspace(0.7, 1.0, 20)
+                y_orth_out = np.ones_like(x_orth_out) * 0.56
+                
+                # Add incoming ray
+                fig.add_trace(go.Scatter(
+                    x=x_in, y=y_in,
+                    mode='lines',
+                    line=dict(color='gold', width=4),
+                    name='Incoming Light'
+                ))
+                
+                # Add standard component inside material
+                fig.add_trace(go.Scatter(
+                    x=x_std, y=y_std,
+                    mode='lines',
+                    line=dict(color='blue', width=4),
+                    name='Standard Component (76.89%)'
+                ))
+                
+                # Add standard component exiting material
+                fig.add_trace(go.Scatter(
+                    x=x_std_out, y=y_std_out,
+                    mode='lines',
+                    line=dict(color='blue', width=4),
+                    showlegend=False
+                ))
+                
+                # Add orthogonal component inside material
+                fig.add_trace(go.Scatter(
+                    x=x_orth, y=y_orth,
+                    mode='lines',
+                    line=dict(color='purple', width=3, dash='dash'),
+                    name='Orthogonal Component (23.11%)'
+                ))
+                
+                # Add orthogonal component exiting material
+                fig.add_trace(go.Scatter(
+                    x=x_orth_out, y=y_orth_out,
+                    mode='lines',
+                    line=dict(color='purple', width=3, dash='dash'),
+                    showlegend=False
+                ))
+                
+                # Add labels for the interactions
+                # Standard component refraction
+                fig.add_annotation(
+                    x=0.4, y=0.4,
+                    text="Standard refraction<br>normal optical properties",
+                    showarrow=True,
+                    arrowhead=2,
+                    arrowcolor="blue",
+                    ax=0, ay=30
+                )
+                
+                # Orthogonal component
+                fig.add_annotation(
+                    x=0.5, y=0.65,
+                    text="Orthogonal component<br>minimal interaction",
+                    showarrow=True,
+                    arrowhead=2,
+                    arrowcolor="purple",
+                    ax=0, ay=-30
+                )
+                
+                # Format the layout
+                fig.update_layout(
+                    title="Orthogonal Light Interaction with Transparent Materials",
+                    xaxis=dict(
+                        showticklabels=False,
+                        showgrid=False,
+                        zeroline=False,
+                        range=[-0.05, 1.05],
+                    ),
+                    yaxis=dict(
+                        showticklabels=False,
+                        showgrid=False,
+                        zeroline=False,
+                        range=[0, 1],
+                    ),
+                    plot_bgcolor="white",
+                    height=400,
+                    margin=dict(l=20, r=20, t=50, b=20),
+                    legend=dict(
+                        x=0.01,
+                        y=0.99,
+                        xanchor="left",
+                        yanchor="top"
+                    )
+                )
+                
+                st.plotly_chart(fig, use_container_width=True)
                 
                 st.markdown("""
                 The practical effect would be that transparent materials appear slightly less transparent
@@ -2463,7 +2597,163 @@ def render_visual_exploration():
                 """)
                 
                 # Create a visualization of this interaction
-                st.image("https://placehold.co/800x400/black/white?text=Reflective+Material+Interaction+Visualization", use_column_width=True)
+                # Create interactive visualization of reflective material interaction
+                fig = go.Figure()
+                
+                # Create a reflective material representation (mirror)
+                x_mirror = [0.5, 0.5]
+                y_mirror = [0.1, 0.9]
+                
+                # Add mirror outline
+                fig.add_trace(go.Scatter(
+                    x=x_mirror, 
+                    y=y_mirror,
+                    mode='lines',
+                    line=dict(color='silver', width=4),
+                    name='Reflective Surface'
+                ))
+                
+                # Add mirror surface shading
+                for i in range(40):
+                    y_pos = 0.1 + i * 0.02
+                    fig.add_shape(
+                        type="line",
+                        x0=0.49, y0=y_pos, 
+                        x1=0.51, y1=y_pos,
+                        line=dict(color='rgba(192,192,192,0.5)', width=1),
+                    )
+                
+                # Add mirror label
+                fig.add_annotation(
+                    x=0.5, y=0.95,
+                    text="Reflective Material",
+                    showarrow=False,
+                    font=dict(size=14)
+                )
+                
+                # Create incoming light ray
+                x_in = np.linspace(0.1, 0.5, 20)
+                y_in = np.linspace(0.7, 0.5, 20)
+                
+                # Create standard reflected ray
+                x_std = np.linspace(0.5, 0.9, 20)
+                y_std = np.linspace(0.5, 0.7, 20)
+                
+                # Create orthogonal component (anomalous reflection)
+                x_orth1 = np.linspace(0.5, 0.85, 20)
+                y_orth1 = np.linspace(0.5, 0.6, 20)
+                
+                # Create orthogonal component (partial penetration)
+                x_orth2 = np.linspace(0.5, 0.7, 20)
+                y_orth2 = np.linspace(0.5, 0.4, 20)
+                
+                # Add incoming ray
+                fig.add_trace(go.Scatter(
+                    x=x_in, y=y_in,
+                    mode='lines',
+                    line=dict(color='gold', width=4),
+                    name='Incoming Light'
+                ))
+                
+                # Add standard reflected ray
+                fig.add_trace(go.Scatter(
+                    x=x_std, y=y_std,
+                    mode='lines',
+                    line=dict(color='blue', width=4),
+                    name='Standard Reflection (76.89%)'
+                ))
+                
+                # Add orthogonal component (anomalous reflection)
+                fig.add_trace(go.Scatter(
+                    x=x_orth1, y=y_orth1,
+                    mode='lines',
+                    line=dict(color='purple', width=3, dash='dash'),
+                    name='Orthogonal Anomalous Reflection (12%)'
+                ))
+                
+                # Add orthogonal component (partial penetration)
+                fig.add_trace(go.Scatter(
+                    x=x_orth2, y=y_orth2,
+                    mode='lines',
+                    line=dict(color='purple', width=3, dash='dash'),
+                    name='Orthogonal Penetration (11.11%)'
+                ))
+                
+                # Add angle markers for incoming and reflected rays
+                # Incoming angle
+                fig.add_shape(
+                    type="path",
+                    path=f"M 0.45,0.5 C 0.45,0.53 0.47,0.55 0.5,0.55 L 0.5,0.5 Z",
+                    fillcolor="rgba(255,215,0,0.3)",
+                    line=dict(color="gold"),
+                )
+                
+                # Regular reflection angle (equal to incoming)
+                fig.add_shape(
+                    type="path",
+                    path=f"M 0.55,0.5 C 0.55,0.53 0.53,0.55 0.5,0.55 L 0.5,0.5 Z",
+                    fillcolor="rgba(0,0,255,0.3)",
+                    line=dict(color="blue"),
+                )
+                
+                # Add labels for the interactions
+                # Standard reflection
+                fig.add_annotation(
+                    x=0.7, y=0.75,
+                    text="Standard reflection<br>follows law of reflection",
+                    showarrow=True,
+                    arrowhead=2,
+                    arrowcolor="blue",
+                    ax=0, ay=-20
+                )
+                
+                # Orthogonal component (anomalous)
+                fig.add_annotation(
+                    x=0.7, y=0.62,
+                    text="Anomalous reflection angle",
+                    showarrow=True,
+                    arrowhead=2,
+                    arrowcolor="purple",
+                    ax=0, ay=-15
+                )
+                
+                # Orthogonal component (penetration)
+                fig.add_annotation(
+                    x=0.65, y=0.35,
+                    text="Partial penetration<br>through material",
+                    showarrow=True,
+                    arrowhead=2,
+                    arrowcolor="purple",
+                    ax=0, ay=20
+                )
+                
+                # Format the layout
+                fig.update_layout(
+                    title="Orthogonal Light Interaction with Reflective Materials",
+                    xaxis=dict(
+                        showticklabels=False,
+                        showgrid=False,
+                        zeroline=False,
+                        range=[0, 1],
+                    ),
+                    yaxis=dict(
+                        showticklabels=False,
+                        showgrid=False,
+                        zeroline=False,
+                        range=[0, 1],
+                    ),
+                    plot_bgcolor="white",
+                    height=400,
+                    margin=dict(l=20, r=20, t=50, b=20),
+                    legend=dict(
+                        x=0.01,
+                        y=0.99,
+                        xanchor="left",
+                        yanchor="top"
+                    )
+                )
+                
+                st.plotly_chart(fig, use_container_width=True)
                 
                 st.markdown("""
                 The practical effect would be that reflective materials could show subtle color shifts emphasizing
@@ -2742,7 +3032,184 @@ def render_experimental_verification():
         
     with col2:
         # Create a conceptual illustration of the experimental setup
-        st.image("https://placehold.co/600x800/gray/white?text=Conceptual+Experimental+Apparatus", use_column_width=True)
+        fig = go.Figure()
+        
+        # Create a diagram of the experimental apparatus
+        # Light source
+        fig.add_shape(
+            type="rect",
+            x0=0, y0=0.4, x1=0.2, y1=0.6,
+            fillcolor="gold",
+            line=dict(color="orange", width=2),
+        )
+        
+        # Text label for light source
+        fig.add_annotation(
+            x=0.1, y=0.3,
+            text="White Light<br>Source",
+            showarrow=False,
+            font=dict(size=12)
+        )
+        
+        # E9-Coupled Configuration
+        fig.add_shape(
+            type="rect",
+            x0=0.3, y0=0.3, x1=0.5, y1=0.7,
+            fillcolor="purple",
+            line=dict(color="darkviolet", width=2),
+        )
+        
+        # Text label for E9-Coupled Configuration
+        fig.add_annotation(
+            x=0.4, y=0.2,
+            text="E9-Coupled<br>Configuration",
+            showarrow=False,
+            font=dict(size=12)
+        )
+        
+        # Tesla-Calibrated Polarimeter
+        fig.add_shape(
+            type="rect",
+            x0=0.6, y0=0.35, x1=0.9, y1=0.65,
+            fillcolor="lightblue",
+            line=dict(color="blue", width=2),
+        )
+        
+        # Text label for Tesla-Calibrated Polarimeter
+        fig.add_annotation(
+            x=0.75, y=0.2,
+            text="Tesla-Calibrated<br>Polarimeter",
+            showarrow=False,
+            font=dict(size=12)
+        )
+        
+        # Orthogonal Energy Detector
+        fig.add_shape(
+            type="rect",
+            x0=0.6, y0=0.7, x1=0.8, y1=0.9,
+            fillcolor="crimson",
+            line=dict(color="red", width=2),
+        )
+        
+        # Text label for Orthogonal Energy Detector
+        fig.add_annotation(
+            x=0.7, y=1.0,
+            text="Orthogonal<br>Energy Detector",
+            showarrow=False,
+            font=dict(size=12)
+        )
+        
+        # Standard Energy Detector
+        fig.add_shape(
+            type="rect",
+            x0=0.6, y0=0.1, x1=0.8, y1=0.3,
+            fillcolor="lightgreen",
+            line=dict(color="green", width=2),
+        )
+        
+        # Text label for Standard Energy Detector
+        fig.add_annotation(
+            x=0.7, y=0.0,
+            text="Standard<br>Energy Detector",
+            showarrow=False,
+            font=dict(size=12)
+        )
+        
+        # Draw connecting lines/arrows
+        # Light source to E9 config
+        fig.add_shape(
+            type="line",
+            x0=0.2, y0=0.5, x1=0.3, y1=0.5,
+            line=dict(color="gold", width=3, dash="solid"),
+        )
+        
+        # E9 config to polarimeter (standard component)
+        fig.add_shape(
+            type="line",
+            x0=0.5, y0=0.5, x1=0.6, y1=0.5,
+            line=dict(color="blue", width=3, dash="solid"),
+        )
+        
+        # E9 config to orthogonal detector
+        fig.add_shape(
+            type="line",
+            x0=0.5, y0=0.6, x1=0.6, y1=0.8,
+            line=dict(color="purple", width=3, dash="dash"),
+        )
+        
+        # E9 config to standard detector
+        fig.add_shape(
+            type="line",
+            x0=0.5, y0=0.4, x1=0.6, y1=0.2,
+            line=dict(color="blue", width=3, dash="dash"),
+        )
+        
+        # Add legend/key for beam types
+        fig.add_shape(
+            type="line",
+            x0=0.1, y0=0.9, x1=0.2, y1=0.9,
+            line=dict(color="gold", width=3),
+        )
+        
+        fig.add_annotation(
+            x=0.3, y=0.9,
+            text="Input Light",
+            showarrow=False,
+            font=dict(size=10),
+            xanchor="left"
+        )
+        
+        fig.add_shape(
+            type="line",
+            x0=0.1, y0=0.85, x1=0.2, y1=0.85,
+            line=dict(color="blue", width=3),
+        )
+        
+        fig.add_annotation(
+            x=0.3, y=0.85,
+            text="Standard Component",
+            showarrow=False,
+            font=dict(size=10),
+            xanchor="left"
+        )
+        
+        fig.add_shape(
+            type="line",
+            x0=0.1, y0=0.8, x1=0.2, y1=0.8,
+            line=dict(color="purple", width=3, dash="dash"),
+        )
+        
+        fig.add_annotation(
+            x=0.3, y=0.8,
+            text="Orthogonal Component",
+            showarrow=False,
+            font=dict(size=10),
+            xanchor="left"
+        )
+        
+        # Set layout
+        fig.update_layout(
+            autosize=False,
+            width=600,
+            height=500,
+            xaxis=dict(
+                showticklabels=False,
+                showgrid=False,
+                zeroline=False,
+                range=[-0.1, 1.1],
+            ),
+            yaxis=dict(
+                showticklabels=False,
+                showgrid=False,
+                zeroline=False,
+                range=[-0.1, 1.1],
+            ),
+            plot_bgcolor="white",
+            margin=dict(l=20, r=20, t=20, b=20),
+            title="Conceptual Experimental Apparatus for Orthogonal Light Detection"
+        )
+        
+        st.plotly_chart(fig, use_container_width=True)
     
     st.markdown("""
     ## Experimental Protocol
