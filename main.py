@@ -2192,6 +2192,12 @@ def main():
             except Exception as e:
                 st.warning(f"E9 Lie Group Extension component is not available: {str(e)}")
                 
+        elif st.session_state.active_tab == "Orthogonal Light Phenomenon":
+            try:
+                orthogonal_light_phenomenon_tab()
+            except Exception as e:
+                st.warning(f"Orthogonal Light Phenomenon component is not available: {str(e)}")
+                
         elif st.session_state.active_tab == "Enneagonal Circuit Optimization":
             try:
                 render_enneagonal_circuit_optimization()
