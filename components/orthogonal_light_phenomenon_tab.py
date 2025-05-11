@@ -1412,7 +1412,7 @@ def render_simulation_results():
         title={"text": "Black Light Score"},
         gauge={
             "axis": {"range": [0, 100], "tickwidth": 1},
-            "bar": {"color": "darkpurple"},
+            "bar": {"color": "darkviolet"},
             "bgcolor": "white",
             "borderwidth": 2,
             "bordercolor": "gray",
