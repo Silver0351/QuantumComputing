@@ -13,6 +13,26 @@ st.set_page_config(
     layout="wide"
 )
 
+# Security notice about false positives from Microsoft Defender
+if "security_notice_dismissed" not in st.session_state:
+    st.session_state.security_notice_dismissed = False
+
+if not st.session_state.security_notice_dismissed:
+    with st.sidebar:
+        st.warning("""
+        **Security Notice**: Some browsers or security tools like Microsoft Defender may falsely flag 
+        Replit-hosted applications as "unsafe content" or "phishing". This is a false positive.
+        
+        This application is safe and contains no malicious code. If you see a security warning, you can:
+        
+        1. Add an exception for this domain in your security software
+        2. Use a different browser
+        3. Download the code and run it locally
+        """)
+        if st.button("Dismiss Notice"):
+            st.session_state.security_notice_dismissed = True
+            st.experimental_rerun()
+
 # Set session state for training
 if "TRAINING_COMPLETED" not in st.session_state:
     st.session_state["TRAINING_COMPLETED"] = False  # Set to False to enable training functionality
