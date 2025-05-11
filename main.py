@@ -87,6 +87,7 @@ from components.poetic_device_conjugate_circuit_tab import poetic_device_conjuga
 from components.custom_sequence_analyzer_tab import custom_sequence_analyzer_tab
 from components.enneagonal_circuit_optimization import app as render_enneagonal_circuit_optimization
 from components.e9_extension_tab import render_tab as render_e9_extension_tab
+from components.orthogonal_light_phenomenon_tab import orthogonal_light_phenomenon_tab
 
 # Import new fractal adaptive nodes components
 try:
