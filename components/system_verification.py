@@ -61,8 +61,7 @@ COHERENCE_DATA = {
         'Logarithmic Gravitational Resonance Theory',
         'Wave Fusion Framework',
         'Plasma Energy Configuration',
-        'Temporal Well Plasma Combustion System',
-        'Overall System'
+        'Temporal Well Plasma Combustion System'
     ],
     'Coherence': [
         99.90,   # Multidimensional Tesla Coil Circuit Design
