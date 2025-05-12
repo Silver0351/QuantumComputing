@@ -2274,7 +2274,7 @@ def create_radar_chart(category, metrics_data, height=500):
                 theta=category_metrics,
                 fill='toself',
                 name='Orthogonal Light',
-                line=dict(color='purple'),
+                line=dict(color='magenta'),
                 opacity=0.7
             ))
         
@@ -2346,7 +2346,8 @@ def create_metrics_comparison_chart(metric_group, height=500):
             'Baseline': 'blue', 
             'DR9-Aligned': 'purple', 
             'Hybrid Dual-Pattern': 'green',
-            'Optimized Enneagonal': 'red'
+            'Optimized Enneagonal': 'red',
+            'Orthogonal Light': 'magenta'
         }
         
         fig = px.bar(
