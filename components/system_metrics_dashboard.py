@@ -2218,11 +2218,12 @@ def create_radar_chart(category, metrics_data, height=500):
         
         # Adjust range based on metrics
         max_value = 0
-        for arch in ["Baseline", "DR9-Aligned", "Hybrid Dual-Pattern", "Optimized Enneagonal"]:
-            for metric in category_metrics:
-                val = metrics_data[category][arch][metric]
-                if isinstance(val, (int, float)) and val > max_value:
-                    max_value = val
+        for arch in ["Baseline", "DR9-Aligned", "Hybrid Dual-Pattern", "Optimized Enneagonal", "Orthogonal Light"]:
+            if arch in metrics_data[category]:  # Make sure the architecture exists in this category
+                for metric in category_metrics:
+                    val = metrics_data[category][arch][metric]
+                    if isinstance(val, (int, float)) and val > max_value:
+                        max_value = val
         
         # Add 10% padding to the max value for better visualization
         max_range = max_value * 1.1 if max_value > 100 else 100
@@ -2265,6 +2266,17 @@ def create_radar_chart(category, metrics_data, height=500):
             line=dict(color='red'),
             opacity=0.7
         ))
+        
+        # Add orthogonal light metrics if they exist for this category
+        if "Orthogonal Light" in metrics_data[category]:
+            fig.add_trace(go.Scatterpolar(
+                r=[metrics_data[category]["Orthogonal Light"].get(m, 0) for m in category_metrics],
+                theta=category_metrics,
+                fill='toself',
+                name='Orthogonal Light',
+                line=dict(color='purple'),
+                opacity=0.7
+            ))
         
         return fig
     
@@ -2315,13 +2327,14 @@ def create_metrics_comparison_chart(metric_group, height=500):
                 'Baseline': BASELINE_METRICS.get(metric, 0),
                 'DR9-Aligned': DR9_ALIGNED_METRICS.get(metric, 0),
                 'Hybrid Dual-Pattern': HYBRID_DUAL_PATTERN_METRICS.get(metric, 0),
-                'Optimized Enneagonal': OPTIMIZED_ENNEAGONAL_METRICS.get(metric, 0)
+                'Optimized Enneagonal': OPTIMIZED_ENNEAGONAL_METRICS.get(metric, 0),
+                'Orthogonal Light': ORTHOGONAL_LIGHT_METRICS.get(metric, 0)
             })
         
         # Convert to long format for plotly
         plot_data = []
         for item in data:
-            for arch in ['Baseline', 'DR9-Aligned', 'Hybrid Dual-Pattern', 'Optimized Enneagonal']:
+            for arch in ['Baseline', 'DR9-Aligned', 'Hybrid Dual-Pattern', 'Optimized Enneagonal', 'Orthogonal Light']:
                 plot_data.append({
                     'Metric': item['Metric'],
                     'Architecture': arch,
