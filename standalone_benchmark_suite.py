@@ -640,6 +640,48 @@ class BenchmarkRunner:
         self.results['fibonacci_tesla_encoding'] = benchmark_results
         logger.info("Fibonacci-Tesla encoding benchmarks completed")
     
+    def run_intensive_simulation_benchmark(self, duration=15.0, dimensions=9, grid_size=128):
+        """
+        Run the intensive simulation benchmark that utilizes significant CPU and memory resources.
+        This benchmark runs for approximately 15 seconds by default and monitors hardware usage.
+        
+        Args:
+            duration: Target duration in seconds (default: 15.0)
+            dimensions: Number of dimensions for tensor operations (default: 9)
+            grid_size: Size of simulation grid along each dimension (default: 128)
+            
+        Returns:
+            results: Dictionary containing benchmark results
+        """
+        logger.info(f"Running intensive simulation benchmark (duration: {duration}s)...")
+        logger.info("This benchmark will utilize significant CPU and memory resources")
+        
+        try:
+            # Run the intensive simulation
+            simulation_results = run_intensive_simulation(
+                duration=duration, 
+                dimensions=dimensions,
+                grid_size=grid_size,
+                visualize=True
+            )
+            
+            # Save results
+            self.results['intensive_simulation'] = simulation_results
+            
+            logger.info(f"Intensive simulation completed. Average speedup: {simulation_results['summary']['average_speedup']:.2f}x")
+            return simulation_results
+            
+        except Exception as e:
+            logger.error(f"Error in intensive simulation: {e}")
+            logger.error(traceback.format_exc())
+            
+            # Create a minimal result structure on error
+            self.results['intensive_simulation'] = {
+                'error': str(e),
+                'status': 'failed'
+            }
+            return None
+    
     def save_results(self):
         """Save all benchmark results to disk."""
         # Create timestamp for unique filename
@@ -734,6 +776,26 @@ class BenchmarkVisualizer:
                 path = os.path.join(output_dir, "fibonacci_tesla_benchmark.png")
                 fig.savefig(path)
                 visualization_paths.append(path)
+        
+        # Intensive simulation visualization
+        if 'intensive_simulation' in self.results:
+            fig, ax = self.visualize_intensive_simulation_benchmark()
+            if output_dir:
+                path = os.path.join(output_dir, "intensive_simulation_benchmark.png")
+                fig.savefig(path)
+                visualization_paths.append(path)
+                
+                # If there's a resource usage plot, save it separately
+                if ('visualizations' in self.results['intensive_simulation'] and 
+                    'resource_usage' in self.results['intensive_simulation']['visualizations'] and
+                    self.results['intensive_simulation']['visualizations']['resource_usage']):
+                    
+                    # Decode base64 image and save
+                    resource_img_data = base64.b64decode(self.results['intensive_simulation']['visualizations']['resource_usage'])
+                    resource_path = os.path.join(output_dir, "intensive_simulation_resource_usage.png")
+                    with open(resource_path, 'wb') as f:
+                        f.write(resource_img_data)
+                    visualization_paths.append(resource_path)
         
         # Create overall summary visualization
         fig, ax = self.visualize_overall_summary()
