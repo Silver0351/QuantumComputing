@@ -28,6 +28,10 @@ import hashlib
 import multiprocessing
 import psutil
 import sys
+import base64
+from io import BytesIO
+import threading
+from utils.intensive_simulation import run_benchmark as run_intensive_simulation
 import platform
 import logging
 import traceback
@@ -291,6 +295,9 @@ class BenchmarkRunner:
         # Data transformation benchmarks
         self.run_e9_transformation_benchmark()
         self.run_fibonacci_tesla_encoding_benchmark()
+        
+        # Intensive simulation benchmark - this is hardware-intensive
+        self.run_intensive_simulation_benchmark()
         
         # Save all results
         self.save_results()
