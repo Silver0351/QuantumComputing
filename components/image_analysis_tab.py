@@ -104,7 +104,7 @@ def render_image_analysis_tab():
             if uploaded_file is not None:
                 # Display uploaded image
                 image = Image.open(uploaded_file)
-                st.image(image, caption="Uploaded Image", use_column_width=True)
+                st.image(image, caption="Uploaded Image", use_container_width=True)
                 
                 # Save the uploaded file to a temporary file
                 temp_file = tempfile.NamedTemporaryFile(delete=False, suffix=".jpg")
@@ -262,9 +262,9 @@ def render_image_analysis_tab():
                     # Display original and processed images
                     col1, col2 = st.columns(2)
                     with col1:
-                        st.image(image_adv, caption="Original Image", use_column_width=True)
+                        st.image(image_adv, caption="Original Image", use_container_width=True)
                     with col2:
-                        st.image(edges, caption="Canny Edge Detection", use_column_width=True)
+                        st.image(edges, caption="Canny Edge Detection", use_container_width=True)
                         
                 elif edge_method == "Sobel":
                     # Convert to grayscale
@@ -281,9 +281,9 @@ def render_image_analysis_tab():
                     # Display original and processed images
                     col1, col2 = st.columns(2)
                     with col1:
-                        st.image(image_adv, caption="Original Image", use_column_width=True)
+                        st.image(image_adv, caption="Original Image", use_container_width=True)
                     with col2:
-                        st.image(sobel_combined, caption="Sobel Edge Detection", use_column_width=True)
+                        st.image(sobel_combined, caption="Sobel Edge Detection", use_container_width=True)
                         
                 elif edge_method == "Laplacian":
                     # Convert to grayscale
@@ -298,9 +298,9 @@ def render_image_analysis_tab():
                     # Display original and processed images
                     col1, col2 = st.columns(2)
                     with col1:
-                        st.image(image_adv, caption="Original Image", use_column_width=True)
+                        st.image(image_adv, caption="Original Image", use_container_width=True)
                     with col2:
-                        st.image(laplacian, caption="Laplacian Edge Detection", use_column_width=True)
+                        st.image(laplacian, caption="Laplacian Edge Detection", use_container_width=True)
             
             with proc_tab2:
                 st.write("Analyze the image in the frequency domain using Fourier Transform")
@@ -319,9 +319,9 @@ def render_image_analysis_tab():
                 # Display original and frequency domain images
                 col1, col2 = st.columns(2)
                 with col1:
-                    st.image(image_adv, caption="Original Image", use_column_width=True)
+                    st.image(image_adv, caption="Original Image", use_container_width=True)
                 with col2:
-                    st.image(magnitude_spectrum, caption="Frequency Domain (FFT)", use_column_width=True)
+                    st.image(magnitude_spectrum, caption="Frequency Domain (FFT)", use_container_width=True)
                     
                 # Add Fourier analysis button
                 if st.button("🔍 Analyze Frequency Patterns"):
@@ -392,8 +392,8 @@ def render_image_analysis_tab():
                 # Display results
                 col1, col2 = st.columns(2)
                 with col1:
-                    st.image(image_adv, caption="Original Image", use_column_width=True)
-                    st.image(overlay, caption="Tesla Nodes Overlay (3,6,9)", use_column_width=True)
+                    st.image(image_adv, caption="Original Image", use_container_width=True)
+                    st.image(overlay, caption="Tesla Nodes Overlay (3,6,9)", use_container_width=True)
                 
                 with col2:
                     # Create a legend for digital roots
@@ -403,7 +403,7 @@ def render_image_analysis_tab():
                     cbar.set_label('Digital Root Value')
                     st.pyplot(fig)
                     
-                    st.image(heatmap, caption="Digital Root Heatmap", use_column_width=True)
+                    st.image(heatmap, caption="Digital Root Heatmap", use_container_width=True)
                 
                 # Display Tesla node distribution
                 tesla_distribution = {
