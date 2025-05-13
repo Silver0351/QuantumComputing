@@ -16,18 +16,39 @@ def build_executable():
     """
     Build the standalone executable for the benchmark suite.
     """
-    print("Building standalone executable for the benchmark suite...")
+    print("Building standalone executable for the Quantum Framework Benchmark Suite v2.0...")
     
     # Create directory for the build files
     build_dir = Path("build")
     dist_dir = Path("dist")
+    original_utils_dir = Path("dist/Quantum_Framework_Benchmark_Suite_v2/utils")
     
+    # Check if we have the updated utils with resource monitoring fixes
+    if not (original_utils_dir / "intensive_simulation.py").exists():
+        print("ERROR: Updated utility modules not found. Please run the fixes first.")
+        return None
+    
+    # Create clean build directories
     if build_dir.exists():
         shutil.rmtree(build_dir)
-    if dist_dir.exists():
-        shutil.rmtree(dist_dir)
+    
+    # Create a special dist directory for the executable
+    exe_dist_dir = dist_dir / "executable"
+    if exe_dist_dir.exists():
+        shutil.rmtree(exe_dist_dir)
     
     build_dir.mkdir(exist_ok=True)
+    exe_dist_dir.mkdir(exist_ok=True, parents=True)
+    
+    # Copy the updated utils to the build directory
+    utils_dir = build_dir / "utils"
+    utils_dir.mkdir(exist_ok=True)
+    
+    # Copy all updated utility modules
+    for util_file in original_utils_dir.glob("*.py"):
+        shutil.copy(util_file, utils_dir / util_file.name)
+    
+    print(f"Copied updated utility modules from {original_utils_dir} to {utils_dir}")
     
     # Create the main script for the executable
     gui_script = build_dir / "benchmark_gui.py"
@@ -53,19 +74,25 @@ def build_executable():
         "--clean",
         "--onefile",
         "--windowed",
-        "--add-data", "utils;utils",
+        "--add-data", f"{utils_dir};utils",  # Include our updated utils
         "--icon", "favicon.ico" if os.path.exists("favicon.ico") else "NONE",
-        "--name", "Quantum_Framework_Benchmark_Suite",
+        "--name", "Quantum_Framework_Benchmark_Suite_v2.0",
+        "--distpath", str(exe_dist_dir),
         str(gui_script)
     ])
     
     print("Executable built successfully!")
-    print(f"Output executable: {dist_dir / 'Quantum_Framework_Benchmark_Suite.exe'}")
+    print(f"Output executable: {exe_dist_dir / 'Quantum_Framework_Benchmark_Suite_v2.0.exe'}")
+    
+    # Also copy the cross-platform scripts and utilities
+    for file_path in original_utils_dir.parent.glob("*.*"):
+        if file_path.is_file() and file_path.suffix != '.pyc':
+            shutil.copy(file_path, exe_dist_dir / file_path.name)
     
     # Create ZIP file with the executable
-    create_installer_package(dist_dir)
+    create_installer_package(exe_dist_dir)
     
-    return dist_dir / "Quantum_Framework_Benchmark_Suite_Installer.zip"
+    return exe_dist_dir / "Quantum_Framework_Benchmark_Suite_v2.0_Installer.zip"
 
 def create_gui_script(output_path):
     """
@@ -818,10 +845,18 @@ def create_installer_package(dist_dir):
     # Create readme file for the installer
     readme_path = dist_dir / "README.txt"
     with open(readme_path, "w") as f:
-        f.write("""QUANTUM FRAMEWORK BENCHMARK SUITE
-================================
+        f.write("""QUANTUM FRAMEWORK BENCHMARK SUITE v2.0
+====================================
 
-Thank you for downloading the Quantum Framework Benchmark Suite!
+Thank you for downloading the Quantum Framework Benchmark Suite v2.0!
+
+WHAT'S NEW IN v2.0
+------------------
+- Fixed resource monitoring graphs to properly display CPU and RAM usage
+- Improved measurement accuracy with better initialization and fallback mechanisms
+- Added comprehensive digital root and circular buffer benchmarks
+- Enhanced cross-platform compatibility with improved startup scripts
+- Optimized Tesla node pattern preservation across all operations
 
 INSTALLATION INSTRUCTIONS
 ------------------------
@@ -831,6 +866,7 @@ INSTALLATION INSTRUCTIONS
 SYSTEM REQUIREMENTS
 ------------------
 - Windows 7/8/10/11 (64-bit)
+- macOS 10.15+ or Linux (when using the Python scripts included)
 - 4GB RAM minimum
 - 500MB free disk space
 
@@ -844,10 +880,15 @@ If the application doesn't start:
 For further assistance, please contact the Quantum Framework team.
 """)
     
+    # Copy UPDATING.md file to the distribution directory
+    updating_src = Path("dist/Quantum_Framework_Benchmark_Suite_v2/UPDATING.md")
+    if updating_src.exists():
+        shutil.copy(updating_src, dist_dir / "UPDATING.md")
+    
     # Create a ZIP file with all the files
     import zipfile
-    # Use v2 in the file name to indicate the updated version with intensive simulation
-    zip_path = dist_dir / "Quantum_Framework_Benchmark_Suite_v2_Installer.zip"
+    # Use v2 in the file name to indicate the updated version with intensive simulation and fixed resource monitoring
+    zip_path = dist_dir / "Quantum_Framework_Benchmark_Suite_v2.0_Installer.zip"
     
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zipf:
         for file in dist_dir.glob("*"):
