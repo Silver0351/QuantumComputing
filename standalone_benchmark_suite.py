@@ -28,6 +28,7 @@ import hashlib
 import multiprocessing
 import psutil
 import sys
+import platform
 import logging
 import traceback
 
