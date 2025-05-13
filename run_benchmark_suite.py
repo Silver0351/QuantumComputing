@@ -28,7 +28,7 @@ def main():
                         help="Run benchmarks directly without UI")
     parser.add_argument("--benchmark", type=str, choices=[
                             "all", "compression", "digital_root", "circular_buffer", 
-                            "e9_transform", "fibonacci_tesla"
+                            "e9_transform", "fibonacci_tesla", "intensive_simulation"
                         ], default="all",
                         help="Specific benchmark to run")
     parser.add_argument("--iterations", type=int, default=3,
@@ -131,6 +131,8 @@ def run_benchmarks(benchmark, iterations, data_scale, output_dir, visualize):
             runner.run_e9_transformation_benchmark()
         elif benchmark == "fibonacci_tesla":
             runner.run_fibonacci_tesla_encoding_benchmark()
+        elif benchmark == "intensive_simulation":
+            runner.run_intensive_simulation_benchmark()
         
         # Save results
         results_file = runner.save_results()
