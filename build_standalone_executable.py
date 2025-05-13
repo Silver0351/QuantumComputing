@@ -74,8 +74,7 @@ def create_gui_script(output_path):
     Args:
         output_path: Path to write the script to
     """
-    with open(output_path, "w") as f:
-        f.write("""import os
+    script_content = """import os
 import sys
 import time
 import json
