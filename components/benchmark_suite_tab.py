@@ -136,6 +136,7 @@ def render_benchmark_suite_tab():
     - **Tonal Compression**: Measure the efficiency of our Tesla node-based compression
     - **E9 Lie Group Transformation**: Verify dimensional gateway effects
     - **Fibonacci-Tesla Encoding**: Compare against traditional encoding methods
+    - **Intensive Simulation**: Stress-test hardware with multidimensional tensor operations
     """)
     
     st.divider()
@@ -271,7 +272,7 @@ def render_benchmark_suite_tab():
         - No Python knowledge required
         """)
         
-        # Check if we have a pre-built executable - use the enhanced v2 version
+        # Check if we have a pre-built executable - use the enhanced v2 version with intensive simulation
         exe_path = "dist/Quantum_Framework_Benchmark_Suite_v2_Installer.zip"
         
         if os.path.exists(exe_path):
@@ -281,12 +282,12 @@ def render_benchmark_suite_tab():
             
             # Create download link
             st.markdown(
-                get_download_link(exe_bytes, "Quantum_Framework_Benchmark_Suite_Installer.zip", "📥 Download Enhanced Executable Installer (All Platforms)"),
+                get_download_link(exe_bytes, "Quantum_Framework_Benchmark_Suite_v2_Installer.zip", "📥 Download Enhanced Executable Installer v2 (All Platforms)"),
                 unsafe_allow_html=True
             )
             
             file_size = os.path.getsize(exe_path) / (1024 * 1024)
-            st.caption(f"Installer size: {file_size:.1f} MB • SHA256: {hashlib.sha256(exe_bytes).hexdigest()[:8]}... • Enhanced Version with Tabbed Interface")
+            st.caption(f"Installer size: {file_size:.1f} MB • SHA256: {hashlib.sha256(exe_bytes).hexdigest()[:8]}... • Enhanced Version with Intensive Simulation Benchmark")
         else:
             st.warning("Executable installer is currently being built. Please check back later or use the developer version above.")
             
@@ -343,7 +344,7 @@ def render_benchmark_suite_tab():
                 exe_bytes = f.read()
                 
             st.markdown(
-                get_download_link(exe_bytes, "Quantum_Framework_Benchmark_Suite_Installer.zip", "📥 Download Enhanced Executable Installer"),
+                get_download_link(exe_bytes, "Quantum_Framework_Benchmark_Suite_v2_Installer.zip", "📥 Download Enhanced Executable Installer v2"),
                 unsafe_allow_html=True
             )
             st.caption("✓ Includes tabbed interface with Tesla Node Analysis")
