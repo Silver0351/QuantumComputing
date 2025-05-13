@@ -121,9 +121,9 @@ def render_image_analysis_tab():
                 if analyze_button:
                     with st.spinner("Analyzing image..."):
                         try:
-                            if selected_model == "OpenAI GPT-4o" and have_openai:
+                            if selected_model == "OpenAI GPT-4o" and have_openai and openai_integration and hasattr(openai_integration, 'analyze_image'):
                                 result = openai_integration.analyze_image(temp_file_path, custom_prompt)
-                            elif selected_model == "xAI Grok-vision" and have_xai:
+                            elif selected_model == "xAI Grok-vision" and have_xai and xai_integration and hasattr(xai_integration, 'analyze_image'):
                                 result = xai_integration.analyze_image(temp_file_path, custom_prompt)
                             else:
                                 result = "Error: Selected model is not available"
@@ -190,9 +190,15 @@ def render_image_analysis_tab():
                     
                     with st.spinner("Performing comparative analysis..."):
                         try:
-                            # Get analyses from both models
-                            openai_result = openai_integration.analyze_image(temp_file_path_comp, comp_prompt)
-                            xai_result = xai_integration.analyze_image(temp_file_path_comp, comp_prompt)
+                            # Get analyses from both models with error handling
+                            openai_result = "OpenAI analysis not available" 
+                            xai_result = "xAI analysis not available"
+                            
+                            if openai_integration and hasattr(openai_integration, 'analyze_image'):
+                                openai_result = openai_integration.analyze_image(temp_file_path_comp, comp_prompt)
+                            
+                            if xai_integration and hasattr(xai_integration, 'analyze_image'):
+                                xai_result = xai_integration.analyze_image(temp_file_path_comp, comp_prompt)
                             
                             # Display results side by side
                             with col1:
@@ -367,7 +373,9 @@ def render_image_analysis_tab():
                 gray = cv2.cvtColor(image_array, cv2.COLOR_RGB2GRAY) if len(image_array.shape) > 2 else image_array
                 
                 # Normalize pixel values to 1-9 range
-                normalized = cv2.normalize(gray, None, 1, 9, cv2.NORM_MINMAX)
+                # Create a replacement for cv2.normalize to avoid errors
+                min_val, max_val = gray.min(), gray.max()
+                normalized = ((gray - min_val) / (max_val - min_val)) * (9 - 1) + 1
                 
                 # Apply digital root to each pixel
                 dr_image = np.zeros_like(normalized)
