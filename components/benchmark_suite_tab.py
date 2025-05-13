@@ -273,8 +273,8 @@ def render_benchmark_suite_tab():
         - No Python knowledge required
         """)
         
-        # Check if we have a pre-built executable - use the enhanced v2 version with intensive simulation
-        exe_path = "dist/Quantum_Framework_Benchmark_Suite_v2_Installer.zip"
+        # Check if we have the updated v2.0 executable with resource monitoring fix
+        exe_path = "dist/Quantum_Framework_Benchmark_Suite_v2/Quantum_Framework_Benchmark_Suite_v2.0.zip"
         
         if os.path.exists(exe_path):
             # Read the executable file
@@ -283,12 +283,12 @@ def render_benchmark_suite_tab():
             
             # Create download link
             st.markdown(
-                get_download_link(exe_bytes, "Quantum_Framework_Benchmark_Suite_v2_Installer.zip", "📥 Download Enhanced Executable Installer v2 (All Platforms)"),
+                get_download_link(exe_bytes, "Quantum_Framework_Benchmark_Suite_v2.0.zip", "📥 Download Enhanced Executable Installer v2.0 (All Platforms)"),
                 unsafe_allow_html=True
             )
             
             file_size = os.path.getsize(exe_path) / (1024 * 1024)
-            st.caption(f"Installer size: {file_size:.1f} MB • SHA256: {hashlib.sha256(exe_bytes).hexdigest()[:8]}... • Enhanced Version with Intensive Simulation Benchmark")
+            st.caption(f"Installer size: {file_size:.1f} MB • SHA256: {hashlib.sha256(exe_bytes).hexdigest()[:8]}... • v2.0: Fixed Resource Monitoring, Tesla Node Preservation")
         else:
             st.warning("Executable installer is currently being built. Please check back later or use the developer version above.")
             
@@ -345,11 +345,12 @@ def render_benchmark_suite_tab():
                 exe_bytes = f.read()
                 
             st.markdown(
-                get_download_link(exe_bytes, "Quantum_Framework_Benchmark_Suite_v2_Installer.zip", "📥 Download Enhanced Executable Installer v2"),
+                get_download_link(exe_bytes, "Quantum_Framework_Benchmark_Suite_v2.0.zip", "📥 Download Enhanced Executable Installer v2.0"),
                 unsafe_allow_html=True
             )
-            st.caption("✓ Includes tabbed interface with Tesla Node Analysis")
-            st.caption("✓ Advanced visualization options and detailed reports")
+            st.caption("✓ NEW: Fixed CPU/RAM usage monitoring with proper resource visualization")
+            st.caption("✓ NEW: 15-second hardware stress test with Tesla node optimization")
+            st.caption("✓ Includes tabbed interface with comprehensive benchmarks")
             st.caption("✓ Compatible with Windows, macOS, and Linux")
         else:
             st.warning("Executable version coming soon")
