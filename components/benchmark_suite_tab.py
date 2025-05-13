@@ -258,19 +258,21 @@ def render_benchmark_suite_tab():
         st.markdown("""
         ### For Non-Developers
         
-        We've created a user-friendly standalone executable version of the benchmark suite that requires no coding skills
+        We've created a user-friendly enhanced executable version of the benchmark suite that requires no coding skills
         or command-line knowledge. Just download, install, and run!
         
-        **Features:**
-        - Simple graphical user interface
-        - One-click installation
-        - Automatic benchmark running
-        - Visual results and export options
+        **Enhanced Features:**
+        - Multi-tab graphical user interface with advanced visualization
+        - Comprehensive Tesla Node (3,6,9) analysis
+        - Detailed reports with visual metrics and comparison tools
+        - Advanced simulation results and benchmarking
+        - Multiple visualization formats (bar, line, pie charts)
+        - Cross-platform compatibility for Windows, macOS, and Linux
         - No Python knowledge required
         """)
         
-        # Check if we have a pre-built executable
-        exe_path = "dist/Quantum_Framework_Benchmark_Suite_Installer.zip"
+        # Check if we have a pre-built executable - use the enhanced v2 version
+        exe_path = "dist/Quantum_Framework_Benchmark_Suite_v2_Installer.zip"
         
         if os.path.exists(exe_path):
             # Read the executable file
@@ -279,12 +281,12 @@ def render_benchmark_suite_tab():
             
             # Create download link
             st.markdown(
-                get_download_link(exe_bytes, "Quantum_Framework_Benchmark_Suite_Installer.zip", "📥 Download Executable Installer (Windows)"),
+                get_download_link(exe_bytes, "Quantum_Framework_Benchmark_Suite_Installer.zip", "📥 Download Enhanced Executable Installer (All Platforms)"),
                 unsafe_allow_html=True
             )
             
             file_size = os.path.getsize(exe_path) / (1024 * 1024)
-            st.caption(f"Installer size: {file_size:.1f} MB • SHA256: {hashlib.sha256(exe_bytes).hexdigest()[:8]}...")
+            st.caption(f"Installer size: {file_size:.1f} MB • SHA256: {hashlib.sha256(exe_bytes).hexdigest()[:8]}... • Enhanced Version with Tabbed Interface")
         else:
             st.warning("Executable installer is currently being built. Please check back later or use the developer version above.")
             
@@ -298,17 +300,19 @@ def render_benchmark_suite_tab():
                 """)
     
     with col2:
-        st.markdown("### Installation Steps")
+        st.markdown("### Enhanced Installation Steps")
         st.markdown("""
-        1. Download the installer ZIP file
+        1. Download the enhanced installer ZIP file
         2. Extract the ZIP to any folder
-        3. Double-click the executable file
-        4. Run benchmarks with a single click
-        5. View graphical results
-        6. Export data for sharing
+        3. Run the start script for your platform:
+           - Windows: Double-click start_benchmark.bat
+           - macOS/Linux: Run ./start_benchmark.sh
+        4. Navigate between analysis tabs
+        5. Run benchmarks with customizable settings
+        6. Generate detailed reports and visualizations
         """)
         
-        st.info("The standalone version is available for Windows. Other operating systems should use the developer version.")
+        st.info("The enhanced version works on all major platforms: Windows, macOS, and Linux.")
     
     # Call to action
     st.divider()
@@ -332,16 +336,19 @@ def render_benchmark_suite_tab():
         )
     
     with col2:
-        st.markdown("### Executable Version")
+        st.markdown("### Enhanced Executable Version")
         if os.path.exists(exe_path):
             # We need to read the file again to ensure we have the bytes
             with open(exe_path, "rb") as f:
                 exe_bytes = f.read()
                 
             st.markdown(
-                get_download_link(exe_bytes, "Quantum_Framework_Benchmark_Suite_Installer.zip", "📥 Download Executable Installer"),
+                get_download_link(exe_bytes, "Quantum_Framework_Benchmark_Suite_Installer.zip", "📥 Download Enhanced Executable Installer"),
                 unsafe_allow_html=True
             )
+            st.caption("✓ Includes tabbed interface with Tesla Node Analysis")
+            st.caption("✓ Advanced visualization options and detailed reports")
+            st.caption("✓ Compatible with Windows, macOS, and Linux")
         else:
             st.warning("Executable version coming soon")
     
