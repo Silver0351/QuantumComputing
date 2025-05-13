@@ -88,6 +88,7 @@ from components.custom_sequence_analyzer_tab import custom_sequence_analyzer_tab
 from components.enneagonal_circuit_optimization import app as render_enneagonal_circuit_optimization
 from components.e9_extension_tab import render_tab as render_e9_extension_tab
 from components.orthogonal_light_phenomenon_tab import orthogonal_light_phenomenon_tab
+from components.benchmark_suite_tab import render_benchmark_suite_tab
 
 # Import new fractal adaptive nodes components
 try:
@@ -1032,6 +1033,10 @@ def main():
         if st.sidebar.button("🎓 Quantum Tutor", key="nav_quantum_tutor_top", use_container_width=True,
                            help="Learn about our system through interactive lessons with adaptive explanations"):
             st.session_state.active_tab = "Quantum Tutor"
+        
+        if st.sidebar.button("🔬 Benchmark Suite", key="nav_benchmark_suite_top", use_container_width=True,
+                           help="Download and run benchmarks to validate our system's computational advantages"):
+            st.session_state.active_tab = "Benchmark Suite"
             
         st.sidebar.markdown("---")
 
@@ -1532,7 +1537,14 @@ def main():
                 st.error(f"Error loading Quantum Tutor: {str(e)}")
                 st.info("The Quantum Tutor provides interactive explanations of our 231 training concepts with adaptive learning paths.")
         
-
+        elif st.session_state.active_tab == "Benchmark Suite":
+            try:
+                # Render the Benchmark Suite tab
+                render_benchmark_suite_tab()
+            except Exception as e:
+                st.error(f"Error loading Benchmark Suite: {str(e)}")
+                st.info("The Benchmark Suite provides downloadable tools to validate our system's computational advantages on your own hardware.")
+        
         elif st.session_state.active_tab == "Harmonic Modulation Framework":
             try:
                 render_harmonic_framework_tab()
