@@ -263,11 +263,12 @@ def render_benchmark_suite_tab():
         or command-line knowledge. Just download, install, and run!
         
         **Enhanced Features:**
+        - NEW! Intensive Simulation Benchmark with 9-dimensional tensor operations
+        - NEW! 15-second hardware stress test with performance visualization
+        - NEW! Real-time resource monitoring (CPU/memory usage)
         - Multi-tab graphical user interface with advanced visualization
         - Comprehensive Tesla Node (3,6,9) analysis
         - Detailed reports with visual metrics and comparison tools
-        - Advanced simulation results and benchmarking
-        - Multiple visualization formats (bar, line, pie charts)
         - Cross-platform compatibility for Windows, macOS, and Linux
         - No Python knowledge required
         """)
