@@ -152,6 +152,9 @@ class BenchmarkWorker:
         self.app.update_status("Running Compression benchmark...")
         self.run_compression_benchmark()
         
+        self.app.update_status("Running Intensive Simulation benchmark...")
+        self.run_intensive_simulation_benchmark()
+        
         self.running = False
         self.app.update_status("All benchmarks completed!")
         self.app.enable_controls()
@@ -745,7 +748,8 @@ For further assistance, please contact the Quantum Framework team.
     
     # Create a ZIP file with all the files
     import zipfile
-    zip_path = dist_dir / "Quantum_Framework_Benchmark_Suite_Installer.zip"
+    # Use v2 in the file name to indicate the updated version with intensive simulation
+    zip_path = dist_dir / "Quantum_Framework_Benchmark_Suite_v2_Installer.zip"
     
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zipf:
         for file in dist_dir.glob("*"):
