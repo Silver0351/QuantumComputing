@@ -25,15 +25,31 @@ import importlib.util
 openai_integration = None
 xai_integration = None
 
-if os.path.exists("openai_integration.py"):
-    spec = importlib.util.spec_from_file_location("openai_integration", "openai_integration.py")
-    openai_integration = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(openai_integration)
+try:
+    import openai_integration
+except ImportError:
+    try:
+        # Try dynamic import if standard import fails
+        if os.path.exists("openai_integration.py"):
+            spec = importlib.util.spec_from_file_location("openai_integration", "openai_integration.py")
+            if spec and spec.loader:
+                openai_integration = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(openai_integration)
+    except Exception as e:
+        print(f"Error importing OpenAI integration: {e}")
 
-if os.path.exists("xai_integration.py"):
-    spec = importlib.util.spec_from_file_location("xai_integration", "xai_integration.py")
-    xai_integration = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(xai_integration)
+try:
+    import xai_integration
+except ImportError:
+    try:
+        # Try dynamic import if standard import fails
+        if os.path.exists("xai_integration.py"):
+            spec = importlib.util.spec_from_file_location("xai_integration", "xai_integration.py")
+            if spec and spec.loader:
+                xai_integration = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(xai_integration)
+    except Exception as e:
+        print(f"Error importing xAI integration: {e}")
 
 
 def render_image_analysis_tab():
@@ -260,7 +276,7 @@ def render_image_analysis_tab():
                     sobel_combined = cv2.magnitude(sobelx, sobely)
                     
                     # Normalize the result for display
-                    sobel_combined = cv2.normalize(sobel_combined, None, 0, 255, cv2.NORM_MINMAX).astype(np.uint8)
+                    sobel_combined = cv2.normalize(sobel_combined, np.zeros_like(sobel_combined), 0, 255, cv2.NORM_MINMAX).astype(np.uint8)
                     
                     # Display original and processed images
                     col1, col2 = st.columns(2)
@@ -277,7 +293,7 @@ def render_image_analysis_tab():
                     laplacian = cv2.Laplacian(gray, cv2.CV_64F)
                     
                     # Normalize the result for display
-                    laplacian = cv2.normalize(laplacian, None, 0, 255, cv2.NORM_MINMAX).astype(np.uint8)
+                    laplacian = cv2.normalize(laplacian, np.zeros_like(laplacian), 0, 255, cv2.NORM_MINMAX).astype(np.uint8)
                     
                     # Display original and processed images
                     col1, col2 = st.columns(2)
@@ -298,7 +314,7 @@ def render_image_analysis_tab():
                 magnitude_spectrum = 20 * np.log(np.abs(f_shift) + 1)
                 
                 # Normalize for display
-                magnitude_spectrum = cv2.normalize(magnitude_spectrum, None, 0, 255, cv2.NORM_MINMAX).astype(np.uint8)
+                magnitude_spectrum = cv2.normalize(magnitude_spectrum, np.zeros_like(magnitude_spectrum), 0, 255, cv2.NORM_MINMAX).astype(np.uint8)
                 
                 # Display original and frequency domain images
                 col1, col2 = st.columns(2)
@@ -370,10 +386,8 @@ def render_image_analysis_tab():
                 overlay[:, :, 2] = np.maximum(overlay[:, :, 2], tesla_mask)  # Highlight in red channel
                 
                 # Create a heatmap of digital roots
-                heatmap = cv2.applyColorMap(
-                    cv2.normalize(dr_image, None, 0, 255, cv2.NORM_MINMAX).astype(np.uint8),
-                    cv2.COLORMAP_JET
-                )
+                normalized_dr = cv2.normalize(dr_image, np.zeros_like(dr_image), 0, 255, cv2.NORM_MINMAX).astype(np.uint8)
+                heatmap = cv2.applyColorMap(normalized_dr, cv2.COLORMAP_JET)
                 
                 # Display results
                 col1, col2 = st.columns(2)
