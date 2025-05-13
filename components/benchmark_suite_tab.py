@@ -247,16 +247,101 @@ def render_benchmark_suite_tab():
     
     st.divider()
     
+    # Executable version section
+    st.divider()
+    
+    st.subheader("🖥️ Standalone Executable Version")
+    
+    col1, col2 = st.columns([3, 2])
+    
+    with col1:
+        st.markdown("""
+        ### For Non-Developers
+        
+        We've created a user-friendly standalone executable version of the benchmark suite that requires no coding skills
+        or command-line knowledge. Just download, install, and run!
+        
+        **Features:**
+        - Simple graphical user interface
+        - One-click installation
+        - Automatic benchmark running
+        - Visual results and export options
+        - No Python knowledge required
+        """)
+        
+        # Check if we have a pre-built executable
+        exe_path = "dist/Quantum_Framework_Benchmark_Suite_Installer.zip"
+        
+        if os.path.exists(exe_path):
+            # Read the executable file
+            with open(exe_path, "rb") as f:
+                exe_bytes = f.read()
+            
+            # Create download link
+            st.markdown(
+                get_download_link(exe_bytes, "Quantum_Framework_Benchmark_Suite_Installer.zip", "📥 Download Executable Installer (Windows)"),
+                unsafe_allow_html=True
+            )
+            
+            file_size = os.path.getsize(exe_path) / (1024 * 1024)
+            st.caption(f"Installer size: {file_size:.1f} MB • SHA256: {hashlib.sha256(exe_bytes).hexdigest()[:8]}...")
+        else:
+            st.warning("Executable installer is currently being built. Please check back later or use the developer version above.")
+            
+            # Provide information about how to build the executable
+            with st.expander("Build Instructions for Administrators"):
+                st.markdown("""
+                To build the executable:
+                1. Run `python build_standalone_executable.py`
+                2. The executable will be created in the `dist` folder
+                3. Refresh this page to make it available for download
+                """)
+    
+    with col2:
+        st.markdown("### Installation Steps")
+        st.markdown("""
+        1. Download the installer ZIP file
+        2. Extract the ZIP to any folder
+        3. Double-click the executable file
+        4. Run benchmarks with a single click
+        5. View graphical results
+        6. Export data for sharing
+        """)
+        
+        st.info("The standalone version is available for Windows. Other operating systems should use the developer version.")
+    
     # Call to action
+    st.divider()
+    
     st.subheader("Ready to Validate Our Framework?")
     
     st.markdown("""
-    Download the benchmark suite and see the computational advantages for yourself.
+    Download one of our benchmark suite versions and see the computational advantages for yourself.
     
     If you have any questions or feedback, please don't hesitate to contact our team.
     """)
     
-    st.markdown(
-        get_download_link(benchmark_zip, download_filename, "📥 Download Benchmark Suite Now"),
-        unsafe_allow_html=True
-    )
+    # Two columns for the two download options
+    col1, col2 = st.columns(2)
+    
+    with col1:
+        st.markdown("### Developer Version")
+        st.markdown(
+            get_download_link(benchmark_zip, download_filename, "📥 Download Developer Version"),
+            unsafe_allow_html=True
+        )
+    
+    with col2:
+        st.markdown("### Executable Version")
+        if os.path.exists(exe_path):
+            # We need to read the file again to ensure we have the bytes
+            with open(exe_path, "rb") as f:
+                exe_bytes = f.read()
+                
+            st.markdown(
+                get_download_link(exe_bytes, "Quantum_Framework_Benchmark_Suite_Installer.zip", "📥 Download Executable Installer"),
+                unsafe_allow_html=True
+            )
+        else:
+            st.warning("Executable version coming soon")
+    
