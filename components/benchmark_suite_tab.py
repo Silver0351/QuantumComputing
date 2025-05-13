@@ -262,10 +262,10 @@ def render_benchmark_suite_tab():
         We've created a user-friendly enhanced executable version of the benchmark suite that requires no coding skills
         or command-line knowledge. Just download, install, and run!
         
-        **Enhanced Features:**
+        **Enhanced Features in v2.1:**
         - NEW! Intensive Simulation Benchmark with 9-dimensional tensor operations
-        - NEW! 15-second hardware stress test with performance visualization
-        - NEW! Real-time resource monitoring (CPU/memory usage)
+        - NEW! 15-second hardware stress test with Tesla node optimization
+        - NEW! Improved system monitoring guide instead of problematic graphs
         - Multi-tab graphical user interface with advanced visualization
         - Comprehensive Tesla Node (3,6,9) analysis
         - Detailed reports with visual metrics and comparison tools
