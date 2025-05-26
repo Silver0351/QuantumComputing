@@ -90,6 +90,7 @@ from components.e9_extension_tab import render_tab as render_e9_extension_tab
 from components.orthogonal_light_phenomenon_tab import orthogonal_light_phenomenon_tab
 
 from components.benchmark_suite_tab import render_benchmark_suite_tab
+from components.ai_brain_architecture_tab import render_ai_brain_architecture_tab
 
 # Import new fractal adaptive nodes components
 try:
@@ -1111,6 +1112,10 @@ def main():
         if st.sidebar.button("🧬 Biochemical Logic", key="nav_biochemical_logic", use_container_width=True,
                            help="Explore the relationship between biochemical processes and computational logic"):
             st.session_state.active_tab = "Biochemical Logic"
+            
+        if st.sidebar.button("🧠 AI Brain Architecture", key="nav_ai_brain_architecture", use_container_width=True,
+                           help="Revolutionary AI brain architecture using THC-optimized orthogonal light phenomenon for conscious AI"):
+            st.session_state.active_tab = "AI Brain Architecture"
             
         if st.sidebar.button("🧠 Logic Resonance Mapping", key="nav_logic_resonance", use_container_width=True,
                            help="Explore hyperbolic resonance at Tesla nodes and dimensional boundary crossing"):
