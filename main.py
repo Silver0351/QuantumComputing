@@ -88,7 +88,7 @@ from components.custom_sequence_analyzer_tab import custom_sequence_analyzer_tab
 from components.enneagonal_circuit_optimization import app as render_enneagonal_circuit_optimization
 from components.e9_extension_tab import render_tab as render_e9_extension_tab
 from components.orthogonal_light_phenomenon_tab import orthogonal_light_phenomenon_tab
-from components.image_analysis_tab import render_image_analysis_tab
+
 from components.benchmark_suite_tab import render_benchmark_suite_tab
 
 # Import new fractal adaptive nodes components
@@ -1039,9 +1039,7 @@ def main():
                            help="Download and run benchmarks to validate our system's computational advantages"):
             st.session_state.active_tab = "Benchmark Suite"
 
-        if st.sidebar.button("🖼️ Image Analysis", key="nav_image_analysis", use_container_width=True,
-                           help="Analyze images using AI models and quantum pattern detection"):
-            st.session_state.active_tab = "Image Analysis"
+
             
         st.sidebar.markdown("---")
 
@@ -1550,13 +1548,7 @@ def main():
                 st.error(f"Error loading Benchmark Suite: {str(e)}")
                 st.info("The Benchmark Suite provides downloadable tools to validate our system's computational advantages on your own hardware.")
         
-        elif st.session_state.active_tab == "Image Analysis":
-            try:
-                # Render the Image Analysis tab
-                render_image_analysis_tab()
-            except Exception as e:
-                st.error(f"Error loading Image Analysis: {str(e)}")
-                st.info("The Image Analysis feature uses AI to analyze images for quantum patterns and resonant structures using digital root analysis.")
+
         
         elif st.session_state.active_tab == "Harmonic Modulation Framework":
             try:
