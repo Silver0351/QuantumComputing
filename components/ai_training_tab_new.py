@@ -765,9 +765,8 @@ def render_ai_brain_architecture_training():
     with col1:
         st.info("Execute all AI Brain Architecture training modules with comprehensive Grok API integration")
     with col2:
-        if st.button("🎯 Run All Trainings", use_container_width=True, type="primary"):
-            run_complete_ai_brain_training()
-            return  # Exit early after running complete training
+        if st.button("🎯 Run All Trainings", use_container_width=True, type="primary", disabled=True):
+            st.info("Training functionality is disabled for deployment. This comprehensive system is available for demonstration purposes.")
     
     st.divider()
     
