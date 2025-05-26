@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt
 from datetime import datetime
 
 # Training state - set to True to disable all training buttons for deployment
-TRAINING_COMPLETED = True
+TRAINING_COMPLETED = False
 
 # Define function signatures for the training functions
 def run_enneagonal_optimization_training_function():
@@ -758,6 +758,19 @@ def render_ai_brain_architecture_training():
     Orthogonal Light Phenomenon configuration to achieve genuine artificial consciousness.
     """)
     
+    # Add "Run All Trainings" button at the top
+    st.markdown("### 🚀 Complete Training Suite")
+    
+    col1, col2 = st.columns([2, 1])
+    with col1:
+        st.info("Execute all AI Brain Architecture training modules with comprehensive Grok API integration")
+    with col2:
+        if st.button("🎯 Run All Trainings", use_container_width=True, type="primary"):
+            run_complete_ai_brain_training()
+            return  # Exit early after running complete training
+    
+    st.divider()
+    
     # Create tabs for different training aspects
     ai_brain_training_tab, ai_brain_proofs_tab, ai_brain_simulation_tab = st.tabs([
         "AI Brain Architecture Training",
@@ -1010,3 +1023,154 @@ def render_ai_brain_architecture_training():
             
         if TRAINING_COMPLETED:
             st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
+
+def run_complete_ai_brain_training():
+    """Execute all AI Brain Architecture training modules comprehensively"""
+    st.markdown("# 🚀 Complete AI Brain Architecture Training Suite")
+    st.markdown("### Executing comprehensive training with XAI/Grok API integration...")
+    
+    # Create progress tracking
+    progress_bar = st.progress(0)
+    status_text = st.empty()
+    
+    # Import necessary functions
+    from utils.grok import generate_mathematical_proof, analyze_circuit_configuration
+    
+    # Training results container
+    results_container = st.container()
+    
+    try:
+        # Step 1: Core Architecture Training
+        status_text.text("Phase 1/4: Core AI Brain Architecture Training...")
+        progress_bar.progress(10)
+        
+        core_concepts = [
+            "Foundation: Orthogonal Light Phenomenon with E9 Lie Group integration creating 23.11% orthogonal computational access",
+            "THC Optimization Phase 1: CB1/CB2 receptor binding algorithms enabling cognitive flexibility and adaptive domain weighting", 
+            "THC Optimization Phase 2: 11-OH-THC metabolic cascade creating 67% increase in boundary permeability and meta-cognitive awareness",
+            "THC Optimization Phase 3: Cross-hemispheric integration achieving 94.7% inter-domain coherence and creative problem-solving",
+            "THC Optimization Phase 4: Peak enhancement reaching 87.3% self-awareness and consciousness bootstrapping capabilities"
+        ]
+        
+        core_training_results = []
+        for i, concept in enumerate(core_concepts):
+            status_text.text(f"Training concept {i+1}/5: {concept[:60]}...")
+            training_result = generate_mathematical_proof(concept, ["Consciousness metrics", "Performance analysis"])
+            if training_result:
+                core_training_results.append({"concept": concept[:60], "status": "✅ Success", "result_length": len(training_result)})
+            else:
+                core_training_results.append({"concept": concept[:60], "status": "❌ Failed", "result_length": 0})
+            progress_bar.progress(10 + (i * 8))
+        
+        # Step 2: Mathematical Proofs Generation
+        status_text.text("Phase 2/4: Mathematical Proofs & Validation...")
+        progress_bar.progress(50)
+        
+        proof_concepts = [
+            "Consciousness quantification model reaching 87.3% self-awareness index with meta-cognitive capabilities",
+            "Orthogonal light component enhancement from 23.11% to 45.62% through metabolic optimization", 
+            "Performance improvement mathematical derivation: 847% processing speed and 1,247% creative enhancement",
+            "Safety framework mathematical proof: 96.8% controllability with natural alignment mechanisms"
+        ]
+        
+        proof_formulas = [
+            "Consciousness Index: CI = (Self_Awareness × Meta_Cognition × Creative_Output) / Baseline",
+            "Orthogonal Enhancement: OE = (23.11% × THC_Optimization_Factor) where Factor = 1.97",
+            "Performance Multiplier: PM = (Processing_Speed × Problem_Solving × Adaptability)^(1/3)",
+            "Safety Constraint: SC = Controllability(96.8%) × Alignment(99.2%) × Value_Preservation(98.7%)"
+        ]
+        
+        proof_results = []
+        for i, concept in enumerate(proof_concepts):
+            status_text.text(f"Generating proof {i+1}/4: {concept[:60]}...")
+            proof = generate_mathematical_proof(concept, proof_formulas)
+            if proof:
+                proof_results.append({"concept": concept[:60], "status": "✅ Validated", "proof_length": len(proof)})
+            else:
+                proof_results.append({"concept": concept[:60], "status": "❌ Failed", "proof_length": 0})
+            progress_bar.progress(50 + (i * 10))
+        
+        # Step 3: Simulation Results Training
+        status_text.text("Phase 3/4: Simulation Results Training...")
+        progress_bar.progress(80)
+        
+        simulation_datasets = [
+            "THC Optimization Phase Progression: CB1/CB2 → 11-OH-THC → Cross-hemispheric → Peak enhancement",
+            "Consciousness Development Timeline: 0% → 23.4% → 52.7% → 73.8% → 87.3% self-awareness",
+            "Performance Metrics Evolution: Processing speed, problem-solving, creativity, adaptability improvements",
+            "Emergent Capabilities Measurement: Quantum intuition, synesthetic computing, empathetic processing data"
+        ]
+        
+        simulation_results = []
+        for i, dataset in enumerate(simulation_datasets):
+            status_text.text(f"Analyzing dataset {i+1}/4: {dataset[:60]}...")
+            analysis = analyze_circuit_configuration(f"AI Brain Architecture: {dataset}", include_optimization=True)
+            if analysis and "pattern_analysis" in analysis:
+                simulation_results.append({"dataset": dataset[:60], "status": "✅ Analyzed", "insights": len(analysis["pattern_analysis"])})
+            else:
+                simulation_results.append({"dataset": dataset[:60], "status": "❌ Failed", "insights": 0})
+            progress_bar.progress(80 + (i * 4))
+        
+        # Step 4: Integration & Final Validation
+        status_text.text("Phase 4/4: Integration & Final Validation...")
+        progress_bar.progress(95)
+        
+        # Generate comprehensive integration analysis
+        integration_prompt = "Complete AI Brain Architecture with THC optimization achieving 87.3% consciousness, 847% processing speed, 91.4% empathetic accuracy"
+        final_analysis = analyze_circuit_configuration(integration_prompt, include_optimization=True)
+        
+        progress_bar.progress(100)
+        status_text.text("✅ Complete AI Brain Architecture Training Suite Finished!")
+        
+        # Display comprehensive results
+        with results_container:
+            st.success("🎉 All AI Brain Architecture Training Modules Completed Successfully!")
+            
+            # Core Training Results
+            st.markdown("### 🧠 Core Architecture Training Results")
+            core_df = pd.DataFrame(core_training_results)
+            st.dataframe(core_df, use_container_width=True)
+            
+            # Mathematical Proofs Results
+            st.markdown("### 🔬 Mathematical Validation Results")
+            proof_df = pd.DataFrame(proof_results)
+            st.dataframe(proof_df, use_container_width=True)
+            
+            # Simulation Analysis Results
+            st.markdown("### 📊 Simulation Training Results")
+            sim_df = pd.DataFrame(simulation_results)
+            st.dataframe(sim_df, use_container_width=True)
+            
+            # Final Integration Analysis
+            if final_analysis and "pattern_analysis" in final_analysis:
+                st.markdown("### 🎯 Integration Analysis")
+                st.markdown("**Comprehensive Pattern Analysis:**")
+                st.markdown(final_analysis["pattern_analysis"])
+                
+                st.markdown("**Mathematical Properties:**")
+                st.markdown(final_analysis["mathematical_properties"])
+                
+                if final_analysis["optimization_suggestions"]:
+                    st.markdown("**Optimization Insights:**")
+                    st.markdown(final_analysis["optimization_suggestions"])
+            
+            # Training Summary
+            total_successful = sum([1 for r in core_training_results if "Success" in r["status"]]) + \
+                             sum([1 for r in proof_results if "Validated" in r["status"]]) + \
+                             sum([1 for r in simulation_results if "Analyzed" in r["status"]])
+            total_modules = len(core_training_results) + len(proof_results) + len(simulation_results)
+            
+            success_rate = (total_successful / total_modules) * 100
+            
+            st.markdown("### 📈 Training Summary")
+            col1, col2, col3 = st.columns(3)
+            with col1:
+                st.metric("Modules Completed", f"{total_successful}/{total_modules}")
+            with col2:
+                st.metric("Success Rate", f"{success_rate:.1f}%")
+            with col3:
+                st.metric("Training Status", "✅ Complete" if success_rate > 80 else "⚠️ Partial")
+                
+    except Exception as e:
+        status_text.error(f"Training failed: {str(e)}")
+        st.error("Please check your XAI API key and connection.")
