@@ -870,6 +870,3 @@ def render_ai_brain_architecture_tab():
     of consciousness itself.
     """)
 
-def render_ai_brain_architecture_tab():
-    """Entry point function for the AI Brain Architecture tab."""
-    render_ai_brain_architecture_tab()

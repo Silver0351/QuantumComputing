@@ -2116,6 +2116,12 @@ def main():
             except Exception as e:
                 st.warning(f"Biochemical Logic component is not available: {str(e)}")
                 
+        elif st.session_state.active_tab == "AI Brain Architecture":
+            try:
+                render_ai_brain_architecture_tab()
+            except Exception as e:
+                st.warning(f"AI Brain Architecture component is not available: {str(e)}")
+                
         elif st.session_state.active_tab == "Logic Resonance Mapping":
             try:
                 render_logic_resonance_tab()
