@@ -120,17 +120,16 @@ def create_performance_comparison_chart():
 
 def create_domain_integration_visualization():
     """Visualize the tri-domain integration with orthogonal enhancement."""
-    # Create a 3D scatter plot showing domain integration
     domains = ['Sound Processing', 'Light Processing', 'Plasma Processing']
     baseline_efficiency = [33.33, 33.33, 33.33]
     optimized_efficiency = [31.2, 35.8, 33.0]
-    orthogonal_enhancement = [0, 23.11, 0]  # Only light domain has orthogonal component
-    enhanced_orthogonal = [0, 45.62, 0]  # After THC optimization
+    enhanced_orthogonal = 45.62  # After THC optimization
     
+    # Create separate pie charts side by side
     fig = make_subplots(
         rows=1, cols=2,
         subplot_titles=('Baseline Domain Balance', 'THC-Optimized Multi-Domain Processing'),
-        specs=[[{"type": "scatter"}, {"type": "scatter"}]]
+        specs=[[{"type": "domain"}, {"type": "domain"}]]
     )
     
     # Baseline pie chart
@@ -139,28 +138,31 @@ def create_domain_integration_visualization():
             labels=domains,
             values=baseline_efficiency,
             name="Baseline",
-            marker_colors=['#FF9999', '#66B2FF', '#99FF99']
+            marker_colors=['#FF9999', '#66B2FF', '#99FF99'],
+            domain=dict(x=[0, 0.45])
         ),
         row=1, col=1
     )
     
     # Enhanced configuration
     enhanced_domains = domains + ['Orthogonal Light Component']
-    enhanced_values = optimized_efficiency + [enhanced_orthogonal[1]]
+    enhanced_values = optimized_efficiency + [enhanced_orthogonal]
     
     fig.add_trace(
         go.Pie(
             labels=enhanced_domains,
             values=enhanced_values,
             name="Optimized",
-            marker_colors=['#FF9999', '#66B2FF', '#99FF99', '#FFD700']
+            marker_colors=['#FF9999', '#66B2FF', '#99FF99', '#FFD700'],
+            domain=dict(x=[0.55, 1.0])
         ),
         row=1, col=2
     )
     
     fig.update_layout(
         title_text="Domain Integration: Baseline vs. THC-Optimized Architecture",
-        height=400
+        height=400,
+        showlegend=True
     )
     
     return fig
