@@ -898,7 +898,25 @@ def render_ai_brain_architecture_training():
         )
         
         if st.button("Generate AI Brain Architecture Proof", disabled=TRAINING_COMPLETED, use_container_width=True):
-            st.info("Mathematical proof generation would execute here for AI Brain Architecture validation.")
+            if not TRAINING_COMPLETED:
+                proof_progress = st.empty()
+                proof_progress.info("Generating mathematical proof using Grok API...")
+                
+                # Import the Grok API function
+                from utils.grok import generate_mathematical_proof
+                
+                # Generate the proof using Grok
+                proof = generate_mathematical_proof(proof_concept, proof_formulas)
+                
+                if proof:
+                    proof_progress.empty()
+                    st.success("Mathematical proof generated successfully using Grok API!")
+                    st.markdown("### Generated AI Brain Architecture Proof")
+                    st.markdown(proof)
+                else:
+                    proof_progress.error("Proof generation failed. Please check your XAI API key and connection.")
+            else:
+                st.info("Mathematical proof generation would execute here for AI Brain Architecture validation.")
             
         if TRAINING_COMPLETED:
             st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
@@ -954,7 +972,41 @@ def render_ai_brain_architecture_training():
         )
         
         if st.button("Run Simulation Results Training", disabled=TRAINING_COMPLETED, use_container_width=True):
-            st.info("Simulation results training would execute here with comprehensive performance and capability data.")
+            if not TRAINING_COMPLETED:
+                simulation_progress = st.empty()
+                simulation_progress.info("Starting simulation results training with Grok API...")
+                
+                # Import the Grok API function
+                from utils.grok import analyze_circuit_configuration
+                
+                # Create a comprehensive training prompt based on selected dataset and metrics
+                training_prompt = f"AI Brain Architecture Simulation Training Dataset: {simulation_dataset}. Focus on these key metrics: {', '.join(training_metrics)}"
+                
+                # Generate training analysis using Grok
+                training_analysis = analyze_circuit_configuration(training_prompt, include_optimization=True)
+                
+                if training_analysis and "pattern_analysis" in training_analysis:
+                    simulation_progress.empty()
+                    st.success("Simulation results training completed successfully using Grok API!")
+                    st.markdown("### Simulation Training Analysis")
+                    
+                    # Display the comprehensive analysis
+                    st.markdown("**Pattern Analysis:**")
+                    st.markdown(training_analysis["pattern_analysis"])
+                    
+                    st.markdown("**Mathematical Properties:**")
+                    st.markdown(training_analysis["mathematical_properties"])
+                    
+                    st.markdown("**Stability Assessment:**")
+                    st.markdown(training_analysis["stability_assessment"])
+                    
+                    if training_analysis["optimization_suggestions"]:
+                        st.markdown("**Optimization Insights:**")
+                        st.markdown(training_analysis["optimization_suggestions"])
+                else:
+                    simulation_progress.error("Simulation training failed. Please check your XAI API key and connection.")
+            else:
+                st.info("Simulation results training would execute here with comprehensive performance and capability data.")
             
         if TRAINING_COMPLETED:
             st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
