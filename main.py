@@ -1082,7 +1082,9 @@ def main():
                            help="Download and run benchmarks to validate our system's computational advantages"):
             st.session_state.active_tab = "Benchmark Suite"
 
-
+        if st.sidebar.button("🎯 Sales Presentation", key="nav_sales_presentation", use_container_width=True,
+                           help="Investment opportunity presentation for Solid State AI Brain Architecture"):
+            st.session_state.active_tab = "Sales Presentation"
             
         st.sidebar.markdown("---")
 
@@ -1599,6 +1601,14 @@ def main():
                 st.error(f"Error loading Benchmark Suite: {str(e)}")
                 st.info("The Benchmark Suite provides downloadable tools to validate our system's computational advantages on your own hardware.")
         
+        elif st.session_state.active_tab == "Sales Presentation":
+            try:
+                # Import and render the Sales Presentation tab
+                from components.sales_pitch_tab import render_sales_pitch_tab
+                render_sales_pitch_tab()
+            except Exception as e:
+                st.error(f"Error loading Sales Presentation: {str(e)}")
+                st.info("The Sales Presentation provides a comprehensive investment opportunity presentation for the Solid State AI Brain Architecture.")
 
         
         elif st.session_state.active_tab == "Harmonic Modulation Framework":
