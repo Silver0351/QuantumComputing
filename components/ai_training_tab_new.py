@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt
 from datetime import datetime
 
 # Training state - set to True to disable all training buttons for deployment
-TRAINING_COMPLETED = True
+TRAINING_COMPLETED = False
 
 # Define function signatures for the training functions
 def run_enneagonal_optimization_training_function():
