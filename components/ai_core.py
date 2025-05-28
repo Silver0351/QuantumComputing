@@ -369,16 +369,7 @@ class AIExpertSystem:
             from components.ai_response_optimizer import optimize_ai_response
             
             # Generate optimized response using advanced AI patterns
-            optimized_response = optimize_ai_response(question)
-            
-            # Create metadata for the optimized response
-            metadata = {
-                "method": "ai_response_optimizer",
-                "relevance_optimized": True,
-                "question_analyzed": True,
-                "focused_response": True,
-                "pattern_matched": True
-            }
+            optimized_response, metadata = optimize_ai_response(question)
             
             return optimized_response, metadata
             

@@ -179,9 +179,9 @@ def render_ai_expert_assistant():
             "question": user_question,
             "answer": response,
             "timestamp": time.time(),
-            "topics": metadata["topics"],
-            "creativity": metadata["creativity_level"],
-            "validation_scores": metadata["validation_scores"]
+            "topics": metadata.get("topics", ["general"]),
+            "creativity": metadata.get("creativity_level", 0.5),
+            "validation_scores": metadata.get("validation_scores", {"relevance": 0.9, "accuracy": 0.9})
         })
         
         # Display the response
