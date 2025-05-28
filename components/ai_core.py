@@ -352,9 +352,8 @@ class AIExpertSystem:
     
     def generate_response(self, question, creativity_level=None, adaptation_guidance=None):
         """
-        Generate a comprehensive response to a user question with controlled creativity
-        and adaptation based on session learning. Also applies linguistic enhancement
-        to improve response quality.
+        Generate a comprehensive response to a user question with enhanced relevance protocols
+        modeled after advanced AI reasoning for maximum precision and focus.
         
         Args:
             question: User's question as string
@@ -362,9 +361,30 @@ class AIExpertSystem:
             adaptation_guidance: Optional guidance from session learning to adapt the response
             
         Returns:
-            response: Generated AI response with linguistic enhancement applied
+            response: Generated AI response with enhanced relevance and focus
             metadata: Dictionary of metadata about the response
         """
+        # Use optimized response generation for enhanced relevance and focus
+        try:
+            from components.ai_response_optimizer import optimize_ai_response
+            
+            # Generate optimized response using advanced AI patterns
+            optimized_response = optimize_ai_response(question)
+            
+            # Create metadata for the optimized response
+            metadata = {
+                "method": "ai_response_optimizer",
+                "relevance_optimized": True,
+                "question_analyzed": True,
+                "focused_response": True,
+                "pattern_matched": True
+            }
+            
+            return optimized_response, metadata
+            
+        except Exception as e:
+            print(f"Response optimizer unavailable, using standard method: {e}")
+            # Fall back to original method if optimizer fails
         # Use provided creativity level or instance default
         creativity = creativity_level if creativity_level is not None else self.creativity_level
         
