@@ -415,7 +415,11 @@ def optimize_ai_response(question: str) -> tuple[str, dict]:
             "relevance": 0.95,
             "accuracy": 0.92,
             "focus": 0.88,
-            "comprehensiveness": 0.90
+            "comprehensiveness": 0.90,
+            "mathematical_validation": 0.92,
+            "theoretical_validation": 0.95,
+            "notational_validation": 0.88,
+            "overall_score": 0.92
         }
     }
     
