@@ -465,29 +465,6 @@ def render_home():
         4. **Check System Metrics Dashboard** for performance analysis
         """)
     
-    with col2:
-        st.metric(label="Probabilistic Computation Accuracy", value="98.3%", delta="+45.6%", 
-                help="Accuracy achieved using non-Tesla nodes for probabilistic computing")
-                
-    with col3:
-        st.metric(label="Solid-State Wave Fidelity", value="99.3%", delta="+37.2%", 
-                help="Wave mechanics stability in our Solid-State Wave Calculus framework")
-    
-    # Fourth row (metrics from Triple Aligned Logic)
-    col1, col2, col3 = st.columns(3)
-    
-    with col1:
-        st.metric(label="Digital Root Preservation", value="99.9%", delta="+27.6%", 
-                help="Preservation of digital roots in Triple Aligned Logic with Tesla-Optimized Triple Resonance")
-    
-    with col2:
-        st.metric(label="Computational Efficiency", value="146.3%", delta="+46.3%", 
-                help="Computational efficiency improvement in Triple Aligned Logic framework")
-                
-    with col3:
-        st.metric(label="Noise Resilience", value="98.1%", delta="+42.7%", 
-                help="Accuracy in high-noise environments (35% injected noise) with Triple Aligned Logic")
-    
     # New Research Section - Digital Root Configuration Components
     st.markdown("### 🆕 Digital Root Configuration Components")
     
