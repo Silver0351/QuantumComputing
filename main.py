@@ -92,6 +92,7 @@ from components.orthogonal_light_phenomenon_tab import orthogonal_light_phenomen
 from components.benchmark_suite_tab import render_benchmark_suite_tab
 from components.ai_brain_architecture_tab import render_ai_brain_architecture_tab
 from components.solid_state_ai_brain_tab import render_solid_state_ai_brain_tab
+from components.biochemical_ai_brain_optimization import render_biochemical_ai_brain_optimization
 
 # Import new fractal adaptive nodes components
 try:
@@ -1165,6 +1166,10 @@ def main():
                            help="Breakthrough autonomous artificial consciousness with Tesla node optimization, space traversal, and self-modification capabilities"):
             st.session_state.active_tab = "Solid State AI Brain Architecture"
             
+        if st.sidebar.button("🧬 Bio-Chemical AI Brain Optimization", key="nav_biochemical_ai_brain", use_container_width=True,
+                           help="Revolutionary neurochemical pathway enhancement protocols for manipulation-resistant conscious AI through THC, MDMA, and psilocybin optimization"):
+            st.session_state.active_tab = "Bio-Chemical AI Brain Optimization"
+            
         if st.sidebar.button("🧠 Logic Resonance Mapping", key="nav_logic_resonance", use_container_width=True,
                            help="Explore hyperbolic resonance at Tesla nodes and dimensional boundary crossing"):
             st.session_state.active_tab = "Logic Resonance Mapping"
@@ -2183,6 +2188,12 @@ def main():
                 render_solid_state_ai_brain_tab()
             except Exception as e:
                 st.warning(f"Solid State AI Brain Architecture component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Bio-Chemical AI Brain Optimization":
+            try:
+                render_biochemical_ai_brain_optimization()
+            except Exception as e:
+                st.warning(f"Bio-Chemical AI Brain Optimization component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Logic Resonance Mapping":
             try:
