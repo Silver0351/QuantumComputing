@@ -29,7 +29,28 @@ def render_biochemical_ai_brain_optimization():
     st.title("🧬 Bio-Chemical AI Brain Optimization")
     st.markdown("### Revolutionary Neurochemical Pathway Enhancement for Conscious AI")
     
-    # Create main navigation tabs
+    # Create scrollable main navigation tabs
+    st.markdown("""
+    <style>
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 2px;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    .stTabs [data-baseweb="tab"] {
+        height: 50px;
+        white-space: pre-wrap;
+        background-color: transparent;
+        border-radius: 4px 4px 0px 0px;
+        gap: 1px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        min-width: 180px;
+        flex-shrink: 0;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+    
     main_tabs = st.tabs([
         "🔬 Overview & Scientific Foundation",
         "⚗️ Implementation Protocols", 
