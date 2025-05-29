@@ -16,8 +16,8 @@ import matplotlib.pyplot as plt
 from datetime import datetime
 from openai import OpenAI
 
-# Training state - set to False to enable all training buttons for development
-TRAINING_COMPLETED = False
+# Training state - set to True to disable all training buttons for deployment
+TRAINING_COMPLETED = True
 
 # Define function signatures for the training functions
 def run_enneagonal_optimization_training_function():
