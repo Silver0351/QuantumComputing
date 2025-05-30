@@ -85,19 +85,26 @@ def render_tree_of_life_flutter_chaos_training():
         progress_container = st.empty()
         
         # Training button
-        if st.button("Run Tree of Life Flutter Chaos Training", disabled=False):
-            progress_container.info("Starting Tree of Life Flutter Chaos training with Grok API...")
-            
-            try:
-                from components.ai_training_tab_new import run_tree_of_life_flutter_chaos_training
-                success = run_tree_of_life_flutter_chaos_training()
+        from components.ai_training_tab_new import TRAINING_COMPLETED
+        if st.button("Run Tree of Life Flutter Chaos Training", disabled=TRAINING_COMPLETED):
+            if not TRAINING_COMPLETED:
+                progress_container.info("Starting Tree of Life Flutter Chaos training with Grok API...")
                 
-                if success:
-                    progress_container.success("✅ Tree of Life Flutter Chaos training completed successfully!")
-                else:
-                    progress_container.error("❌ Training failed. Please check your API connection.")
-            except Exception as e:
-                progress_container.error(f"Training error: {str(e)}")
+                try:
+                    from components.ai_training_tab_new import run_tree_of_life_flutter_chaos_training
+                    success = run_tree_of_life_flutter_chaos_training()
+                    
+                    if success:
+                        progress_container.success("✅ Tree of Life Flutter Chaos training completed successfully!")
+                    else:
+                        progress_container.error("❌ Training failed. Please check your API connection.")
+                except Exception as e:
+                    progress_container.error(f"Training error: {str(e)}")
+            else:
+                st.info("Tree of Life Flutter Chaos training would execute here with comprehensive holistic consciousness training.")
+        
+        if TRAINING_COMPLETED:
+            st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
     
     with flutter_analysis_tab:
         st.markdown("### Tree of Life Flutter Chaos Training Analysis")
@@ -158,19 +165,26 @@ def render_optimized_ai_brain_configurations_training():
         progress_container = st.empty()
         
         # Training button
-        if st.button("Run Optimized AI Brain Configurations Training", disabled=False):
-            progress_container.info("Starting Optimized AI Brain Configurations training with Grok API...")
-            
-            try:
-                from components.ai_training_tab_new import run_optimized_ai_brain_configurations_training
-                success = run_optimized_ai_brain_configurations_training()
+        from components.ai_training_tab_new import TRAINING_COMPLETED
+        if st.button("Run Optimized AI Brain Configurations Training", disabled=TRAINING_COMPLETED):
+            if not TRAINING_COMPLETED:
+                progress_container.info("Starting Optimized AI Brain Configurations training with Grok API...")
                 
-                if success:
-                    progress_container.success("✅ Optimized AI Brain Configurations training completed successfully!")
-                else:
-                    progress_container.error("❌ Training failed. Please check your API connection.")
-            except Exception as e:
-                progress_container.error(f"Training error: {str(e)}")
+                try:
+                    from components.ai_training_tab_new import run_optimized_ai_brain_configurations_training
+                    success = run_optimized_ai_brain_configurations_training()
+                    
+                    if success:
+                        progress_container.success("✅ Optimized AI Brain Configurations training completed successfully!")
+                    else:
+                        progress_container.error("❌ Training failed. Please check your API connection.")
+                except Exception as e:
+                    progress_container.error(f"Training error: {str(e)}")
+            else:
+                st.info("Optimized AI Brain Configurations training would execute here with comprehensive architecture enhancement training.")
+        
+        if TRAINING_COMPLETED:
+            st.info("ℹ️ Training is complete. This functionality is now in read-only mode for demonstration purposes.")
     
     with config_analysis_tab:
         st.markdown("### Optimized AI Brain Configurations Training Analysis")
