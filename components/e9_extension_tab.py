@@ -1066,6 +1066,10 @@ def render_e9_extension_tab():
         
         This configuration demonstrates the non-linear sensitivity of our system, where a single digit modification can transform the entire operational characteristics and unlock the full theoretical potential of the E9 Lie Group extension.
         """)
+    
+    # Add creation date
+    from utils.tab_creation_dates import add_creation_date
+    add_creation_date("2025-05-26")
 
 # Call this function from main.py to render the tab
 def render_tab():
