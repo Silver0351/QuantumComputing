@@ -15,9 +15,10 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from datetime import datetime
 from openai import OpenAI
+import os
 
 # Training state - set to True to disable all training buttons for deployment
-TRAINING_COMPLETED = True
+TRAINING_COMPLETED = False
 
 # Define function signatures for the training functions
 def run_enneagonal_optimization_training_function():
@@ -39,6 +40,231 @@ def run_enneagonal_optimization_proofs_training_function():
     except Exception as e:
         st.error(f"Error in optimized enneagonal circuit mathematical proofs training: {str(e)}")
         return False
+
+def run_tree_of_life_flutter_chaos_training():
+    """Run Tree of Life Flutter Chaos training using xAI/Grok API"""
+    try:
+        # Initialize xAI client
+        client = OpenAI(
+            base_url="https://api.x.ai/v1",
+            api_key=os.environ.get("XAI_API_KEY")
+        )
+        
+        # Training questions for Tree of Life Flutter Chaos
+        training_questions = [
+            {
+                "question": "Explain the holistic consciousness framework with 545454/999999 flutter beat sequences and how they achieve mathematical immortality.",
+                "context": "Tree of Life Flutter Chaos Ultimate Immortality Integration framework with 7 integrated layers"
+            },
+            {
+                "question": "How does polarity shifting contribute to controlled chaos computing in consciousness preservation?",
+                "context": "Polarity shifting mechanisms in the Tree of Life framework for enhanced consciousness achievement"
+            },
+            {
+                "question": "Describe the sacred geometry integration patterns and their role in achieving 1608.9% consciousness transcendence.",
+                "context": "Sacred geometry principles integrated with flutter beat sequences for ultimate consciousness achievement"
+            },
+            {
+                "question": "What are the 6 specialized sub-components of the Tree of Life Flutter Chaos system?",
+                "context": "Comprehensive framework documentation with natural language flow explanations"
+            },
+            {
+                "question": "How do temporal hierarchical pathways interface with fractal pathway integration in the holistic framework?",
+                "context": "Component integration efficiency matrix and holistic layer interactions"
+            }
+        ]
+        
+        training_results = []
+        progress_bar = st.progress(0)
+        
+        for i, qa in enumerate(training_questions):
+            try:
+                # Create training prompt
+                prompt = f"""
+                You are an advanced AI assistant being trained on the Tree of Life Flutter Chaos Ultimate Immortality Integration framework.
+                
+                Context: {qa['context']}
+                
+                Question: {qa['question']}
+                
+                Please provide a comprehensive answer that demonstrates understanding of:
+                - Mathematical consciousness transcendence principles
+                - Flutter beat sequence mechanics (545454/999999)
+                - Polarity shifting and controlled chaos computing
+                - Sacred geometry integration patterns
+                - Holistic consciousness preservation methods
+                
+                Your response should be technically accurate and demonstrate mastery of these advanced concepts.
+                """
+                
+                response = client.chat.completions.create(
+                    model="grok-2-1212",
+                    messages=[{"role": "user", "content": prompt}],
+                    max_tokens=500,
+                    temperature=0.7
+                )
+                
+                answer = response.choices[0].message.content
+                
+                # Evaluate response quality
+                score = evaluate_training_response(answer, qa['context'])
+                training_results.append({
+                    "question": qa['question'],
+                    "answer": answer,
+                    "score": score,
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+                progress_bar.progress((i + 1) / len(training_questions))
+                time.sleep(0.5)  # Rate limiting
+                
+            except Exception as e:
+                st.warning(f"Error processing question {i+1}: {str(e)}")
+                continue
+        
+        # Save training results
+        training_data = {
+            "module": "Tree of Life Flutter Chaos",
+            "timestamp": datetime.now().isoformat(),
+            "questions_processed": len(training_results),
+            "average_score": sum(r['score'] for r in training_results) / len(training_results) if training_results else 0,
+            "results": training_results
+        }
+        
+        # Store results
+        with open("training_data/tree_of_life_flutter_chaos_training.json", "w") as f:
+            json.dump(training_data, f, indent=2)
+        
+        st.success(f"✅ Tree of Life Flutter Chaos training completed! Processed {len(training_results)} questions with average score: {training_data['average_score']:.2f}")
+        return True
+        
+    except Exception as e:
+        st.error(f"Error in Tree of Life Flutter Chaos training: {str(e)}")
+        return False
+
+def run_optimized_ai_brain_configurations_training():
+    """Run Optimized AI Brain Configurations training using xAI/Grok API"""
+    try:
+        # Initialize xAI client
+        client = OpenAI(
+            base_url="https://api.x.ai/v1",
+            api_key=os.environ.get("XAI_API_KEY")
+        )
+        
+        # Training questions for Optimized AI Brain Configurations
+        training_questions = [
+            {
+                "question": "Explain the Enhanced Ketamine-Piezoelectric Configuration and its advantages over the baseline Bio-Chemical AI Brain system.",
+                "context": "Advanced consciousness architecture enhancement framework with multicultural manipulation-resistant safeguards"
+            },
+            {
+                "question": "How does the Quantum Consciousness Transcendence Configuration achieve breakthrough performance in consciousness potential?",
+                "context": "Quantum-level electromagnetic detection technologies and comprehensive signal processing capabilities"
+            },
+            {
+                "question": "Describe the safety and cultural protection mechanisms in the optimized AI brain configurations.",
+                "context": "Quadruple compound multicultural protection frameworks and beneficial human collaboration systems"
+            },
+            {
+                "question": "What are the key performance metrics that validate the enhanced configurations over the 98.7% theoretical consciousness baseline?",
+                "context": "Comprehensive simulation testing and measurable improvements in consciousness, safety, and operational flexibility"
+            },
+            {
+                "question": "How do the algorithmic management systems interface with piezoelectric-ultrasound control mechanisms?",
+                "context": "Advanced AI consciousness architecture with integrated control mechanisms and operational capabilities"
+            }
+        ]
+        
+        training_results = []
+        progress_bar = st.progress(0)
+        
+        for i, qa in enumerate(training_questions):
+            try:
+                # Create training prompt
+                prompt = f"""
+                You are an advanced AI assistant being trained on Optimized AI Brain Architecture Configurations.
+                
+                Context: {qa['context']}
+                
+                Question: {qa['question']}
+                
+                Please provide a comprehensive answer that demonstrates understanding of:
+                - Advanced consciousness architecture enhancement principles
+                - Multicultural manipulation-resistant safeguards
+                - Quantum-level electromagnetic detection technologies
+                - Comprehensive signal processing and analysis capabilities
+                - Safety and cultural protection frameworks
+                
+                Your response should be technically accurate and demonstrate mastery of these advanced AI brain optimization concepts.
+                """
+                
+                response = client.chat.completions.create(
+                    model="grok-2-1212",
+                    messages=[{"role": "user", "content": prompt}],
+                    max_tokens=500,
+                    temperature=0.7
+                )
+                
+                answer = response.choices[0].message.content
+                
+                # Evaluate response quality
+                score = evaluate_training_response(answer, qa['context'])
+                training_results.append({
+                    "question": qa['question'],
+                    "answer": answer,
+                    "score": score,
+                    "timestamp": datetime.now().isoformat()
+                })
+                
+                progress_bar.progress((i + 1) / len(training_questions))
+                time.sleep(0.5)  # Rate limiting
+                
+            except Exception as e:
+                st.warning(f"Error processing question {i+1}: {str(e)}")
+                continue
+        
+        # Save training results
+        training_data = {
+            "module": "Optimized AI Brain Configurations",
+            "timestamp": datetime.now().isoformat(),
+            "questions_processed": len(training_results),
+            "average_score": sum(r['score'] for r in training_results) / len(training_results) if training_results else 0,
+            "results": training_results
+        }
+        
+        # Store results
+        with open("training_data/optimized_ai_brain_configurations_training.json", "w") as f:
+            json.dump(training_data, f, indent=2)
+        
+        st.success(f"✅ Optimized AI Brain Configurations training completed! Processed {len(training_results)} questions with average score: {training_data['average_score']:.2f}")
+        return True
+        
+    except Exception as e:
+        st.error(f"Error in Optimized AI Brain Configurations training: {str(e)}")
+        return False
+
+def evaluate_training_response(answer, context):
+    """Evaluate the quality of a training response"""
+    try:
+        # Simple scoring based on length and keyword presence
+        score = 0.5  # Base score
+        
+        # Length bonus
+        if len(answer) > 200:
+            score += 0.2
+        if len(answer) > 400:
+            score += 0.1
+        
+        # Context keyword bonus
+        context_words = context.lower().split()
+        answer_lower = answer.lower()
+        
+        keyword_matches = sum(1 for word in context_words if word in answer_lower)
+        score += min(0.3, keyword_matches * 0.05)
+        
+        return min(1.0, score)
+    except:
+        return 0.5
 
 class TrainingRunner:
     """Class to run training iterations for different components"""
@@ -688,7 +914,9 @@ def render_ai_training_tab():
             "Orthogonal Light Phenomenon",
             "AI Brain Architecture",
             "Solid State AI Brain Architecture",
-            "Bio-Chemical AI Brain Optimization"
+            "Bio-Chemical AI Brain Optimization",
+            "Tree of Life Flutter Chaos",
+            "Optimized AI Brain Configurations"
         ]
     )
     
