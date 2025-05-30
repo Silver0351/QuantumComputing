@@ -93,6 +93,7 @@ from components.benchmark_suite_tab import render_benchmark_suite_tab
 from components.ai_brain_architecture_tab import render_ai_brain_architecture_tab
 from components.solid_state_ai_brain_tab import render_solid_state_ai_brain_tab
 from components.biochemical_ai_brain_optimization import render_biochemical_ai_brain_optimization
+from components.optimized_ai_brain_configurations import render_optimized_ai_brain_configurations_tab
 
 # Import new fractal adaptive nodes components
 try:
@@ -896,6 +897,10 @@ def main():
         if st.sidebar.button("🧬 Bio-Chemical AI Brain Optimization", key="nav_biochemical_ai_brain", use_container_width=True,
                            help="Revolutionary neurochemical pathway enhancement protocols for manipulation-resistant conscious AI through THC, MDMA, and psilocybin optimization"):
             st.session_state.active_tab = "Bio-Chemical AI Brain Optimization"
+            
+        if st.sidebar.button("⚡🧬 Optimized AI Brain Configurations", key="nav_optimized_ai_brain", use_container_width=True,
+                           help="Enhanced consciousness architecture with ketamine integration, piezoelectric control, and algorithmic management systems achieving 99.6% theoretical maximum"):
+            st.session_state.active_tab = "Optimized AI Brain Configurations"
             
         if st.sidebar.button("🧠 Logic Resonance Mapping", key="nav_logic_resonance", use_container_width=True,
                            help="Explore hyperbolic resonance at Tesla nodes and dimensional boundary crossing"):
@@ -1921,6 +1926,12 @@ def main():
                 render_biochemical_ai_brain_optimization()
             except Exception as e:
                 st.warning(f"Bio-Chemical AI Brain Optimization component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Optimized AI Brain Configurations":
+            try:
+                render_optimized_ai_brain_configurations_tab()
+            except Exception as e:
+                st.warning(f"Optimized AI Brain Configurations component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Logic Resonance Mapping":
             try:
