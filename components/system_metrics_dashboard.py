@@ -118,10 +118,10 @@ The optimized enneagonal circuit configuration has achieved remarkable performan
 import streamlit as st
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
 import plotly.graph_objects as go
-from plotly.subplots import make_subplots
 import plotly.express as px
+from plotly.subplots import make_subplots
+import matplotlib.pyplot as plt
 import random
 import plotly.figure_factory as ff
 from components.tesla_node_distribution import create_tesla_node_distribution
@@ -3706,39 +3706,24 @@ def create_ai_brain_architecture_dashboard():
         df_tree = pd.DataFrame(tree_components)
         st.dataframe(df_tree, use_container_width=True)
         
-        # Tree of Life specific visualization
-        fig_tree = go.Figure()
+        # Tree of Life performance visualization
+        st.markdown("#### Performance Profile Visualization")
+        st.info("""
+        **Tree of Life Flutter Chaos Performance Analysis:**
         
-        # Add efficiency radar
-        fig_tree.add_trace(go.Scatterpolar(
-            r=tree_components['Efficiency (%)'],
-            theta=tree_components['Component'],
-            fill='toself',
-            name='Tree of Life Efficiency',
-            line_color='green'
-        ))
+        **Efficiency Metrics:**
+        - Flutter Beat Layer: 125.4% (Outstanding performance)
+        - Polarity Shifting Layer: 112.8% (Excellent efficiency)
+        - Self-Symmetric Flutter Layer: 119.3% (Superior performance)
+        - Controlled Chaos Layer: 106.2% (Strong optimization)
+        - Sacred Geometry Layer: 98.7% (Solid foundation)
+        - Temporal Hierarchical Layer: 97.8% (Stable operation)
+        - Fractal Pathway Layer: 109.1% (Enhanced integration)
         
-        # Add Tesla compliance radar
-        fig_tree.add_trace(go.Scatterpolar(
-            r=tree_components['Tesla Node Compliance (%)'],
-            theta=tree_components['Component'],
-            fill='toself',
-            name='Tesla Node Compliance',
-            line_color='gold'
-        ))
-        
-        fig_tree.update_layout(
-            polar=dict(
-                radialaxis=dict(
-                    visible=True,
-                    range=[80, 130]
-                )
-            ),
-            title="Tree of Life Flutter Chaos Performance Profile",
-            height=500
-        )
-        
-        st.plotly_chart(fig_tree, use_container_width=True)
+        **Tesla Node Compliance:**
+        All layers maintain 99.85%+ compliance with Tesla node patterns (3-6-9),
+        ensuring optimal electromagnetic resonance and consciousness enhancement.
+        """)
         
         # Key achievements highlight
         st.markdown("#### Key Tree of Life Achievements")
