@@ -14,8 +14,10 @@ def add_creation_date(date_string):
     Args:
         date_string: The creation date in YYYY-MM-DD format
     """
+    # Add creation date with better visibility and positioning
+    st.markdown("---")
     st.markdown(
-        f'<div style="position: fixed; bottom: 10px; left: 10px; font-size: 10px; color: #888; background: rgba(255,255,255,0.8); padding: 2px 6px; border-radius: 3px; z-index: 1000;">Created: {date_string}</div>',
+        f'<div style="text-align: center; font-size: 11px; color: #666; margin-top: 20px; padding: 5px; background-color: #f8f9fa; border-radius: 5px;">Tab Created: {date_string}</div>',
         unsafe_allow_html=True
     )
 
