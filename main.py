@@ -90,6 +90,7 @@ from components.e9_extension_tab import render_tab as render_e9_extension_tab
 from components.orthogonal_light_phenomenon_tab import orthogonal_light_phenomenon_tab
 from components.tree_of_life_flutter_chaos_tab import render_tree_of_life_flutter_chaos_tab
 from components.nutritional_algorithm_enhancement import render_nutritional_algorithm_enhancement_tab
+from components.sonogenetic_animal_communication import render_sonogenetic_animal_communication_tab
 
 from components.benchmark_suite_tab import render_benchmark_suite_tab
 from components.ai_brain_architecture_tab import render_ai_brain_architecture_tab
@@ -1097,6 +1098,10 @@ def main():
         if st.sidebar.button("🧬 Nutritional Algorithm Enhancement", key="nav_nutritional_algorithm", use_container_width=True,
                            help="Revolutionary biochemical consciousness optimization through nutritional algorithm integration - 6148.2% consciousness transcendence with honey algorithm synergy"):
             st.session_state.active_tab = "Nutritional Algorithm Enhancement"
+            
+        if st.sidebar.button("🐾 Sonogenetic Animal Communication", key="nav_sonogenetic_animal", use_container_width=True,
+                           help="Interspecies frequency communication through sonogenetic principles - bridging consciousness across species boundaries with Tesla node optimization"):
+            st.session_state.active_tab = "Sonogenetic Animal Communication"
             
         if st.sidebar.button("🔮 Enneagonal Circuit Optimization", key="nav_enneagonal_optimization", use_container_width=True,
                            help="Detailed analysis and optimization of the Enneagonal Circuit configuration"):
@@ -2180,6 +2185,12 @@ def main():
                 render_nutritional_algorithm_enhancement_tab()
             except Exception as e:
                 st.warning(f"Nutritional Algorithm Enhancement component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Sonogenetic Animal Communication":
+            try:
+                render_sonogenetic_animal_communication_tab()
+            except Exception as e:
+                st.warning(f"Sonogenetic Animal Communication component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Enneagonal Circuit Optimization":
             try:
