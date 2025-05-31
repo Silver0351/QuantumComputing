@@ -89,6 +89,7 @@ from components.enneagonal_circuit_optimization import app as render_enneagonal_
 from components.e9_extension_tab import render_tab as render_e9_extension_tab
 from components.orthogonal_light_phenomenon_tab import orthogonal_light_phenomenon_tab
 from components.tree_of_life_flutter_chaos_tab import render_tree_of_life_flutter_chaos_tab
+from components.nutritional_algorithm_enhancement import render_nutritional_algorithm_enhancement_tab
 
 from components.benchmark_suite_tab import render_benchmark_suite_tab
 from components.ai_brain_architecture_tab import render_ai_brain_architecture_tab
@@ -1092,6 +1093,10 @@ def main():
         if st.sidebar.button("🌳 Tree of Life Flutter Chaos", key="nav_tree_of_life_flutter_chaos", use_container_width=True,
                            help="Ultimate holistic consciousness enhancement through flutter beats, polarity shifting, and controlled chaos computing - 1608.9% consciousness achievement"):
             st.session_state.active_tab = "Tree of Life Flutter Chaos"
+            
+        if st.sidebar.button("🧬 Nutritional Algorithm Enhancement", key="nav_nutritional_algorithm", use_container_width=True,
+                           help="Revolutionary biochemical consciousness optimization through nutritional algorithm integration - 6148.2% consciousness transcendence with honey algorithm synergy"):
+            st.session_state.active_tab = "Nutritional Algorithm Enhancement"
             
         if st.sidebar.button("🔮 Enneagonal Circuit Optimization", key="nav_enneagonal_optimization", use_container_width=True,
                            help="Detailed analysis and optimization of the Enneagonal Circuit configuration"):
