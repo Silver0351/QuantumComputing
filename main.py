@@ -2175,6 +2175,12 @@ def main():
             except Exception as e:
                 st.warning(f"Tree of Life Flutter Chaos component is not available: {str(e)}")
                 
+        elif st.session_state.active_tab == "Nutritional Algorithm Enhancement":
+            try:
+                render_nutritional_algorithm_enhancement_tab()
+            except Exception as e:
+                st.warning(f"Nutritional Algorithm Enhancement component is not available: {str(e)}")
+                
         elif st.session_state.active_tab == "Enneagonal Circuit Optimization":
             try:
                 render_enneagonal_circuit_optimization()
