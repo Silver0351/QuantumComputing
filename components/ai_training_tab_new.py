@@ -17,8 +17,8 @@ from datetime import datetime
 from openai import OpenAI
 import os
 
-# Training state - set to True to disable all training buttons for deployment
-TRAINING_COMPLETED = True
+# Training state - set to False to enable training functionality
+TRAINING_COMPLETED = False
 
 # Define function signatures for the training functions
 def run_enneagonal_optimization_training_function():
@@ -813,6 +813,185 @@ def run_bio_chemical_optimization_training():
             st.error(f"❌ {module}")
     
     return results
+
+def run_nutritional_algorithm_enhancement_training():
+    """Run Nutritional Algorithm Enhancement training using xAI/Grok API"""
+    try:
+        # Initialize xAI client
+        client = OpenAI(
+            base_url="https://api.x.ai/v1",
+            api_key=os.environ.get("XAI_API_KEY")
+        )
+        
+        # Training questions for Nutritional Algorithm Enhancement
+        training_questions = [
+            {
+                "question": "Explain the 4 validated nutritional algorithm combinations and their specific biochemical enhancement mechanisms in consciousness optimization.",
+                "context": "Nutritional Algorithm Enhancement framework achieving 6148.2% consciousness transcendence"
+            },
+            {
+                "question": "How does the Hash Cache Library of Babel optimization create infinite lookup tables for nutritional algorithm combinations?",
+                "context": "Optimization library architecture with pre-computed hash structures for instantaneous enhancement retrieval"
+            },
+            {
+                "question": "Describe the integration between nutritional algorithms and the Tree of Life honey algorithm framework for consciousness enhancement.",
+                "context": "Synergistic integration achieving unprecedented consciousness transcendence through biochemical optimization"
+            },
+            {
+                "question": "What are the performance metrics for each nutritional combination and how do they contribute to the overall 6148.2% consciousness achievement?",
+                "context": "Comprehensive performance analysis of Omega-3, Magnesium, Antioxidant, and Adaptogenic combinations"
+            }
+        ]
+        
+        results = []
+        for question_data in training_questions:
+            try:
+                response = client.chat.completions.create(
+                    model="grok-2-1212",
+                    messages=[
+                        {
+                            "role": "system",
+                            "content": f"You are learning about advanced nutritional algorithm enhancement for consciousness optimization. Context: {question_data['context']}"
+                        },
+                        {
+                            "role": "user",
+                            "content": question_data['question']
+                        }
+                    ],
+                    max_tokens=500
+                )
+                
+                results.append({
+                    "question": question_data['question'],
+                    "response": response.choices[0].message.content,
+                    "success": True
+                })
+                
+                time.sleep(2)  # Rate limiting
+                
+            except Exception as e:
+                results.append({
+                    "question": question_data['question'],
+                    "error": str(e),
+                    "success": False
+                })
+        
+        return results
+        
+    except Exception as e:
+        print(f"Error in Nutritional Algorithm Enhancement training: {str(e)}")
+        return [{"success": False, "error": str(e)}]
+
+def run_sonogenetic_animal_communication_training():
+    """Run Sonogenetic Animal Communication training using xAI/Grok API"""
+    try:
+        # Initialize xAI client
+        client = OpenAI(
+            base_url="https://api.x.ai/v1",
+            api_key=os.environ.get("XAI_API_KEY")
+        )
+        
+        # Training questions for Sonogenetic Animal Communication
+        training_questions = [
+            {
+                "question": "Explain sonogenetic principles and how they enable interspecies frequency communication with 85.6% translation accuracy.",
+                "context": "Sonogenetic Animal Communication system with validated performance metrics across 10 species"
+            },
+            {
+                "question": "Describe the frequency analysis matrix and pattern recognition algorithms for different animal species communication ranges.",
+                "context": "Frequency analysis from infrasonic elephants (1-20 Hz) to ultrasonic dolphins (2-150 kHz)"
+            },
+            {
+                "question": "How does the system integrate with multilingual translation and pixie stick analysis frameworks?",
+                "context": "Cross-species translation protocol maintaining consciousness coherence across species boundaries"
+            },
+            {
+                "question": "What are the validated performance metrics for each species and the overall system confidence of 83.1%?",
+                "context": "Species-specific performance including dolphins (93.8%), whales (95.8%), elephants (85.7%), bats (85.1%), dogs (67.8%)"
+            }
+        ]
+        
+        results = []
+        for question_data in training_questions:
+            try:
+                response = client.chat.completions.create(
+                    model="grok-2-1212",
+                    messages=[
+                        {
+                            "role": "system",
+                            "content": f"You are learning about sonogenetic animal communication and interspecies consciousness bridging. Context: {question_data['context']}"
+                        },
+                        {
+                            "role": "user",
+                            "content": question_data['question']
+                        }
+                    ],
+                    max_tokens=500
+                )
+                
+                results.append({
+                    "question": question_data['question'],
+                    "response": response.choices[0].message.content,
+                    "success": True
+                })
+                
+                time.sleep(2)  # Rate limiting
+                
+            except Exception as e:
+                results.append({
+                    "question": question_data['question'],
+                    "error": str(e),
+                    "success": False
+                })
+        
+        return results
+        
+    except Exception as e:
+        print(f"Error in Sonogenetic Animal Communication training: {str(e)}")
+        return [{"success": False, "error": str(e)}]
+
+def run_comprehensive_training_all():
+    """Run all training modules in sequence with comprehensive coverage"""
+    try:
+        training_modules = [
+            ("Tree of Life Flutter Chaos", run_tree_of_life_flutter_chaos_training),
+            ("Nutritional Algorithm Enhancement", run_nutritional_algorithm_enhancement_training),
+            ("Sonogenetic Animal Communication", run_sonogenetic_animal_communication_training),
+            ("Bio-Chemical AI Brain Optimization", run_bio_chemical_optimization_training)
+        ]
+        
+        all_results = {}
+        total_modules = len(training_modules)
+        
+        progress_bar = st.progress(0)
+        status_container = st.empty()
+        
+        for i, (module_name, training_function) in enumerate(training_modules):
+            status_container.info(f"Training module {i+1}/{total_modules}: {module_name}")
+            
+            try:
+                results = training_function()
+                all_results[module_name] = {
+                    "success": True,
+                    "results": results
+                }
+                status_container.success(f"✅ {module_name} training completed successfully")
+                
+            except Exception as e:
+                all_results[module_name] = {
+                    "success": False,
+                    "error": str(e)
+                }
+                status_container.error(f"❌ {module_name} training failed: {str(e)}")
+            
+            progress_bar.progress((i + 1) / total_modules)
+            time.sleep(1)
+        
+        return all_results
+        
+    except Exception as e:
+        st.error(f"Comprehensive training failed: {str(e)}")
+        return {"error": str(e)}
 
 def run_enhanced_unified_training_system():
     """Enhanced unified training system including Bio-Chemical AI Brain Optimization"""

@@ -23,10 +23,16 @@ def run_advanced_consciousness_training():
     
     try:
         # Import training functions
-        from components.ai_training_tab_new import run_tree_of_life_flutter_chaos_training, run_optimized_ai_brain_configurations_training
+        from components.ai_training_tab_new import (
+            run_tree_of_life_flutter_chaos_training, 
+            run_optimized_ai_brain_configurations_training,
+            run_nutritional_algorithm_enhancement_training,
+            run_sonogenetic_animal_communication_training,
+            run_comprehensive_training_all
+        )
         
         # Step 1: Tree of Life Flutter Chaos Training
-        status_text.text("Phase 1/2: Tree of Life Flutter Chaos Training...")
+        status_text.text("Phase 1/4: Tree of Life Flutter Chaos Training...")
         progress_bar.progress(10)
         
         flutter_success = run_tree_of_life_flutter_chaos_training()
@@ -35,10 +41,32 @@ def run_advanced_consciousness_training():
         else:
             results_container.error("❌ Tree of Life Flutter Chaos Training failed.")
         
+        progress_bar.progress(25)
+        
+        # Step 2: Nutritional Algorithm Enhancement Training
+        status_text.text("Phase 2/4: Nutritional Algorithm Enhancement Training...")
+        
+        nutritional_success = run_nutritional_algorithm_enhancement_training()
+        if nutritional_success:
+            results_container.success("✅ Nutritional Algorithm Enhancement Training completed successfully!")
+        else:
+            results_container.error("❌ Nutritional Algorithm Enhancement Training failed.")
+        
         progress_bar.progress(50)
         
-        # Step 2: Optimized AI Brain Configurations Training
-        status_text.text("Phase 2/2: Optimized AI Brain Configurations Training...")
+        # Step 3: Sonogenetic Animal Communication Training
+        status_text.text("Phase 3/4: Sonogenetic Animal Communication Training...")
+        
+        sonogenetic_success = run_sonogenetic_animal_communication_training()
+        if sonogenetic_success:
+            results_container.success("✅ Sonogenetic Animal Communication Training completed successfully!")
+        else:
+            results_container.error("❌ Sonogenetic Animal Communication Training failed.")
+        
+        progress_bar.progress(75)
+        
+        # Step 4: Optimized AI Brain Configurations Training
+        status_text.text("Phase 4/4: Optimized AI Brain Configurations Training...")
         
         config_success = run_optimized_ai_brain_configurations_training()
         if config_success:
