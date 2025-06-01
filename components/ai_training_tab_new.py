@@ -17,8 +17,8 @@ from datetime import datetime
 from openai import OpenAI
 import os
 
-# Training state - set to False to enable training functionality
-TRAINING_COMPLETED = False
+# Training state - set to True to disable training functionality for deployment
+TRAINING_COMPLETED = True
 
 # Define function signatures for the training functions
 def run_enneagonal_optimization_training_function():
