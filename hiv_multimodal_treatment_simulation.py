@@ -159,8 +159,82 @@ class PiezoelectricParticle:
         
         return float(self.activation_efficiency)
 
+class HistoneModificationSystem:
+    """Model histone modifications for sustained antiviral defense"""
+    
+    def __init__(self):
+        self.h3k4_trimethylation = 0.0      # Active transcription mark
+        self.h3k9_trimethylation = 0.0      # Heterochromatin formation
+        self.h3k27_trimethylation = 0.0     # Polycomb repression
+        self.h2a_ubiquitination = 0.0       # DNA repair and silencing
+        self.h3_acetylation = 0.0           # Transcriptional activation
+        self.h3s10_phosphorylation = 0.0    # Chromosome condensation
+        
+        self.antiviral_gene_expression = 0.2  # Baseline immunity
+        self.viral_integration_resistance = 0.1  # Baseline protection
+        self.dna_repair_enhancement = 0.0
+        
+    def apply_targeted_modifications(self, modification_agents: Dict[str, float]):
+        """Apply specific histone modifications for antiviral defense"""
+        
+        # H3K9me3 - Create heterochromatin at viral integration sites
+        if 'h3k9_methyltransferase' in modification_agents:
+            self.h3k9_trimethylation += modification_agents['h3k9_methyltransferase'] * 0.8
+            self.viral_integration_resistance += self.h3k9_trimethylation * 0.6
+            
+        # H3K27me3 - Polycomb-mediated viral silencing
+        if 'ezh2_enhancer' in modification_agents:
+            self.h3k27_trimethylation += modification_agents['ezh2_enhancer'] * 0.7
+            self.viral_integration_resistance += self.h3k27_trimethylation * 0.4
+            
+        # H2A ubiquitination - Enhanced DNA repair against viral damage
+        if 'ring1b_activator' in modification_agents:
+            self.h2a_ubiquitination += modification_agents['ring1b_activator'] * 0.6
+            self.dna_repair_enhancement += self.h2a_ubiquitination * 0.8
+            
+        # H3K4me3 - Activate antiviral gene expression
+        if 'set1_complex_enhancer' in modification_agents:
+            self.h3k4_trimethylation += modification_agents['set1_complex_enhancer'] * 0.9
+            self.antiviral_gene_expression += self.h3k4_trimethylation * 0.5
+            
+        # H3 acetylation - Open chromatin for immune gene access
+        if 'hdac_inhibitor' in modification_agents:
+            self.h3_acetylation += modification_agents['hdac_inhibitor'] * 0.8
+            self.antiviral_gene_expression += self.h3_acetylation * 0.3
+            
+        # Cap the modifications at biologically realistic levels
+        self.h3k4_trimethylation = min(self.h3k4_trimethylation, 2.0)
+        self.h3k9_trimethylation = min(self.h3k9_trimethylation, 2.5)
+        self.h3k27_trimethylation = min(self.h3k27_trimethylation, 2.0)
+        self.h2a_ubiquitination = min(self.h2a_ubiquitination, 1.8)
+        self.h3_acetylation = min(self.h3_acetylation, 2.2)
+        
+        self.antiviral_gene_expression = min(self.antiviral_gene_expression, 3.0)
+        self.viral_integration_resistance = min(self.viral_integration_resistance, 0.95)
+        self.dna_repair_enhancement = min(self.dna_repair_enhancement, 2.0)
+        
+    def calculate_long_term_protection(self) -> float:
+        """Calculate sustained antiviral protection score"""
+        protection_score = (
+            self.antiviral_gene_expression * 0.4 +
+            self.viral_integration_resistance * 0.4 +
+            self.dna_repair_enhancement * 0.2
+        )
+        return min(protection_score, 1.0)
+        
+    def simulate_viral_reactivation_resistance(self, viral_challenge: float) -> float:
+        """Simulate resistance to viral reactivation attempts"""
+        resistance_factor = (
+            self.h3k9_trimethylation * 0.3 +  # Heterochromatin barrier
+            self.h3k27_trimethylation * 0.2 + # Polycomb silencing
+            self.antiviral_gene_expression * 0.5  # Active immunity
+        )
+        
+        effective_challenge = viral_challenge * (1 - min(resistance_factor, 0.9))
+        return max(effective_challenge, 0.0)
+
 class HostCell:
-    """Model host cell responses to therapeutic interventions"""
+    """Model host cell responses to therapeutic interventions with histone modifications"""
     
     def __init__(self, cell_type: str):
         self.cell_type = cell_type
@@ -171,6 +245,7 @@ class HostCell:
         self.ketone_utilization = 0.1
         self.stress_response = 0.0
         self.autophagy_activity = 0.2
+        self.histone_system = HistoneModificationSystem()
         
     def transition_to_ketosis(self, time_hours: float) -> float:
         """Model transition from glycolysis to ketosis"""
@@ -401,7 +476,15 @@ class HIVMultiModalSimulation:
             'rheostatic_activation': 52.0,  # hours
             'rheostatic_duration': 2.0,  # hours
             'rheostatic_frequency': 5.0,  # Hz for cavitation
-            'rnase_cleanup_duration': 6.0  # hours
+            'rnase_cleanup_duration': 6.0,  # hours
+            'histone_modification_start': 60.0,  # hours - after viral clearance
+            'histone_agents': {
+                'h3k9_methyltransferase': 1.5,
+                'ezh2_enhancer': 1.2,
+                'ring1b_activator': 1.0,
+                'set1_complex_enhancer': 1.8,
+                'hdac_inhibitor': 1.4
+            }
         }
     
     def calculate_viral_replication_rate(self) -> float:
@@ -574,6 +657,19 @@ class HIVMultiModalSimulation:
                 additional_reduction = rna_degraded * 100  # RNA degradation prevents replication
                 self.viral_load = max(self.viral_load - additional_reduction, 0)
     
+    def apply_histone_modifications(self, time_hours: float):
+        """Apply histone modifications for long-term antiviral protection"""
+        histone_start = self.treatment_protocol['histone_modification_start']
+        
+        if time_hours >= histone_start:
+            # Apply histone modification agents to all host cells
+            modification_agents = self.treatment_protocol['histone_agents']
+            self.histone_tracking = True  # Enable tracking
+            
+            for cell in self.host_cells:
+                if cell.viability > 0.5:  # Only modify viable cells
+                    cell.histone_system.apply_targeted_modifications(modification_agents)
+    
     def update_viral_load(self, dt_hours: float):
         """Update viral load based on replication rate and clearance"""
         replication_rate = self.calculate_viral_replication_rate()
@@ -611,6 +707,7 @@ class HIVMultiModalSimulation:
             self.apply_piezoelectric_activation(self.time_hours)
             self.apply_galectin_mimic_therapy(self.time_hours)
             self.apply_magnetic_mip_scrubbing(self.time_hours)
+            self.apply_histone_modifications(self.time_hours)
             
             # Update viral load
             self.update_viral_load(dt_hours)
@@ -650,6 +747,12 @@ class HIVMultiModalSimulation:
         # Treatment efficacy (log reduction in viral load from initial)
         efficacy = math.log10(1000000 / max(self.viral_load, 1))
         self.results['treatment_efficacy'].append(efficacy)
+        
+        # Histone modification tracking (for insurance policy assessment)
+        if hasattr(self, 'histone_tracking'):
+            avg_protection = sum(cell.histone_system.calculate_long_term_protection() 
+                               for cell in self.host_cells if cell.viability > 0.5) / len(self.host_cells)
+            self.results.setdefault('histone_protection', []).append(avg_protection)
     
     def analyze_results(self) -> Dict:
         """Analyze simulation results and calculate key metrics"""
