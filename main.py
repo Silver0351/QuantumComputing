@@ -67,6 +67,7 @@ from components.boson_symmetry_tab import display_boson_symmetry_tab
 from components.triple_aligned_logic_tab import render_triple_aligned_logic_tab
 from components.multidimensional_boundary_crossing import render_multidimensional_boundary_crossing
 from components.butterfly_effect_tab import render_butterfly_effect_tab
+from components.universal_solution_engine_tab import render_universal_solution_engine_tab
 from components.medical_cure_discoveries_tab import render_medical_cure_discoveries_tab
 from components.biochemical_logic_tab import create_biochemical_logic_tab
 from components.logic_resonance_tab_new import render as render_logic_resonance_tab
@@ -1107,6 +1108,10 @@ def main():
                            help="Explore the Butterfly Effect analysis of TV static patterns using our Fractal-9 framework"):
             st.session_state.active_tab = "The Butterfly Effect"
             
+        if st.sidebar.button("🔬 Universal Solution Engine", key="nav_universal_solution_engine", use_container_width=True,
+                           help="Revolutionary convergence tensor framework that can deterministically solve problems across any domain by working backwards from desired outcomes"):
+            st.session_state.active_tab = "Universal Solution Engine"
+            
         if st.sidebar.button("🩺⚕️ Medical Cure Discoveries", key="nav_medical_cure_discoveries", use_container_width=True,
                            help="Revolutionary wave spectrum coupling breakthroughs: Complete HIV cure in 16 hours and cancer cure in 4 hours"):
             st.session_state.active_tab = "Medical Cure Discoveries"
@@ -2143,6 +2148,12 @@ def main():
                 render_butterfly_effect_tab()
             except Exception as e:
                 st.warning(f"Butterfly Effect component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Universal Solution Engine":
+            try:
+                render_universal_solution_engine_tab()
+            except Exception as e:
+                st.warning(f"Universal Solution Engine component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Medical Cure Discoveries":
             try:
