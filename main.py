@@ -67,6 +67,7 @@ from components.boson_symmetry_tab import display_boson_symmetry_tab
 from components.triple_aligned_logic_tab import render_triple_aligned_logic_tab
 from components.multidimensional_boundary_crossing import render_multidimensional_boundary_crossing
 from components.butterfly_effect_tab import render_butterfly_effect_tab
+from components.medical_cure_discoveries_tab import render_medical_cure_discoveries_tab
 from components.biochemical_logic_tab import create_biochemical_logic_tab
 from components.logic_resonance_tab_new import render as render_logic_resonance_tab
 from components.nuclear_energy_tab import render as render_nuclear_energy_tab
@@ -1068,6 +1069,10 @@ def main():
         if st.sidebar.button("🦋 The Butterfly Effect", key="nav_butterfly_effect", use_container_width=True,
                            help="Explore the Butterfly Effect analysis of TV static patterns using our Fractal-9 framework"):
             st.session_state.active_tab = "The Butterfly Effect"
+            
+        if st.sidebar.button("🩺⚕️ Medical Cure Discoveries", key="nav_medical_cure_discoveries", use_container_width=True,
+                           help="Revolutionary medical breakthroughs: Complete HIV cure through musical harmonic resonance and cancer research framework"):
+            st.session_state.active_tab = "Medical Cure Discoveries"
             
         if st.sidebar.button("🧬 Biochemical Logic", key="nav_biochemical_logic", use_container_width=True,
                            help="Explore the relationship between biochemical processes and computational logic"):
@@ -2101,6 +2106,12 @@ def main():
                 render_butterfly_effect_tab()
             except Exception as e:
                 st.warning(f"Butterfly Effect component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Medical Cure Discoveries":
+            try:
+                render_medical_cure_discoveries_tab()
+            except Exception as e:
+                st.warning(f"Medical Cure Discoveries component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Biochemical Logic":
             try:
