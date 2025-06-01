@@ -17,8 +17,8 @@ from datetime import datetime
 from openai import OpenAI
 import os
 
-# Training state - set to True to disable training functionality for deployment
-TRAINING_COMPLETED = True
+# Training state - set to False to enable training functionality
+TRAINING_COMPLETED = False
 
 # Define function signatures for the training functions
 def run_enneagonal_optimization_training_function():
@@ -1096,6 +1096,7 @@ def render_ai_training_tab():
         "Select Training Area",
         [
             "Standard Training",
+            "Medical Cure Discoveries",
             "Pattern Systems", 
             "Differential Coupling OAM Circuits",
             "Temporal Energy Circuits",
@@ -1147,6 +1148,11 @@ def _render_training_area(tab_category):
         
         # Import and use the standard training tabs renderer
         # ... (standard training tabs implementation)
+        
+    elif tab_category == "Medical Cure Discoveries":
+        # Import and render medical cure training
+        from components.medical_cure_training import render_medical_cure_training_section
+        render_medical_cure_training_section()
         
     elif tab_category == "Pattern Systems":
         # Create tabs for pattern systems
