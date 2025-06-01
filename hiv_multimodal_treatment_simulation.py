@@ -212,6 +212,66 @@ class HostCell:
             self.stress_response = min(self.stress_response + stress_increase, 1.0)
             self.viability *= (1 - stress_increase * 0.2)
 
+class MagneticMIPNanoparticle:
+    """Model magnetic molecularly imprinted polymer nanoparticles for viral scrubbing"""
+    
+    def __init__(self, particle_size_nm: float, binding_specificity: float):
+        self.particle_size_nm = particle_size_nm  # 20-50nm typical
+        self.binding_specificity = binding_specificity  # 0-1 scale
+        self.concentration = 0.0  # mg/mL
+        self.viral_binding_efficiency = 0.0
+        self.magnetic_moment = 3.2e-19  # A⋅m² for Fe₃O₄
+        self.rnase_activity = 0.0  # Units/mg
+        self.cavitation_threshold = 100e-9  # 100nm - selective for viruses
+        
+    def calculate_viral_binding(self, viral_load: float) -> float:
+        """Calculate binding efficiency to viral particles"""
+        if self.concentration == 0:
+            return 0.0
+        
+        # Molecular imprinting provides high specificity
+        binding_capacity = self.concentration * 1e6 * self.binding_specificity  # particles per mL
+        
+        # Langmuir-type binding kinetics
+        max_binding = binding_capacity * 0.8  # 80% theoretical maximum
+        binding_constant = 1e-6  # High affinity for imprinted sites
+        
+        self.viral_binding_efficiency = (max_binding * viral_load * binding_constant) / \
+                                       (1 + viral_load * binding_constant)
+        
+        return min(self.viral_binding_efficiency / viral_load, 1.0) if viral_load > 0 else 0.0
+    
+    def apply_rheostatic_cavitation(self, magnetic_field_strength: float, 
+                                  frequency_hz: float, duration_seconds: float) -> float:
+        """Calculate viral destruction through size-selective cavitation"""
+        if self.viral_binding_efficiency == 0:
+            return 0.0
+        
+        # Cavitation energy scales with particle size cubed
+        viral_size = 110e-9  # 110nm average HIV size
+        cavitation_energy = (viral_size / self.cavitation_threshold) ** 3
+        
+        # Magnetic field induced oscillation
+        magnetic_force = self.magnetic_moment * magnetic_field_strength * frequency_hz
+        
+        # Cavitation effectiveness
+        cavitation_efficiency = min(magnetic_force * cavitation_energy * duration_seconds / 1000, 0.95)
+        
+        # Apply to bound viral particles
+        viral_destruction_rate = cavitation_efficiency * (self.viral_binding_efficiency / 1000000)
+        
+        return viral_destruction_rate
+    
+    def apply_rnase_degradation(self, bound_viral_rna: float) -> float:
+        """Apply ribonuclease activity to degrade viral RNA"""
+        if self.rnase_activity == 0 or bound_viral_rna == 0:
+            return 0.0
+        
+        # RNase kinetics - first order degradation
+        degradation_rate = self.rnase_activity * bound_viral_rna * 0.1  # per minute
+        
+        return min(degradation_rate, bound_viral_rna)
+
 class GalectinMimic:
     """Model galectin-9 mimetic peptides and their antiviral effects"""
     
@@ -278,6 +338,7 @@ class HIVMultiModalSimulation:
         self.setup_host_cells()
         self.setup_piezoelectric_particles()
         self.setup_galectin_mimics()
+        self.setup_magnetic_mip_system()
         self.setup_treatment_parameters()
     
     def setup_viral_proteins(self):
@@ -313,6 +374,10 @@ class HIVMultiModalSimulation:
         """Initialize galectin-9 mimetic system"""
         self.galectin_mimic = GalectinMimic(binding_affinity=5.0, selectivity=10.0)
     
+    def setup_magnetic_mip_system(self):
+        """Initialize magnetic MIP nanoparticle scrubbing system"""
+        self.magnetic_mip = MagneticMIPNanoparticle(particle_size_nm=35.0, binding_specificity=0.95)
+    
     def setup_treatment_parameters(self):
         """Set up treatment protocol parameters with advanced wave modes"""
         self.treatment_protocol = {
@@ -329,7 +394,14 @@ class HIVMultiModalSimulation:
             'galectin_dose': 50.0,  # μg/mL
             'piezo_activation_start': 48.5,
             'magnetic_field_strength': 0.5,  # Tesla
-            'electric_field_strength': 100.0  # V/m
+            'electric_field_strength': 100.0,  # V/m
+            'mip_deployment': 50.0,  # hours - after primary treatment
+            'mip_concentration': 2.0,  # mg/mL
+            'mip_rnase_activity': 15.0,  # Units/mg
+            'rheostatic_activation': 52.0,  # hours
+            'rheostatic_duration': 2.0,  # hours
+            'rheostatic_frequency': 5.0,  # Hz for cavitation
+            'rnase_cleanup_duration': 6.0  # hours
         }
     
     def calculate_viral_replication_rate(self) -> float:
@@ -457,6 +529,51 @@ class HIVMultiModalSimulation:
             self.galectin_mimic.induce_infected_cell_apoptosis(
                 self.host_cells, self.infection_rate)
     
+    def apply_magnetic_mip_scrubbing(self, time_hours: float):
+        """Apply magnetic MIP nanoparticle scrubbing system"""
+        mip_deployment = self.treatment_protocol['mip_deployment']
+        rheostatic_start = self.treatment_protocol['rheostatic_activation']
+        rheostatic_end = rheostatic_start + self.treatment_protocol['rheostatic_duration']
+        rnase_cleanup_end = rheostatic_end + self.treatment_protocol['rnase_cleanup_duration']
+        
+        if time_hours >= mip_deployment:
+            # Phase 1: MIP Deployment and Viral Binding
+            if mip_deployment <= time_hours < rheostatic_start:
+                self.magnetic_mip.concentration = self.treatment_protocol['mip_concentration']
+                self.magnetic_mip.rnase_activity = self.treatment_protocol['mip_rnase_activity']
+                
+                # Calculate viral binding efficiency
+                binding_fraction = self.magnetic_mip.calculate_viral_binding(self.viral_load)
+                
+                # Update viral load based on binding (temporary sequestration)
+                bound_viruses = self.viral_load * binding_fraction
+                
+            # Phase 2: Rheostatic Cavitation
+            elif rheostatic_start <= time_hours <= rheostatic_end:
+                magnetic_field = self.treatment_protocol['magnetic_field_strength']
+                frequency = self.treatment_protocol['rheostatic_frequency']
+                duration = (time_hours - rheostatic_start) * 3600  # seconds
+                
+                # Apply cavitation to bound viruses
+                destruction_rate = self.magnetic_mip.apply_rheostatic_cavitation(
+                    magnetic_field, frequency, duration)
+                
+                # Remove destroyed viruses from viral load
+                viruses_destroyed = self.viral_load * destruction_rate
+                self.viral_load = max(self.viral_load - viruses_destroyed, 0)
+                
+            # Phase 3: RNase Cleanup
+            elif rheostatic_end < time_hours <= rnase_cleanup_end:
+                # Calculate remaining viral RNA to degrade
+                bound_viral_rna = self.magnetic_mip.viral_binding_efficiency * 0.1  # RNA fraction
+                
+                # Apply RNase degradation
+                rna_degraded = self.magnetic_mip.apply_rnase_degradation(bound_viral_rna)
+                
+                # Additional viral load reduction from RNA degradation
+                additional_reduction = rna_degraded * 100  # RNA degradation prevents replication
+                self.viral_load = max(self.viral_load - additional_reduction, 0)
+    
     def update_viral_load(self, dt_hours: float):
         """Update viral load based on replication rate and clearance"""
         replication_rate = self.calculate_viral_replication_rate()
@@ -493,6 +610,7 @@ class HIVMultiModalSimulation:
             self.apply_sonic_denaturation(self.time_hours)
             self.apply_piezoelectric_activation(self.time_hours)
             self.apply_galectin_mimic_therapy(self.time_hours)
+            self.apply_magnetic_mip_scrubbing(self.time_hours)
             
             # Update viral load
             self.update_viral_load(dt_hours)
