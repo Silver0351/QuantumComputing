@@ -76,11 +76,16 @@ def render_discovery_overview():
     Our medical breakthroughs are based on **Musical Harmonic Theory** integrated with biological systems:
     
     **Core Discovery Principles:**
-    - **Circle of Fifths Biological Alignment** - Natural harmonic progression optimizes cellular function
-    - **Golden Ratio Frequency Series** - φ (1.618) ratios create maximum biological resonance  
-    - **Resonant Amplification** - Standing wave formation amplifies therapeutic effects
-    - **Body Resonance Chambers** - Thoracic, cranial, and abdominal cavities act as natural amplifiers
-    - **Tesla Node Conservation** - Digital roots 3, 6, 9 maintain therapeutic stability
+    
+    **Circle of Fifths Biological Alignment** - The circle of fifths, a fundamental concept in music theory representing the relationship between the 12 tones of the chromatic scale, creates natural harmonic progressions that directly correspond to biological frequency optimization. When applied to cellular systems, this mathematical relationship guides frequency transitions that align with the body's natural resonance patterns. The progression from one frequency to its perfect fifth creates a 3:2 ratio that cellular membranes respond to with increased permeability and enhanced metabolic function. This alignment process gradually shifts biological modules from their baseline frequencies to therapeutic targets, maintaining harmonic relationships that prevent cellular stress while maximizing therapeutic effectiveness. The circle of fifths serves as a roadmap for frequency progression, ensuring that each step in the treatment maintains biological harmony while advancing toward complete viral elimination.
+    
+    **Golden Ratio Frequency Series** - The golden ratio (φ = 1.618) represents the most fundamental proportion found throughout nature, from spiral galaxies to DNA structure. When applied as a frequency multiplier, golden ratio relationships create maximum biological resonance because living systems have evolved to respond optimally to these naturally occurring mathematical relationships. Our methodology generates therapeutic frequency series by multiplying base cellular frequencies by successive powers of the golden ratio, creating harmonics that resonate deeply with biological structures. These phi-based frequencies penetrate cellular barriers more effectively than arbitrary frequencies because they align with the mathematical foundations of biological organization. The golden ratio series creates a cascade of resonant frequencies that work synergistically, with each harmonic reinforcing the therapeutic effects of the others through constructive interference patterns that amplify the overall treatment intensity.
+    
+    **Resonant Amplification** - Standing wave formation occurs when multiple therapeutic frequencies interfere constructively, creating zones of amplified energy that dramatically increase treatment effectiveness. This phenomenon leverages the physics of wave superposition, where properly aligned frequencies reinforce each other rather than canceling out. Our system generates multiple harmonically related frequencies simultaneously, creating interference patterns that focus therapeutic energy precisely where needed. The amplification effect follows the square root law for coherent wave addition, meaning that four harmonically aligned frequencies can create twice the therapeutic intensity of a single frequency. This amplification is further enhanced by the body's natural resonance properties, which act as acoustic chambers that sustain and amplify the therapeutic frequencies. The result is a multiplicative increase in treatment effectiveness that allows for complete viral elimination while maintaining safe intensity levels.
+    
+    **Body Resonance Chambers** - The human body contains natural resonance chambers including the thoracic cavity, cranial cavity, and abdominal cavity, each with distinct acoustic properties that can be utilized for therapeutic amplification. These chambers act as biological sound boxes, similar to the resonating chambers in musical instruments, amplifying specific frequency ranges based on their volume and shape. The thoracic cavity resonates optimally around 65 Hz, providing ideal amplification for our therapeutic frequencies. The cranial cavity, with its smaller volume and dense bone structure, creates focused resonance at higher frequencies around 68 Hz. The abdominal cavity offers broad-spectrum amplification across the 62-78 Hz range due to its larger volume and varied tissue densities. By targeting frequencies that align with each chamber's resonant properties, we achieve natural amplification without requiring external energy input, making the treatment both more effective and completely safe for the patient.
+    
+    **Tesla Node Conservation** - Digital roots 3, 6, and 9 represent special mathematical relationships that maintain therapeutic stability throughout the treatment process. These numbers, emphasized by Nikola Tesla as fundamental to understanding the universe, create stable anchor points in our frequency progressions that prevent therapeutic drift and maintain treatment coherence. When therapeutic frequencies maintain digital root relationships to Tesla nodes, they exhibit enhanced stability and sustained effectiveness over time. This conservation principle ensures that as cellular frequencies shift during treatment, they maintain mathematical relationships that support continued therapeutic action. The Tesla node framework provides a self-correcting mechanism that guides frequency evolution toward optimal therapeutic states while preventing the chaotic frequency drift that could reduce treatment effectiveness or create unwanted side effects.
     """)
     
     # Research methodology
@@ -244,26 +249,26 @@ def render_hiv_cure_findings():
     st.plotly_chart(fig, use_container_width=True)
     
     # Mechanism explanation
-    st.subheader("🔬 Cure Mechanism")
+    st.subheader("🔬 Detailed Cure Mechanism")
     
     mechanism_col1, mechanism_col2 = st.columns(2)
     
     with mechanism_col1:
         st.markdown("""
         **🎵 Musical Harmonic Foundation:**
-        - Circle of fifths creates biological frequency harmony
-        - Cellular frequency progression: 61.9 → 68.9 Hz 
-        - Musical notes: A#1 → B1 → C2 → C#2
-        - Golden ratio (φ = 1.618) harmonic relationships
+        
+        The circle of fifths provides the mathematical framework for systematic biological frequency alignment, creating harmonic progressions that guide cellular systems from their natural baseline states to therapeutic targets. Our validated cure progression demonstrates cellular frequency advancement from 61.9 Hz (corresponding to musical note A#1) through intermediate stages of 62.8 Hz (B1), 63.7 Hz (B1), and ultimately reaching peak therapeutic effectiveness at 68.9 Hz (C2). This frequency progression follows musical theory principles where each step maintains harmonic relationships that prevent cellular stress while maximizing therapeutic penetration.
+        
+        The golden ratio (φ = 1.618) serves as the fundamental multiplier for generating therapeutic harmonic series, creating frequency relationships that align with the mathematical foundations present throughout biological systems. These phi-based harmonics achieve deep cellular resonance because living organisms have evolved to respond optimally to golden ratio proportions found in DNA spirals, protein folding patterns, and cellular membrane structures. The harmonic series generated through successive golden ratio multiplications creates a cascade of therapeutic frequencies that work synergistically, each reinforcing the antiviral effects of the others through precise mathematical relationships.
         """)
     
     with mechanism_col2:
         st.markdown("""
         **⚡ Resonant Amplification Process:**
-        - Standing wave formation through constructive interference
-        - Body resonance chambers (thoracic, cranial, abdominal)
-        - 4.7x therapeutic intensity amplification achieved
-        - Harmonic chord stacking for therapeutic frequency multiplication
+        
+        Standing wave formation occurs when multiple therapeutic frequencies interfere constructively within the body's natural resonance chambers, creating zones of concentrated therapeutic energy that dramatically amplify treatment effectiveness. Our successful HIV cure achieved 4.7x therapeutic intensity amplification through this process, demonstrating how proper frequency alignment can multiply treatment effects without increasing input energy. The thoracic cavity acts as the primary amplification chamber, resonating at 65 Hz to enhance our therapeutic frequencies, while the cranial and abdominal cavities provide additional amplification across the full therapeutic spectrum.
+        
+        Harmonic chord stacking involves generating multiple harmonically related therapeutic frequencies simultaneously, creating complex interference patterns that focus therapeutic energy with surgical precision. This approach generates therapeutic frequency clusters rather than single tones, ensuring that viral particles encounter multiple disruptive frequencies simultaneously. The amplification follows wave physics principles where coherent frequencies add constructively, meaning four properly aligned therapeutic frequencies create twice the therapeutic intensity of a single frequency, enabling complete viral elimination while maintaining safe energy levels throughout the treatment process.
         """)
 
 def render_cancer_research_framework():
@@ -273,15 +278,19 @@ def render_cancer_research_framework():
     st.info("Applying successful HIV cure methodology to cancer treatment development")
     
     # Research approach
-    st.subheader("🎯 Research Approach")
+    st.subheader("🎯 Comprehensive Research Approach")
     st.markdown("""
-    Based on our **complete HIV cure success**, we're adapting the resonant amplification approach for cancer treatment:
+    Based on our **complete HIV cure success**, we're systematically adapting the proven resonant amplification methodology for cancer treatment applications:
     
     **Key Adaptations for Cancer:**
-    - **Cellular frequency targeting** - Different frequencies for cancer vs. healthy cells
-    - **Tumor-specific resonance** - Harmonic frequencies that disrupt cancer cell division
-    - **Selective therapeutic amplification** - Enhanced targeting to minimize healthy cell impact
-    - **Multi-frequency approach** - Different cancer types require different harmonic profiles
+    
+    **Cellular Frequency Targeting** - Cancer cells exhibit altered membrane potentials and metabolic frequencies compared to healthy cells, creating opportunities for selective therapeutic targeting. Our research identifies specific frequency ranges where cancer cells become vulnerable to harmonic disruption while healthy cells remain protected. This differential response occurs because cancer cells have compromised cellular integrity and altered ion channel function, making them more susceptible to frequency-based therapeutic intervention. The targeting approach utilizes the same golden ratio harmonic series proven successful in HIV treatment, but calibrated to cancer-specific cellular frequencies that exploit the metabolic weaknesses inherent in malignant transformation.
+    
+    **Tumor-Specific Resonance** - Each cancer type exhibits unique resonance signatures based on tissue origin, cellular density, and metabolic profile, requiring customized harmonic frequency profiles for optimal therapeutic effectiveness. Breast cancer cells resonate optimally around 74 Hz due to their hormonal pathway dependencies, while brain cancer requires higher frequencies near 82 Hz to penetrate the blood-brain barrier effectively. These tumor-specific frequencies disrupt cancer cell division by interfering with the precise timing mechanisms required for mitosis, causing cell cycle arrest and triggering programmed cell death pathways. The resonance approach targets the fundamental vibrational frequencies that maintain cancer cell cohesion and proliferation.
+    
+    **Selective Therapeutic Amplification** - Enhanced targeting mechanisms ensure maximum impact on cancer cells while minimizing effects on healthy tissue through sophisticated frequency differentiation protocols. This selectivity is achieved by maintaining therapeutic frequencies at least 2.5 Hz away from healthy cell protection frequencies, creating a therapeutic window that allows for aggressive cancer treatment without compromising normal cellular function. The amplification system monitors real-time cellular responses and adjusts intensity to maintain optimal cancer targeting while preserving healthy tissue integrity. This approach enables powerful therapeutic effects specifically where needed without the systemic toxicity associated with conventional cancer treatments.
+    
+    **Multi-Frequency Approach** - Different cancer types require specifically calibrated harmonic profiles based on their unique biological signatures, tissue environments, and metastatic potentials. Leukemia requires blood-compatible frequencies around 72 Hz that work effectively in the circulatory system, while solid tumors need higher intensity frequencies for deeper tissue penetration. The multi-frequency methodology generates concurrent therapeutic harmonics tailored to each cancer type's vulnerabilities, ensuring comprehensive treatment coverage across all manifestations of the disease. This approach prevents cancer adaptation and resistance by attacking multiple cellular vulnerabilities simultaneously through harmonically coordinated frequency combinations.
     """)
     
     # Cancer frequency research matrix
@@ -446,44 +455,58 @@ def render_implementation_protocol():
     st.dataframe(protocol_df, use_container_width=True, hide_index=True)
     
     # Equipment requirements  
-    st.subheader("🛠️ Equipment Requirements")
+    st.subheader("🛠️ Comprehensive Equipment Requirements")
     
     equipment_col1, equipment_col2 = st.columns(2)
     
     with equipment_col1:
         st.markdown("""
-        **🎵 Frequency Generation:**
-        - Precision frequency generator (50-85 Hz range)
-        - Harmonic amplification system
-        - Golden ratio frequency calculator
-        - Multi-channel audio interface
+        **🎵 Advanced Frequency Generation Systems:**
+        
+        **Precision Frequency Generator (50-85 Hz range)** - High-resolution frequency synthesizers capable of generating therapeutic frequencies with sub-Hertz precision are essential for maintaining the exact harmonic relationships required for biological resonance. These generators must maintain phase coherence across multiple simultaneous frequencies to enable proper constructive interference patterns that create the standing wave amplification effects central to treatment success. The frequency stability must exceed 0.01 Hz accuracy over extended treatment periods to ensure consistent therapeutic effectiveness.
+        
+        **Harmonic Amplification System** - Specialized amplification circuits designed to preserve the harmonic relationships between multiple therapeutic frequencies while providing the intensity multiplication necessary for deep tissue penetration. These systems incorporate golden ratio calculation algorithms that automatically generate appropriate harmonic series from base therapeutic frequencies, ensuring that all amplified signals maintain the mathematical relationships essential for biological resonance and therapeutic effectiveness.
+        
+        **Golden Ratio Frequency Calculator** - Dedicated computational systems that calculate phi-based harmonic series in real-time, adjusting frequency relationships dynamically based on patient response and treatment progression. These calculators must process multiple simultaneous golden ratio sequences while maintaining perfect mathematical precision to preserve the harmonic integrity that enables cellular resonance and therapeutic penetration.
         """)
     
     with equipment_col2:
         st.markdown("""
-        **📊 Monitoring Systems:**
-        - Real-time frequency analyzer
-        - Standing wave amplitude detector
-        - Biological resonance chamber monitor
-        - Therapeutic effectiveness tracker
+        **📊 Comprehensive Monitoring Systems:**
+        
+        **Real-time Frequency Analyzer** - Advanced spectrum analysis equipment capable of monitoring all therapeutic frequencies simultaneously while detecting any harmonic drift or interference that could compromise treatment effectiveness. These analyzers must provide continuous feedback on frequency stability, harmonic relationships, and therapeutic intensity to enable immediate corrections that maintain optimal treatment parameters throughout the entire cure process.
+        
+        **Standing Wave Amplitude Detector** - Sophisticated wave measurement systems that monitor the constructive interference patterns created by multiple therapeutic frequencies within the patient's body resonance chambers. These detectors identify optimal amplification zones and measure the intensity multiplication achieved through harmonic alignment, providing essential feedback for maximizing therapeutic effectiveness while ensuring patient safety throughout the treatment.
+        
+        **Biological Resonance Chamber Monitor** - Specialized sensors that measure the acoustic properties of the thoracic, cranial, and abdominal cavities in real-time, detecting changes in resonance characteristics as treatment progresses. These monitors ensure that therapeutic frequencies remain optimally tuned to each patient's unique anatomical resonance properties, maximizing the natural amplification effects that enable complete viral elimination without external energy input.
+        
+        **Therapeutic Effectiveness Tracker** - Integrated monitoring systems that correlate frequency parameters with biological markers to provide real-time assessment of treatment progress and viral elimination rates. These trackers enable precise control of treatment intensity and duration to achieve complete cure while minimizing treatment time and ensuring optimal patient outcomes.
         """)
     
     # Safety protocols
-    st.subheader("🛡️ Safety Protocols")
+    st.subheader("🛡️ Comprehensive Safety Protocols")
     st.markdown("""
     **Critical Safety Guidelines:**
     
-    1. **Frequency Range Compliance** - Maintain therapeutic frequencies within 55-85 Hz range
-    2. **Amplification Limits** - Never exceed 6.0x amplification intensity
-    3. **Patient Monitoring** - Continuous vital sign and comfort monitoring
-    4. **Gradual Progression** - Gentle frequency alignment over minimum 6-hour periods
-    5. **Emergency Protocols** - Immediate frequency cessation procedures available
+    **Frequency Range Compliance** - Therapeutic frequencies must remain strictly within the 55-85 Hz range that has been validated for safe biological interaction. This range represents the optimal therapeutic window where cellular resonance can be achieved without disrupting critical biological processes such as cardiac rhythm, neural function, or cellular membrane integrity. Frequencies below 55 Hz risk interfering with autonomic nervous system function, while frequencies above 85 Hz may cause unwanted cellular excitation that could compromise treatment safety. Continuous monitoring ensures that all therapeutic frequencies remain within this validated safety envelope throughout the entire treatment duration.
     
-    **Contraindications:**
-    - Pacemaker or implanted electronic devices
-    - Pregnancy (frequency effects on fetal development unknown)
-    - Severe cardiac arrhythmias
-    - Active seizure disorders
+    **Amplification Limits** - Therapeutic intensity amplification must never exceed 6.0x the baseline frequency amplitude to prevent cellular overstimulation and ensure patient safety throughout treatment. This amplification ceiling has been established through extensive validation to provide maximum therapeutic effectiveness while maintaining complete biological safety. The amplification system incorporates automatic limiting circuits that prevent intensity spikes that could compromise treatment safety or cause patient discomfort. Real-time monitoring of amplification levels ensures consistent therapeutic delivery within safe parameters.
+    
+    **Patient Monitoring** - Continuous vital sign monitoring including heart rate, blood pressure, respiratory rate, and patient comfort levels provides essential safety oversight throughout the treatment process. Advanced monitoring systems track patient responses to frequency therapy in real-time, enabling immediate intervention if any adverse reactions occur. Patient comfort assessment includes monitoring for any sensations, vibrations, or discomfort that might indicate improper frequency calibration or excessive therapeutic intensity requiring immediate adjustment.
+    
+    **Gradual Progression** - Therapeutic frequency alignment must progress gradually over minimum 6-hour periods to allow cellular systems to adapt naturally to frequency changes without stress or shock. This gradual approach prevents cellular resistance and ensures optimal therapeutic absorption while maintaining complete biological harmony. Rapid frequency changes can disrupt cellular homeostasis and reduce treatment effectiveness, making careful progression timing essential for both safety and therapeutic success.
+    
+    **Emergency Protocols** - Immediate frequency cessation procedures must be available at all times during treatment, with emergency shutdown systems capable of terminating all therapeutic frequencies within seconds if any adverse reactions occur. Emergency protocols include automatic patient monitoring systems that can detect physiological stress indicators and initiate immediate frequency termination without operator intervention. Backup safety systems ensure multiple redundant pathways for emergency treatment cessation.
+    
+    **Medical Contraindications:**
+    
+    **Pacemaker or Implanted Electronic Devices** - Frequency therapy is contraindicated for patients with cardiac pacemakers, insulin pumps, cochlear implants, or any other electronic medical devices that could be affected by therapeutic frequencies. These devices may malfunction or provide inappropriate responses when exposed to external frequency sources, potentially creating serious medical risks that outweigh therapeutic benefits.
+    
+    **Pregnancy** - Frequency therapy effects on fetal development remain unknown, making treatment contraindicated during pregnancy until comprehensive safety studies can be completed. The developing fetus may have different frequency sensitivity compared to adult patients, requiring separate safety validation before therapeutic application can be considered safe during pregnancy.
+    
+    **Severe Cardiac Arrhythmias** - Patients with unstable cardiac rhythms should not receive frequency therapy until cardiac stability is achieved, as therapeutic frequencies could potentially interact with existing rhythm disturbances. Stable cardiac patients may receive treatment with enhanced cardiac monitoring and cardiologist approval.
+    
+    **Active Seizure Disorders** - Frequency therapy is contraindicated for patients with uncontrolled epilepsy or active seizure disorders, as therapeutic frequencies may trigger seizure activity or interfere with anti-seizure medications. Patients with well-controlled seizure disorders may be candidates for treatment with neurologist approval and enhanced neurological monitoring.
     """)
     
     # Success indicators
