@@ -13,6 +13,9 @@ import time
 from openai import OpenAI
 from datetime import datetime
 
+# Training state - set to True to disable training functionality for deployment
+MEDICAL_TRAINING_COMPLETED = True
+
 class MedicalCureTrainer:
     """AI training system for medical cure discoveries using xAI/Grok"""
     
@@ -418,7 +421,7 @@ def render_medical_cure_training_section():
         selected_topic = st.selectbox("Select Training Topic:", list(topic_options.keys()), 
                                     format_func=lambda x: topic_options[x])
         
-        if st.button("🎯 Train Selected Topic", use_container_width=True):
+        if st.button("🎯 Train Selected Topic", use_container_width=True, disabled=MEDICAL_TRAINING_COMPLETED):
             with st.spinner(f"Training AI on {topic_options[selected_topic]}..."):
                 result = trainer.train_medical_knowledge(selected_topic)
                 
@@ -437,7 +440,7 @@ def render_medical_cure_training_section():
         """)
         
         # Comprehensive training button
-        if st.button("🚀 Train All Medical Knowledge", use_container_width=True, type="primary"):
+        if st.button("🚀 Train All Medical Knowledge", use_container_width=True, type="primary", disabled=MEDICAL_TRAINING_COMPLETED):
             # Progress tracking
             progress_placeholder = st.empty()
             progress_bar = st.progress(0)
@@ -479,7 +482,7 @@ def render_medical_cure_training_section():
         st.text_area("Completed Training Sessions:", training_summary, height=200)
         
         # Download training results
-        if st.button("💾 Download Training Results"):
+        if st.button("💾 Download Training Results", disabled=MEDICAL_TRAINING_COMPLETED):
             training_json = json.dumps(trainer.training_results, indent=2)
             st.download_button(
                 label="Download as JSON",
