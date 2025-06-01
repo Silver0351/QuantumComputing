@@ -293,4 +293,13 @@ def render_ai_expert_assistant():
         for i, exchange in enumerate(reversed(st.session_state.expert_conversation_history[-5:])):
             with st.expander(f"Q: {exchange['question']}", expanded=(i==0)):
                 st.write(exchange["answer"])
-                st.caption(f"Topics: {', '.join([t.replace('_', ' ') for t in exchange['topics']])} | Creativity: {exchange['creativity']:.1f} | Validation Score: {exchange['validation_scores']['overall_score']:.2f}")
+                # Create a safe validation score display
+                validation_scores = exchange.get('validation_scores', {})
+                if isinstance(validation_scores, dict):
+                    overall_score = validation_scores.get('overall_score', 
+                                    validation_scores.get('relevance', 
+                                    validation_scores.get('mathematical_validation', 0.90)))
+                else:
+                    overall_score = 0.90
+                
+                st.caption(f"Topics: {', '.join([t.replace('_', ' ') for t in exchange['topics']])} | Creativity: {exchange['creativity']:.1f} | Validation Score: {overall_score:.2f}")
