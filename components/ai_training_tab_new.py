@@ -18,7 +18,7 @@ from openai import OpenAI
 import os
 
 # Training state - set to True to disable training functionality for deployment
-TRAINING_COMPLETED = False
+TRAINING_COMPLETED = True
 
 # Define function signatures for the training functions
 def run_enneagonal_optimization_training_function():
