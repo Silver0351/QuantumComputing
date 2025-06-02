@@ -96,6 +96,12 @@ try:
         run_wave_fusion_training,
         run_wave_fusion_proofs_training
     )
+    # Import the Universal Solution Engine training module
+    from components.universal_solution_engine_training import (
+        run_universal_solution_engine_comprehensive_training,
+        generate_training_report,
+        check_xai_api_key
+    )
     # Import the specialized 19-element framework training module
     from components.nineteen_element_training import (
         run_19element_framework_training,
@@ -2827,6 +2833,72 @@ def render_ai_training_tab():
             # Show recent training activity
             st.subheader("Recent Training Activity")
             st.markdown("All training modules have been completed. The system has fully absorbed the mathematical and theoretical concepts.")
+        
+        # Add comprehensive Universal Solution Engine training section
+        st.markdown("---")
+        st.subheader("🚀 Universal Solution Engine Comprehensive Training")
+        st.markdown("""
+        **One-Click Complete Training System**
+        
+        Train the AI assistant on the complete Universal Solution Engine framework including:
+        - Convergence tensor mathematics and Tesla pattern optimization
+        - Cross-domain validation results (Medical, Engineering, Financial, Environmental, Social)
+        - Mathematical proofs and deterministic problem-solving methodology
+        - Implementation guidelines and best practices
+        """)
+        
+        col1, col2 = st.columns([2, 1])
+        
+        with col1:
+            if st.button("🎯 Train Complete Universal Solution Engine Framework", 
+                        key="comprehensive_training", 
+                        help="Train all Universal Solution Engine concepts in one comprehensive session using XAI/Grok"):
+                
+                # Check XAI API key
+                if not check_xai_api_key():
+                    st.error("XAI API key required for comprehensive training. Please provide your XAI API key to enable this functionality.")
+                else:
+                    # Create progress tracking
+                    progress_placeholder = st.empty()
+                    st.session_state.training_progress_placeholder = progress_placeholder
+                    
+                    # Run comprehensive training
+                    with st.spinner("Running comprehensive Universal Solution Engine training..."):
+                        training_results = run_universal_solution_engine_comprehensive_training()
+                    
+                    # Display results
+                    if training_results['success']:
+                        st.success(f"✅ Comprehensive training completed successfully! Success rate: {training_results['success_rate']:.1f}%")
+                        
+                        # Show training summary
+                        st.subheader("Training Summary")
+                        summary = training_results['training_summary']
+                        st.write(f"**Framework Coverage:** {summary['framework_coverage']}")
+                        st.write(f"**Domains Covered:** {', '.join(summary['domains_covered'])}")
+                        st.write(f"**Mathematical Proofs:** {summary['mathematical_proofs']}")
+                        st.write(f"**Efficiency Metrics:** {summary['efficiency_metrics']}")
+                        
+                        # Generate and display comprehensive report
+                        report = generate_training_report(training_results)
+                        with st.expander("View Detailed Training Report", expanded=False):
+                            st.markdown(report)
+                            
+                        # Show section-by-section results
+                        if st.checkbox("Show detailed section results"):
+                            for result in training_results['training_results']:
+                                if result['status'] == 'success':
+                                    st.success(f"✅ {result['section']}")
+                                    with st.expander(f"Response for {result['section']}"):
+                                        st.write(result['response'])
+                                else:
+                                    st.error(f"❌ {result['section']}: {result.get('error', 'Unknown error')}")
+                    else:
+                        st.error(f"❌ Training failed: {training_results.get('error', 'Unknown error')}")
+                        
+        with col2:
+            st.info("**Training Status**\n\nThis comprehensive training covers all Universal Solution Engine components in a single session, providing complete knowledge transfer for deterministic problem-solving across multiple domains.")
+        
+        st.markdown("---")
         
         # Allow selecting a training area
         tab_category = st.radio("Select Training Area", [
