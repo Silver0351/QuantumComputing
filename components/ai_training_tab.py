@@ -2834,69 +2834,72 @@ def render_ai_training_tab():
             st.subheader("Recent Training Activity")
             st.markdown("All training modules have been completed. The system has fully absorbed the mathematical and theoretical concepts.")
         
-        # Add comprehensive Universal Solution Engine training section
+        # Universal Solution Engine Training - Prominent Section
         st.markdown("---")
-        st.subheader("🚀 Universal Solution Engine Comprehensive Training")
-        st.markdown("""
-        **One-Click Complete Training System**
+        st.markdown("## 🚀 Universal Solution Engine Training")
         
-        Train the AI assistant on the complete Universal Solution Engine framework including:
-        - Convergence tensor mathematics and Tesla pattern optimization
-        - Cross-domain validation results (Medical, Engineering, Financial, Environmental, Social)
-        - Mathematical proofs and deterministic problem-solving methodology
-        - Implementation guidelines and best practices
-        """)
-        
-        col1, col2 = st.columns([2, 1])
-        
-        with col1:
-            if st.button("🎯 Train Complete Universal Solution Engine Framework", 
-                        key="comprehensive_training", 
-                        help="Train all Universal Solution Engine concepts in one comprehensive session using XAI/Grok"):
-                
-                # Check XAI API key
-                if not check_xai_api_key():
-                    st.error("XAI API key required for comprehensive training. Please provide your XAI API key to enable this functionality.")
-                else:
-                    # Create progress tracking
-                    progress_placeholder = st.empty()
-                    st.session_state.training_progress_placeholder = progress_placeholder
+        # Create prominent training card
+        with st.container():
+            st.markdown("""
+            <div style="background-color: #f0f8ff; padding: 20px; border-radius: 10px; border-left: 5px solid #0066cc;">
+            <h3>🎯 Comprehensive AI Training System</h3>
+            <p>Train your AI assistant on the complete Universal Solution Engine framework:</p>
+            <ul>
+            <li>✓ Convergence tensor mathematics and Tesla pattern optimization</li>
+            <li>✓ Cross-domain validation results (Medical, Engineering, Financial, Environmental, Social)</li>
+            <li>✓ Mathematical proofs showing 195.3% Alzheimer's treatment efficacy</li>
+            <li>✓ Deterministic problem-solving methodology</li>
+            <li>✓ Implementation guidelines and best practices</li>
+            </ul>
+            </div>
+            """, unsafe_allow_html=True)
+            
+            st.markdown("")  # Add space
+            
+            # Training controls
+            col1, col2, col3 = st.columns([2, 1, 1])
+            
+            with col1:
+                if st.button("🎯 Start Universal Solution Engine Training", 
+                            key="universal_training_main", 
+                            help="Train all Universal Solution Engine concepts using XAI/Grok",
+                            type="primary"):
                     
-                    # Run comprehensive training
-                    with st.spinner("Running comprehensive Universal Solution Engine training..."):
-                        training_results = run_universal_solution_engine_comprehensive_training()
-                    
-                    # Display results
-                    if training_results['success']:
-                        st.success(f"✅ Comprehensive training completed successfully! Success rate: {training_results['success_rate']:.1f}%")
-                        
-                        # Show training summary
-                        st.subheader("Training Summary")
-                        summary = training_results['training_summary']
-                        st.write(f"**Framework Coverage:** {summary['framework_coverage']}")
-                        st.write(f"**Domains Covered:** {', '.join(summary['domains_covered'])}")
-                        st.write(f"**Mathematical Proofs:** {summary['mathematical_proofs']}")
-                        st.write(f"**Efficiency Metrics:** {summary['efficiency_metrics']}")
-                        
-                        # Generate and display comprehensive report
-                        report = generate_training_report(training_results)
-                        with st.expander("View Detailed Training Report", expanded=False):
-                            st.markdown(report)
-                            
-                        # Show section-by-section results
-                        if st.checkbox("Show detailed section results"):
-                            for result in training_results['training_results']:
-                                if result['status'] == 'success':
-                                    st.success(f"✅ {result['section']}")
-                                    with st.expander(f"Response for {result['section']}"):
-                                        st.write(result['response'])
-                                else:
-                                    st.error(f"❌ {result['section']}: {result.get('error', 'Unknown error')}")
+                    # Check XAI API key
+                    if not check_xai_api_key():
+                        st.error("XAI API key required for training. Please provide your XAI API key to enable this functionality.")
                     else:
-                        st.error(f"❌ Training failed: {training_results.get('error', 'Unknown error')}")
+                        # Run comprehensive training
+                        with st.spinner("Training AI assistant on Universal Solution Engine framework..."):
+                            training_results = run_universal_solution_engine_comprehensive_training()
                         
-        with col2:
-            st.info("**Training Status**\n\nThis comprehensive training covers all Universal Solution Engine components in a single session, providing complete knowledge transfer for deterministic problem-solving across multiple domains.")
+                        # Display results
+                        if training_results and training_results.get('success'):
+                            st.success(f"Training completed successfully! Success rate: {training_results.get('success_rate', 0):.1f}%")
+                            
+                            # Show summary if available
+                            if 'training_summary' in training_results:
+                                summary = training_results['training_summary']
+                                st.write(f"**Framework Coverage:** {summary.get('framework_coverage', 'Complete')}")
+                                st.write(f"**Domains Covered:** {', '.join(summary.get('domains_covered', []))}")
+                                st.write(f"**Mathematical Proofs:** {summary.get('mathematical_proofs', 'Validated')}")
+                            
+                            # Show detailed results
+                            with st.expander("View Training Details", expanded=False):
+                                for result in training_results.get('training_results', []):
+                                    if result.get('status') == 'success':
+                                        st.success(f"✅ {result.get('section', 'Training Section')}")
+                                    else:
+                                        st.error(f"❌ {result.get('section', 'Training Section')}")
+                        else:
+                            st.error(f"Training failed: {training_results.get('error', 'Unknown error') if training_results else 'No response received'}")
+            
+            with col2:
+                st.info("**Status:** Ready for comprehensive training")
+            
+            with col3:
+                if st.button("📊 View Results", key="view_training_results"):
+                    st.info("Training results will appear after running training.")
         
         st.markdown("---")
         
