@@ -2902,6 +2902,7 @@ def render_ai_training_tab():
         
         # Allow selecting a training area
         tab_category = st.radio("Select Training Area", [
+            "Universal Solution Engine",
             "Core Frameworks",
             "Pattern Systems",
             "Advanced Framework",
@@ -2955,7 +2956,52 @@ def render_ai_training_tab():
             new_tabs_available = False
         
         # Dynamically show tabs based on selected category
-        if tab_category == "Core Frameworks":
+        if tab_category == "Universal Solution Engine":
+            # Render Universal Solution Engine training interface
+            st.subheader("🚀 Universal Solution Engine Training")
+            st.markdown("""
+            **Comprehensive Framework Training**
+            
+            This training module covers the complete Universal Solution Engine framework:
+            - Convergence tensor mathematics
+            - Tesla pattern optimization 
+            - Cross-domain validation results
+            - Mathematical proofs and implementation methodology
+            """)
+            
+            # Check XAI API key availability
+            if not check_xai_api_key():
+                st.warning("XAI API key required for Universal Solution Engine training.")
+                st.info("Please provide your XAI API key to enable comprehensive training functionality.")
+            else:
+                col1, col2 = st.columns([2, 1])
+                
+                with col1:
+                    if st.button("🎯 Start Comprehensive Training", key="use_comprehensive"):
+                        with st.spinner("Running Universal Solution Engine comprehensive training..."):
+                            training_results = run_universal_solution_engine_comprehensive_training()
+                        
+                        if training_results['success']:
+                            st.success(f"Training completed! Success rate: {training_results['success_rate']:.1f}%")
+                            
+                            summary = training_results['training_summary']
+                            st.write(f"**Framework Coverage:** {summary['framework_coverage']}")
+                            st.write(f"**Domains Covered:** {', '.join(summary['domains_covered'])}")
+                            st.write(f"**Mathematical Proofs:** {summary['mathematical_proofs']}")
+                            
+                            with st.expander("View Detailed Results"):
+                                for result in training_results['training_results']:
+                                    if result['status'] == 'success':
+                                        st.success(f"✅ {result['section']}")
+                                    else:
+                                        st.error(f"❌ {result['section']}")
+                        else:
+                            st.error(f"Training failed: {training_results.get('error', 'Unknown error')}")
+                
+                with col2:
+                    st.info("**Status:** Ready for comprehensive training covering all Universal Solution Engine components.")
+            
+        elif tab_category == "Core Frameworks":
             train_tab1, train_tab2, train_tab3, train_tab4 = st.tabs([
                 "Standard Training",
                 "Theoretical Innovation",
