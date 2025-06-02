@@ -1057,9 +1057,9 @@ def main():
                            help="Investment opportunity presentation for Solid State AI Brain Architecture"):
             st.session_state.active_tab = "Sales Presentation"
             
-        if st.sidebar.button("📋 Publication Ready", key="nav_publication_ready", use_container_width=True,
+        if st.sidebar.button("📋 Publication Ready P=NP Resolution", key="nav_publication_ready", use_container_width=True,
                            help="Comprehensive P=NP resolution documentation with mathematical proofs and empirical validation for peer review submission"):
-            st.session_state.active_tab = "Publication Ready"
+            st.session_state.active_tab = "Publication Ready P=NP Resolution"
             
         st.sidebar.markdown("---")
 
@@ -1613,13 +1613,13 @@ def main():
                 st.error(f"Error loading Sales Presentation: {str(e)}")
                 st.info("The Sales Presentation provides a comprehensive investment opportunity presentation for the Solid State AI Brain Architecture.")
 
-        elif st.session_state.active_tab == "Publication Ready":
+        elif st.session_state.active_tab == "Publication Ready P=NP Resolution":
             try:
                 # Render the Publication Ready tab
                 display_publication_ready_tab()
             except Exception as e:
-                st.error(f"Error loading Publication Ready tab: {str(e)}")
-                st.info("The Publication Ready tab provides comprehensive P=NP resolution documentation with mathematical proofs and empirical validation for peer review submission.")
+                st.error(f"Error loading Publication Ready P=NP Resolution tab: {str(e)}")
+                st.info("The Publication Ready P=NP Resolution tab provides comprehensive P=NP resolution documentation with mathematical proofs and empirical validation for peer review submission.")
 
         
         elif st.session_state.active_tab == "Harmonic Modulation Framework":
