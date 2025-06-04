@@ -94,6 +94,7 @@ from components.tree_of_life_flutter_chaos_tab import render_tree_of_life_flutte
 from components.nutritional_algorithm_enhancement import render_nutritional_algorithm_enhancement_tab
 from components.sonogenetic_animal_communication import render_sonogenetic_animal_communication_tab
 from components.publication_ready_tab import display_publication_ready_tab
+from components.crispr_precision_research_tab import show_crispr_precision_research_tab
 
 from components.benchmark_suite_tab import render_benchmark_suite_tab
 from components.ai_brain_architecture_tab import render_ai_brain_architecture_tab
@@ -1061,6 +1062,10 @@ def main():
                            help="Comprehensive P=NP resolution documentation with mathematical proofs and empirical validation for peer review submission"):
             st.session_state.active_tab = "Publication Ready P=NP Resolution"
             
+        if st.sidebar.button("🧬 CRISPR Precision Control Framework", key="nav_crispr_research", use_container_width=True,
+                           help="Scientifically validated CRISPR precision control methodology for enhanced gene editing with ultrasonic guidance and fluid medium optimization"):
+            st.session_state.active_tab = "CRISPR Precision Control Framework"
+            
         st.sidebar.markdown("---")
 
         # Main navigation section
@@ -1621,6 +1626,13 @@ def main():
                 st.error(f"Error loading Publication Ready P=NP Resolution tab: {str(e)}")
                 st.info("The Publication Ready P=NP Resolution tab provides comprehensive P=NP resolution documentation with mathematical proofs and empirical validation for peer review submission.")
 
+        elif st.session_state.active_tab == "CRISPR Precision Control Framework":
+            try:
+                # Render the CRISPR Precision Control Framework tab
+                show_crispr_precision_research_tab()
+            except Exception as e:
+                st.error(f"Error loading CRISPR Precision Control Framework tab: {str(e)}")
+                st.info("The CRISPR Precision Control Framework provides scientifically validated methodology for enhanced gene editing with ultrasonic guidance and fluid medium optimization.")
         
         elif st.session_state.active_tab == "Harmonic Modulation Framework":
             try:
