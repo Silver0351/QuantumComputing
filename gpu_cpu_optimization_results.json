@@ -1,0 +1,30 @@
+{
+  "memory_tests": [
+    {
+      "allocated_size": 40.0,
+      "allocation_time": 6.4373016357421875e-06,
+      "efficiency_gain": 0.6,
+      "processor_used": "cpu"
+    },
+    {
+      "allocated_size": 200.0,
+      "allocation_time": 1.430511474609375e-06,
+      "efficiency_gain": 0.6,
+      "processor_used": "cpu"
+    },
+    {
+      "allocated_size": 400.0,
+      "allocation_time": 1.1920928955078125e-06,
+      "efficiency_gain": 0.6,
+      "processor_used": "cpu"
+    },
+    {
+      "allocated_size": 800.0,
+      "allocation_time": 1.430511474609375e-06,
+      "efficiency_gain": 0.6,
+      "processor_used": "cpu"
+    }
+  ],
+  "processing_tests": [
+    {
+      "result": 
