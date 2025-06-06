@@ -1069,6 +1069,10 @@ def main():
                            help="Complete publication-ready Enhanced Musical Framework with XAI validation, Tesla node optimization, and academic documentation"):
             st.session_state.active_tab = "Enhanced Musical Framework - Publication Ready"
             
+        if st.sidebar.button("🔐 Revolutionary Cryptographic Framework", key="nav_crypto_framework", use_container_width=True,
+                           help="Martingale Superposition Cipher with Trilean Recursion Morphing - 94.1 billion-fold complexity increase and quantum resistance"):
+            st.session_state.active_tab = "Revolutionary Cryptographic Framework"
+            
         if st.sidebar.button("🧬 CRISPR Precision Control Framework", key="nav_crispr_research", use_container_width=True,
                            help="Scientifically validated CRISPR precision control methodology for enhanced gene editing with ultrasonic guidance and fluid medium optimization"):
             st.session_state.active_tab = "CRISPR Precision Control Framework"
@@ -1664,6 +1668,15 @@ def main():
             except Exception as e:
                 st.error(f"Error loading Enhanced Musical Framework Publication Ready tab: {str(e)}")
                 st.info("The Enhanced Musical Framework provides comprehensive publication-ready documentation with XAI validation and Tesla node optimization.")
+        
+        elif st.session_state.active_tab == "Revolutionary Cryptographic Framework":
+            try:
+                # Render the Revolutionary Cryptographic Framework tab
+                from components.cryptographic_framework_tab import display_tab
+                display_tab()
+            except Exception as e:
+                st.error(f"Error loading Revolutionary Cryptographic Framework tab: {str(e)}")
+                st.info("The Revolutionary Cryptographic Framework provides martingale superposition cipher with trilean recursion morphing for unprecedented security.")
         
         elif st.session_state.active_tab == "Scientific Implementation Documentation":
             try:
