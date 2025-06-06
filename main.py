@@ -94,6 +94,7 @@ from components.tree_of_life_flutter_chaos_tab import render_tree_of_life_flutte
 from components.nutritional_algorithm_enhancement import render_nutritional_algorithm_enhancement_tab
 from components.sonogenetic_animal_communication import render_sonogenetic_animal_communication_tab
 from components.publication_ready_tab import display_publication_ready_tab
+from components.pnp_resolution_tab import display_pnp_resolution_tab
 from components.crispr_precision_research_tab import show_crispr_precision_research_tab
 from components.higher_order_lie_group_tab import show_higher_order_lie_group_tab
 from components.scientific_documentation_tab import render_scientific_documentation_tab
@@ -1634,8 +1635,8 @@ def main():
 
         elif st.session_state.active_tab == "Publication Ready P=NP Resolution":
             try:
-                # Render the Publication Ready tab
-                display_publication_ready_tab()
+                # Render the dedicated P=NP Resolution tab
+                display_pnp_resolution_tab()
             except Exception as e:
                 st.error(f"Error loading Publication Ready P=NP Resolution tab: {str(e)}")
                 st.info("The Publication Ready P=NP Resolution tab provides comprehensive P=NP resolution documentation with mathematical proofs and empirical validation for peer review submission.")
