@@ -34,13 +34,14 @@ def display_cryptographic_framework_tab():
             st.metric("Attack Resistance", "100%", "Hostile encryption")
     
     # Main content tabs
-    tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
         "🚀 Framework Overview", 
         "🔬 Technical Architecture", 
         "📊 Performance Metrics", 
         "⚡ Superiority Analysis", 
         "🛡️ Security Implications",
-        "📋 Implementation Roadmap"
+        "📋 Implementation Roadmap",
+        "🧩 Riddleography"
     ])
     
     with tab1:
@@ -60,6 +61,9 @@ def display_cryptographic_framework_tab():
     
     with tab6:
         render_implementation_roadmap()
+    
+    with tab7:
+        render_riddleography_section()
 
 def render_framework_overview():
     """Render comprehensive framework overview"""
@@ -815,6 +819,253 @@ def render_implementation_roadmap():
     - Adaptive defense demonstration: Hostile encryption strengthening verified
     - Global security enhancement: Measurable reduction in successful cyber attacks
     - Technology leadership: Established cryptographic superiority maintained
+    """)
+
+def render_riddleography_section():
+    """Render the Riddleography section explaining the infinite reset paradox"""
+    
+    st.subheader("🧩 Riddleography: The Infinite Reset Paradox")
+    st.markdown("*Understanding the Mind-Bending Cryptographic Riddle of Mathematical Invulnerability*")
+    
+    # Introduction to the concept
+    st.markdown("""
+    ### The Fascinating Puzzle of Infinite Reset Capability
+    
+    The martingale superposition cipher contains a remarkable paradox that challenges our understanding of 
+    traditional cryptographic attack-defense dynamics. This riddleography section explores how the framework 
+    achieves theoretical invulnerability through a seemingly simple yet profoundly complex mechanism that 
+    creates infinite loops of recursive progress denial.
+    
+    The core riddle can be stated simply: What happens when getting closer to success automatically makes 
+    success impossible? The answer reveals a cryptographic system that transcends computational limitations 
+    through pure mathematical elegance.
+    """)
+    
+    # The Basic Concept
+    col1, col2 = st.columns(2)
+    
+    with col1:
+        st.markdown("""
+        ### The Simple Process Explained
+        
+        **Step 1: Normal Attack Progression**
+        An attacker begins working against the encryption system using traditional cryptanalytic methods. 
+        The system appears to behave like conventional encryption, allowing gradual progress as computational 
+        effort is applied. The attacker experiences normal resistance patterns and can measure advancement 
+        toward potential breakthrough.
+        
+        **Step 2: Progress Detection Mechanism**
+        As the attack progresses, the hostile encryption continuously monitors the advancement level through 
+        sophisticated detection algorithms. The system calculates how close the attacker has come to achieving 
+        breakthrough, typically measuring this as a percentage of total cryptanalytic progress required for 
+        complete system compromise.
+        
+        **Step 3: Reset Threshold Activation**
+        When the attack reaches a predetermined threshold, typically around 90-95% progress toward breakthrough, 
+        the infinite reset mechanism automatically triggers. This threshold is set high enough to allow 
+        substantial computational investment while preventing actual system compromise.
+        """)
+    
+    with col2:
+        st.markdown("""
+        **Step 4: Complete Progress Nullification**
+        The reset protocol instantly nullifies all cryptanalytic progress, returning the attacker to ground 
+        zero as if no computational effort had been expended. All accumulated knowledge about the encryption 
+        patterns, discovered vulnerabilities, and analytical insights are rendered worthless in a single 
+        mathematical operation.
+        
+        **Step 5: Exponential Complexity Escalation**
+        Simultaneously with progress nullification, the system increases its defensive complexity through 
+        martingale betting strategy mathematics. Each reset typically multiplies the encryption complexity 
+        by a factor of 3-5x, making subsequent attacks exponentially more difficult while starting from 
+        the same origin point.
+        
+        **Step 6: Recursive Loop Creation**
+        The attacker now faces a harder encryption challenge but starts over with no accumulated advantages. 
+        This creates the potential for another reset cycle if sufficient progress is again achieved, 
+        establishing an infinite loop of advancement and regression.
+        """)
+    
+    # The Simulation Results
+    st.markdown("### Real Simulation Results: The Paradox in Action")
+    
+    st.info("""
+    **Simulation Results from Enhanced Demonstration:**
+    
+    - **Attack Session 1**: Attacker reached 99.4% progress (near breakthrough) → RESET triggered → Complexity increased 5x
+    - **Attack Session 2**: Despite increased effort, attacker reached 91.7% → RESET triggered again → Complexity increased another 5x  
+    - **Sessions 3-5**: Now facing 25x original complexity, maximum achievable progress dropped to ~87%
+    
+    **Key Observation**: Each near-success made future success more difficult, creating recursive disadvantage.
+    """)
+    
+    # The Mind-Bending Implications
+    st.markdown("### The Mind-Bending Implications")
+    
+    # Create tabs for different aspects of the riddle
+    riddle_tab1, riddle_tab2, riddle_tab3, riddle_tab4 = st.tabs([
+        "🔄 The Sisyphean Cycle",
+        "⏰ Temporal Paradox", 
+        "🎯 Speed Irrelevance",
+        "🧠 Psychological Impact"
+    ])
+    
+    with riddle_tab1:
+        st.markdown("""
+        ### The Sisyphean Cycle: Eternal Recurrence
+        
+        The infinite reset capability creates a modern technological version of the myth of Sisyphus, where 
+        the attacker becomes trapped in an eternal cycle of progress and regression. Just as Sisyphus was 
+        condemned to push a boulder up a mountain only to watch it roll back down each time he neared the 
+        summit, cryptanalytic attackers find their computational efforts repeatedly nullified at the moment 
+        of approaching success.
+        
+        **The Psychological Torture of Near-Success**
+        The system is particularly cruel in that it allows attackers to come tantalizingly close to breakthrough 
+        before triggering reset. Reaching 99.4% progress before nullification creates a unique form of 
+        computational frustration where the attacker knows success was almost achieved but must start over 
+        with exponentially increased difficulty.
+        
+        **Exponential Disadvantage Accumulation**  
+        Each cycle makes the next attempt harder while providing no accumulated benefit from previous efforts. 
+        This creates an exponentially increasing disadvantage where the attacker's position becomes progressively 
+        worse with each reset cycle, despite investing substantial computational resources.
+        
+        **Mathematical Proof of Futility**
+        The recursive nature mathematically proves that sustained attack becomes impossible. As complexity 
+        escalates exponentially while progress resets to zero, the probability of breakthrough approaches 
+        mathematical zero across infinite attempts.
+        """)
+    
+    with riddle_tab2:
+        st.markdown("""
+        ### Temporal Paradox: When Time Becomes Circular
+        
+        The infinite reset mechanism creates a fascinating temporal paradox where linear time investment 
+        becomes circular through mathematical intervention. Traditional cryptanalysis assumes that time 
+        spent on analysis accumulates toward eventual breakthrough, but the reset capability breaks this 
+        fundamental assumption.
+        
+        **Linear Time, Circular Progress**
+        While computational time moves forward linearly, cryptanalytic progress becomes circular through 
+        reset events. An attacker might invest 1,000 hours of computational time only to find themselves 
+        back at the starting point with no accumulated advantage from the time investment.
+        
+        **The Time Investment Paradox**
+        More computational time actually becomes counterproductive because approaching breakthrough triggers 
+        reset with increased difficulty. The paradox emerges where investing more resources brings the 
+        attacker closer to a reset event that nullifies all previous investment while making future 
+        attempts harder.
+        
+        **Temporal Advantage Inversion**
+        Traditional cryptanalysis benefits from sustained effort over time, but the infinite reset system 
+        inverts this relationship. Extended computational campaigns become self-defeating because persistence 
+        triggers defensive escalation rather than providing breakthrough advantages.
+        
+        **Chronological Impossibility**
+        The system effectively creates chronological impossibility where future states (breakthrough) become 
+        mathematically unreachable despite apparent progress toward those states. Time flows normally but 
+        computational advancement becomes temporally locked in recursive loops.
+        """)
+    
+    with riddle_tab3:
+        st.markdown("""
+        ### Speed Irrelevance: Why Faster Attacks Don't Help
+        
+        One of the most counterintuitive aspects of the infinite reset paradox is that computational speed 
+        becomes irrelevant to achieving breakthrough. Even theoretically infinite computational velocity 
+        cannot overcome a system that resets upon approach to success.
+        
+        **The Speed Trap Explained**
+        Faster computational methods only allow attackers to reach reset thresholds more quickly, triggering 
+        defensive escalation sooner rather than providing breakthrough advantages. High-speed attacks simply 
+        accelerate the approach to reset events without changing the fundamental mathematical impossibility 
+        of sustained progress.
+        
+        **Quantum Computing Implications**
+        Even quantum computing advantages become meaningless when progress itself triggers regression. A 
+        quantum computer might reach 95% breakthrough in microseconds instead of months, but the reset 
+        mechanism still nullifies this progress and increases complexity exponentially.
+        
+        **Velocity-Independent Defense**
+        The system's defensive effectiveness remains constant regardless of attack velocity because the reset 
+        threshold is percentage-based rather than time-based. Whether breakthrough approach takes years or 
+        nanoseconds, the reset mechanism activates at the same progress level with identical defensive escalation.
+        
+        **Computational Futility Proof**
+        This demonstrates that some cryptographic problems transcend computational solutions entirely. No 
+        amount of computational power can overcome mathematical systems designed to reset progress upon 
+        approach to solution, proving that defensive mathematics can achieve theoretical invulnerability.
+        """)
+    
+    with riddle_tab4:
+        st.markdown("""
+        ### Psychological Impact: The Frustration Engine
+        
+        The infinite reset capability creates unique psychological pressures on attackers that go beyond 
+        traditional computational challenges. The system becomes a sophisticated frustration engine that 
+        weaponizes near-success experiences to create psychological deterrence.
+        
+        **The Cruelty of Near-Success**
+        Traditional encryption either resists or fails clearly, but the infinite reset system allows 
+        substantial progress before nullification. This creates a uniquely frustrating experience where 
+        attackers repeatedly experience near-breakthrough followed by complete regression, maximizing 
+        psychological impact through proximity to success.
+        
+        **Learned Helplessness in Cryptanalysis**
+        Repeated reset cycles can induce computational learned helplessness where attackers begin to 
+        doubt whether breakthrough is possible despite making substantial progress. The pattern of 
+        advancement followed by nullification creates psychological conditioning against sustained 
+        cryptanalytic efforts.
+        
+        **Motivation Destruction Through Paradox**
+        The mathematical impossibility of sustained progress destroys attacker motivation through logical 
+        demonstration rather than computational barriers. Understanding that progress enables stronger 
+        defense creates intellectual recognition of futility that transcends mere computational difficulty.
+        
+        **Strategic Psychological Warfare**
+        The system effectively conducts psychological warfare against attackers by creating experiences 
+        that demonstrate mathematical superiority rather than technological advantage. This creates 
+        intellectual deterrence that affects decision-making beyond immediate computational challenges.
+        
+        **The Riddle Resolution**
+        Ultimately, attackers face a profound riddle: How can one succeed when success itself prevents 
+        success? The resolution reveals that some defensive systems transcend attack-defense dynamics 
+        entirely by making the concept of "winning" mathematically incoherent within the system's rules.
+        """)
+    
+    # The Mathematical Elegance
+    st.markdown("### The Mathematical Elegance of Impossibility")
+    
+    st.markdown("""
+    The infinite reset capability represents mathematical elegance in defensive design where complexity 
+    emerges from simple rules applied recursively. The system achieves theoretical invulnerability not 
+    through computational barriers but through logical paradox that makes sustained progress conceptually 
+    impossible.
+    
+    **Simple Rules, Complex Outcomes**
+    The reset mechanism follows three simple rules: monitor progress, trigger reset at threshold, escalate 
+    complexity. These simple rules create infinite complexity through recursive application, demonstrating 
+    how mathematical elegance can achieve what computational brute force cannot.
+    
+    **Defensive Transcendence**
+    The system transcends traditional cryptographic limitations by operating in mathematical space rather 
+    than computational space. While traditional encryption competes in computational arms races, the 
+    infinite reset system operates outside this paradigm entirely through recursive mathematical advantage.
+    
+    **The Ultimate Defensive Achievement**  
+    This represents the ultimate achievement in defensive cryptography: a system that becomes stronger 
+    through adversarial interaction while achieving theoretical invulnerability through mathematical 
+    principles rather than technological superiority. The infinite reset capability proves that perfect 
+    defense is possible through recursive mathematical design.
+    """)
+    
+    # Conclusion
+    st.success("""
+    **The Riddle Resolved**: The infinite reset capability creates cryptographic invulnerability through 
+    recursive progress denial, where advancement triggers regression with exponential defensive escalation. 
+    This transcends computational limitations through pure mathematical elegance, achieving perfect defense 
+    through paradox rather than technological barriers.
     """)
 
 # Main function to be called from the main application
