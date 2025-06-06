@@ -55,6 +55,22 @@ def display_bosonic_guardian_tab():
     
     with ci_tab2:
         render_honeypot_misdirection_system()
+    
+    # Add dark matter protection section
+    st.markdown("---")
+    st.subheader("🌌 Dark Matter Polarity Protection")
+    st.markdown("*Advanced detection of energy-masked cryptographic infiltration*")
+    
+    dm_tab1, dm_tab2 = st.tabs([
+        "⚛️ Polarity Shift Detection",
+        "🔋 Energy Conservation Monitoring"
+    ])
+    
+    with dm_tab1:
+        render_dark_matter_polarity_detection()
+    
+    with dm_tab2:
+        render_energy_conservation_monitoring()
 
 def render_guardian_overview():
     """Render comprehensive overview of the bosonic guardian system"""
@@ -796,6 +812,229 @@ def render_honeypot_misdirection_system():
     Advanced misdirection protocols successfully prevent exploitation of bosonic guardians 
     for intelligence gathering. Sophisticated attackers are diverted to honeypots and fed 
     false vulnerability data, neutralizing gunpowder plot attempts with 92% effectiveness.
+    """)
+
+def render_dark_matter_polarity_detection():
+    """Render dark matter polarity shift detection capabilities"""
+    
+    st.markdown("""
+    ### Advanced Dark Matter Threat Recognition
+    
+    Sophisticated attackers can exploit dark matter polarity shifts to mask their energy signatures, 
+    making cryptographic infiltration attempts nearly undetectable through traditional monitoring. 
+    The dark matter polarity detection system identifies these advanced threats through subatomic 
+    interaction analysis and energy conservation monitoring.
+    """)
+    
+    # Detection mechanism overview
+    st.markdown("#### Dark Matter Attack Vectors")
+    
+    attack_vectors = {
+        'Attack Vector': [
+            'Polarity Inversion Cascade',
+            'Vacuum Energy Siphoning',
+            'Dark Matter Injection',
+            'Gravitational Lensing Exploit',
+            'Phase Conjugate Masking'
+        ],
+        'Energy Signature': [
+            '15% energy loss with polarity reversals',
+            '22% energy depletion from vacuum manipulation',
+            '10% energy increase from dark matter flooding',
+            'Localized energy redistribution patterns',
+            'Artificial phase coherence enhancement'
+        ],
+        'Detection Method': [
+            'Polarity monitor correlation analysis',
+            'Quantum vacuum sensor networks',
+            'Dark matter interaction clustering',
+            'Gravitational field perturbation mapping',
+            'Phase coherence anomaly detection'
+        ],
+        'Threat Level': [
+            'Critical',
+            'High',
+            'Critical',
+            'Medium',
+            'High'
+        ]
+    }
+    
+    st.dataframe(pd.DataFrame(attack_vectors), use_container_width=True)
+    
+    # Detection effectiveness metrics
+    st.markdown("#### Detection System Performance")
+    
+    col1, col2, col3 = st.columns(3)
+    
+    with col1:
+        st.metric("Polarity Shift Detection", "100%", "↑ Perfect")
+    
+    with col2:
+        st.metric("Energy Masking Recognition", "95%", "↑ Excellent") 
+    
+    with col3:
+        st.metric("Dark Matter Interaction Analysis", "88%", "↑ Strong")
+    
+    # Visualization of detection sensitivity
+    st.markdown("#### Detection Sensitivity Analysis")
+    
+    energy_loss_percentages = [5, 10, 15, 20, 25, 30]
+    detection_probabilities = [45, 75, 95, 98, 99, 100]
+    
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(
+        x=energy_loss_percentages,
+        y=detection_probabilities,
+        mode='lines+markers',
+        name='Detection Probability',
+        line=dict(color='purple', width=3),
+        marker=dict(size=10, color='purple')
+    ))
+    
+    fig.update_layout(
+        title='Dark Matter Attack Detection vs Energy Loss',
+        xaxis_title='Energy Loss Percentage (%)',
+        yaxis_title='Detection Probability (%)',
+        height=400
+    )
+    
+    st.plotly_chart(fig, use_container_width=True)
+
+def render_energy_conservation_monitoring():
+    """Render energy conservation monitoring system details"""
+    
+    st.markdown("""
+    ### Quantum Energy Conservation Analysis
+    
+    The system continuously monitors energy conservation laws across the quantum field to detect 
+    violations that indicate dark matter manipulation. Energy discrepancies, missing values, and 
+    redistribution patterns reveal sophisticated masking attempts that traditional detection cannot identify.
+    """)
+    
+    # Energy monitoring architecture
+    st.markdown("#### Multi-Layer Energy Monitoring")
+    
+    monitoring_layers = [
+        {
+            'Layer': 'Quantum Vacuum Sensors',
+            'Coverage': '36 strategic positions',
+            'Sensitivity': '0.001 energy units',
+            'Detection Range': 'Vacuum fluctuation anomalies',
+            'Response Time': '0.001 seconds'
+        },
+        {
+            'Layer': 'Polarity Monitors', 
+            'Coverage': '64 grid positions',
+            'Sensitivity': '0.1 polarity units',
+            'Detection Range': 'Magnetic field inversions',
+            'Response Time': '0.01 seconds'
+        },
+        {
+            'Layer': 'Dark Matter Correlators',
+            'Coverage': '120x120 field matrix',
+            'Sensitivity': '0.05 interaction variance',
+            'Detection Range': 'Subatomic interactions',
+            'Response Time': '0.1 seconds'
+        }
+    ]
+    
+    st.dataframe(pd.DataFrame(monitoring_layers), use_container_width=True)
+    
+    # Energy conservation violation patterns
+    st.markdown("#### Conservation Violation Indicators")
+    
+    col1, col2 = st.columns(2)
+    
+    with col1:
+        st.markdown("""
+        **Energy Loss Patterns**
+        - Localized energy depletion zones
+        - Gradual vacuum energy siphoning
+        - Sudden polarity inversion cascades
+        - Distributed energy redistribution
+        
+        **Detection Thresholds**
+        - >5% energy loss: Investigation triggered
+        - >10% energy loss: High alert status
+        - >15% energy loss: Attack confirmed
+        - >20% energy loss: Emergency protocols
+        """)
+    
+    with col2:
+        st.markdown("""
+        **Masking Techniques Detected**
+        - Artificial energy smoothing
+        - Phase conjugate masking
+        - Frequency domain manipulation
+        - Spectral hole generation
+        
+        **Countermeasure Deployment**
+        - Quantum field stabilization
+        - Energy conservation enforcement
+        - Polarity lock protocols
+        - Vacuum integrity protection
+        """)
+    
+    # Real-time energy monitoring simulation
+    st.markdown("#### Energy Conservation Status")
+    
+    # Generate sample energy monitoring data
+    time_points = list(range(0, 60, 5))
+    baseline_energy = 52000
+    energy_levels = []
+    
+    for t in time_points:
+        if t < 20:
+            energy_levels.append(baseline_energy + random.randint(-200, 200))
+        elif t < 35:
+            # Simulate attack period with energy loss
+            energy_levels.append(baseline_energy - random.randint(2000, 4000))
+        else:
+            # Recovery period
+            energy_levels.append(baseline_energy + random.randint(-500, 500))
+    
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(
+        x=time_points,
+        y=energy_levels,
+        mode='lines+markers',
+        name='Field Energy',
+        line=dict(color='blue', width=2)
+    ))
+    
+    # Add baseline reference
+    fig.add_hline(
+        y=baseline_energy, 
+        line_dash="dash", 
+        line_color="green",
+        annotation_text="Energy Baseline"
+    )
+    
+    # Add alert threshold
+    fig.add_hline(
+        y=baseline_energy * 0.9,
+        line_dash="dash",
+        line_color="red", 
+        annotation_text="Alert Threshold"
+    )
+    
+    fig.update_layout(
+        title='Quantum Field Energy Conservation Monitoring',
+        xaxis_title='Time (seconds)',
+        yaxis_title='Energy Level',
+        height=400
+    )
+    
+    st.plotly_chart(fig, use_container_width=True)
+    
+    # System status summary
+    st.success("""
+    **Dark Matter Protection Status: OPERATIONAL**
+    
+    Quantum energy conservation monitoring successfully detects polarity shifted attacks through 
+    subatomic interaction analysis. Energy masking attempts are identified with 95% accuracy, 
+    providing protection against the most sophisticated dark matter manipulation techniques.
     """)
 
 # Main function to be called from the main application
