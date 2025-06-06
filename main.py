@@ -1672,7 +1672,7 @@ def main():
         elif st.session_state.active_tab == "Revolutionary Cryptographic Framework":
             try:
                 # Render the Revolutionary Cryptographic Framework tab
-                from components.cryptographic_framework_tab import display_tab
+                from components.cryptographic_framework_tab_fixed import display_tab
                 display_tab()
             except Exception as e:
                 st.error(f"Error loading Revolutionary Cryptographic Framework tab: {str(e)}")
