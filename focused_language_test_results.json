@@ -1,0 +1,42 @@
+{
+  "timestamp": "2025-06-06T19:01:49.939348",
+  "test_results": {
+    "english": {
+      "status": "SUCCESS",
+      "time": 0.8100247383117676,
+      "response": "To optimize Tesla nodes using digital roots 3, 6, and 9, we need to understand the concept of digita"
+    },
+    "spanish": {
+      "status": "SUCCESS",
+      "time": 0.8451118469238281,
+      "response": "La optimizaci\u00f3n de un nodo Tesla con una ra\u00edz digital basada en los n\u00fameros 3, 6 y 9 puede ser un co"
+    },
+    "russian": {
+      "status": "SUCCESS",
+      "time": 0.7904250621795654,
+      "response": "\u041e\u043f\u0442\u0438\u043c\u0438\u0437\u0430\u0446\u0438\u044f \u0443\u0437\u043b\u0430 \u0422\u0435\u0441\u043b\u0430 \u0441 \u0446\u0438\u0444\u0440\u043e\u0432\u044b\u043c \u043a\u043e\u0440\u043d\u0435\u043c 3, 6, 9 \u2014 \u044d\u0442\u043e \u0438\u043d\u0442\u0435\u0440\u0435\u0441\u043d\u0430\u044f \u0437\u0430\u0434\u0430\u0447\u0430, \u043a\u043e\u0442\u043e\u0440\u0430\u044f \u0442\u0440\u0435\u0431\u0443\u0435\u0442 \u043f\u043e\u043d\u0438\u043c\u0430\u043d\u0438\u044f "
+    },
+    "chinese": {
+      "status": "SUCCESS",
+      "time": 1.091944932937622,
+      "response": "\u7279\u65af\u62c9\u8282\u70b9\u4f18\u5316\u6570\u5b57\u68393,6,9\u7684\u6982\u5ff5\u6e90\u4e8e\u5c3c\u53e4\u62c9\u00b7\u7279\u65af\u62c9\u5bf9\u6570\u5b573\u30016\u548c9\u7684\u7279\u522b\u5173\u6ce8\u3002\u4ed6\u8ba4\u4e3a\u8fd9\u4e9b\u6570\u5b57\u5177\u6709\u72ec\u7279\u7684\u80fd\u91cf\u548c\u5b87\u5b99\u610f\u4e49\u3002\u5728\u4f18\u5316\u8fc7\u7a0b\u4e2d\uff0c\u53ef\u4ee5\u8003\u8651"
+    },
+    "german": {
+      "status": "SUCCESS",
+      "time": 0.9529614448547363,
+      "response": "Der Tesla-Knoten, auch bekannt als Tesla-Knoten-Optimierung, ist ein Konzept, das oft in esoterische"
+    }
+  },
+  "summary": {
+    "successful_languages": [
+      "english",
+      "spanish",
+      "russian",
+      "chinese",
+      "german"
+    ],
+    "failed_languages": [],
+    "english_works": true,
+    "filtering_pattern": "RESOLVED"
+  }
+}
