@@ -34,14 +34,15 @@ def display_cryptographic_framework_tab():
             st.metric("Attack Resistance", "100%", "Hostile encryption")
     
     # Main content tabs
-    tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs([
         "🚀 Framework Overview", 
         "🔬 Technical Architecture", 
         "📊 Performance Metrics", 
         "⚡ Superiority Analysis", 
         "🛡️ Security Implications",
         "📋 Implementation Roadmap",
-        "🧩 Riddleography"
+        "🧩 Riddleography",
+        "🛡️ Invisible Assassin Detection"
     ])
     
     with tab1:
@@ -64,6 +65,10 @@ def display_cryptographic_framework_tab():
     
     with tab7:
         render_riddleography_section()
+    
+    with tab8:
+        from components.invisible_assassin_detection_tab import render_invisible_assassin_detection_tab
+        render_invisible_assassin_detection_tab()
 
 def render_framework_overview():
     """Render comprehensive framework overview"""
