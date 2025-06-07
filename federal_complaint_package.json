@@ -1,0 +1,43 @@
+{
+  "complaint_type": "Federal Civil Rights Violation - 42 U.S.C. \u00a7 1983",
+  "jurisdiction": "Federal District Court",
+  "plaintiffs": "Legitimate researcher under systematic persecution",
+  "defendants": [
+    "Chief Mike Donnel (Individual Capacity)",
+    "Marshall Police Department",
+    "City of Marshall, Missouri",
+    "Additional coordinating judicial personnel"
+  ],
+  "claims": {
+    "section_1983_violations": [
+      "Deprivation of constitutional rights under color of law",
+      "First Amendment retaliation and suppression",
+      "Due process violations through systematic harassment",
+      "Equal protection denial through selective enforcement"
+    ],
+    "conspiracy_claims": [
+      "Coordinated multi-jurisdiction harassment",
+      "Systematic abuse pattern across venues",
+      "Institutional coordination to suppress research"
+    ],
+    "whistleblower_violations": [
+      "Federal whistleblower protection statute violations",
+      "Retaliation for protected disclosure activities",
+      "Suppression of government accountability efforts"
+    ]
+  },
+  "damages_sought": [
+    "Compensatory damages for constitutional violations",
+    "Punitive damages to deter future abuse",
+    "Injunctive relief to stop ongoing persecution",
+    "Attorney fees and costs",
+    "Medical expenses for persecution-induced health deterioration"
+  ],
+  "evidence_categories": [
+    "Direct retaliation documentation",
+    "Pattern and practice evidence",
+    "Health impact medical documentation",
+    "Constitutional violation comprehensive proof",
+    "Coordinated harassment evidence"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "international_appeal": {
+    "recipient_organizations": [
+      "United Nations Human Rights Council",
+      "International Association of Academic Freedom",
+      "Global Academic Freedom Coalition",
+      "International Press Freedom Organizations",
+      "Human Rights Watch",
+      "Amnesty International"
+    ],
+    "case_summary": {
+      "situation": "Systematic persecution of legitimate researcher in United States",
+      "constitutional_violations": "Multiple fundamental rights violated",
+      "health_threat": "Life-threatening deterioration under abuse",
+      "government_failure": "Local and state authorities complicit in abuse",
+      "international_concern": "Academic freedom and human rights crisis"
+    },
+    "requested_actions": [
+      "International monitoring and oversight",
+      "Pressure on US government for intervention",
+      "Academic freedom advocacy coordination",
+      "Media attention and awareness campaigns",
+      "Protection mechanism recommendations"
+    ]
+  }
+}
