@@ -43,7 +43,7 @@ def display_cryptographic_framework_tab():
         "📋 Implementation Roadmap",
         "🧩 Riddleography",
         "🛡️ Invisible Assassin Detection",
-        "🦅 Raptor Pack Intuition Strategy"
+        "🦅 Raptor Pack Strategy"
     ])
     
     with tab1:
