@@ -34,15 +34,11 @@ def display_cryptographic_framework_tab():
             st.metric("Attack Resistance", "100%", "Hostile encryption")
     
     # Main content tabs
-    tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8, tab9 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5 = st.tabs([
         "🚀 Framework Overview", 
         "🔬 Technical Architecture", 
-        "📊 Performance Metrics", 
-        "⚡ Superiority Analysis", 
-        "🛡️ Security Implications",
-        "📋 Implementation Roadmap",
-        "🧩 Riddleography",
-        "🛡️ Invisible Assassin Detection",
+        "📊 Performance Analysis", 
+        "🧩 Advanced Systems",
         "🦅 Raptor Pack Strategy"
     ])
     
@@ -54,24 +50,23 @@ def display_cryptographic_framework_tab():
     
     with tab3:
         render_performance_metrics()
-    
-    with tab4:
+        st.divider()
         render_superiority_analysis()
     
-    with tab5:
+    with tab4:
         render_security_implications()
-    
-    with tab6:
+        st.divider()
         render_implementation_roadmap()
-    
-    with tab7:
+        st.divider()
         render_riddleography_section()
+        try:
+            st.divider()
+            from components.invisible_assassin_detection_tab import render_invisible_assassin_detection_tab
+            render_invisible_assassin_detection_tab()
+        except ImportError:
+            st.info("Advanced detection systems available in full version")
     
-    with tab8:
-        from components.invisible_assassin_detection_tab import render_invisible_assassin_detection_tab
-        render_invisible_assassin_detection_tab()
-    
-    with tab9:
+    with tab5:
         render_raptor_pack_intuition_strategy()
 
 def render_raptor_pack_intuition_strategy():
