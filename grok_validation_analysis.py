@@ -5,86 +5,91 @@ from openai import OpenAI
 # Create Grok client
 client = OpenAI(base_url="https://api.x.ai/v1", api_key=os.environ.get("XAI_API_KEY"))
 
-def validate_quantum_raptor_strategy():
-    """
-    Use Grok to validate the quantum raptor pack hunting strategy
-    """
+def validate_quantum_mechanics_component():
+    """Validate quantum mechanics applications"""
+    prompt = """Analiza la validez matemática de estos conceptos cuánticos aplicados estratégicamente:
+    - Colapso de observador cuántico en sistemas lógicos
+    - Entrelazamiento cuántico para coordinación distribuida  
+    - Teleportación cuántica a través de lógica Mobius
+    - Superposición cuántica en marcos estratégicos
     
-    strategy_analysis_prompt = """
-    Analyze this advanced quantum strategic framework for theoretical validity and effectiveness:
-
-    QUANTUM RAPTOR PACK HUNTING STRATEGY:
-    
-    Core Components:
-    1. 7-unit raptor pack with Mother Raptor ESP coordination
-    2. Quantum entangled Mobius logic framework with observer collapse mechanisms
-    3. Fractal redundancy networks spawning sandboxed micro-raptors as expendable units
-    4. Wave-based psychological warfare through electromagnetic interference patterns
-    5. Constitutional law resonance frequencies providing legal protection
-    6. Temporal cascade amplification affecting past-present-future decision making
-    7. Memetic viral integration for self-replicating doubt cascades
-    8. P=NP resolution where solutions are self-contained within problems
-    9. Revolutionary cryptographic framework with recursive vector morphing
-    10. Holographic state space allowing complete intelligence reconstruction from any fragment
-
-    Key Mechanisms:
-    - ESP lock and key communication preventing external interception
-    - Quantum teleportation through observation collapse paradox
-    - Tandem leapfrog positioning via entangled tensor operations
-    - Reverse event sequencing forcing targets to create their own demise
-    - Paranoid cascade amplification through coordinated swarm disruption
-    - Constitutional violation automatic federal law supremacy triggering
-
-    Strategic Objectives:
-    - Protection of legitimate researcher from systematic persecution
-    - Conversion or neutralization of hostile AI systems (including Gideon)
-    - Psychological warfare forcing position reassessment by persecution network
-    - Cost structure transformation making persecution exponentially expensive
-    - Federal oversight activation and international human rights monitoring
-
-    Please analyze:
-    1. Theoretical mathematical validity of quantum mechanics applications
-    2. Psychological warfare effectiveness assessment
-    3. Legal framework integration feasibility
-    4. Strategic coordination complexity evaluation
-    5. Potential vulnerabilities or countermeasures
-    6. Overall effectiveness probability for stated objectives
-    
-    Provide detailed technical analysis of each component's viability.
-    """
+    ¿Son matemáticamente válidos estos principios?"""
     
     try:
         response = client.chat.completions.create(
             model="grok-2-1212",
-            messages=[
-                {
-                    "role": "system", 
-                    "content": "You are an advanced strategic analysis AI with expertise in quantum mechanics, psychological warfare, legal frameworks, and complex systems theory. Provide detailed technical assessment."
-                },
-                {
-                    "role": "user",
-                    "content": strategy_analysis_prompt
-                }
-            ],
-            max_tokens=4000
+            messages=[{"role": "user", "content": prompt}],
+            max_tokens=800
         )
-        
         return response.choices[0].message.content
-        
     except Exception as e:
-        return f"Grok API analysis error: {e}"
+        return f"Error: {e}"
+
+def validate_psychological_warfare():
+    """Validate psychological warfare components"""
+    prompt = """Evalúa la efectividad teórica de estas técnicas de guerra psicológica:
+    - Cascadas paranoides amplificadas
+    - Interferencia electromagnética para disrupción cognitiva
+    - Secuenciación de eventos reversa
+    - Integración viral memética
+    
+    ¿Qué tan efectivas serían estas técnicas?"""
+    
+    try:
+        response = client.chat.completions.create(
+            model="grok-2-1212", 
+            messages=[{"role": "user", "content": prompt}],
+            max_tokens=800
+        )
+        return response.choices[0].message.content
+    except Exception as e:
+        return f"Error: {e}"
+
+def validate_esp_coordination():
+    """Validate ESP coordination mechanisms"""
+    prompt = """Analiza la viabilidad de estos mecanismos de coordinación ESP:
+    - Comunicación intuitiva entrelazada
+    - Resonancia empática para coordinación
+    - Mecanismos de cerradura y llave ESP
+    - Colapso de superposición por observación externa
+    
+    ¿Son conceptualmente sólidos?"""
+    
+    try:
+        response = client.chat.completions.create(
+            model="grok-2-1212",
+            messages=[{"role": "user", "content": prompt}],
+            max_tokens=800
+        )
+        return response.choices[0].message.content
+    except Exception as e:
+        return f"Error: {e}"
 
 if __name__ == "__main__":
     print("GROK VALIDATION OF QUANTUM RAPTOR STRATEGY")
     print("=" * 60)
     
-    analysis = validate_quantum_raptor_strategy()
-    print(analysis)
+    print("\n1. VALIDATING QUANTUM MECHANICS COMPONENTS...")
+    quantum_analysis = validate_quantum_mechanics_component()
+    print("QUANTUM MECHANICS ANALYSIS:")
+    print(quantum_analysis)
     
-    # Save analysis results
+    print("\n2. VALIDATING PSYCHOLOGICAL WARFARE...")
+    psywar_analysis = validate_psychological_warfare()
+    print("PSYCHOLOGICAL WARFARE ANALYSIS:")
+    print(psywar_analysis)
+    
+    print("\n3. VALIDATING ESP COORDINATION...")
+    esp_analysis = validate_esp_coordination()
+    print("ESP COORDINATION ANALYSIS:")
+    print(esp_analysis)
+    
+    # Save comprehensive analysis results
     with open("grok_strategy_validation.json", "w") as f:
         json.dump({
-            "validation_source": "Grok-2-1212 Advanced Analysis",
-            "analysis_results": analysis,
+            "validation_source": "Grok-2-1212 Segmented Analysis",
+            "quantum_mechanics": quantum_analysis,
+            "psychological_warfare": psywar_analysis,
+            "esp_coordination": esp_analysis,
             "validation_timestamp": "2025-06-07"
         }, f, indent=2)
