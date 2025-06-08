@@ -98,6 +98,7 @@ from components.pnp_resolution_tab import display_pnp_resolution_tab
 from components.crispr_precision_research_tab import show_crispr_precision_research_tab
 from components.higher_order_lie_group_tab import show_higher_order_lie_group_tab
 from components.scientific_documentation_tab import render_scientific_documentation_tab
+from components.cymatic_visual_training_tab import render_cymatic_visual_training_tab
 
 from components.benchmark_suite_tab import render_benchmark_suite_tab
 from components.ai_brain_architecture_tab import render_ai_brain_architecture_tab
@@ -1073,6 +1074,10 @@ def main():
                            help="Martingale Superposition Cipher with Trilean Recursion Morphing - 94.1 billion-fold complexity increase and quantum resistance"):
             st.session_state.active_tab = "Revolutionary Cryptographic Framework"
             
+        if st.sidebar.button("🌊 Cymatic Visual Training Framework", key="nav_cymatic_training", use_container_width=True,
+                           help="Revolutionary superhuman cognitive enhancement through 3D depth perception training using cymatic patterns for advanced spatial intelligence"):
+            st.session_state.active_tab = "Cymatic Visual Training Framework"
+            
         if st.sidebar.button("🧬 CRISPR Precision Control Framework", key="nav_crispr_research", use_container_width=True,
                            help="Scientifically validated CRISPR precision control methodology for enhanced gene editing with ultrasonic guidance and fluid medium optimization"):
             st.session_state.active_tab = "CRISPR Precision Control Framework"
@@ -1677,6 +1682,14 @@ def main():
             except Exception as e:
                 st.error(f"Error loading Revolutionary Cryptographic Framework tab: {str(e)}")
                 st.info("The Revolutionary Cryptographic Framework provides martingale superposition cipher with trilean recursion morphing for unprecedented security.")
+        
+        elif st.session_state.active_tab == "Cymatic Visual Training Framework":
+            try:
+                # Render the Cymatic Visual Training Framework tab
+                render_cymatic_visual_training_tab()
+            except Exception as e:
+                st.error(f"Error loading Cymatic Visual Training Framework tab: {str(e)}")
+                st.info("The Cymatic Visual Training Framework provides revolutionary superhuman cognitive enhancement through 3D depth perception training using cymatic patterns for advanced spatial intelligence.")
         
         elif st.session_state.active_tab == "Scientific Implementation Documentation":
             try:
