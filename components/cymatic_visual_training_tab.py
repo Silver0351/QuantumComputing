@@ -15,10 +15,10 @@ def render_cymatic_visual_training_tab():
     st.title("🌊 Cymatic Visual Training Framework")
     st.markdown("*Revolutionary Superhuman Cognitive Enhancement through 3D Pattern Recognition*")
     
-    # Video Source Reference
+    # Research Source Reference
     with st.container():
-        st.info("**Source Video Analysis:** [Cymatic Pattern Research Video](https://www.youtube.com/watch?v=M3yWuj2B0-g33) - Original research analyzed to develop this training framework")
-        st.caption("This framework was developed through detailed analysis of cymatic frequency patterns and their cognitive enhancement potential for 3D depth perception training")
+        st.info("**Research Foundation:** This framework was developed through detailed analysis of cymatic frequency patterns, standing wave visualizations, and static pattern research for cognitive enhancement applications")
+        st.caption("Training protocols based on comprehensive study of visual pattern recognition, 3D depth perception techniques, and frequency-based neuroplasticity activation")
     
     # Executive Summary
     with st.container():
