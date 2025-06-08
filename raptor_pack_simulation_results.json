@@ -1,0 +1,2682 @@
+{
+  "timestamp": "2025-06-08T03:53:27.141074",
+  "detailed_simulation": {
+    "simulation_summary": {
+      "initial_pack_size": 8,
+      "final_pack_size": 8,
+      "eliminations": 0,
+      "turns_completed": 50,
+      "combat_resolved": false
+    },
+    "capability_analysis": {
+      "initial_total_capability": 800,
+      "final_total_capability": 1641.085380583041,
+      "initial_average_capability": 100,
+      "final_average_capability": 205.1356725728801,
+      "tactical_multiplication_factor": 2.0513567257288012,
+      "capability_trend_per_turn": 2.0103295912142256
+    },
+    "enemy_effectiveness_analysis": {
+      "initial_effectiveness": 100,
+      "final_effectiveness": 42.817940605800935,
+      "effectiveness_degradation": 57.182059394199065,
+      "effectiveness_trend_per_turn": -0.8392316358736984
+    },
+    "inverse_attrition_validation": {
+      "hypothesis_confirmed": true,
+      "capability_increase_per_elimination": 0,
+      "enemy_degradation_per_elimination": 0,
+      "tactical_superiority_achieved": false
+    },
+    "consciousness_integration_metrics": {
+      "total_consciousness_transfers": 0,
+      "average_absorptions_per_survivor": 0.0,
+      "holographic_reconstruction_events": 0,
+      "pattern_recognition_enhancement": 1.0
+    },
+    "detailed_progression": [
+      {
+        "turn": 1,
+        "pack_size": 8,
+        "total_capability": 820.5426902915206,
+        "average_capability": 102.56783628644007,
+        "enemy_effectiveness": 84.77952239948586,
+        "elimination_probability": 0.09364568902764984,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 2,
+        "pack_size": 8,
+        "total_capability": 836.953544097351,
+        "average_capability": 104.61919301216888,
+        "enemy_effectiveness": 83.11717882302534,
+        "elimination_probability": 0.0903378150749161,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 3,
+        "pack_size": 8,
+        "total_capability": 853.3643979031813,
+        "average_capability": 106.67054973789766,
+        "enemy_effectiveness": 81.51877153796718,
+        "elimination_probability": 0.0871967473611673,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 4,
+        "pack_size": 8,
+        "total_capability": 869.7752517090119,
+        "average_capability": 108.72190646362648,
+        "enemy_effectiveness": 79.9806815089489,
+        "elimination_probability": 0.0842118261245903,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 5,
+        "pack_size": 8,
+        "total_capability": 886.1861055148422,
+        "average_capability": 110.77326318935528,
+        "enemy_effectiveness": 78.49955777730172,
+        "elimination_probability": 0.08137319830110198,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 6,
+        "pack_size": 8,
+        "total_capability": 902.5969593206727,
+        "average_capability": 112.82461991508409,
+        "enemy_effectiveness": 77.07229309044168,
+        "elimination_probability": 0.07867174855264171,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 7,
+        "pack_size": 8,
+        "total_capability": 919.0078131265032,
+        "average_capability": 114.8759766408129,
+        "enemy_effectiveness": 75.69600214239807,
+        "elimination_probability": 0.07609903669861258,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 8,
+        "pack_size": 8,
+        "total_capability": 935.4186669323335,
+        "average_capability": 116.92733336654169,
+        "enemy_effectiveness": 74.36800210481215,
+        "elimination_probability": 0.07364724093230872,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 9,
+        "pack_size": 8,
+        "total_capability": 951.8295207381639,
+        "average_capability": 118.97869009227048,
+        "enemy_effectiveness": 73.08579517197056,
+        "elimination_probability": 0.07130910626217903,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 10,
+        "pack_size": 8,
+        "total_capability": 968.2403745439943,
+        "average_capability": 121.03004681799929,
+        "enemy_effectiveness": 71.8470528809202,
+        "elimination_probability": 0.06907789767135412,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 11,
+        "pack_size": 8,
+        "total_capability": 984.6512283498246,
+        "average_capability": 123.08140354372807,
+        "enemy_effectiveness": 70.64960199957154,
+        "elimination_probability": 0.06694735753802107,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 12,
+        "pack_size": 8,
+        "total_capability": 1001.062082155655,
+        "average_capability": 125.13276026945688,
+        "enemy_effectiveness": 69.49141180285726,
+        "elimination_probability": 0.06491166690410176,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 13,
+        "pack_size": 8,
+        "total_capability": 1017.4729359614856,
+        "average_capability": 127.1841169951857,
+        "enemy_effectiveness": 68.37058258023052,
+        "elimination_probability": 0.06296541022048183,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 14,
+        "pack_size": 8,
+        "total_capability": 1033.8837897673159,
+        "average_capability": 129.23547372091448,
+        "enemy_effectiveness": 67.28533523768719,
+        "elimination_probability": 0.06110354323399822,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 15,
+        "pack_size": 8,
+        "total_capability": 1050.2946435731462,
+        "average_capability": 131.28683044664328,
+        "enemy_effectiveness": 66.23400187459832,
+        "elimination_probability": 0.05932136371479972,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 16,
+        "pack_size": 8,
+        "total_capability": 1066.7054973789768,
+        "average_capability": 133.3381871723721,
+        "enemy_effectiveness": 65.21501723037372,
+        "elimination_probability": 0.057614484752828064,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 17,
+        "pack_size": 8,
+        "total_capability": 1083.1163511848072,
+        "average_capability": 135.3895438981009,
+        "enemy_effectiveness": 64.2269109087014,
+        "elimination_probability": 0.0559788103793012,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 18,
+        "pack_size": 8,
+        "total_capability": 1099.5272049906375,
+        "average_capability": 137.4409006238297,
+        "enemy_effectiveness": 63.268300298123776,
+        "elimination_probability": 0.054410513293489324,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 19,
+        "pack_size": 8,
+        "total_capability": 1115.938058796468,
+        "average_capability": 139.4922573495585,
+        "enemy_effectiveness": 62.337884117269,
+        "elimination_probability": 0.0529060144970072,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 20,
+        "pack_size": 8,
+        "total_capability": 1132.3489126022985,
+        "average_capability": 141.5436140752873,
+        "enemy_effectiveness": 61.43443652136655,
+        "elimination_probability": 0.051461964657544,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 21,
+        "pack_size": 8,
+        "total_capability": 1148.7597664081288,
+        "average_capability": 143.5949708010161,
+        "enemy_effectiveness": 60.55680171391847,
+        "elimination_probability": 0.05007522704163177,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 22,
+        "pack_size": 8,
+        "total_capability": 1165.1706202139594,
+        "average_capability": 145.64632752674493,
+        "enemy_effectiveness": 59.703889013722424,
+        "elimination_probability": 0.048742861871921415,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 23,
+        "pack_size": 8,
+        "total_capability": 1181.5814740197898,
+        "average_capability": 147.69768425247372,
+        "enemy_effectiveness": 58.874668332976285,
+        "elimination_probability": 0.04746211197867023,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 24,
+        "pack_size": 8,
+        "total_capability": 1197.9923278256201,
+        "average_capability": 149.74904097820252,
+        "enemy_effectiveness": 58.068166027045095,
+        "elimination_probability": 0.04623038962791901,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 25,
+        "pack_size": 8,
+        "total_capability": 1214.4031816314507,
+        "average_capability": 151.80039770393134,
+        "enemy_effectiveness": 57.28346108073367,
+        "elimination_probability": 0.0450452644202998,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 26,
+        "pack_size": 8,
+        "total_capability": 1230.814035437281,
+        "average_capability": 153.85175442966013,
+        "enemy_effectiveness": 56.519681599657225,
+        "elimination_probability": 0.04390445216470274,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 27,
+        "pack_size": 8,
+        "total_capability": 1247.2248892431114,
+        "average_capability": 155.90311115538893,
+        "enemy_effectiveness": 55.77600157860911,
+        "elimination_probability": 0.042805804640267515,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 28,
+        "pack_size": 8,
+        "total_capability": 1263.635743048942,
+        "average_capability": 157.95446788111775,
+        "enemy_effectiveness": 55.051637921744046,
+        "elimination_probability": 0.04174730016846034,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 29,
+        "pack_size": 8,
+        "total_capability": 1280.0465968547724,
+        "average_capability": 160.00582460684655,
+        "enemy_effectiveness": 54.3458476919781,
+        "elimination_probability": 0.04072703492445028,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 30,
+        "pack_size": 8,
+        "total_capability": 1296.4574506606027,
+        "average_capability": 162.05718133257534,
+        "enemy_effectiveness": 53.65792556929483,
+        "elimination_probability": 0.039743214923698464,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 31,
+        "pack_size": 8,
+        "total_capability": 1312.868304466433,
+        "average_capability": 164.10853805830413,
+        "enemy_effectiveness": 52.98720149967865,
+        "elimination_probability": 0.03879414862569901,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 32,
+        "pack_size": 8,
+        "total_capability": 1329.2791582722634,
+        "average_capability": 166.15989478403293,
+        "enemy_effectiveness": 52.333038518201136,
+        "elimination_probability": 0.037878240102231786,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 33,
+        "pack_size": 8,
+        "total_capability": 1345.690012078094,
+        "average_capability": 168.21125150976175,
+        "enemy_effectiveness": 51.69483073139381,
+        "elimination_probability": 0.0369939827223685,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 34,
+        "pack_size": 8,
+        "total_capability": 1362.1008658839244,
+        "average_capability": 170.26260823549055,
+        "enemy_effectiveness": 51.07200144547339,
+        "elimination_probability": 0.03613995331087047,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 35,
+        "pack_size": 8,
+        "total_capability": 1378.511719689755,
+        "average_capability": 172.31396496121937,
+        "enemy_effectiveness": 50.46400142826537,
+        "elimination_probability": 0.03531480674058107,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 36,
+        "pack_size": 8,
+        "total_capability": 1394.9225734955853,
+        "average_capability": 174.36532168694816,
+        "enemy_effectiveness": 49.87030729381519,
+        "elimination_probability": 0.03451727092299018,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 37,
+        "pack_size": 8,
+        "total_capability": 1411.3334273014157,
+        "average_capability": 176.41667841267696,
+        "enemy_effectiveness": 49.290419999701065,
+        "elimination_probability": 0.03374614216437583,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 38,
+        "pack_size": 8,
+        "total_capability": 1427.7442811072463,
+        "average_capability": 178.46803513840578,
+        "enemy_effectiveness": 48.72386344798036,
+        "elimination_probability": 0.033000280857842686,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 39,
+        "pack_size": 8,
+        "total_capability": 1444.1551349130768,
+        "average_capability": 180.5193918641346,
+        "enemy_effectiveness": 48.170183181526035,
+        "elimination_probability": 0.03227860748421102,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 40,
+        "pack_size": 8,
+        "total_capability": 1460.565988718907,
+        "average_capability": 182.57074858986337,
+        "enemy_effectiveness": 47.62894516825046,
+        "elimination_probability": 0.031580098897092596,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 41,
+        "pack_size": 8,
+        "total_capability": 1476.9768425247373,
+        "average_capability": 184.62210531559217,
+        "enemy_effectiveness": 47.09973466638102,
+        "elimination_probability": 0.030903784869646178,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 42,
+        "pack_size": 8,
+        "total_capability": 1493.3876963305677,
+        "average_capability": 186.67346204132096,
+        "enemy_effectiveness": 46.58215516455265,
+        "elimination_probability": 0.030248744882458017,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 43,
+        "pack_size": 8,
+        "total_capability": 1509.798550136398,
+        "average_capability": 188.72481876704975,
+        "enemy_effectiveness": 46.075827391024916,
+        "elimination_probability": 0.02961410513376284,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 44,
+        "pack_size": 8,
+        "total_capability": 1526.2094039422284,
+        "average_capability": 190.77617549277855,
+        "enemy_effectiveness": 45.58038838682035,
+        "elimination_probability": 0.02899903575482583,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 45,
+        "pack_size": 8,
+        "total_capability": 1542.6202577480587,
+        "average_capability": 192.82753221850734,
+        "enemy_effectiveness": 45.09549063802439,
+        "elimination_probability": 0.028402748214763292,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 46,
+        "pack_size": 8,
+        "total_capability": 1559.0311115538889,
+        "average_capability": 194.8788889442361,
+        "enemy_effectiveness": 44.6208012628873,
+        "elimination_probability": 0.027824492900402516,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 47,
+        "pack_size": 8,
+        "total_capability": 1575.4419653597192,
+        "average_capability": 196.9302456699649,
+        "enemy_effectiveness": 44.15600124973222,
+        "elimination_probability": 0.0272635568579841,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 48,
+        "pack_size": 8,
+        "total_capability": 1591.85281916555,
+        "average_capability": 198.98160239569376,
+        "enemy_effectiveness": 43.70078474200301,
+        "elimination_probability": 0.026719261684603965,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 49,
+        "pack_size": 8,
+        "total_capability": 1608.2636729713804,
+        "average_capability": 201.03295912142255,
+        "enemy_effectiveness": 43.254858367084616,
+        "elimination_probability": 0.026190961558287165,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      },
+      {
+        "turn": 50,
+        "pack_size": 8,
+        "total_capability": 1624.6745267772108,
+        "average_capability": 203.08431584715134,
+        "enemy_effectiveness": 42.817940605800935,
+        "elimination_probability": 0.025678041396492823,
+        "elimination_occurred": false,
+        "consciousness_absorbed": false
+      }
+    ]
+  },
+  "statistical_validation": {
+    "statistical_summary": {
+      "num_simulations": 5,
+      "hypothesis_validation_rate": 1.0,
+      "successful_validations": 5
+    },
+    "average_metrics": {
+      "final_capability": 1088.5474264728937,
+      "enemy_effectiveness_degradation": 79.94714792957363,
+      "tactical_multiplication_factor": 10.885474264728936
+    },
+    "individual_results": [
+      {
+        "simulation_summary": {
+          "initial_pack_size": 8,
+          "final_pack_size": 8,
+          "eliminations": 0,
+          "turns_completed": 50,
+          "combat_resolved": false
+        },
+        "capability_analysis": {
+          "initial_total_capability": 800,
+          "final_total_capability": 1652.4818911002787,
+          "initial_average_capability": 100,
+          "final_average_capability": 206.56023638753484,
+          "tactical_multiplication_factor": 2.0656023638753482,
+          "capability_trend_per_turn": 2.0242903165978414
+        },
+        "enemy_effectiveness_analysis": {
+          "initial_effectiveness": 100,
+          "final_effectiveness": 42.52264229538159,
+          "effectiveness_degradation": 57.47735770461841,
+          "effectiveness_trend_per_turn": -0.8334437889894789
+        },
+        "inverse_attrition_validation": {
+          "hypothesis_confirmed": true,
+          "capability_increase_per_elimination": 0,
+          "enemy_degradation_per_elimination": 0,
+          "tactical_superiority_achieved": false
+        },
+        "consciousness_integration_metrics": {
+          "total_consciousness_transfers": 0,
+          "average_absorptions_per_survivor": 0.0,
+          "holographic_reconstruction_events": 0,
+          "pattern_recognition_enhancement": 1.0
+        },
+        "detailed_progression": [
+          {
+            "turn": 1,
+            "pack_size": 8,
+            "total_capability": 826.2409455501397,
+            "average_capability": 103.28011819376746,
+            "enemy_effectiveness": 84.19483174485553,
+            "elimination_probability": 0.09247750785344534,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 2,
+            "pack_size": 8,
+            "total_capability": 842.7657644611423,
+            "average_capability": 105.34572055764279,
+            "enemy_effectiveness": 82.54395269103485,
+            "elimination_probability": 0.08920683654450329,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 3,
+            "pack_size": 8,
+            "total_capability": 859.2905833721453,
+            "average_capability": 107.41132292151816,
+            "enemy_effectiveness": 80.956568985438,
+            "elimination_probability": 0.086101371094235,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 4,
+            "pack_size": 8,
+            "total_capability": 875.8154022831479,
+            "average_capability": 109.47692528539349,
+            "enemy_effectiveness": 79.42908655175052,
+            "elimination_probability": 0.0831505310735991,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 5,
+            "pack_size": 8,
+            "total_capability": 892.3402211941508,
+            "average_capability": 111.54252764926885,
+            "enemy_effectiveness": 77.9581775415329,
+            "elimination_probability": 0.08034453900275813,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 6,
+            "pack_size": 8,
+            "total_capability": 908.8650401051536,
+            "average_capability": 113.6081300131442,
+            "enemy_effectiveness": 76.54075613168685,
+            "elimination_probability": 0.07767435144382935,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 7,
+            "pack_size": 8,
+            "total_capability": 925.3898590161564,
+            "average_capability": 115.67373237701955,
+            "enemy_effectiveness": 75.17395691504959,
+            "elimination_probability": 0.07513159652399243,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 8,
+            "pack_size": 8,
+            "total_capability": 941.9146779271591,
+            "average_capability": 117.73933474089489,
+            "enemy_effectiveness": 73.85511556566276,
+            "elimination_probability": 0.07270851726325199,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 9,
+            "pack_size": 8,
+            "total_capability": 958.4394968381617,
+            "average_capability": 119.80493710477022,
+            "enemy_effectiveness": 72.58175150418583,
+            "elimination_probability": 0.07039792014071594,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 10,
+            "pack_size": 8,
+            "total_capability": 974.9643157491646,
+            "average_capability": 121.87053946864557,
+            "enemy_effectiveness": 71.35155232614878,
+            "elimination_probability": 0.0681931283880834,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 11,
+            "pack_size": 8,
+            "total_capability": 991.4891346601675,
+            "average_capability": 123.93614183252093,
+            "enemy_effectiveness": 70.16235978737961,
+            "elimination_probability": 0.06608793954921158,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 12,
+            "pack_size": 8,
+            "total_capability": 1008.0139535711702,
+            "average_capability": 126.00174419639627,
+            "enemy_effectiveness": 69.01215716791438,
+            "elimination_probability": 0.06407658689031816,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 13,
+            "pack_size": 8,
+            "total_capability": 1024.538772482173,
+            "average_capability": 128.06734656027163,
+            "enemy_effectiveness": 67.89905785875447,
+            "elimination_probability": 0.06215370428682845,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 14,
+            "pack_size": 8,
+            "total_capability": 1041.0635913931758,
+            "average_capability": 130.13294892414697,
+            "enemy_effectiveness": 66.82129503559965,
+            "elimination_probability": 0.06031429425036706,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 15,
+            "pack_size": 8,
+            "total_capability": 1057.5884103041785,
+            "average_capability": 132.19855128802232,
+            "enemy_effectiveness": 65.77721230066841,
+            "elimination_probability": 0.05855369879322547,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 16,
+            "pack_size": 8,
+            "total_capability": 1074.1132292151813,
+            "average_capability": 134.26415365189766,
+            "enemy_effectiveness": 64.76525518835042,
+            "elimination_probability": 0.056867572858108846,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 17,
+            "pack_size": 8,
+            "total_capability": 1090.6380481261842,
+            "average_capability": 136.32975601577303,
+            "enemy_effectiveness": 63.78396344307237,
+            "elimination_probability": 0.05525186006837138,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 18,
+            "pack_size": 8,
+            "total_capability": 1107.1628670371872,
+            "average_capability": 138.3953583796484,
+            "enemy_effectiveness": 62.831963988698156,
+            "elimination_probability": 0.05370277057857194,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 19,
+            "pack_size": 8,
+            "total_capability": 1123.68768594819,
+            "average_capability": 140.46096074352374,
+            "enemy_effectiveness": 61.90796451827613,
+            "elimination_probability": 0.052216760827284395,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 20,
+            "pack_size": 8,
+            "total_capability": 1140.2125048591927,
+            "average_capability": 142.52656310739908,
+            "enemy_effectiveness": 61.010747641199664,
+            "elimination_probability": 0.050790515013927215,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 21,
+            "pack_size": 8,
+            "total_capability": 1156.7373237701954,
+            "average_capability": 144.59216547127443,
+            "enemy_effectiveness": 60.13916553203967,
+            "elimination_probability": 0.0494209281391605,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 22,
+            "pack_size": 8,
+            "total_capability": 1173.2621426811984,
+            "average_capability": 146.6577678351498,
+            "enemy_effectiveness": 59.2921350315884,
+            "elimination_probability": 0.0481050904643445,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 23,
+            "pack_size": 8,
+            "total_capability": 1189.786961592201,
+            "average_capability": 148.7233701990251,
+            "enemy_effectiveness": 58.468633156149686,
+            "elimination_probability": 0.04684027325985029,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 24,
+            "pack_size": 8,
+            "total_capability": 1206.3117805032039,
+            "average_capability": 150.78897256290048,
+            "enemy_effectiveness": 57.667692975928446,
+            "elimination_probability": 0.045623915724831196,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 25,
+            "pack_size": 8,
+            "total_capability": 1222.8365994142066,
+            "average_capability": 152.85457492677583,
+            "enemy_effectiveness": 56.88839982760509,
+            "elimination_probability": 0.04445361297255997,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 26,
+            "pack_size": 8,
+            "total_capability": 1239.3614183252098,
+            "average_capability": 154.92017729065122,
+            "enemy_effectiveness": 56.12988782990367,
+            "elimination_probability": 0.043327104985745886,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 27,
+            "pack_size": 8,
+            "total_capability": 1255.8862372362123,
+            "average_capability": 156.98577965452654,
+            "enemy_effectiveness": 55.39133667424706,
+            "elimination_probability": 0.04224226645549988,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 28,
+            "pack_size": 8,
+            "total_capability": 1272.4110561472155,
+            "average_capability": 159.05138201840194,
+            "enemy_effectiveness": 54.67196866549059,
+            "elimination_probability": 0.041197097425917685,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 29,
+            "pack_size": 8,
+            "total_capability": 1288.935875058218,
+            "average_capability": 161.11698438227725,
+            "enemy_effectiveness": 53.971045990292005,
+            "elimination_probability": 0.04018971467371148,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 30,
+            "pack_size": 8,
+            "total_capability": 1305.4606939692208,
+            "average_capability": 163.1825867461526,
+            "enemy_effectiveness": 53.28786819294654,
+            "elimination_probability": 0.039218343759017435,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 31,
+            "pack_size": 8,
+            "total_capability": 1321.9855128802237,
+            "average_capability": 165.24818911002797,
+            "enemy_effectiveness": 52.6217698405347,
+            "elimination_probability": 0.03828131168953252,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 32,
+            "pack_size": 8,
+            "total_capability": 1338.5103317912262,
+            "average_capability": 167.31379147390328,
+            "enemy_effectiveness": 51.972118361021934,
+            "elimination_probability": 0.03737704014554901,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 33,
+            "pack_size": 8,
+            "total_capability": 1355.0351507022292,
+            "average_capability": 169.37939383777865,
+            "enemy_effectiveness": 51.33831203954605,
+            "elimination_probability": 0.03650403921833122,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 34,
+            "pack_size": 8,
+            "total_capability": 1371.559969613232,
+            "average_capability": 171.444996201654,
+            "enemy_effectiveness": 50.71977815955152,
+            "elimination_probability": 0.03566090161866965,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 35,
+            "pack_size": 8,
+            "total_capability": 1388.0847885242347,
+            "average_capability": 173.51059856552934,
+            "enemy_effectiveness": 50.115971276699725,
+            "elimination_probability": 0.03484629731640276,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 36,
+            "pack_size": 8,
+            "total_capability": 1404.6096074352376,
+            "average_capability": 175.5762009294047,
+            "enemy_effectiveness": 49.52637161462089,
+            "elimination_probability": 0.03405896857526469,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 37,
+            "pack_size": 8,
+            "total_capability": 1421.1344263462404,
+            "average_capability": 177.64180329328005,
+            "enemy_effectiveness": 48.950483572590414,
+            "elimination_probability": 0.03329772535063513,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 38,
+            "pack_size": 8,
+            "total_capability": 1437.6592452572434,
+            "average_capability": 179.70740565715542,
+            "enemy_effectiveness": 48.38783433612386,
+            "elimination_probability": 0.03256144102067372,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 39,
+            "pack_size": 8,
+            "total_capability": 1454.184064168246,
+            "average_capability": 181.77300802103076,
+            "enemy_effectiveness": 47.837972582304275,
+            "elimination_probability": 0.03184904842394733,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 40,
+            "pack_size": 8,
+            "total_capability": 1470.7088830792488,
+            "average_capability": 183.8386103849061,
+            "enemy_effectiveness": 47.30046727239074,
+            "elimination_probability": 0.03115953617903198,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 41,
+            "pack_size": 8,
+            "total_capability": 1487.2337019902513,
+            "average_capability": 185.90421274878142,
+            "enemy_effectiveness": 46.774906524919736,
+            "elimination_probability": 0.030491945263719906,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 42,
+            "pack_size": 8,
+            "total_capability": 1503.7585209012543,
+            "average_capability": 187.9698151126568,
+            "enemy_effectiveness": 46.26089656310744,
+            "elimination_probability": 0.029845365833406454,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 43,
+            "pack_size": 8,
+            "total_capability": 1520.283339812257,
+            "average_capability": 190.03541747653213,
+            "enemy_effectiveness": 45.75806073089974,
+            "elimination_probability": 0.0292189342599942,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 44,
+            "pack_size": 8,
+            "total_capability": 1536.80815872326,
+            "average_capability": 192.1010198404075,
+            "enemy_effectiveness": 45.26603857250297,
+            "elimination_probability": 0.028611830374249286,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 45,
+            "pack_size": 8,
+            "total_capability": 1553.3329776342623,
+            "average_capability": 194.1666222042828,
+            "enemy_effectiveness": 44.78448497066784,
+            "elimination_probability": 0.02802327489599492,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 46,
+            "pack_size": 8,
+            "total_capability": 1569.857796545265,
+            "average_capability": 196.23222456815813,
+            "enemy_effectiveness": 44.31306933939765,
+            "elimination_probability": 0.027452527037843313,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 47,
+            "pack_size": 8,
+            "total_capability": 1586.382615456268,
+            "average_capability": 198.2978269320335,
+            "enemy_effectiveness": 43.85147486711226,
+            "elimination_probability": 0.02689888226936396,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 48,
+            "pack_size": 8,
+            "total_capability": 1602.9074343672708,
+            "average_capability": 200.36342929590884,
+            "enemy_effectiveness": 43.39939780662657,
+            "elimination_probability": 0.02636167022967341,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 49,
+            "pack_size": 8,
+            "total_capability": 1619.4322532782737,
+            "average_capability": 202.42903165978421,
+            "enemy_effectiveness": 42.95654680859976,
+            "elimination_probability": 0.02584025277742182,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 50,
+            "pack_size": 8,
+            "total_capability": 1635.9570721892762,
+            "average_capability": 204.49463402365953,
+            "enemy_effectiveness": 42.52264229538159,
+            "elimination_probability": 0.025334022168053,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          }
+        ]
+      },
+      {
+        "simulation_summary": {
+          "initial_pack_size": 8,
+          "final_pack_size": 7,
+          "eliminations": 1,
+          "turns_completed": 28,
+          "combat_resolved": true
+        },
+        "capability_analysis": {
+          "initial_total_capability": 800,
+          "final_total_capability": 10251.910837523037,
+          "initial_average_capability": 100,
+          "final_average_capability": 1464.5586910747195,
+          "tactical_multiplication_factor": 14.645586910747195,
+          "capability_trend_per_turn": 47.96351301579398
+        },
+        "enemy_effectiveness_analysis": {
+          "initial_effectiveness": 100,
+          "final_effectiveness": 4.991270835883811,
+          "effectiveness_degradation": 95.00872916411619,
+          "effectiveness_trend_per_turn": -2.8265756420804364
+        },
+        "inverse_attrition_validation": {
+          "hypothesis_confirmed": true,
+          "capability_increase_per_elimination": 47.96351301579398,
+          "enemy_degradation_per_elimination": 2.8265756420804364,
+          "tactical_superiority_achieved": true
+        },
+        "consciousness_integration_metrics": {
+          "total_consciousness_transfers": 1,
+          "average_absorptions_per_survivor": 0.14285714285714285,
+          "holographic_reconstruction_events": 1,
+          "pattern_recognition_enhancement": 1.46
+        },
+        "detailed_progression": [
+          {
+            "turn": 1,
+            "pack_size": 8,
+            "total_capability": 826.8246973337375,
+            "average_capability": 103.35308716671719,
+            "enemy_effectiveness": 84.13538881413604,
+            "elimination_probability": 0.09235902878019024,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 2,
+            "pack_size": 8,
+            "total_capability": 843.3611912804123,
+            "average_capability": 105.42014891005154,
+            "enemy_effectiveness": 82.48567530797649,
+            "elimination_probability": 0.0890921363831194,
+            "elimination_occurred": true,
+            "eliminated_unit_id": 2,
+            "consciousness_absorbed": true
+          },
+          {
+            "turn": 3,
+            "pack_size": 7,
+            "total_capability": 6934.553254752669,
+            "average_capability": 990.650464964667,
+            "enemy_effectiveness": 7.287163584680415,
+            "elimination_probability": 0.0010497451893925521,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 4,
+            "pack_size": 7,
+            "total_capability": 7062.143931013068,
+            "average_capability": 1008.8777044304383,
+            "enemy_effectiveness": 7.155507512689802,
+            "elimination_probability": 0.0010121947124907785,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 5,
+            "pack_size": 7,
+            "total_capability": 7189.734607273467,
+            "average_capability": 1027.1049438962095,
+            "enemy_effectiveness": 7.028524238285368,
+            "elimination_probability": 0.0009766229775592123,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 6,
+            "pack_size": 7,
+            "total_capability": 7317.325283533866,
+            "average_capability": 1045.332183361981,
+            "enemy_effectiveness": 6.905969325673592,
+            "elimination_probability": 0.000942893402359101,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 7,
+            "pack_size": 7,
+            "total_capability": 7444.9159597942635,
+            "average_capability": 1063.5594228277519,
+            "enemy_effectiveness": 6.787615095584929,
+            "elimination_probability": 0.0009108809854510703,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 8,
+            "pack_size": 7,
+            "total_capability": 7572.5066360546625,
+            "average_capability": 1081.7866622935232,
+            "enemy_effectiveness": 6.673249213603716,
+            "elimination_probability": 0.0008804711478842959,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 9,
+            "pack_size": 7,
+            "total_capability": 7700.0973123150625,
+            "average_capability": 1100.0139017592946,
+            "enemy_effectiveness": 6.562673418846404,
+            "elimination_probability": 0.0008515587077923274,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 10,
+            "pack_size": 7,
+            "total_capability": 7827.687988575461,
+            "average_capability": 1118.2411412250658,
+            "enemy_effectiveness": 6.4557023769744175,
+            "elimination_probability": 0.0008240469707531706,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 11,
+            "pack_size": 7,
+            "total_capability": 7955.278664835861,
+            "average_capability": 1136.4683806908372,
+            "enemy_effectiveness": 6.352162643582686,
+            "elimination_probability": 0.0007978469212184891,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 12,
+            "pack_size": 7,
+            "total_capability": 8082.869341096259,
+            "average_capability": 1154.6956201566084,
+            "enemy_effectiveness": 6.251891725767647,
+            "elimination_probability": 0.0007728765023820232,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 13,
+            "pack_size": 7,
+            "total_capability": 8210.460017356658,
+            "average_capability": 1172.9228596223797,
+            "enemy_effectiveness": 6.154737231194723,
+            "elimination_probability": 0.0007490599736050843,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 14,
+            "pack_size": 7,
+            "total_capability": 8338.050693617057,
+            "average_capability": 1191.150099088151,
+            "enemy_effectiveness": 6.060556095292738,
+            "elimination_probability": 0.0007263273360001841,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 15,
+            "pack_size": 7,
+            "total_capability": 8465.641369877456,
+            "average_capability": 1209.3773385539223,
+            "enemy_effectiveness": 5.969213878332788,
+            "elimination_probability": 0.0007046138180358153,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 16,
+            "pack_size": 7,
+            "total_capability": 8593.232046137855,
+            "average_capability": 1227.6045780196935,
+            "enemy_effectiveness": 5.880584125128144,
+            "elimination_probability": 0.0006838594141019293,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 17,
+            "pack_size": 7,
+            "total_capability": 8720.822722398254,
+            "average_capability": 1245.8318174854649,
+            "enemy_effectiveness": 5.794547780941922,
+            "elimination_probability": 0.000664008469896255,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 18,
+            "pack_size": 7,
+            "total_capability": 8848.413398658653,
+            "average_capability": 1264.0590569512362,
+            "enemy_effectiveness": 5.710992657929061,
+            "elimination_probability": 0.0006450093092807626,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 19,
+            "pack_size": 7,
+            "total_capability": 8976.004074919048,
+            "average_capability": 1282.286296417007,
+            "enemy_effectiveness": 5.6298129470843,
+            "elimination_probability": 0.0006268138979356503,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 20,
+            "pack_size": 7,
+            "total_capability": 9103.594751179447,
+            "average_capability": 1300.5135358827781,
+            "enemy_effectiveness": 5.550908771231682,
+            "elimination_probability": 0.0006093775397221759,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 21,
+            "pack_size": 7,
+            "total_capability": 9231.185427439847,
+            "average_capability": 1318.7407753485495,
+            "enemy_effectiveness": 5.474185775084734,
+            "elimination_probability": 0.0005926586021696405,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 22,
+            "pack_size": 7,
+            "total_capability": 9358.776103700246,
+            "average_capability": 1336.968014814321,
+            "enemy_effectiveness": 5.399554748839543,
+            "elimination_probability": 0.0005766182679377278,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 23,
+            "pack_size": 7,
+            "total_capability": 9486.366779960645,
+            "average_capability": 1355.195254280092,
+            "enemy_effectiveness": 5.326931282143652,
+            "elimination_probability": 0.0005612203094832244,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 24,
+            "pack_size": 7,
+            "total_capability": 9613.957456221044,
+            "average_capability": 1373.4224937458634,
+            "enemy_effectiveness": 5.256235445618851,
+            "elimination_probability": 0.0005464308844882451,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 25,
+            "pack_size": 7,
+            "total_capability": 9741.548132481443,
+            "average_capability": 1391.6497332116346,
+            "enemy_effectiveness": 5.187391497411663,
+            "elimination_probability": 0.0005322183498926052,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 26,
+            "pack_size": 7,
+            "total_capability": 9869.138808741842,
+            "average_capability": 1409.876972677406,
+            "enemy_effectiveness": 5.120327612506534,
+            "elimination_probability": 0.0005185530926218934,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 27,
+            "pack_size": 7,
+            "total_capability": 9996.729485002239,
+            "average_capability": 1428.104212143177,
+            "enemy_effectiveness": 5.054975632768098,
+            "elimination_probability": 0.0005054073753202197,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 28,
+            "pack_size": 7,
+            "total_capability": 10124.32016126264,
+            "average_capability": 1446.3314516089486,
+            "enemy_effectiveness": 4.991270835883811,
+            "elimination_probability": 0.0004927551955868487,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          }
+        ]
+      },
+      {
+        "simulation_summary": {
+          "initial_pack_size": 8,
+          "final_pack_size": 7,
+          "eliminations": 1,
+          "turns_completed": 38,
+          "combat_resolved": true
+        },
+        "capability_analysis": {
+          "initial_total_capability": 800,
+          "final_total_capability": 14706.284073523399,
+          "initial_average_capability": 100,
+          "final_average_capability": 2100.897724789057,
+          "tactical_multiplication_factor": 21.00897724789057,
+          "capability_trend_per_turn": 52.188309654495455
+        },
+        "enemy_effectiveness_analysis": {
+          "initial_effectiveness": 100,
+          "final_effectiveness": 3.465016457717144,
+          "effectiveness_degradation": 96.53498354228286,
+          "effectiveness_trend_per_turn": -2.1914598516031583
+        },
+        "inverse_attrition_validation": {
+          "hypothesis_confirmed": true,
+          "capability_increase_per_elimination": 52.188309654495455,
+          "enemy_degradation_per_elimination": 2.1914598516031583,
+          "tactical_superiority_achieved": true
+        },
+        "consciousness_integration_metrics": {
+          "total_consciousness_transfers": 1,
+          "average_absorptions_per_survivor": 0.14285714285714285,
+          "holographic_reconstruction_events": 1,
+          "pattern_recognition_enhancement": 1.46
+        },
+        "detailed_progression": [
+          {
+            "turn": 1,
+            "pack_size": 8,
+            "total_capability": 801.9924343840293,
+            "average_capability": 100.24905429800366,
+            "enemy_effectiveness": 86.74049081863716,
+            "elimination_probability": 0.09760017701477289,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 2,
+            "pack_size": 8,
+            "total_capability": 818.0322830717098,
+            "average_capability": 102.25403538396372,
+            "enemy_effectiveness": 85.03969688101682,
+            "elimination_probability": 0.09416713038252877,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 3,
+            "pack_size": 8,
+            "total_capability": 834.0721317593905,
+            "average_capability": 104.25901646992381,
+            "enemy_effectiveness": 83.4043180948434,
+            "elimination_probability": 0.09090622228842436,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 4,
+            "pack_size": 8,
+            "total_capability": 850.111980447071,
+            "average_capability": 106.26399755588388,
+            "enemy_effectiveness": 81.83065171569544,
+            "elimination_probability": 0.08780653324742792,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 5,
+            "pack_size": 8,
+            "total_capability": 866.1518291347516,
+            "average_capability": 108.26897864184394,
+            "enemy_effectiveness": 80.31526927651589,
+            "elimination_probability": 0.08485796221689322,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 6,
+            "pack_size": 8,
+            "total_capability": 882.1916778224322,
+            "average_capability": 110.27395972780403,
+            "enemy_effectiveness": 78.8549916533065,
+            "elimination_probability": 0.08205115751176033,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 7,
+            "pack_size": 8,
+            "total_capability": 898.2315265101129,
+            "average_capability": 112.27894081376411,
+            "enemy_effectiveness": 77.44686680235459,
+            "elimination_probability": 0.07937745401885897,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 8,
+            "pack_size": 8,
+            "total_capability": 914.2713751977932,
+            "average_capability": 114.28392189972415,
+            "enemy_effectiveness": 76.0881498409098,
+            "elimination_probability": 0.07682881611901121,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 9,
+            "pack_size": 8,
+            "total_capability": 930.3112238854737,
+            "average_capability": 116.28890298568422,
+            "enemy_effectiveness": 74.77628518848033,
+            "elimination_probability": 0.07439778577825139,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 10,
+            "pack_size": 8,
+            "total_capability": 946.3510725731545,
+            "average_capability": 118.29388407164431,
+            "enemy_effectiveness": 73.50889052426878,
+            "elimination_probability": 0.07207743531868283,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 11,
+            "pack_size": 8,
+            "total_capability": 962.3909212608351,
+            "average_capability": 120.29886515760438,
+            "enemy_effectiveness": 72.2837423488643,
+            "elimination_probability": 0.06986132442509602,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 12,
+            "pack_size": 8,
+            "total_capability": 978.4307699485157,
+            "average_capability": 122.30384624356446,
+            "enemy_effectiveness": 71.09876296609602,
+            "elimination_probability": 0.06774346098546663,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 13,
+            "pack_size": 8,
+            "total_capability": 994.4706186361963,
+            "average_capability": 124.30882732952453,
+            "enemy_effectiveness": 69.95200872470738,
+            "elimination_probability": 0.06571826540191486,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 14,
+            "pack_size": 8,
+            "total_capability": 1010.5104673238768,
+            "average_capability": 126.3138084154846,
+            "enemy_effectiveness": 68.84165937987076,
+            "elimination_probability": 0.06378053804378699,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 15,
+            "pack_size": 8,
+            "total_capability": 1026.5503160115572,
+            "average_capability": 128.31878950144466,
+            "enemy_effectiveness": 67.76600845206029,
+            "elimination_probability": 0.06192542954641201,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 16,
+            "pack_size": 8,
+            "total_capability": 1042.590164699238,
+            "average_capability": 130.32377058740474,
+            "enemy_effectiveness": 66.72345447587475,
+            "elimination_probability": 0.060148413687997816,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 17,
+            "pack_size": 8,
+            "total_capability": 1058.6300133869186,
+            "average_capability": 132.32875167336482,
+            "enemy_effectiveness": 65.71249304442209,
+            "elimination_probability": 0.05844526260329099,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 18,
+            "pack_size": 8,
+            "total_capability": 1074.6698620745992,
+            "average_capability": 134.3337327593249,
+            "enemy_effectiveness": 64.73170956614713,
+            "elimination_probability": 0.05681202411624991,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 19,
+            "pack_size": 8,
+            "total_capability": 1090.7097107622797,
+            "average_capability": 136.33871384528496,
+            "enemy_effectiveness": 63.77977266076262,
+            "elimination_probability": 0.05524500099529417,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 20,
+            "pack_size": 8,
+            "total_capability": 1106.7495594499605,
+            "average_capability": 138.34369493124507,
+            "enemy_effectiveness": 62.8554281294472,
+            "elimination_probability": 0.053740731953898044,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 21,
+            "pack_size": 8,
+            "total_capability": 1122.789408137641,
+            "average_capability": 140.34867601720512,
+            "enemy_effectiveness": 61.957493441883685,
+            "elimination_probability": 0.05229597423659088,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 22,
+            "pack_size": 8,
+            "total_capability": 1138.8292568253216,
+            "average_capability": 142.3536571031652,
+            "enemy_effectiveness": 61.08485268918108,
+            "elimination_probability": 0.05090768764599045,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 23,
+            "pack_size": 8,
+            "total_capability": 1154.8691055130023,
+            "average_capability": 144.3586381891253,
+            "enemy_effectiveness": 60.236451957386905,
+            "elimination_probability": 0.04957301988050104,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 24,
+            "pack_size": 8,
+            "total_capability": 1170.9089542006827,
+            "average_capability": 146.36361927508534,
+            "enemy_effectiveness": 59.411295081258324,
+            "elimination_probability": 0.048289293064901505,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 25,
+            "pack_size": 8,
+            "total_capability": 1186.9488028883634,
+            "average_capability": 148.36860036104542,
+            "enemy_effectiveness": 58.608439742322396,
+            "elimination_probability": 0.04705399136738038,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 26,
+            "pack_size": 8,
+            "total_capability": 1202.988651576044,
+            "average_capability": 150.3735814470055,
+            "enemy_effectiveness": 57.826993879091425,
+            "elimination_probability": 0.04586474960676488,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 27,
+            "pack_size": 8,
+            "total_capability": 1219.0285002637247,
+            "average_capability": 152.3785625329656,
+            "enemy_effectiveness": 57.06611238068233,
+            "elimination_probability": 0.04471934276285845,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 28,
+            "pack_size": 8,
+            "total_capability": 1235.0683489514051,
+            "average_capability": 154.38354361892564,
+            "enemy_effectiveness": 56.32499403807607,
+            "elimination_probability": 0.043615676311051614,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 29,
+            "pack_size": 8,
+            "total_capability": 1251.1081976390858,
+            "average_capability": 156.38852470488573,
+            "enemy_effectiveness": 55.6028787298956,
+            "elimination_probability": 0.04255177730979513,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 30,
+            "pack_size": 8,
+            "total_capability": 1267.1480463267665,
+            "average_capability": 158.3935057908458,
+            "enemy_effectiveness": 54.89904482192224,
+            "elimination_probability": 0.04152578617621105,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 31,
+            "pack_size": 8,
+            "total_capability": 1283.1878950144471,
+            "average_capability": 160.3984868768059,
+            "enemy_effectiveness": 54.21280676164821,
+            "elimination_probability": 0.04053594909113813,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 32,
+            "pack_size": 8,
+            "total_capability": 1299.2277437021276,
+            "average_capability": 162.40346796276594,
+            "enemy_effectiveness": 53.54351285101058,
+            "elimination_probability": 0.039580610980336384,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 33,
+            "pack_size": 8,
+            "total_capability": 1315.2675923898082,
+            "average_capability": 164.40844904872603,
+            "enemy_effectiveness": 52.89054318209581,
+            "elimination_probability": 0.03865820902346718,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 34,
+            "pack_size": 8,
+            "total_capability": 1331.3074410774889,
+            "average_capability": 166.4134301346861,
+            "enemy_effectiveness": 52.25330772207056,
+            "elimination_probability": 0.03776726664688047,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 35,
+            "pack_size": 8,
+            "total_capability": 1347.3472897651693,
+            "average_capability": 168.41841122064616,
+            "enemy_effectiveness": 51.63124453490306,
+            "elimination_probability": 0.03690638796022332,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 36,
+            "pack_size": 8,
+            "total_capability": 1363.38713845285,
+            "average_capability": 170.42339230660625,
+            "enemy_effectiveness": 51.02381812861008,
+            "elimination_probability": 0.03607425260048278,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 37,
+            "pack_size": 8,
+            "total_capability": 1379.4269871405304,
+            "average_capability": 172.4283733925663,
+            "enemy_effectiveness": 50.430517917812296,
+            "elimination_probability": 0.03526961095032653,
+            "elimination_occurred": true,
+            "eliminated_unit_id": 4,
+            "consciousness_absorbed": true
+          },
+          {
+            "turn": 38,
+            "pack_size": 7,
+            "total_capability": 14583.833748181816,
+            "average_capability": 2083.404821168831,
+            "enemy_effectiveness": 3.465016457717144,
+            "elimination_probability": 0.0002375365387124686,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          }
+        ]
+      },
+      {
+        "simulation_summary": {
+          "initial_pack_size": 8,
+          "final_pack_size": 8,
+          "eliminations": 0,
+          "turns_completed": 50,
+          "combat_resolved": false
+        },
+        "capability_analysis": {
+          "initial_total_capability": 800,
+          "final_total_capability": 1585.3347134036421,
+          "initial_average_capability": 100,
+          "final_average_capability": 198.16683917545527,
+          "tactical_multiplication_factor": 1.9816683917545526,
+          "capability_trend_per_turn": 1.9420350239194621
+        },
+        "enemy_effectiveness_analysis": {
+          "initial_effectiveness": 100,
+          "final_effectiveness": 44.323697551535254,
+          "effectiveness_degradation": 55.676302448464746,
+          "effectiveness_trend_per_turn": -0.8526564837519036
+        },
+        "inverse_attrition_validation": {
+          "hypothesis_confirmed": true,
+          "capability_increase_per_elimination": 0,
+          "enemy_degradation_per_elimination": 0,
+          "tactical_superiority_achieved": false
+        },
+        "consciousness_integration_metrics": {
+          "total_consciousness_transfers": 0,
+          "average_absorptions_per_survivor": 0.0,
+          "holographic_reconstruction_events": 0,
+          "pattern_recognition_enhancement": 1.0
+        },
+        "detailed_progression": [
+          {
+            "turn": 1,
+            "pack_size": 8,
+            "total_capability": 792.6673567018212,
+            "average_capability": 99.08341958772765,
+            "enemy_effectiveness": 86.95652173913044,
+            "elimination_probability": 0.09885648158307445,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 2,
+            "pack_size": 8,
+            "total_capability": 808.5207038358576,
+            "average_capability": 101.0650879794822,
+            "enemy_effectiveness": 86.04011877650963,
+            "elimination_probability": 0.09618140723539453,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 3,
+            "pack_size": 8,
+            "total_capability": 824.3740509698941,
+            "average_capability": 103.04675637123677,
+            "enemy_effectiveness": 84.38550110773058,
+            "elimination_probability": 0.0928578972455439,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 4,
+            "pack_size": 8,
+            "total_capability": 840.2273981039306,
+            "average_capability": 105.02842476299132,
+            "enemy_effectiveness": 82.79332184154698,
+            "elimination_probability": 0.08969822675967398,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 5,
+            "pack_size": 8,
+            "total_capability": 856.0807452379671,
+            "average_capability": 107.01009315474589,
+            "enemy_effectiveness": 81.26011217781463,
+            "elimination_probability": 0.0866921691665571,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 6,
+            "pack_size": 8,
+            "total_capability": 871.9340923720035,
+            "average_capability": 108.99176154650044,
+            "enemy_effectiveness": 79.78265559276345,
+            "elimination_probability": 0.08383025281773968,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 7,
+            "pack_size": 8,
+            "total_capability": 887.78743950604,
+            "average_capability": 110.973429938255,
+            "enemy_effectiveness": 78.35796531432125,
+            "elimination_probability": 0.0811036981839091,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 8,
+            "pack_size": 8,
+            "total_capability": 903.640786640076,
+            "average_capability": 112.9550983300095,
+            "enemy_effectiveness": 76.98326416845599,
+            "elimination_probability": 0.07850436067214821,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 9,
+            "pack_size": 8,
+            "total_capability": 919.4941337741126,
+            "average_capability": 114.93676672176407,
+            "enemy_effectiveness": 75.65596651037914,
+            "elimination_probability": 0.07602467857738321,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 10,
+            "pack_size": 8,
+            "total_capability": 935.347480908149,
+            "average_capability": 116.91843511351863,
+            "enemy_effectiveness": 74.37366199325409,
+            "elimination_probability": 0.07365762568816141,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 11,
+            "pack_size": 8,
+            "total_capability": 951.2008280421854,
+            "average_capability": 118.90010350527318,
+            "enemy_effectiveness": 73.13410096003318,
+            "elimination_probability": 0.07139666811056755,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 12,
+            "pack_size": 8,
+            "total_capability": 967.0541751762219,
+            "average_capability": 120.88177189702773,
+            "enemy_effectiveness": 71.93518127216377,
+            "elimination_probability": 0.06923572491450958,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 13,
+            "pack_size": 8,
+            "total_capability": 982.9075223102584,
+            "average_capability": 122.8634402887823,
+            "enemy_effectiveness": 70.77493641293533,
+            "elimination_probability": 0.06716913224378557,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 14,
+            "pack_size": 8,
+            "total_capability": 998.7608694442948,
+            "average_capability": 124.84510868053685,
+            "enemy_effectiveness": 69.65152472384112,
+            "elimination_probability": 0.06519161056538629,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 15,
+            "pack_size": 8,
+            "total_capability": 1014.6142165783311,
+            "average_capability": 126.82677707229139,
+            "enemy_effectiveness": 68.56321965003112,
+            "elimination_probability": 0.06329823476453601,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 16,
+            "pack_size": 8,
+            "total_capability": 1030.4675637123676,
+            "average_capability": 128.80844546404595,
+            "enemy_effectiveness": 67.50840088618448,
+            "elimination_probability": 0.06148440682020509,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 17,
+            "pack_size": 8,
+            "total_capability": 1046.320910846404,
+            "average_capability": 130.7901138558005,
+            "enemy_effectiveness": 66.48554632730288,
+            "elimination_probability": 0.05974583082143692,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 18,
+            "pack_size": 8,
+            "total_capability": 1062.1742579804406,
+            "average_capability": 132.77178224755508,
+            "enemy_effectiveness": 65.4932247403282,
+            "elimination_probability": 0.058078490108014864,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 19,
+            "pack_size": 8,
+            "total_capability": 1078.0276051144772,
+            "average_capability": 134.75345063930965,
+            "enemy_effectiveness": 64.53008908238219,
+            "elimination_probability": 0.05647862633995255,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 20,
+            "pack_size": 8,
+            "total_capability": 1093.8809522485135,
+            "average_capability": 136.7351190310642,
+            "enemy_effectiveness": 63.59487040002884,
+            "elimination_probability": 0.05494272031921212,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 21,
+            "pack_size": 8,
+            "total_capability": 1109.73429938255,
+            "average_capability": 138.71678742281875,
+            "enemy_effectiveness": 62.686372251456994,
+            "elimination_probability": 0.053467474404123874,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 22,
+            "pack_size": 8,
+            "total_capability": 1125.5876465165863,
+            "average_capability": 140.6984558145733,
+            "enemy_effectiveness": 61.80346560002803,
+            "elimination_probability": 0.05204979637236688,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 23,
+            "pack_size": 8,
+            "total_capability": 1141.4409936506227,
+            "average_capability": 142.68012420632783,
+            "enemy_effectiveness": 60.94508413336097,
+            "elimination_probability": 0.05068678460223335,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 24,
+            "pack_size": 8,
+            "total_capability": 1157.2943407846592,
+            "average_capability": 144.6617925980824,
+            "enemy_effectiveness": 60.11021996715055,
+            "elimination_probability": 0.049375714454387626,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 25,
+            "pack_size": 8,
+            "total_capability": 1173.1476879186957,
+            "average_capability": 146.64346098983697,
+            "enemy_effectiveness": 59.29791969732418,
+            "elimination_probability": 0.04811402574757604,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 26,
+            "pack_size": 8,
+            "total_capability": 1189.001035052732,
+            "average_capability": 148.6251293815915,
+            "enemy_effectiveness": 58.50728076802653,
+            "elimination_probability": 0.04689931123187225,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 27,
+            "pack_size": 8,
+            "total_capability": 1204.8543821867684,
+            "average_capability": 150.60679777334605,
+            "enemy_effectiveness": 57.737448126341974,
+            "elimination_probability": 0.045729305972163355,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 28,
+            "pack_size": 8,
+            "total_capability": 1220.7077293208051,
+            "average_capability": 152.58846616510064,
+            "enemy_effectiveness": 56.98761113768817,
+            "elimination_probability": 0.044601877562798736,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 29,
+            "pack_size": 8,
+            "total_capability": 1236.5610764548414,
+            "average_capability": 154.57013455685518,
+            "enemy_effectiveness": 56.257000738487044,
+            "elimination_probability": 0.0435150171017251,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 30,
+            "pack_size": 8,
+            "total_capability": 1252.414423588878,
+            "average_capability": 156.55180294860975,
+            "enemy_effectiveness": 55.544886805088474,
+            "elimination_probability": 0.04246683085910216,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 31,
+            "pack_size": 8,
+            "total_capability": 1268.2677707229145,
+            "average_capability": 158.53347134036431,
+            "enemy_effectiveness": 54.850575720024864,
+            "elimination_probability": 0.04145553258140869,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 32,
+            "pack_size": 8,
+            "total_capability": 1284.1211178569506,
+            "average_capability": 160.51513973211883,
+            "enemy_effectiveness": 54.17340811854309,
+            "elimination_probability": 0.04047943637747128,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 33,
+            "pack_size": 8,
+            "total_capability": 1299.9744649909871,
+            "average_capability": 162.4968081238734,
+            "enemy_effectiveness": 53.512756800024256,
+            "elimination_probability": 0.03953695013774354,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 34,
+            "pack_size": 8,
+            "total_capability": 1315.8278121250237,
+            "average_capability": 164.47847651562796,
+            "enemy_effectiveness": 52.86802479038541,
+            "elimination_probability": 0.03862656944258162,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 35,
+            "pack_size": 8,
+            "total_capability": 1331.68115925906,
+            "average_capability": 166.4601449073825,
+            "enemy_effectiveness": 52.23864354288083,
+            "elimination_probability": 0.03774687191925163,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 36,
+            "pack_size": 8,
+            "total_capability": 1347.5345063930965,
+            "average_capability": 168.44181329913707,
+            "enemy_effectiveness": 51.624071265905755,
+            "elimination_probability": 0.036896512011011934,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 37,
+            "pack_size": 8,
+            "total_capability": 1363.3878535271328,
+            "average_capability": 170.4234816908916,
+            "enemy_effectiveness": 51.023791367464995,
+            "elimination_probability": 0.036074216124873104,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 38,
+            "pack_size": 8,
+            "total_capability": 1379.2412006611694,
+            "average_capability": 172.40515008264617,
+            "enemy_effectiveness": 50.437311006919415,
+            "elimination_probability": 0.03527877812758848,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 39,
+            "pack_size": 8,
+            "total_capability": 1395.094547795206,
+            "average_capability": 174.38681847440074,
+            "enemy_effectiveness": 49.864159745477146,
+            "elimination_probability": 0.0345090551620993,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 40,
+            "pack_size": 8,
+            "total_capability": 1410.947894929242,
+            "average_capability": 176.36848686615525,
+            "enemy_effectiveness": 49.30388828766281,
+            "elimination_probability": 0.033763963759076775,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 41,
+            "pack_size": 8,
+            "total_capability": 1426.8012420632786,
+            "average_capability": 178.35015525790982,
+            "enemy_effectiveness": 48.75606730668878,
+            "elimination_probability": 0.03304247622039609,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 42,
+            "pack_size": 8,
+            "total_capability": 1442.654589197315,
+            "average_capability": 180.3318236496644,
+            "enemy_effectiveness": 48.2202863472746,
+            "elimination_probability": 0.032343617253366486,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 43,
+            "pack_size": 8,
+            "total_capability": 1458.5079363313512,
+            "average_capability": 182.3134920414189,
+            "enemy_effectiveness": 47.69615280002163,
+            "elimination_probability": 0.031666460836345216,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 44,
+            "pack_size": 8,
+            "total_capability": 1474.3612834653875,
+            "average_capability": 184.29516043317344,
+            "enemy_effectiveness": 47.18329094195689,
+            "elimination_probability": 0.031010127298002572,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 45,
+            "pack_size": 8,
+            "total_capability": 1490.2146305994238,
+            "average_capability": 186.27682882492797,
+            "enemy_effectiveness": 46.681341038319054,
+            "elimination_probability": 0.03037378059399467,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 46,
+            "pack_size": 8,
+            "total_capability": 1506.0679777334603,
+            "average_capability": 188.25849721668254,
+            "enemy_effectiveness": 46.18995850107358,
+            "elimination_probability": 0.029756625766154014,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 47,
+            "pack_size": 8,
+            "total_capability": 1521.9213248674969,
+            "average_capability": 190.2401656084371,
+            "enemy_effectiveness": 45.70881310002073,
+            "elimination_probability": 0.029157906570540713,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 48,
+            "pack_size": 8,
+            "total_capability": 1537.7746720015332,
+            "average_capability": 192.22183400019165,
+            "enemy_effectiveness": 45.237588222700936,
+            "elimination_probability": 0.028576903261818717,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 49,
+            "pack_size": 8,
+            "total_capability": 1553.6280191355697,
+            "average_capability": 194.20350239194622,
+            "enemy_effectiveness": 44.77598017961214,
+            "elimination_probability": 0.028012930522443576,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 50,
+            "pack_size": 8,
+            "total_capability": 1569.481366269606,
+            "average_capability": 196.18517078370076,
+            "enemy_effectiveness": 44.323697551535254,
+            "elimination_probability": 0.02746533552608041,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          }
+        ]
+      },
+      {
+        "simulation_summary": {
+          "initial_pack_size": 8,
+          "final_pack_size": 7,
+          "eliminations": 1,
+          "turns_completed": 28,
+          "combat_resolved": true
+        },
+        "capability_analysis": {
+          "initial_total_capability": 800,
+          "final_total_capability": 10307.875486563911,
+          "initial_average_capability": 100,
+          "final_average_capability": 1472.5536409377016,
+          "tactical_multiplication_factor": 14.725536409377016,
+          "capability_trend_per_turn": 48.3852877497663
+        },
+        "enemy_effectiveness_analysis": {
+          "initial_effectiveness": 100,
+          "final_effectiveness": 4.961633211614089,
+          "effectiveness_degradation": 95.03836678838591,
+          "effectiveness_trend_per_turn": -2.9227205480956173
+        },
+        "inverse_attrition_validation": {
+          "hypothesis_confirmed": true,
+          "capability_increase_per_elimination": 48.3852877497663,
+          "enemy_degradation_per_elimination": 2.9227205480956173,
+          "tactical_superiority_achieved": true
+        },
+        "consciousness_integration_metrics": {
+          "total_consciousness_transfers": 1,
+          "average_absorptions_per_survivor": 0.14285714285714285,
+          "holographic_reconstruction_events": 1,
+          "pattern_recognition_enhancement": 1.46
+        },
+        "detailed_progression": [
+          {
+            "turn": 1,
+            "pack_size": 8,
+            "total_capability": 801.4628312255832,
+            "average_capability": 100.1828539031979,
+            "enemy_effectiveness": 86.79780855829136,
+            "elimination_probability": 0.09771659878952918,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 2,
+            "pack_size": 8,
+            "total_capability": 817.4920878500949,
+            "average_capability": 102.18651098126186,
+            "enemy_effectiveness": 85.0958907434229,
+            "elimination_probability": 0.09427988491052793,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 3,
+            "pack_size": 8,
+            "total_capability": 833.5213444746065,
+            "average_capability": 104.19016805932581,
+            "enemy_effectiveness": 83.45943130604938,
+            "elimination_probability": 0.09101546456630742,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 4,
+            "pack_size": 8,
+            "total_capability": 849.5506010991182,
+            "average_capability": 106.19382513738978,
+            "enemy_effectiveness": 81.88472505499185,
+            "elimination_probability": 0.08791241083059766,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 5,
+            "pack_size": 8,
+            "total_capability": 865.5798577236299,
+            "average_capability": 108.19748221545373,
+            "enemy_effectiveness": 80.36834125767719,
+            "elimination_probability": 0.08496061554345784,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 6,
+            "pack_size": 8,
+            "total_capability": 881.6091143481417,
+            "average_capability": 110.20113929351771,
+            "enemy_effectiveness": 78.90709868935576,
+            "elimination_probability": 0.08215072022555783,
+            "elimination_occurred": true,
+            "eliminated_unit_id": 5,
+            "consciousness_absorbed": true
+          },
+          {
+            "turn": 7,
+            "pack_size": 7,
+            "total_capability": 7600.135060242643,
+            "average_capability": 1085.7335800346632,
+            "enemy_effectiveness": 6.648990255239934,
+            "elimination_probability": 0.0008740868954738817,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 8,
+            "pack_size": 7,
+            "total_capability": 7723.214170529974,
+            "average_capability": 1103.3163100757106,
+            "enemy_effectiveness": 6.543030251172365,
+            "elimination_probability": 0.0008464729332651155,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 9,
+            "pack_size": 7,
+            "total_capability": 7846.293280817305,
+            "average_capability": 1120.8990401167578,
+            "enemy_effectiveness": 6.440394482526523,
+            "elimination_probability": 0.0008201468111397039,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 10,
+            "pack_size": 7,
+            "total_capability": 7969.3723911046345,
+            "average_capability": 1138.481770157805,
+            "enemy_effectiveness": 6.340928930672831,
+            "elimination_probability": 0.0007950296953056433,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 11,
+            "pack_size": 7,
+            "total_capability": 8092.4515013919645,
+            "average_capability": 1156.064500198852,
+            "enemy_effectiveness": 6.244488946936363,
+            "elimination_probability": 0.0007710486915900462,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 12,
+            "pack_size": 7,
+            "total_capability": 8215.530611679294,
+            "average_capability": 1173.6472302398993,
+            "enemy_effectiveness": 6.150938550727578,
+            "elimination_probability": 0.0007481363165367905,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 13,
+            "pack_size": 7,
+            "total_capability": 8338.609721966626,
+            "average_capability": 1191.2299602809467,
+            "enemy_effectiveness": 6.06014978983123,
+            "elimination_probability": 0.0007262300226330748,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 14,
+            "pack_size": 7,
+            "total_capability": 8461.688832253956,
+            "average_capability": 1208.8126903219938,
+            "enemy_effectiveness": 5.972002156524593,
+            "elimination_probability": 0.000705271771426632,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 15,
+            "pack_size": 7,
+            "total_capability": 8584.767942541286,
+            "average_capability": 1226.3954203630408,
+            "enemy_effectiveness": 5.886382053922091,
+            "elimination_probability": 0.0006852076490924872,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 16,
+            "pack_size": 7,
+            "total_capability": 8707.847052828614,
+            "average_capability": 1243.9781504040877,
+            "enemy_effectiveness": 5.803182307576904,
+            "elimination_probability": 0.0006659875196937145,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 17,
+            "pack_size": 7,
+            "total_capability": 8830.926163115946,
+            "average_capability": 1261.5608804451351,
+            "enemy_effectiveness": 5.722301717924263,
+            "elimination_probability": 0.0006475647119715815,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 18,
+            "pack_size": 7,
+            "total_capability": 8954.005273403276,
+            "average_capability": 1279.1436104861823,
+            "enemy_effectiveness": 5.643644649636644,
+            "elimination_probability": 0.0006298957360109491,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 19,
+            "pack_size": 7,
+            "total_capability": 9077.084383690606,
+            "average_capability": 1296.7263405272295,
+            "enemy_effectiveness": 5.567120654387334,
+            "elimination_probability": 0.0006129400265686858,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 20,
+            "pack_size": 7,
+            "total_capability": 9200.163493977936,
+            "average_capability": 1314.3090705682766,
+            "enemy_effectiveness": 5.492644123893858,
+            "elimination_probability": 0.0005966597102361918,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 21,
+            "pack_size": 7,
+            "total_capability": 9323.242604265268,
+            "average_capability": 1331.891800609324,
+            "enemy_effectiveness": 5.420133970443113,
+            "elimination_probability": 0.0005810193939402937,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 22,
+            "pack_size": 7,
+            "total_capability": 9446.321714552598,
+            "average_capability": 1349.4745306503712,
+            "enemy_effectiveness": 5.349513332391737,
+            "elimination_probability": 0.0005659859725769157,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 23,
+            "pack_size": 7,
+            "total_capability": 9569.400824839926,
+            "average_capability": 1367.057260691418,
+            "enemy_effectiveness": 5.280709302393131,
+            "elimination_probability": 0.0005515284538250876,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 24,
+            "pack_size": 7,
+            "total_capability": 9692.479935127258,
+            "average_capability": 1384.6399907324653,
+            "enemy_effectiveness": 5.213652676330995,
+            "elimination_probability": 0.0005376177984101295,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 25,
+            "pack_size": 7,
+            "total_capability": 9815.559045414588,
+            "average_capability": 1402.2227207735125,
+            "enemy_effectiveness": 5.148277721141892,
+            "elimination_probability": 0.0005242267742786228,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 26,
+            "pack_size": 7,
+            "total_capability": 9938.63815570192,
+            "average_capability": 1419.80545081456,
+            "enemy_effectiveness": 5.08452195988936,
+            "elimination_probability": 0.0005113298233177342,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 27,
+            "pack_size": 7,
+            "total_capability": 10061.71726598925,
+            "average_capability": 1437.388180855607,
+            "enemy_effectiveness": 5.022325972612426,
+            "elimination_probability": 0.0004989029394008241,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          },
+          {
+            "turn": 28,
+            "pack_size": 7,
+            "total_capability": 10184.79637627658,
+            "average_capability": 1454.9709108966542,
+            "enemy_effectiveness": 4.961633211614089,
+            "elimination_probability": 0.0004869235566726966,
+            "elimination_occurred": false,
+            "consciousness_absorbed": false
+          }
+        ]
+      }
+    ]
+  }
+}
