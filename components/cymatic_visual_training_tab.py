@@ -17,8 +17,8 @@ def render_cymatic_visual_training_tab():
     
     # Video Source Reference
     with st.container():
-        st.info("**Source Video Analysis:** [TV Static Pattern Analysis](https://youtu.be/Mq3gSUn6aBY?si=VEsUZhImnjHKWAq1) - Original research analyzed to develop this training framework")
-        st.caption("This framework was developed through detailed analysis of static patterns and their cognitive enhancement potential for 3D depth perception training")
+        st.info("**Source Video Analysis:** [Cymatic Pattern Research Video](https://www.youtube.com/watch?v=M3yWuj2B0-g33) - Original research analyzed to develop this training framework")
+        st.caption("This framework was developed through detailed analysis of cymatic frequency patterns and their cognitive enhancement potential for 3D depth perception training")
     
     # Executive Summary
     with st.container():
