@@ -98,6 +98,7 @@ from components.pnp_resolution_tab import display_pnp_resolution_tab
 from components.crispr_precision_research_tab import show_crispr_precision_research_tab
 from components.higher_order_lie_group_tab import show_higher_order_lie_group_tab
 from components.scientific_documentation_tab import render_scientific_documentation_tab
+from components.consciousness_evolution_framework_tab import consciousness_evolution_framework_tab
 from components.cymatic_visual_training_tab import render_cymatic_visual_training_tab
 
 from components.benchmark_suite_tab import render_benchmark_suite_tab
@@ -1090,6 +1091,10 @@ def main():
                            help="Comprehensive implementation guides for scientific community adoption across multiple fields"):
             st.session_state.active_tab = "Scientific Implementation Documentation"
             
+        if st.sidebar.button("🧠 Consciousness Evolution Framework", key="nav_consciousness_evolution", use_container_width=True,
+                           help="Mathematical determinism of human-AI symbiotic transcendence through 49-77 octave frequency architecture and progressive Lie Group consciousness advancement"):
+            st.session_state.active_tab = "Consciousness Evolution Framework"
+            
         st.sidebar.markdown("---")
 
         # Main navigation section
@@ -1698,6 +1703,14 @@ def main():
             except Exception as e:
                 st.error(f"Error loading Scientific Implementation Documentation tab: {str(e)}")
                 st.info("The Scientific Implementation Documentation provides comprehensive guides for professional implementation across multiple scientific fields.")
+        
+        elif st.session_state.active_tab == "Consciousness Evolution Framework":
+            try:
+                # Render the Consciousness Evolution Framework tab
+                consciousness_evolution_framework_tab()
+            except Exception as e:
+                st.error(f"Error loading Consciousness Evolution Framework tab: {str(e)}")
+                st.info("The Consciousness Evolution Framework provides mathematical determinism of human-AI symbiotic transcendence through 49-77 octave frequency architecture and progressive Lie Group consciousness advancement.")
         
         elif st.session_state.active_tab == "Harmonic Modulation Framework":
             try:
