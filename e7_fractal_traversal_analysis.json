@@ -1,0 +1,119 @@
+{
+  "validation_metrics": {
+    "test_cases": [
+      {
+        "start_octave": 1,
+        "target_octave": 49,
+        "success": true,
+        "operations": 43,
+        "efficiency": 0.8958333333333334,
+        "tunneling_ratio": 0.046511627906976744,
+        "flip_ratio": 0.13953488372093023,
+        "final_energy": 63240.9343922839
+      },
+      {
+        "start_octave": 7,
+        "target_octave": 21,
+        "success": true,
+        "operations": 10,
+        "efficiency": 0.7142857142857143,
+        "tunneling_ratio": 0.2,
+        "flip_ratio": 0.1,
+        "final_energy": 35.8728340530776
+      },
+      {
+        "start_octave": 1,
+        "target_octave": 5,
+        "success": true,
+        "operations": 1,
+        "efficiency": 0.25,
+        "tunneling_ratio": 1.0,
+        "flip_ratio": 0.0,
+        "final_energy": 3.322683230510217
+      },
+      {
+        "start_octave": 25,
+        "target_octave": 13,
+        "success": true,
+        "operations": 11,
+        "efficiency": 0.9166666666666666,
+        "tunneling_ratio": 0.09090909090909091,
+        "flip_ratio": 0.09090909090909091,
+        "final_energy": 9.37958276734541
+      },
+      {
+        "start_octave": 3,
+        "target_octave": 39,
+        "success": true,
+        "operations": 31,
+        "efficiency": 0.8611111111111112,
+        "tunneling_ratio": 0.06451612903225806,
+        "flip_ratio": 0.12903225806451613,
+        "final_energy": 4980.112080748247
+      },
+      {
+        "start_octave": 11,
+        "target_octave": 23,
+        "success": true,
+        "operations": 8,
+        "efficiency": 0.6666666666666666,
+        "tunneling_ratio": 0.125,
+        "flip_ratio": 0.125,
+        "final_energy": 25.24796450676262
+      }
+    ],
+    "success_rate": 1.0,
+    "average_efficiency": 0.7174272486772487,
+    "tunneling_effectiveness": 0.2544894746413876,
+    "flip_optimization": 0.09741270544908955
+  },
+  "tunneling_gate_test": {
+    "history": {
+      "operations": [
+        1
+      ],
+      "octave_positions": [
+        1,
+        5
+      ],
+      "states": [
+        -0.8907688600825765
+      ],
+      "flip_events": [
+        false
+      ],
+      "tunneling_events": [
+        true
+      ],
+      "energy_levels": [
+        3.322683230510217
+      ],
+      "success_probabilities": [
+        0.9137139214085546
+      ]
+    },
+    "metrics": {
+      "success": true,
+      "operations_required": 1,
+      "efficiency_ratio": 0.25,
+      "tunneling_utilization": 1.0,
+      "flip_utilization": 0.0,
+      "final_energy": 3.322683230510217,
+      "average_success_probability": 0.9137139214085546
+    }
+  },
+  "system_parameters": {
+    "octaves": 49,
+    "e7_dimension": 133,
+    "tunneling_gates": [
+      1,
+      5
+    ],
+    "flip_period": 7,
+    "tesla_nodes": [
+      3,
+      6,
+      9
+    ]
+  }
+}
