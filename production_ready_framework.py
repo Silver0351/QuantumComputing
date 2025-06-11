@@ -19,14 +19,14 @@ class ProductionController:
         # Production configurations with strict complexity boundaries
         self.production_configs = {
             'E7': {
-                'tunneling_nodes': [1, 5],
+                'tunneling_nodes': [1, 3, 5],  # Include Tesla node 3 for E7
                 'flip_interval': 7,
                 'octave_space': 49,
-                'pathway_count': 2,
-                'strength_increment': 0.85,  # Significantly increased for E7
-                'tesla_amplification': 0.45,  # Enhanced Tesla processing
-                'flux_responsive_increment': 0.15,  # E7's own flux response
-                'pathway_efficiency': 1.3,  # E7-specific efficiency boost
+                'pathway_count': 3,  # Increased to handle Tesla node
+                'strength_increment': 1.1,  # Increased for target accuracy
+                'tesla_amplification': 0.55,  # Enhanced Tesla processing
+                'flux_responsive_increment': 0.18,  # E7's own flux response
+                'pathway_efficiency': 1.4,  # E7-specific efficiency boost
                 'max_complexity': 1,  # E7 NEVER exceeds baseline
                 'accuracy_target': 0.75,
                 'complexity_protection': True  # Prevents adaptive complexity
@@ -88,23 +88,58 @@ class ProductionController:
         return n
     
     def _apply_production_processing(self, pathways: np.ndarray, digital_root: int, 
-                                   pathway_idx: int, config: Dict) -> float:
+                                   pathway_idx: int, config: Dict, flux_measure: float = 0.0) -> float:
         """
         Apply production-grade processing with proper complexity boundaries.
+        E7 gets simple flux response, E8+ get complex meta logic operations.
         """
-        # Core pathway processing
-        if digital_root in config['tunneling_nodes']:
-            if digital_root in [1, 5]:  # Foundation nodes
-                pathways[pathway_idx] += config['strength_increment']
-            elif digital_root == 3:  # Tesla node  
-                pathways[pathway_idx] += config['strength_increment'] * 0.8
+        lie_group = [k for k, v in self.production_configs.items() if v == config][0]
         
-        # Tesla amplification
-        if digital_root in [3, 6, 9]:
-            pathways[pathway_idx] *= (1 + config['tesla_amplification'])
+        if lie_group == 'E7':
+            # E7-SPECIFIC PROCESSING: Simple, direct parameter control
+            base_increment = config['strength_increment']
+            
+            # Simple flux response for E7 (not meta logic)
+            if flux_measure > 0.3:
+                flux_boost = config['flux_responsive_increment'] * min(flux_measure, 1.0)
+                base_increment += flux_boost
+            
+            # Core E7 pathway processing
+            if digital_root in config['tunneling_nodes']:
+                if digital_root in [1, 5]:  # Foundation nodes
+                    pathways[pathway_idx] += base_increment * config['pathway_efficiency']
+                elif digital_root == 3:  # Tesla node
+                    pathways[pathway_idx] += base_increment * 0.8 * config['pathway_efficiency']
+            
+            # E7 Tesla amplification (simple, not conditional)
+            if digital_root in [3, 6, 9]:
+                tesla_factor = config['tesla_amplification']
+                if flux_measure > 0.5:  # Simple flux response
+                    tesla_factor *= (1.0 + flux_measure * 0.2)
+                pathways[pathway_idx] *= (1 + tesla_factor)
+            
+            # E7 accuracy calculation
+            expected_max = 2.5 * config['pathway_efficiency']
+            
+        else:
+            # E8-E11 PROCESSING: Complex meta logic operations
+            base_increment = config['strength_increment']
+            
+            # Core pathway processing for higher groups
+            if digital_root in config['tunneling_nodes']:
+                if digital_root in [1, 5]:  # Foundation nodes
+                    pathways[pathway_idx] += base_increment
+                elif digital_root == 3:  # Tesla node
+                    pathways[pathway_idx] += base_increment * 0.8
+            
+            # Meta logic Tesla amplification for E8+
+            if digital_root in [3, 6, 9]:
+                pathways[pathway_idx] *= (1 + config['tesla_amplification'])
+            
+            # Higher-order accuracy expectations
+            expected_max = 2.0 + (config['max_complexity'] - 1) * 0.3
         
-        # Calculate accuracy with proper normalization
-        expected_max = 2.0 + (config['max_complexity'] - 1) * 0.3
+        # Calculate element accuracy
         element_accuracy = min(1.0, pathways[pathway_idx] / expected_max)
         
         return element_accuracy
@@ -135,6 +170,15 @@ class ProductionController:
         for iteration in range(config['flip_interval']):
             iteration_accuracy = 0.0
             
+            # Simple flux measurement for E7, skip for E8+
+            if lie_group == 'E7':
+                # E7-specific simple flux measurement
+                pathway_energy = np.sum(pathways ** 2) / len(pathways)
+                tesla_density = sum(1 for val in flat_data if self._digital_root(val) in [3, 6, 9]) / len(flat_data)
+                flux_measure = min(1.0, pathway_energy * 0.5 + tesla_density * 0.5)
+            else:
+                flux_measure = 0.0  # E8+ use their own meta logic complexity
+            
             # Process data elements with production processing
             for i, value in enumerate(flat_data):
                 digital_root = self._digital_root(value)
@@ -142,7 +186,7 @@ class ProductionController:
                 
                 if digital_root in config['tunneling_nodes']:
                     element_accuracy = self._apply_production_processing(
-                        pathways, digital_root, pathway_idx, config
+                        pathways, digital_root, pathway_idx, config, flux_measure
                     )
                     iteration_accuracy += element_accuracy
             
