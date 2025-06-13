@@ -688,6 +688,4 @@ def render_cognitive_slavery_gridlock_tab():
         """)
 
 if __name__ == "__main__":
-
-if __name__ == "__main__":
     render_cognitive_slavery_gridlock_tab()
