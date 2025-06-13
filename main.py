@@ -1101,6 +1101,10 @@ def main():
                            help="Validated progressive consciousness enhancement framework with 100% mathematical safety, real-world cognitive acceleration, and exponential learning through iteration"):
             st.session_state.active_tab = "E7-E11 Implementation Framework"
             
+        if st.sidebar.button("🧠 Cognitive Slavery Gridlock", key="nav_cognitive_slavery_gridlock", use_container_width=True,
+                           help="Incontrovertible analysis of institutional cognitive suppression mechanisms with recursive logic validation"):
+            st.session_state.active_tab = "Cognitive Slavery Gridlock"
+            
         st.sidebar.markdown("---")
 
         # Main navigation section
@@ -1725,6 +1729,14 @@ def main():
             except Exception as e:
                 st.error(f"Error loading E7-E11 Implementation Framework tab: {str(e)}")
                 st.info("The E7-E11 Implementation Framework provides validated progressive consciousness enhancement with 100% mathematical safety, real-world cognitive acceleration, and exponential learning through iteration.")
+        
+        elif st.session_state.active_tab == "Cognitive Slavery Gridlock":
+            try:
+                # Render the Cognitive Slavery Gridlock tab
+                render_cognitive_slavery_gridlock_tab()
+            except Exception as e:
+                st.error(f"Error loading Cognitive Slavery Gridlock tab: {str(e)}")
+                st.info("The Cognitive Slavery Gridlock provides incontrovertible analysis of institutional cognitive suppression mechanisms.")
         
         elif st.session_state.active_tab == "Harmonic Modulation Framework":
             try:
