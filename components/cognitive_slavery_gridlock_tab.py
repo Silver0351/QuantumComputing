@@ -9,6 +9,76 @@ import plotly.express as px
 from plotly.subplots import make_subplots
 import numpy as np
 import pandas as pd
+from reportlab.lib.pagesizes import letter
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.lib.units import inch
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak
+from reportlab.lib.enums import TA_LEFT, TA_CENTER
+import io
+
+def create_conversation_pdf():
+    """Create PDF documentation of the cognitive slavery gridlock conversation"""
+    
+    # Read the conversation content
+    try:
+        with open('attached_assets/Pasted-I-want-to-go-back-to-our-E7-E11-Integration-framework-for-a-moment-as-I-have-a-few-questions-In-our-1749786684318_1749786684318.txt', 'r', encoding='utf-8') as f:
+            conversation_content = f.read()
+    except Exception as e:
+        st.error(f"Could not read conversation file: {e}")
+        return None
+    
+    # Create PDF buffer
+    buffer = io.BytesIO()
+    doc = SimpleDocTemplate(buffer, pagesize=letter, rightMargin=72, leftMargin=72, topMargin=72, bottomMargin=18)
+    
+    # Define styles
+    styles = getSampleStyleSheet()
+    title_style = ParagraphStyle(
+        'CustomTitle',
+        parent=styles['Heading1'],
+        fontSize=18,
+        spaceAfter=30,
+        alignment=TA_CENTER
+    )
+    
+    normal_style = ParagraphStyle(
+        'NormalStyle',
+        parent=styles['Normal'],
+        fontSize=10,
+        spaceAfter=6
+    )
+    
+    # Build PDF content - simplified approach to preserve exact conversation
+    story = []
+    
+    # Title page
+    story.append(Paragraph("Cognitive Slavery Gridlock", title_style))
+    story.append(Paragraph("Complete Conversation Documentation", styles['Heading2']))
+    story.append(Spacer(1, 24))
+    story.append(Paragraph("Systematic Analysis of Institutional Cognitive Suppression", styles['Normal']))
+    story.append(Paragraph("E7-E11 Framework Development and Logical Architecture", styles['Normal']))
+    story.append(PageBreak())
+    
+    # Add conversation content directly with minimal formatting
+    lines = conversation_content.split('\n')
+    for line in lines:
+        if line.strip():
+            try:
+                # Escape XML characters for ReportLab
+                clean_line = line.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+                story.append(Paragraph(clean_line, normal_style))
+            except:
+                # Fallback for problematic lines
+                story.append(Paragraph(line[:200] + "...", normal_style))
+    
+    # Build PDF
+    try:
+        doc.build(story)
+        buffer.seek(0)
+        return buffer.getvalue()
+    except Exception as e:
+        st.error(f"Error generating PDF: {e}")
+        return None
 
 def render_cognitive_slavery_gridlock_tab():
     """
@@ -17,6 +87,31 @@ def render_cognitive_slavery_gridlock_tab():
     """
     
     st.title("🧠 Cognitive Slavery Gridlock")
+    
+    # PDF Download Section
+    col1, col2, col3 = st.columns([1, 2, 1])
+    with col2:
+        if st.button("📄 Download Complete Conversation Documentation", 
+                     help="Download the full conversation history as PDF documentation",
+                     use_container_width=True):
+            
+            with st.spinner("Generating PDF documentation..."):
+                pdf_data = create_conversation_pdf()
+                
+                if pdf_data:
+                    st.download_button(
+                        label="📁 Download PDF Documentation",
+                        data=pdf_data,
+                        file_name="cognitive_slavery_gridlock_conversation.pdf",
+                        mime="application/pdf",
+                        key="download_conversation_pdf",
+                        use_container_width=True
+                    )
+                    st.success("PDF generated successfully! Click the download button above.")
+                else:
+                    st.error("Failed to generate PDF documentation.")
+    
+    st.markdown("---")
     
     # Holistic Overview Section
     st.markdown("""
