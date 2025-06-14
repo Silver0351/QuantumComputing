@@ -299,7 +299,8 @@ class CognitiveQuantumSimulator:
         for i in range(n_paths):
             path_x = np.linspace(-4, 4, 20) + np.random.uniform(-1, 1)
             path_y = np.sin(path_x + i) * 2
-            path_z = np.interp(path_x, x, np.sin(path_x) * 2) + 2
+            # Ensure path_z calculation matches path_x length
+            path_z = np.sin(path_x) * 2 + 2
             
             fig.add_trace(
                 go.Scatter3d(
