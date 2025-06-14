@@ -4,6 +4,7 @@ import plotly.graph_objects as go
 import plotly.express as px
 from plotly.subplots import make_subplots
 import time
+import time
 import json
 
 class CognitiveQuantumSimulator:
@@ -405,41 +406,226 @@ class CognitiveQuantumSimulator:
         # Visualization of solution approach
         st.subheader("📊 Solution Visualization")
         
-        # Create solution approach diagram
-        solution_data = {
-            'Approach': ['Linear Thinking', 'Quantum Visualization'],
-            'Solution Quality': [65, 91],
-            'Time to Solution': [100, 23],
-            'Innovation Factor': [30, 87]
-        }
+        # Check if this is a tactical formation problem for specialized visualization
+        is_tactical_problem = "echelon" in problem.lower() and ("formation" in problem.lower() or "aircraft" in problem.lower())
         
+        if is_tactical_problem:
+            # Create tactical simulation visualization
+            self.create_tactical_simulation_visualization(consciousness_level)
+        else:
+            # Create general solution approach diagram
+            solution_data = {
+                'Approach': ['Linear Thinking', 'Quantum Visualization'],
+                'Solution Quality': [65, 91],
+                'Time to Solution': [100, 23],
+                'Innovation Factor': [30, 87]
+            }
+            
+            fig = go.Figure()
+            
+            fig.add_trace(go.Bar(
+                name='Linear Thinking',
+                x=['Solution Quality', 'Speed (inverse)', 'Innovation'],
+                y=[65, 100, 30],
+                marker_color='lightcoral'
+            ))
+            
+            fig.add_trace(go.Bar(
+                name='Quantum Visualization',
+                x=['Solution Quality', 'Speed (inverse)', 'Innovation'],
+                y=[91, 23, 87],
+                marker_color='lightseagreen'
+            ))
+            
+            fig.update_layout(
+                title="Quantum vs Linear Problem Solving Performance",
+                barmode='group',
+                yaxis_title="Performance Score"
+            )
+            
+            st.plotly_chart(fig, use_container_width=True)
+        
+        st.success(f"✨ **Quantum Advantage Achieved**: Your {consciousness_level} consciousness enables visualization of solution pathways invisible to conventional analysis!")
+
+    def create_tactical_simulation_visualization(self, consciousness_level):
+        """Create animated tactical simulation showing quantum vs conventional approaches"""
+        st.markdown("### 🎯 Tactical Formation Engagement Simulation")
+        st.markdown("**Problem:** Counter echelon left aircraft formation using quantum vs conventional tactics")
+        
+        # Animation control
+        if 'animation_frame' not in st.session_state:
+            st.session_state.animation_frame = 0
+        
+        # Create simulation data for 10 time steps
+        time_steps = 10
+        current_frame = st.session_state.animation_frame % time_steps
+        
+        # Initialize formations and forces
+        def get_frame_data(frame):
+            # Echelon left formation (red dots) - target formation
+            echelon_positions = np.array([
+                [0 + frame*0.3, 0 + frame*0.1],      # Lead aircraft
+                [-1 + frame*0.3, -0.8 + frame*0.1],  # Wing 2
+                [-2 + frame*0.3, -1.6 + frame*0.1],  # Wing 3
+                [-3 + frame*0.3, -2.4 + frame*0.1]   # Wing 4
+            ])
+            
+            # Conventional approach (yellow dots) - mirrors formation
+            conventional_positions = np.array([
+                [8 - frame*0.4, 0 - frame*0.05],      # Lead
+                [7 - frame*0.4, 0.8 - frame*0.05],    # Wing 2
+                [6 - frame*0.4, 1.6 - frame*0.05],    # Wing 3
+                [5 - frame*0.4, 2.4 - frame*0.05]     # Wing 4
+            ])
+            
+            # Quantum approach (blue dots) - multi-dimensional attack
+            if frame < 3:
+                # Initial positioning - dispersed formation
+                quantum_positions = np.array([
+                    [8, 3],     # High altitude approach
+                    [7, -3],    # Low altitude approach  
+                    [6, 0]      # Central coordinator
+                ])
+            elif frame < 6:
+                # Quantum approach - perpendicular axis penetration
+                quantum_positions = np.array([
+                    [4 - frame*0.2, 2 - frame*0.4],    # Diving attack
+                    [5 - frame*0.3, -2 + frame*0.5],   # Rising attack
+                    [3 - frame*0.1, 0 - frame*0.1]     # Direct penetration
+                ])
+            else:
+                # Formation dissolution phase
+                quantum_positions = np.array([
+                    [1, -1],    # Successful penetration
+                    [2, 1],     # Formation broken
+                    [0, 0]      # Control achieved
+                ])
+            
+            return echelon_positions, conventional_positions, quantum_positions
+        
+        # Get current frame data
+        echelon_pos, conventional_pos, quantum_pos = get_frame_data(current_frame)
+        
+        # Create the tactical visualization
         fig = go.Figure()
         
-        fig.add_trace(go.Bar(
-            name='Linear Thinking',
-            x=['Solution Quality', 'Speed (inverse)', 'Innovation'],
-            y=[65, 100, 30],
-            marker_color='lightcoral'
+        # Add echelon formation (targets)
+        fig.add_trace(go.Scatter(
+            x=echelon_pos[:, 0], y=echelon_pos[:, 1],
+            mode='markers+text',
+            marker=dict(size=15, color='red', symbol='triangle-up'),
+            text=['E1', 'E2', 'E3', 'E4'],
+            textposition='middle center',
+            name='Echelon Left Formation',
+            showlegend=True
         ))
         
-        fig.add_trace(go.Bar(
-            name='Quantum Visualization',
-            x=['Solution Quality', 'Speed (inverse)', 'Innovation'],
-            y=[91, 23, 87],
-            marker_color='lightseagreen'
+        # Add conventional approach
+        fig.add_trace(go.Scatter(
+            x=conventional_pos[:, 0], y=conventional_pos[:, 1],
+            mode='markers+text',
+            marker=dict(size=12, color='orange', symbol='circle'),
+            text=['C1', 'C2', 'C3', 'C4'],
+            textposition='middle center',
+            name='Conventional Counter-Formation',
+            showlegend=True
         ))
         
+        # Add quantum approach
+        fig.add_trace(go.Scatter(
+            x=quantum_pos[:, 0], y=quantum_pos[:, 1],
+            mode='markers+text',
+            marker=dict(size=12, color='cyan', symbol='diamond'),
+            text=['Q1', 'Q2', 'Q3'],
+            textposition='middle center',
+            name='Quantum Multi-Dimensional Approach',
+            showlegend=True
+        ))
+        
+        # Add engagement zones and paths
+        if current_frame >= 3:
+            # Show quantum tunneling paths
+            for i, pos in enumerate(quantum_pos):
+                target_pos = echelon_pos[min(i, len(echelon_pos)-1)]
+                fig.add_trace(go.Scatter(
+                    x=[pos[0], target_pos[0]], y=[pos[1], target_pos[1]],
+                    mode='lines',
+                    line=dict(color='cyan', width=2, dash='dash'),
+                    showlegend=False,
+                    opacity=0.6
+                ))
+        
+        if current_frame >= 2:
+            # Show conventional attack paths
+            for i, pos in enumerate(conventional_pos):
+                if i < len(echelon_pos):
+                    target_pos = echelon_pos[i]
+                    fig.add_trace(go.Scatter(
+                        x=[pos[0], target_pos[0]], y=[pos[1], target_pos[1]],
+                        mode='lines',
+                        line=dict(color='orange', width=1),
+                        showlegend=False,
+                        opacity=0.4
+                    ))
+        
+        # Update layout
         fig.update_layout(
-            title="Quantum vs Linear Problem Solving Performance",
-            barmode='group',
-            yaxis_title="Performance Score"
+            title=f"Tactical Engagement Simulation - Frame {current_frame + 1}/10",
+            xaxis_title="Horizontal Distance (km)",
+            yaxis_title="Vertical Distance (km)",
+            xaxis=dict(range=[-4, 9]),
+            yaxis=dict(range=[-4, 4]),
+            height=600,
+            showlegend=True,
+            legend=dict(x=0.02, y=0.98)
         )
         
         st.plotly_chart(fig, use_container_width=True)
         
-        st.success(f"✨ **Quantum Advantage Achieved**: Your {consciousness_level} consciousness enables visualization of solution pathways invisible to conventional analysis!")
+        # Animation controls
+        col1, col2, col3 = st.columns(3)
+        with col1:
+            if st.button("▶️ Next Frame"):
+                st.session_state.animation_frame += 1
+                st.rerun()
+        with col2:
+            if st.button("🔄 Reset"):
+                st.session_state.animation_frame = 0
+                st.rerun()
+        with col3:
+            if st.button("⏩ Auto Play"):
+                for i in range(10):
+                    st.session_state.animation_frame = i
+                    time.sleep(0.5)
+                st.rerun()
+        
+        # Frame analysis
+        frame_analysis = {
+            0: "Initial positioning: Echelon formation advances, conventional mirrors formation, quantum disperses multi-dimensionally",
+            1: "Approach phase: Conventional maintains formation structure, quantum positions across vertical dimensions", 
+            2: "Engagement initiation: Conventional begins frontal approach, quantum initiates perpendicular axis penetration",
+            3: "Tactical development: Conventional engages predictably, quantum applies constraint dissolution",
+            4: "Formation pressure: Conventional meets organized resistance, quantum creates structural disruption",
+            5: "Critical phase: Conventional suffers formation casualties, quantum achieves breakthrough penetration",
+            6: "Resolution phase: Conventional maintains prolonged engagement, quantum completes formation dissolution",
+            7: "Outcome emerging: Conventional suffers moderate losses, quantum achieves tactical superiority",
+            8: "Tactical completion: Conventional 45% success rate, quantum 85% success rate achieved",
+            9: "Mission analysis: Quantum approach demonstrates dimensional advantage and constraint dissolution effectiveness"
+        }
+        
+        st.info(f"**Frame {current_frame + 1} Analysis:** {frame_analysis.get(current_frame, 'Simulation complete')}")
+        
+        # Success metrics comparison
+        if current_frame >= 8:
+            col1, col2 = st.columns(2)
+            with col1:
+                st.metric("Conventional Success Rate", "45%", "-40%")
+                st.metric("Engagement Duration", "Extended", "+200%")
+            with col2:
+                st.metric("Quantum Success Rate", "85%", "+40%") 
+                st.metric("Formation Disruption", "Complete", "+100%")
 
-# Create the tab function
+# Create the tab function  
 def create_cognitive_quantum_simulator_tab():
     """Create and render the cognitive quantum simulator tab"""
     simulator = CognitiveQuantumSimulator()
