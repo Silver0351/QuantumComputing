@@ -102,6 +102,7 @@ from components.consciousness_evolution_framework_tab import consciousness_evolu
 from components.e7_e11_implementation_framework_tab import render_e7_e11_implementation_framework_tab
 from components.cognitive_slavery_gridlock_tab import render_cognitive_slavery_gridlock_tab
 from components.cymatic_visual_training_tab import render_cymatic_visual_training_tab
+from components.cognitive_quantum_simulator_tab import create_cognitive_quantum_simulator_tab
 
 from components.benchmark_suite_tab import render_benchmark_suite_tab
 from components.ai_brain_architecture_tab import render_ai_brain_architecture_tab
@@ -1081,6 +1082,10 @@ def main():
                            help="Revolutionary superhuman cognitive enhancement through 3D depth perception training using cymatic patterns for advanced spatial intelligence"):
             st.session_state.active_tab = "Cymatic Visual Training Framework"
             
+        if st.sidebar.button("🧠 Cognitive Quantum Simulator", key="nav_cognitive_quantum", use_container_width=True,
+                           help="Internal visual abstract quantum simulators for immediate problem-solving utilization - manifest quantum reasoning capabilities in cognitive structure"):
+            st.session_state.active_tab = "Cognitive Quantum Simulator"
+            
         if st.sidebar.button("🧬 CRISPR Precision Control Framework", key="nav_crispr_research", use_container_width=True,
                            help="Scientifically validated CRISPR precision control methodology for enhanced gene editing with ultrasonic guidance and fluid medium optimization"):
             st.session_state.active_tab = "CRISPR Precision Control Framework"
@@ -1705,6 +1710,14 @@ def main():
             except Exception as e:
                 st.error(f"Error loading Cymatic Visual Training Framework tab: {str(e)}")
                 st.info("The Cymatic Visual Training Framework provides revolutionary superhuman cognitive enhancement through 3D depth perception training using cymatic patterns for advanced spatial intelligence.")
+        
+        elif st.session_state.active_tab == "Cognitive Quantum Simulator":
+            try:
+                # Render the Cognitive Quantum Simulator tab
+                create_cognitive_quantum_simulator_tab()
+            except Exception as e:
+                st.error(f"Error loading Cognitive Quantum Simulator tab: {str(e)}")
+                st.info("The Cognitive Quantum Simulator demonstrates how consciousness enhancement creates internal visual quantum processing capabilities for real-time problem solving.")
         
         elif st.session_state.active_tab == "Scientific Implementation Documentation":
             try:
