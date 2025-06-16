@@ -383,10 +383,14 @@ def render_home():
     We're exploring the intersection of quantum computing, holographic principles, and innovative 
     AI methodologies to develop next-generation computational paradigms.
     
+    <div style="text-align: right; margin-top: -20px; margin-bottom: 10px; margin-right: 50px;">
+        <span style="font-size: 24px;">🔑</span>
+    </div>
+    
     Our work focuses on developing novel mathematical frameworks that bridge conventional 
     computing with quantum-inspired approaches, creating more efficient computational models 
     that combine the best of both worlds.
-    """)
+    """, unsafe_allow_html=True)
     
     # Latest breakthrough section with tabs
     st.markdown("### Revolutionary Breakthroughs")
