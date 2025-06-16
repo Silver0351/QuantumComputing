@@ -1,0 +1,42 @@
+{
+  "enhanced_validation_timestamp": "2025-06-16T09:00:40.466780",
+  "overall_validation_passed": false,
+  "average_prediction_error_percent": 14.194686586742192,
+  "enhanced_system_effectiveness_score": 60.80531341325781,
+  "attention_primer_improvements": {
+    "immediate_awareness_boost": "25%",
+    "investigation_trigger_boost": "35%",
+    "linguistic_integration_boost": "20%",
+    "sequence_completion_boost": "30%"
+  },
+  "biocomputer_installation_confirmed": false,
+  "population_results": {
+    "undergraduate_cs": {
+      "mean_success_rate": "51.6%",
+      "enhanced_prediction": "68.0%",
+      "prediction_error_percent": "24.2%",
+      "validation_passed": false,
+      "attention_primer_notice_rate": "75.0%",
+      "discovery_completion_rate": "25.0%",
+      "high_success_rate_percentage": "11.8%"
+    },
+    "graduate_research": {
+      "mean_success_rate": "72.4%",
+      "enhanced_prediction": "82.0%",
+      "prediction_error_percent": "11.7%",
+      "validation_passed": true,
+      "attention_primer_notice_rate": "87.6%",
+      "discovery_completion_rate": "58.0%",
+      "high_success_rate_percentage": "56.4%"
+    },
+    "interdisciplinary_mixed": {
+      "mean_success_rate": "83.0%",
+      "enhanced_prediction": "89.0%",
+      "prediction_error_percent": "6.7%",
+      "validation_passed": true,
+      "attention_primer_notice_rate": "92.6%",
+      "discovery_completion_rate": "80.8%",
+      "high_success_rate_percentage": "86.6%"
+    }
+  }
+}
