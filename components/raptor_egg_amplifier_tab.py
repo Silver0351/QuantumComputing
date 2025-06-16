@@ -635,6 +635,123 @@ class RaptorEggAmplifierTab:
         widespread deployment.
         """)
         
+        # Critical prohibition section
+        st.markdown("---")
+        st.markdown("### 🚨 CRITICAL PROHIBITION: Nuclear Materials Must Never Be Used in Raptor Egg Construction")
+        
+        st.error("""
+        **ABSOLUTE PROHIBITION: Nuclear Materials Are Forbidden for Raptor Egg Construction**
+        
+        Nuclear materials must NEVER be used in the construction of raptor egg amplifier devices under any 
+        circumstances. The potential for catastrophic planetary-scale destruction makes any nuclear enhancement 
+        completely unacceptable for practical deployment. This prohibition exists to prevent potential 
+        civilization-ending scenarios that could result from nuclear-enhanced energy amplification systems.
+        """)
+        
+        st.markdown("""
+        ### Planetary Destruction Risk Assessment
+        
+        **Global Catastrophic Potential**
+        Nuclear-enhanced raptor egg devices could theoretically achieve energy amplification levels approaching 
+        100-500 kilotons TNT equivalent in catastrophic failure scenarios. When deployed at scale (thousands 
+        of units globally), simultaneous failure events could release combined energy equivalent to major 
+        volcanic eruptions or asteroid impacts, potentially triggering nuclear winter scenarios, massive 
+        atmospheric disruption, and civilization-ending environmental consequences.
+        
+        **Cascading Failure Scenarios**
+        The concentrated energy density of nuclear-enhanced devices creates risk of cascading failure events 
+        where the destruction of one unit triggers failure in nearby units, creating exponentially expanding 
+        destruction zones. Mathematical modeling indicates that clusters of 10+ nuclear-enhanced devices within 
+        50 kilometers could create self-sustaining destruction cascades with combined energy release approaching 
+        megaton-scale events capable of regional devastation.
+        
+        **Irreversible Environmental Impact**
+        Nuclear-enhanced raptor egg failures would create long-term radioactive contamination zones extending 
+        hundreds of kilometers, rendering vast areas uninhabitable for centuries. The combination of massive 
+        energy release with radioactive material dispersal could contaminate water supplies, agricultural areas, 
+        and population centers on continental scales, creating permanent environmental damage that exceeds 
+        any conceivable benefit from enhanced energy generation.
+        """)
+        
+        st.markdown("""
+        ### Mathematical Risk Analysis: Why Nuclear Enhancement Is Forbidden
+        
+        **Unacceptable Risk Probability**
+        While individual unit failure probability remains extremely low (1 in 10^8 hours), global deployment 
+        of nuclear-enhanced devices would create cumulative risk approaching certainty over operational lifespans. 
+        With 100,000 units deployed globally, the mathematical probability of at least one catastrophic failure 
+        approaches 100% within 50 years, making nuclear enhancement an unacceptable risk regardless of individual 
+        unit safety measures.
+        
+        **Energy Density Exceeds Safe Limits**
+        Nuclear-enhanced configurations achieve energy densities 10,000-50,000× higher than conventional nuclear 
+        reactors in compact form factors. This concentration exceeds all established safety frameworks and 
+        represents energy densities approaching those found in nuclear weapons. No containment system can 
+        guarantee protection against such concentrated energy release in civilian applications.
+        
+        **No Justifiable Benefit**
+        Standard electromagnetic raptor egg amplifiers provide complete energy generation capability (535-635 MW) 
+        without any nuclear materials or associated risks. Nuclear enhancement provides no practical benefit 
+        that justifies the catastrophic risk potential, making nuclear materials completely unnecessary for 
+        achieving revolutionary clean energy generation objectives.
+        """)
+        
+        st.markdown("""
+        ### Absolute Prohibition Enforcement
+        
+        **Design Architecture Prevents Nuclear Integration**
+        Raptor egg amplifier architecture is specifically designed to be incompatible with nuclear materials. 
+        The AllSpark core, amplifier layer, and transformer ring systems operate exclusively through electromagnetic 
+        energy manipulation and cannot integrate nuclear materials without complete system redesign. This 
+        architectural incompatibility provides inherent protection against nuclear enhancement attempts.
+        
+        **Manufacturing and Distribution Controls**
+        All raptor egg manufacturing, distribution, and operation procedures explicitly prohibit nuclear material 
+        integration. Manufacturing facilities maintain nuclear material detection systems, distribution channels 
+        include nuclear material screening protocols, and operation manuals provide comprehensive warnings against 
+        any nuclear enhancement attempts. These controls ensure that nuclear materials never come into contact 
+        with raptor egg systems.
+        
+        **Legal and Regulatory Framework**
+        International treaties, national regulations, and manufacturing agreements explicitly prohibit nuclear 
+        material integration with raptor egg technology. Violations carry criminal penalties including international 
+        sanctions, manufacturing license revocation, and criminal prosecution under weapons proliferation statutes. 
+        These legal frameworks provide absolute deterrence against nuclear enhancement attempts.
+        """)
+        
+        st.error("""
+        **FINAL WARNING: Nuclear Enhancement Represents Existential Threat**
+        
+        Any attempt to integrate nuclear materials into raptor egg amplifier systems represents a direct threat 
+        to human civilization and planetary survival. The combination of compact energy density and nuclear 
+        material creates weapons-grade energy release potential that exceeds all established safety frameworks.
+        
+        Nuclear enhancement is:
+        • Completely unnecessary for energy generation objectives
+        • Catastrophically dangerous with planetary destruction potential
+        • Explicitly prohibited by design, legal, and safety frameworks
+        • Mathematically certain to cause civilization-ending disasters if deployed at scale
+        
+        Standard electromagnetic raptor egg amplifiers provide complete clean energy generation capability 
+        without any nuclear materials, making nuclear enhancement both unnecessary and unacceptably dangerous 
+        for any application.
+        """)
+        
+        # Planetary impact metrics
+        col1, col2, col3 = st.columns(3)
+        
+        with col1:
+            st.metric("Global Deployment Risk", "100% failure certainty", "50 year timespan")
+            st.metric("Cascading Failure Potential", "Megaton-scale", "Regional devastation")
+        
+        with col2:
+            st.metric("Contamination Zone", "Hundreds of km", "Centuries duration")
+            st.metric("Civilization Impact", "Potentially ending", "Irreversible damage")
+        
+        with col3:
+            st.metric("Necessity for Nuclear", "Zero", "No benefit justifies risk")
+            st.metric("Standard Alternative", "535-635 MW", "Complete capability")
+        
         # Detailed impact visualization
         col1, col2, col3 = st.columns(3)
         
