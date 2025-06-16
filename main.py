@@ -1272,6 +1272,10 @@ def main():
                            help="Explore the Butterfly Effect analysis of TV static patterns using our Fractal-9 framework"):
             st.session_state.active_tab = "The Butterfly Effect"
             
+        if st.sidebar.button("🔍 Development Insights", key="nav_development_insights", use_container_width=True,
+                           help="Access training logs, analysis results, and complete development history for framework archaeology"):
+            st.session_state.active_tab = "Development Insights"
+            
         if st.sidebar.button("🔬 Universal Solution Engine", key="nav_universal_solution_engine", use_container_width=True,
                            help="Revolutionary convergence tensor framework that can deterministically solve problems across any domain by working backwards from desired outcomes"):
             st.session_state.active_tab = "Universal Solution Engine"
@@ -2406,6 +2410,13 @@ def main():
                 render_butterfly_effect_tab()
             except Exception as e:
                 st.warning(f"Butterfly Effect component is not available: {str(e)}")
+                
+        elif st.session_state.active_tab == "Development Insights":
+            try:
+                from components.development_insights_tab import render_tab
+                render_tab()
+            except Exception as e:
+                st.warning(f"Development Insights component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Universal Solution Engine":
             try:
