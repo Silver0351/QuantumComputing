@@ -64,6 +64,23 @@ class DevelopmentInsightsTab:
             </div>
             """, unsafe_allow_html=True)
 
+        # Murphy's Law quote
+        st.markdown("""
+        <div style="background: linear-gradient(135deg, #1a1a2e, #16213e); padding: 20px; border-radius: 12px; border-left: 4px solid #f39c12; margin: 20px 0;">
+            <h4 style="color: #f39c12; margin-bottom: 15px; font-size: 18px;">⚠️ Murphy's Law</h4>
+            <p style="color: #e0e0e0; font-size: 16px; line-height: 1.6; margin-bottom: 12px;">
+                <strong>Murphy's Law is a humorous adage that states, "Anything that can go wrong will go wrong."</strong> 
+                According to Wikipedia, it is often used to describe unexpected problems or mishaps, even when precautions have been taken. 
+                The law is named after Edward A. Murphy Jr., an aerospace engineer, according to Wikipedia.
+            </p>
+            <p style="color: #a0a0a0; font-size: 15px; line-height: 1.6; font-style: italic;">
+                While the common phrasing suggests a pessimistic outlook, Murphy's original statement was more about the importance of 
+                careful design and anticipating potential problems in safety-critical systems. He believed that if there's a way for 
+                something to go wrong, especially in a complex system, it eventually will.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+
         # Easter egg hint
         st.info("🥚 **Pattern Recognition Challenge**: The same principles that guided our framework discovery can accelerate your understanding exponentially when applied systematically.")
 
