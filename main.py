@@ -13,6 +13,29 @@ st.set_page_config(
     layout="wide"
 )
 
+# Add custom CSS for Butterfly Effect button highlighting
+st.markdown("""
+<style>
+/* Orange highlight for Butterfly Effect button - Easter Egg visual cue */
+button[key="nav_butterfly_effect"] {
+    border: 2px solid #ff8c00 !important;
+    box-shadow: 0 0 8px rgba(255, 140, 0, 0.3) !important;
+}
+
+button[key="nav_butterfly_effect"]:hover {
+    border: 2px solid #ffa500 !important;
+    box-shadow: 0 0 12px rgba(255, 165, 0, 0.5) !important;
+}
+
+/* Ensure the button maintains visibility */
+div[data-testid="stSidebar"] button[key="nav_butterfly_effect"] {
+    border: 2px solid #ff8c00 !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+}
+</style>
+""", unsafe_allow_html=True)
+
 # Set session state for training
 if "TRAINING_COMPLETED" not in st.session_state:
     st.session_state["TRAINING_COMPLETED"] = False  # Set to False to enable training functionality
