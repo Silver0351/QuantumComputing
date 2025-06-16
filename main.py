@@ -13,24 +13,62 @@ st.set_page_config(
     layout="wide"
 )
 
-# Add custom CSS for Butterfly Effect button highlighting
+# Add custom CSS for Butterfly Effect button highlighting using JavaScript injection
 st.markdown("""
 <style>
-/* Orange highlight for Butterfly Effect button - Easter Egg visual cue - exact match to green style */
+/* Base button styling */
 [data-testid="stSidebar"] .stButton > button {
     border-radius: 0.5rem;
-    border: 1px solid transparent;
+    transition: all 0.3s ease;
 }
 
-/* Target the Butterfly Effect button specifically by matching the green button pattern */
-[data-testid="stSidebar"] .element-container:nth-child(25) .stButton > button,
-[data-testid="stSidebar"] .element-container:nth-child(26) .stButton > button,
-[data-testid="stSidebar"] .element-container:nth-child(27) .stButton > button,
-[data-testid="stSidebar"] .element-container:nth-child(28) .stButton > button {
+/* Butterfly Effect button highlight class */
+.butterfly-highlight {
     border: 2px solid #ff8c00 !important;
     border-radius: 0.5rem !important;
 }
 </style>
+
+<script>
+// Function to highlight butterfly button
+function highlightButterflyButton() {
+    // Get all sidebar buttons
+    const sidebarButtons = document.querySelectorAll('[data-testid="stSidebar"] button');
+    
+    sidebarButtons.forEach(button => {
+        // Check if button text contains butterfly emoji and text
+        if (button.textContent && 
+            (button.textContent.includes('🦋') || 
+             button.textContent.includes('Butterfly'))) {
+            // Apply orange border styling
+            button.style.border = '2px solid #ff8c00';
+            button.style.borderRadius = '0.5rem';
+            button.classList.add('butterfly-highlight');
+        }
+    });
+}
+
+// Run the function when page loads and periodically
+document.addEventListener('DOMContentLoaded', highlightButterflyButton);
+setTimeout(highlightButterflyButton, 100);
+setTimeout(highlightButterflyButton, 500);
+setTimeout(highlightButterflyButton, 1000);
+setTimeout(highlightButterflyButton, 2000);
+
+// Also run when new content is added
+const observer = new MutationObserver(function(mutations) {
+    mutations.forEach(function(mutation) {
+        if (mutation.type === 'childList') {
+            setTimeout(highlightButterflyButton, 50);
+        }
+    });
+});
+
+observer.observe(document.body, {
+    childList: true,
+    subtree: true
+});
+</script>
 """, unsafe_allow_html=True)
 
 # Set session state for training
@@ -1278,16 +1316,6 @@ def main():
                            help="Explore the Multidimensional Boundary Crossing framework with Unified Field Computational Environment"):
             st.session_state.active_tab = "Multidimensional Boundary Crossing"
             
-        # Special styling for Butterfly Effect button - Easter Egg visual cue
-        st.sidebar.markdown("""
-        <style>
-        .stButton > button[data-testid="baseButton-secondary"]:nth-last-of-type(1) {
-            border: 2px solid #ff8c00 !important;
-            box-shadow: 0 0 5px rgba(255, 140, 0, 0.6) !important;
-        }
-        </style>
-        """, unsafe_allow_html=True)
-        
         if st.sidebar.button("🦋 The Butterfly Effect", key="nav_butterfly_effect", use_container_width=True,
                            help="Explore the Butterfly Effect analysis of TV static patterns using our Fractal-9 framework"):
             st.session_state.active_tab = "The Butterfly Effect"
