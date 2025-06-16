@@ -67,7 +67,7 @@ class RaptorEggAmplifierTab:
     def render_raptor_egg_tab(self):
         """Render the comprehensive Raptor Egg Amplifier tab"""
         
-        st.header("⚡ Raptor Egg Amplifier Technology")
+        st.header("⚡ Raptor Egg Amplifier Technology 🥚")
         st.markdown("""
         **Revolutionary Compact Energy Generation System**
         
