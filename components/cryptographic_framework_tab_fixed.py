@@ -131,7 +131,7 @@ def render_raptor_pack_intuition_strategy():
         st.markdown("""
         **Intuitive Research & Metaphor Reasoning**
         
-        [Watch: Clever Girl Analysis](https://youtu.be/m4a1vv9uvdU?si=SkDQYCcEQxEIEK2E)
+        [Watch: Dr. Grant Explains Raptor Intelligence](https://youtu.be/WgQe68kF_8M?si=J0CNv217wb2nDsxq)
         
         Visual metaphor for raptor pack coordination dynamics and tactical superiority through 
         intelligence-based strategic frameworks.
