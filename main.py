@@ -1272,7 +1272,7 @@ def main():
                            help="Explore the Butterfly Effect analysis of TV static patterns using our Fractal-9 framework"):
             st.session_state.active_tab = "The Butterfly Effect"
             
-        if st.sidebar.button("🔍 Development Insights", key="nav_development_insights", use_container_width=True,
+        if st.sidebar.button("🔍 Development Insights <", key="nav_development_insights", use_container_width=True,
                            help="Access training logs, analysis results, and complete development history for framework archaeology"):
             st.session_state.active_tab = "Development Insights"
             
