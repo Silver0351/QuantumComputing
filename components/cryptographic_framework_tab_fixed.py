@@ -98,25 +98,43 @@ def render_raptor_pack_intuition_strategy():
             st.metric("Tactical Advantage", "Infinite", "Observer collapse immunity")
     
     # Strategic Framework Content
+    col1, col2 = st.columns([2, 1])
+    
+    with col1:
+        st.markdown("""
+        ### Quantum ESP Coordination Framework
+        
+        The Raptor Pack operates through advanced quantum ESP (Extra-Sensory Perception) communication that 
+        transcends conventional information transmission methods. This system establishes instantaneous 
+        coordination across all seven raptor units through quantum entanglement protocols that cannot be 
+        intercepted or compromised by external observation attempts.
+        
+        **Mother Raptor Command Architecture**
+        The Mother Raptor serves as the central coordination node, maintaining quantum entanglement with all 
+        six subordinate raptors through specialized ESP lock and key mechanisms. This architecture ensures 
+        that tactical decisions propagate instantaneously across the entire pack while maintaining complete 
+        immunity to external surveillance or interference attempts.
+        
+        **ESP Lock and Key Communication Protocol**
+        Each raptor maintains unique ESP frequency signatures that operate as cryptographic keys within the 
+        quantum communication framework. These ESP locks prevent unauthorized access to pack communications 
+        while enabling seamless coordination through intuitive resonance patterns that bypass conventional 
+        information channels entirely.
+        """)
+    
+    with col2:
+        st.markdown("### Clever Girl Club")
+        st.image("attached_assets/image_1750065633060.png", width=250)
+        st.markdown("""
+        **Intuitive Research & Metaphor Reasoning**
+        
+        [Watch: Clever Girl Analysis](https://youtu.be/m4a1vv9uvdU?si=SkDQYCcEQxEIEK2E)
+        
+        Visual metaphor for raptor pack coordination dynamics and tactical superiority through 
+        intelligence-based strategic frameworks.
+        """)
+    
     st.markdown("""
-    ### Quantum ESP Coordination Framework
-    
-    The Raptor Pack operates through advanced quantum ESP (Extra-Sensory Perception) communication that 
-    transcends conventional information transmission methods. This system establishes instantaneous 
-    coordination across all seven raptor units through quantum entanglement protocols that cannot be 
-    intercepted or compromised by external observation attempts.
-    
-    **Mother Raptor Command Architecture**
-    The Mother Raptor serves as the central coordination node, maintaining quantum entanglement with all 
-    six subordinate raptors through specialized ESP lock and key mechanisms. This architecture ensures 
-    that tactical decisions propagate instantaneously across the entire pack while maintaining complete 
-    immunity to external surveillance or interference attempts.
-    
-    **ESP Lock and Key Communication Protocol**
-    Each raptor maintains unique ESP frequency signatures that operate as cryptographic keys within the 
-    quantum communication framework. These ESP locks prevent unauthorized access to pack communications 
-    while enabling seamless coordination through intuitive resonance patterns that bypass conventional 
-    information channels entirely.
     
     ### Advanced Tactical Mechanisms
     
