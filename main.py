@@ -1023,6 +1023,73 @@ def render_home():
 def main():
     """Main application entry point"""
     try:
+        # Enhanced sidebar styling for better visibility and usability
+        st.markdown("""
+        <style>
+        /* Enhanced sidebar collapse/expand button */
+        .st-emotion-cache-1jicfl2 {
+            padding: 1rem 1.5rem;
+        }
+        
+        /* Make the sidebar toggle button more visible and clickable */
+        button[kind="header"] {
+            background-color: #262730 !important;
+            border: 2px solid #4CAF50 !important;
+            border-radius: 8px !important;
+            padding: 8px 12px !important;
+            min-width: 40px !important;
+            min-height: 40px !important;
+            transition: all 0.3s ease !important;
+        }
+        
+        button[kind="header"]:hover {
+            background-color: #4CAF50 !important;
+            border-color: #45a049 !important;
+            transform: scale(1.1) !important;
+            box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3) !important;
+        }
+        
+        /* Enhanced arrow visibility */
+        button[kind="header"] svg {
+            color: #4CAF50 !important;
+            font-size: 18px !important;
+            font-weight: bold !important;
+        }
+        
+        button[kind="header"]:hover svg {
+            color: white !important;
+        }
+        
+        /* Sidebar enhancement */
+        .css-1d391kg {
+            background-color: #1e1e1e !important;
+        }
+        
+        /* Better navigation button styling */
+        .stButton > button {
+            width: 100% !important;
+            background-color: #262730 !important;
+            color: white !important;
+            border: 1px solid #4CAF50 !important;
+            border-radius: 6px !important;
+            transition: all 0.3s ease !important;
+        }
+        
+        .stButton > button:hover {
+            background-color: #4CAF50 !important;
+            border-color: #45a049 !important;
+            transform: translateY(-2px) !important;
+            box-shadow: 0 4px 8px rgba(76, 175, 80, 0.2) !important;
+        }
+        
+        /* Enhanced visibility for collapsed state */
+        .css-1outpf7 {
+            background-color: #262730 !important;
+            border-right: 3px solid #4CAF50 !important;
+        }
+        </style>
+        """, unsafe_allow_html=True)
+        
         # Initialize session state
         initialize_session_state()
         
