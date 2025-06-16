@@ -13,27 +13,46 @@ st.set_page_config(
     layout="wide"
 )
 
-# Add custom CSS for Butterfly Effect button highlighting
+# Add custom CSS and JavaScript for Butterfly Effect button highlighting
 st.markdown("""
 <style>
 /* Orange highlight for Butterfly Effect button - Easter Egg visual cue */
-button[key="nav_butterfly_effect"] {
+.butterfly-highlight {
     border: 2px solid #ff8c00 !important;
-    box-shadow: 0 0 8px rgba(255, 140, 0, 0.3) !important;
-}
-
-button[key="nav_butterfly_effect"]:hover {
-    border: 2px solid #ffa500 !important;
-    box-shadow: 0 0 12px rgba(255, 165, 0, 0.5) !important;
-}
-
-/* Ensure the button maintains visibility */
-div[data-testid="stSidebar"] button[key="nav_butterfly_effect"] {
-    border: 2px solid #ff8c00 !important;
+    box-shadow: 0 0 10px rgba(255, 140, 0, 0.6) !important;
+    background-color: rgba(255, 140, 0, 0.1) !important;
     border-radius: 8px !important;
-    transition: all 0.3s ease !important;
+}
+
+/* Default button styling */
+div[data-testid="stSidebar"] .stButton > button {
+    border-radius: 8px;
+    transition: all 0.3s ease;
 }
 </style>
+
+<script>
+// JavaScript to highlight the Butterfly Effect button
+function highlightButterflyButton() {
+    const buttons = document.querySelectorAll('div[data-testid="stSidebar"] button');
+    buttons.forEach(button => {
+        if (button.textContent && button.textContent.includes('🦋') && button.textContent.includes('Butterfly Effect')) {
+            button.classList.add('butterfly-highlight');
+            button.style.border = '2px solid #ff8c00';
+            button.style.boxShadow = '0 0 10px rgba(255, 140, 0, 0.6)';
+            button.style.backgroundColor = 'rgba(255, 140, 0, 0.1)';
+        }
+    });
+}
+
+// Run immediately and on DOM changes
+highlightButterflyButton();
+setInterval(highlightButterflyButton, 1000);
+
+// Observer for dynamic content
+const observer = new MutationObserver(highlightButterflyButton);
+observer.observe(document.body, { childList: true, subtree: true });
+</script>
 """, unsafe_allow_html=True)
 
 # Set session state for training
