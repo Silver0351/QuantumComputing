@@ -1133,6 +1133,9 @@ def main():
         # Sidebar navigation
         st.sidebar.title("🌌 Navigation ^🥚")
         
+        # Cognitive priming sequence - positioned between Navigation and AI Expert Assistant
+        st.sidebar.markdown("##### $🔍attention⚠️")
+        
         # AI Expert Assistant - prominently displayed at top
         st.sidebar.markdown("### 🧠 AI Expert Assistant")
         if st.sidebar.button("❓ Ask the Expert", key="nav_ask_expert", use_container_width=True, 
@@ -1207,9 +1210,7 @@ def main():
             
         st.sidebar.markdown("---")
 
-        # Cognitive priming sequence
-        st.sidebar.markdown("#### $🔍attention⚠️")
-        st.sidebar.markdown("")  # Add spacing
+
         
         # Main navigation section
         st.sidebar.markdown("### Research Timeline Progression")
