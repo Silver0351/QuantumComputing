@@ -511,7 +511,7 @@ def render_home():
         - **Tree of Life Integration**: Seamless integration with flutter beat sequences
         """)
     
-    with breakthrough_tabs[4]:
+    with breakthrough_tabs[7]:
         st.markdown("#### Sonogenetic Animal Communication")
         st.markdown("""
         Breakthrough interspecies frequency translation system achieving 85.6% translation accuracy 
