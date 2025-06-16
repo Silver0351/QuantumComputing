@@ -39,7 +39,7 @@ def display_cryptographic_framework_tab():
         "🔬 Technical Architecture", 
         "📊 Performance Analysis", 
         "🧩 Advanced Systems",
-        "🦅 Raptor Pack Strategy",
+        "🦅 Raptor Pack Strategy ^",
         "🧠 Amoeba Plato Brain Logic",
         "⚡ Inverse Attrition Warfare"
     ])

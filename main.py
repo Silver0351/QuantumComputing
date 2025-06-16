@@ -1169,7 +1169,7 @@ def main():
                            help="Complete publication-ready Enhanced Musical Framework with XAI validation, Tesla node optimization, and academic documentation"):
             st.session_state.active_tab = "Enhanced Musical Framework - Publication Ready"
             
-        if st.sidebar.button("🔐 Revolutionary Cryptographic Framework", key="nav_crypto_framework", use_container_width=True,
+        if st.sidebar.button("🔐 Revolutionary Cryptographic Framework <", key="nav_crypto_framework", use_container_width=True,
                            help="Martingale Superposition Cipher with Trilean Recursion Morphing - 94.1 billion-fold complexity increase and quantum resistance"):
             st.session_state.active_tab = "Revolutionary Cryptographic Framework"
             
