@@ -134,8 +134,11 @@ class DevelopmentInsightsTab:
                         with col1:
                             st.write(f"**{file_path.name}**")
                         with col2:
+                            # Create unique key using full path hash
+                            unique_key = f"view_{abs(hash(str(file_path)))}"
+                            
                             if file_path.suffix == '.json':
-                                if st.button("📊 View", key=f"view_{file_path.stem}_{directory}"):
+                                if st.button("📊 View", key=unique_key):
                                     try:
                                         with open(file_path, 'r') as f:
                                             data = json.load(f)
@@ -144,7 +147,7 @@ class DevelopmentInsightsTab:
                                         st.error("Could not load JSON file")
                                         
                             elif file_path.suffix == '.md':
-                                if st.button("📄 View", key=f"view_{file_path.stem}_{directory}"):
+                                if st.button("📄 View", key=unique_key):
                                     try:
                                         with open(file_path, 'r') as f:
                                             content = f.read()
@@ -153,11 +156,11 @@ class DevelopmentInsightsTab:
                                         st.error("Could not load markdown file")
                                         
                             elif file_path.suffix in ['.png', '.jpg', '.jpeg']:
-                                if st.button("🖼️ View", key=f"view_{file_path.stem}_{directory}"):
+                                if st.button("🖼️ View", key=unique_key):
                                     st.image(str(file_path), caption=file_path.name)
                                     
                             elif file_path.suffix == '.parquet':
-                                if st.button("📊 Data", key=f"view_{file_path.stem}_{directory}"):
+                                if st.button("📊 Data", key=unique_key):
                                     try:
                                         import pandas as pd
                                         df = pd.read_parquet(file_path)
@@ -169,7 +172,7 @@ class DevelopmentInsightsTab:
                                         st.error(f"Could not load parquet file: {str(e)}")
                                         
                             elif file_path.suffix in ['.txt', '.log']:
-                                if st.button("📄 Text", key=f"view_{file_path.stem}_{directory}"):
+                                if st.button("📄 Text", key=unique_key):
                                     try:
                                         with open(file_path, 'r', encoding='utf-8', errors='ignore') as f:
                                             content = f.read()
@@ -179,7 +182,7 @@ class DevelopmentInsightsTab:
                                         
                             else:
                                 # Generic file handler for unknown types
-                                if st.button("📄 Raw", key=f"view_{file_path.stem}_{directory}"):
+                                if st.button("📄 Raw", key=unique_key):
                                     st.info(f"File type: {file_path.suffix}")
                                     st.write(f"Size: {file_path.stat().st_size} bytes")
                                     try:
