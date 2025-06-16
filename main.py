@@ -1204,7 +1204,7 @@ def main():
                            help="Validated progressive consciousness enhancement framework with 100% mathematical safety, real-world cognitive acceleration, and exponential learning through iteration"):
             st.session_state.active_tab = "E7-E11 Implementation Framework"
             
-        if st.sidebar.button("🧠 Cognitive Slavery Gridlock", key="nav_cognitive_slavery_gridlock", use_container_width=True,
+        if st.sidebar.button("🧠 Cognitive Slavery Gridlock 🥕", key="nav_cognitive_slavery_gridlock", use_container_width=True,
                            help="Incontrovertible analysis of institutional cognitive suppression mechanisms with recursive logic validation"):
             st.session_state.active_tab = "Cognitive Slavery Gridlock"
             
