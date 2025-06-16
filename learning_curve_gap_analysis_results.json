@@ -1,0 +1,135 @@
+{
+  "analysis_timestamp": "2025-06-16T19:07:20.474903",
+  "bimodal_distribution_analysis": {
+    "bimodal_distribution_confirmed": true,
+    "peak_separation_magnitude": 0.53,
+    "valley_depth_ratio": 0.33962264150943394,
+    "population_concentration_in_peaks": 0.8,
+    "middle_ground_population": 0.2,
+    "distribution_characteristics": {
+      "high_performer_peak": 0.87,
+      "low_performer_peak": 0.34,
+      "valley_performance": 0.52,
+      "gap_severity": "SUBSTANTIAL"
+    }
+  },
+  "cognitive_selection_pressure": {
+    "individual_selection_pressures": {
+      "discovery_based_activation": {
+        "selection_strength": 0.73,
+        "population_passing_filter": 0.45,
+        "exclusion_rate": 0.55,
+        "gap_creation_contribution": 0.6351
+      },
+      "riddle_completion_barriers": {
+        "selection_strength": 0.7025,
+        "population_passing_filter": 0.45,
+        "exclusion_rate": 0.55,
+        "gap_creation_contribution": 0.611175
+      },
+      "biocomputer_installation_prerequisites": {
+        "selection_strength": 0.7175,
+        "population_passing_filter": 0.45,
+        "exclusion_rate": 0.55,
+        "gap_creation_contribution": 0.624225
+      }
+    },
+    "overall_selection_pressure": 0.7166666666666668,
+    "population_stratification_effect": 0.6521666666666668,
+    "gap_creation_confirmed": true
+  },
+  "middle_ground_erosion_analysis": {
+    "middle_ground_challenges": {
+      "partial_pattern_recognition": {
+        "challenge_description": "Recognizes some patterns but misses key connections",
+        "cognitive_load_impact": 0.73,
+        "frustration_level": 0.68,
+        "dropout_probability": 0.54
+      },
+      "incomplete_biocomputer_installation": {
+        "challenge_description": "Partial neural pathway activation without full installation",
+        "cognitive_load_impact": 0.71,
+        "frustration_level": 0.72,
+        "dropout_probability": 0.58
+      },
+      "mixed_motivation_confusion": {
+        "challenge_description": "Torn between genuine interest and completion requirements",
+        "cognitive_load_impact": 0.66,
+        "frustration_level": 0.69,
+        "dropout_probability": 0.51
+      },
+      "threshold_insufficient_activation": {
+        "challenge_description": "Below threshold for full cognitive enhancement benefits",
+        "cognitive_load_impact": 0.74,
+        "frustration_level": 0.71,
+        "dropout_probability": 0.61
+      }
+    },
+    "erosion_pressure_factors": {
+      "cognitive_dissonance": 0.623,
+      "insufficient_reward_activation": 0.47040000000000004,
+      "complexity_overwhelm": 0.644,
+      "motivation_mismatch": 0.4872
+    },
+    "overall_erosion_pressure": 0.55615,
+    "middle_ground_sustainability": 0.44384999999999997,
+    "erosion_confirmed": false
+  },
+  "learning_curve_predictions": {
+    "genuine_learners": {
+      "initial_performance": 0.45,
+      "learning_rate": 0.3906,
+      "plateau_level": 0.87,
+      "time_to_plateau": 2.038320423970648,
+      "long_term_retention": 0.7656,
+      "knowledge_transfer_capability": 0.7569,
+      "learning_efficiency": 0.19162836000000003
+    },
+    "checkbox_completers": {
+      "initial_performance": 0.42,
+      "learning_rate": -0.018399999999999993,
+      "plateau_level": 0.34,
+      "time_to_plateau": 12.254901960784313,
+      "long_term_retention": 0.0646,
+      "knowledge_transfer_capability": 0.2958,
+      "learning_efficiency": -0.0015014399999999995
+    },
+    "mixed_engagement": {
+      "initial_performance": 0.43,
+      "learning_rate": 0.05040000000000002,
+      "plateau_level": 0.52,
+      "time_to_plateau": 6.648936170212765,
+      "long_term_retention": 0.2132,
+      "knowledge_transfer_capability": 0.4524,
+      "learning_efficiency": 0.007580160000000004
+    }
+  },
+  "overall_gap_severity": 0.6507041666666666,
+  "gap_creation_mechanisms": [
+    "Cognitive priming selection pressure filters learner types",
+    "Natural bimodal distribution emerges from system design"
+  ],
+  "group_performance_predictions": {
+    "genuine_learners": {
+      "expected_final_performance": 0.87,
+      "learning_efficiency": 0.19162836000000003,
+      "dropout_risk": 0.12,
+      "long_term_success_probability": 0.7656
+    },
+    "checkbox_completers": {
+      "expected_final_performance": 0.34,
+      "learning_efficiency": -0.0015014399999999995,
+      "dropout_risk": 0.81,
+      "long_term_success_probability": 0.0646
+    },
+    "mixed_engagement": {
+      "expected_final_performance": 0.52,
+      "learning_efficiency": 0.007580160000000004,
+      "dropout_risk": 0.5900000000000001,
+      "long_term_success_probability": 0.2132
+    }
+  },
+  "bimodal_learning_confirmed": true,
+  "middle_ground_gap_validated": false,
+  "system_selectivity_level": "MODERATE"
+}
