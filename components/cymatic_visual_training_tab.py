@@ -20,7 +20,7 @@ def render_cymatic_visual_training_tab():
     with col2:
         st.markdown("""
         <div style="text-align: center; margin-bottom: 20px; padding: 15px; background: linear-gradient(135deg, #0a0a23, #1a1a3e); border-radius: 10px; border: 1px solid #333;">
-            <a href="https://youtu.be/KEkrWRHCDQU?si=Jxdb-p-Z5-OhxcgK" target="_blank" style="text-decoration: none;">
+            <a href="https://youtu.be/fQGbXmkSArs?si=Upeu8hw6XQSFQeHv" target="_blank" style="text-decoration: none;">
                 <img src="https://i.ytimg.com/vi/KEkrWRHCDQU/maxresdefault.jpg" alt="Hackerman Time Hacking" style="width: 100%; max-width: 600px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.4);">
                 <div style="margin-top: 12px;">
                     <h3 style="color: #00ff00; margin: 8px 0; font-size: 18px; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">
