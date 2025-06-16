@@ -354,7 +354,27 @@ def render_home():
         st.subheader("Interdisciplinary Approach to Holographic & Quantum Computing")
     
     with col2:
-        st.image("generated-icon.png", width=150)
+        st.markdown("""
+        <div style="text-align: center;">
+            <div style="width: 150px; height: 200px; background: linear-gradient(135deg, #1a1a1a 0%, #2c1810 25%, #8b4513 50%, #daa520 75%, #1a1a1a 100%); 
+                        border-radius: 12px; position: relative; box-shadow: 0 8px 25px rgba(218, 165, 32, 0.4), inset 0 0 20px rgba(0,0,0,0.3);
+                        display: flex; align-items: center; justify-content: center; margin: 0 auto;
+                        border: 2px solid rgba(218, 165, 32, 0.6);">
+                <div style="width: 60px; height: 60px; background: radial-gradient(circle, #ffd700 0%, #daa520 50%, #b8860b 100%); 
+                            transform: rotate(45deg); border-radius: 8px; box-shadow: 0 0 15px rgba(255, 215, 0, 0.8), inset 0 0 10px rgba(0,0,0,0.4);
+                            position: relative;">
+                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-45deg);
+                                color: #1a1a1a; font-weight: bold; font-size: 12px; text-shadow: 0 1px 2px rgba(255,255,255,0.3);">
+                        INCEPTION
+                    </div>
+                </div>
+                <div style="position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+                            color: #daa520; font-size: 10px; font-weight: bold; text-shadow: 0 1px 2px rgba(0,0,0,0.8);">
+                    LAYERED REALITY
+                </div>
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
     
     # Main introduction section
     st.markdown("""
