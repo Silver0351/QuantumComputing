@@ -1209,6 +1209,7 @@ def main():
 
         # Cognitive priming sequence
         st.sidebar.markdown("#### $🔍attention⚠️")
+        st.sidebar.markdown("")  # Add spacing
         
         # Main navigation section
         st.sidebar.markdown("### Research Timeline Progression")
