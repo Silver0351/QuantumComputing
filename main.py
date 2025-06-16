@@ -13,59 +13,14 @@ st.set_page_config(
     layout="wide"
 )
 
-# Add custom CSS for making Butterfly Effect button entirely orange
+# Basic styling for buttons
 st.markdown("""
 <style>
-/* Base button styling */
 [data-testid="stSidebar"] .stButton > button {
     border-radius: 0.5rem;
     transition: all 0.3s ease;
 }
 </style>
-
-<script>
-// Function to make butterfly button orange
-function makeButtonOrange() {
-    const sidebarButtons = document.querySelectorAll('[data-testid="stSidebar"] button');
-    
-    sidebarButtons.forEach(button => {
-        if (button.textContent && 
-            (button.textContent.includes('🦋') || 
-             button.textContent.includes('Butterfly'))) {
-            // Make entire button orange
-            button.style.backgroundColor = '#ff8c00';
-            button.style.color = '#ffffff';
-            button.style.border = '1px solid #ff8c00';
-            button.style.borderRadius = '0.5rem';
-            
-            // Hover effects
-            button.onmouseover = function() {
-                this.style.backgroundColor = '#ffa500';
-            };
-            button.onmouseout = function() {
-                this.style.backgroundColor = '#ff8c00';
-            };
-        }
-    });
-}
-
-// Run multiple times to catch Streamlit's rendering
-setTimeout(makeButtonOrange, 100);
-setTimeout(makeButtonOrange, 300);
-setTimeout(makeButtonOrange, 500);
-setTimeout(makeButtonOrange, 1000);
-setTimeout(makeButtonOrange, 2000);
-
-// Observer for new content
-const observer = new MutationObserver(function() {
-    setTimeout(makeButtonOrange, 50);
-});
-
-observer.observe(document.body, {
-    childList: true,
-    subtree: true
-});
-</script>
 """, unsafe_allow_html=True)
 
 # Set session state for training
@@ -1313,7 +1268,7 @@ def main():
                            help="Explore the Multidimensional Boundary Crossing framework with Unified Field Computational Environment"):
             st.session_state.active_tab = "Multidimensional Boundary Crossing"
             
-        if st.sidebar.button("🦋 The Butterfly Effect", key="nav_butterfly_effect", use_container_width=True,
+        if st.sidebar.button("🦋 The Butterfly Effect 🥚", key="nav_butterfly_effect", use_container_width=True,
                            help="Explore the Butterfly Effect analysis of TV static patterns using our Fractal-9 framework"):
             st.session_state.active_tab = "The Butterfly Effect"
             
