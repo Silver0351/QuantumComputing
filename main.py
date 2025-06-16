@@ -1064,6 +1064,14 @@ def main():
             st.session_state.active_tab = "AI Expert Assistant"
             st.sidebar.success("AI Expert Assistant ready to answer your questions!")
             
+        if st.sidebar.button("⚡ Raptor Egg Amplifier Technology", key="nav_raptor_egg", use_container_width=True,
+                           help="Revolutionary 635 MW compact energy generation system with hybrid consciousness-coupling architecture"):
+            st.session_state.active_tab = "Raptor Egg Amplifier Technology"
+            
+        if st.sidebar.button("🌍 Theory of Everything Implementation", key="nav_theory_everything", use_container_width=True,
+                           help="Civilization-scale knowledge integration framework preserving cultural sovereignty while enabling universal human advancement"):
+            st.session_state.active_tab = "Theory of Everything Implementation"
+        
         if st.sidebar.button("🎓 Quantum Tutor", key="nav_quantum_tutor_top", use_container_width=True,
                            help="Learn about our system through interactive lessons with adaptive explanations"):
             st.session_state.active_tab = "Quantum Tutor"
@@ -1634,6 +1642,12 @@ def main():
             
         elif st.session_state.active_tab == "Logarithmic Fractal Gradient":
             render_logarithmic_fractal_gradient()
+            
+        elif st.session_state.active_tab == "Raptor Egg Amplifier Technology":
+            render_raptor_egg_amplifier_tab()
+            
+        elif st.session_state.active_tab == "Theory of Everything Implementation":
+            render_theory_of_everything_tab()
             
         elif st.session_state.active_tab == "AI Expert Assistant":
             render_ai_expert_assistant()
