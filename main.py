@@ -617,7 +617,17 @@ def render_home():
         """)
     
     with col2:
-        st.markdown("### 🚀 Getting Started")
+        st.markdown("""
+        <div style="display: flex; align-items: center; margin-bottom: 15px;">
+            <div style="width: 40px; height: 40px; background: linear-gradient(45deg, #2c1810, #8b4513, #daa520, #8b4513, #2c1810); 
+                        border-radius: 8px; margin-right: 12px; position: relative; box-shadow: 0 0 15px rgba(218, 165, 32, 0.3);
+                        display: flex; align-items: center; justify-content: center;">
+                <div style="width: 20px; height: 20px; background: radial-gradient(circle, #ffd700, #b8860b); 
+                            transform: rotate(45deg); border-radius: 2px; box-shadow: inset 0 0 8px rgba(0,0,0,0.3);"></div>
+            </div>
+            <h3 style="margin: 0; color: #daa520; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">Getting Started</h3>
+        </div>
+        """, unsafe_allow_html=True)
         st.markdown("""
         1. **Publication Ready** tab contains complete P=NP resolution documentation ready for peer review submission
         2. **Explore Bio-Chemical AI Brain Optimization** tab for comprehensive consciousness enhancement protocols
@@ -637,7 +647,7 @@ def render_home():
         "🧠 Consciousness Enhancement Journey",
         "🔬 Research Validation Pipeline", 
         "🎯 Current Focus Areas",
-        "🚀 Latest Developments"
+        "🎬 Latest Developments"
     ])
     
     with progression_tabs[0]:
