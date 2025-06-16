@@ -155,6 +155,39 @@ class DevelopmentInsightsTab:
                             elif file_path.suffix in ['.png', '.jpg', '.jpeg']:
                                 if st.button("🖼️ View", key=f"view_{file_path.stem}_{directory}"):
                                     st.image(str(file_path), caption=file_path.name)
+                                    
+                            elif file_path.suffix == '.parquet':
+                                if st.button("📊 Data", key=f"view_{file_path.stem}_{directory}"):
+                                    try:
+                                        import pandas as pd
+                                        df = pd.read_parquet(file_path)
+                                        st.write(f"**Shape:** {df.shape[0]} rows × {df.shape[1]} columns")
+                                        st.dataframe(df.head(10))
+                                        if len(df) > 10:
+                                            st.info(f"Showing first 10 rows of {len(df)} total rows")
+                                    except Exception as e:
+                                        st.error(f"Could not load parquet file: {str(e)}")
+                                        
+                            elif file_path.suffix in ['.txt', '.log']:
+                                if st.button("📄 Text", key=f"view_{file_path.stem}_{directory}"):
+                                    try:
+                                        with open(file_path, 'r', encoding='utf-8', errors='ignore') as f:
+                                            content = f.read()
+                                        st.text_area("Content", content, height=200)
+                                    except Exception as e:
+                                        st.error(f"Could not read text file: {str(e)}")
+                                        
+                            else:
+                                # Generic file handler for unknown types
+                                if st.button("📄 Raw", key=f"view_{file_path.stem}_{directory}"):
+                                    st.info(f"File type: {file_path.suffix}")
+                                    st.write(f"Size: {file_path.stat().st_size} bytes")
+                                    try:
+                                        with open(file_path, 'r', encoding='utf-8', errors='ignore') as f:
+                                            content = f.read(1000)  # First 1000 chars
+                                        st.text_area("Preview (first 1000 characters)", content, height=150)
+                                    except:
+                                        st.warning("Cannot preview this file type")
 
     def render_development_history(self):
         st.header("📚 Complete Development Archive")
