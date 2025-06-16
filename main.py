@@ -1409,7 +1409,7 @@ def main():
                            help="Enhanced configuration with 363 parallel energy tap for hyperbolic energy function"):
             st.session_state.active_tab = "Enhanced Configuration"
             
-        if st.sidebar.button("⚡ The Allspark", key="nav_allspark", use_container_width=True,
+        if st.sidebar.button("⚡ The Allspark 🥕", key="nav_allspark", use_container_width=True,
                            help="Physical implementation of Digital Root configurations using metallurgy and cymatics"):
             st.session_state.active_tab = "Allspark"
             
