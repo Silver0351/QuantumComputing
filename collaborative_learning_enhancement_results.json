@@ -1,0 +1,232 @@
+{
+  "analysis_timestamp": "2025-06-16T19:14:34.883838",
+  "collaborative_enhancement_effects": {
+    "genuine_learners": {
+      "individual_mechanism_benefits": {
+        "peer_observation_learning": {
+          "motivation_enhancement": 0.034765199999999996,
+          "pattern_recognition_enhancement": 0.016254719999999997,
+          "comprehension_enhancement": 0.027708459999999997,
+          "overall_benefit": 0.02624279333333333
+        },
+        "proxy_discovery_activation": {
+          "motivation_enhancement": 0.0371142,
+          "pattern_recognition_enhancement": 0.017449919999999994,
+          "comprehension_enhancement": 0.02965976,
+          "overall_benefit": 0.028074626666666668
+        },
+        "collective_pattern_validation": {
+          "motivation_enhancement": 0.0385236,
+          "pattern_recognition_enhancement": 0.01840607999999999,
+          "comprehension_enhancement": 0.028879240000000004,
+          "overall_benefit": 0.028602973333333333
+        },
+        "scaffolded_investigation_drive": {
+          "motivation_enhancement": 0.0357048,
+          "pattern_recognition_enhancement": 0.01697183999999999,
+          "comprehension_enhancement": 0.028488979999999997,
+          "overall_benefit": 0.027055206666666665
+        },
+        "social_cognitive_priming": {
+          "motivation_enhancement": 0.03946319999999999,
+          "pattern_recognition_enhancement": 0.018884159999999994,
+          "comprehension_enhancement": 0.03161106,
+          "overall_benefit": 0.029986139999999994
+        }
+      },
+      "cumulative_motivation_gain": 0.20227239,
+      "cumulative_pattern_gain": 0.09588372479999997,
+      "cumulative_comprehension_gain": 0.159518775,
+      "new_motivation_level": 0.94,
+      "new_pattern_recognition": 0.93,
+      "new_comprehension_level": 0.92
+    },
+    "checkbox_completers": {
+      "individual_mechanism_benefits": {
+        "peer_observation_learning": {
+          "motivation_enhancement": 0.64141794,
+          "pattern_recognition_enhancement": 0.5218442400000001,
+          "comprehension_enhancement": 0.47384832,
+          "overall_benefit": 0.5457035
+        },
+        "proxy_discovery_activation": {
+          "motivation_enhancement": 0.68475699,
+          "pattern_recognition_enhancement": 0.56021514,
+          "comprehension_enhancement": 0.50721792,
+          "overall_benefit": 0.58406335
+        },
+        "collective_pattern_validation": {
+          "motivation_enhancement": 0.71076042,
+          "pattern_recognition_enhancement": 0.59091186,
+          "comprehension_enhancement": 0.49387007999999993,
+          "overall_benefit": 0.59851412
+        },
+        "scaffolded_investigation_drive": {
+          "motivation_enhancement": 0.6587535600000001,
+          "pattern_recognition_enhancement": 0.54486678,
+          "comprehension_enhancement": 0.48719615999999993,
+          "overall_benefit": 0.5636055
+        },
+        "social_cognitive_priming": {
+          "motivation_enhancement": 0.72809604,
+          "pattern_recognition_enhancement": 0.6062602200000001,
+          "comprehension_enhancement": 0.54058752,
+          "overall_benefit": 0.6249812600000001
+        }
+      },
+      "cumulative_motivation_gain": 4.040066241,
+      "cumulative_pattern_gain": 3.3324359232,
+      "cumulative_comprehension_gain": 2.953209599999999,
+      "new_motivation_level": 0.94,
+      "new_pattern_recognition": 0.93,
+      "new_comprehension_level": 0.92
+    },
+    "mixed_engagement": {
+      "individual_mechanism_benefits": {
+        "peer_observation_learning": {
+          "motivation_enhancement": 0.33805938,
+          "pattern_recognition_enhancement": 0.26707408000000005,
+          "comprehension_enhancement": 0.23423184000000002,
+          "overall_benefit": 0.27978843333333336
+        },
+        "proxy_discovery_activation": {
+          "motivation_enhancement": 0.3609012300000001,
+          "pattern_recognition_enhancement": 0.28671188,
+          "comprehension_enhancement": 0.25072704,
+          "overall_benefit": 0.29944671666666667
+        },
+        "collective_pattern_validation": {
+          "motivation_enhancement": 0.37460634000000004,
+          "pattern_recognition_enhancement": 0.30242212,
+          "comprehension_enhancement": 0.24412895999999998,
+          "overall_benefit": 0.30705247333333335
+        },
+        "scaffolded_investigation_drive": {
+          "motivation_enhancement": 0.34719612000000005,
+          "pattern_recognition_enhancement": 0.27885676,
+          "comprehension_enhancement": 0.24082992,
+          "overall_benefit": 0.28896093333333334
+        },
+        "social_cognitive_priming": {
+          "motivation_enhancement": 0.38374308000000007,
+          "pattern_recognition_enhancement": 0.31027724000000007,
+          "comprehension_enhancement": 0.26722224000000006,
+          "overall_benefit": 0.3204141866666667
+        }
+      },
+      "cumulative_motivation_gain": 1.9669117035000003,
+      "cumulative_pattern_gain": 1.5754228672000001,
+      "cumulative_comprehension_gain": 1.3484826000000003,
+      "new_motivation_level": 0.94,
+      "new_pattern_recognition": 0.93,
+      "new_comprehension_level": 0.92
+    }
+  },
+  "motivation_shift_analysis": {
+    "individual_shift_factors": {
+      "curiosity_contagion": {
+        "shift_probability": 0.49400000000000005,
+        "motivation_increase": 0.38364192,
+        "interest_authenticity": 0.43472000000000005,
+        "long_term_sustainability": 0.7215999999999999,
+        "checkbox_to_genuine_conversion_potential": 0.3651648
+      },
+      "competence_modeling": {
+        "shift_probability": 0.41179999999999994,
+        "motivation_increase": 0.32343624,
+        "interest_authenticity": 0.35002999999999995,
+        "long_term_sustainability": 0.629,
+        "checkbox_to_genuine_conversion_potential": 0.29402519999999993
+      },
+      "investigation_mimicry": {
+        "shift_probability": 0.48960000000000004,
+        "motivation_increase": 0.33070032,
+        "interest_authenticity": 0.44553600000000004,
+        "long_term_sustainability": 0.7189000000000001,
+        "checkbox_to_genuine_conversion_potential": 0.37425024
+      },
+      "pattern_recognition_validation": {
+        "shift_probability": 0.4819,
+        "motivation_increase": 0.41823864000000005,
+        "interest_authenticity": 0.419253,
+        "long_term_sustainability": 0.7482,
+        "checkbox_to_genuine_conversion_potential": 0.35217252
+      }
+    },
+    "overall_conversion_potential": 0.34640318999999997,
+    "genuine_interest_development_probability": 0.3152269029,
+    "checkbox_motivation_elimination_rate": 0.30137077529999995
+  },
+  "group_composition_optimization": {
+    "composition_analysis": {
+      "mixed_ability_groups": {
+        "checkbox_learner_improvement": 0.492882,
+        "mixed_engagement_improvement": 0.420888,
+        "genuine_learner_reinforcement": 0.23813399999999998,
+        "group_average_improvement": 0.4020588,
+        "anonymity_preservation": 0.87,
+        "natural_interest_development": 0.6474,
+        "overall_effectiveness": 0.5247294
+      },
+      "discovery_leader_groups": {
+        "checkbox_learner_improvement": 0.561412,
+        "mixed_engagement_improvement": 0.479408,
+        "genuine_learner_reinforcement": 0.271244,
+        "group_average_improvement": 0.428944,
+        "anonymity_preservation": 0.87,
+        "natural_interest_development": 0.6889,
+        "overall_effectiveness": 0.5589219999999999
+      },
+      "peer_mentor_groups": {
+        "checkbox_learner_improvement": 0.44784799999999997,
+        "mixed_engagement_improvement": 0.382432,
+        "genuine_learner_reinforcement": 0.21637599999999999,
+        "group_average_improvement": 0.3768968,
+        "anonymity_preservation": 0.87,
+        "natural_interest_development": 0.6142,
+        "overall_effectiveness": 0.4955484
+      }
+    },
+    "optimal_composition": "discovery_leader_groups",
+    "optimal_effectiveness": 0.5589219999999999,
+    "collaborative_learning_validated": false
+  },
+  "line_drawing_effectiveness": {
+    "enhanced_distinction_capabilities": {
+      "checkbox_identification_accuracy": {
+        "baseline_accuracy": 0.73,
+        "enhanced_accuracy": 0.8701975,
+        "improvement": 0.14019749999999997,
+        "practical_significance": true
+      },
+      "genuine_interest_identification_accuracy": {
+        "baseline_accuracy": 0.81,
+        "enhanced_accuracy": 0.9086575,
+        "improvement": 0.09865749999999995,
+        "practical_significance": false
+      },
+      "mixed_engagement_classification_difficulty": {
+        "baseline_accuracy": 0.67,
+        "enhanced_accuracy": 0.8413525,
+        "improvement": 0.1713524999999999,
+        "practical_significance": true
+      }
+    },
+    "average_enhanced_accuracy": 0.8734025000000001,
+    "line_drawing_effectiveness": 0.794796275,
+    "checkbox_vs_genuine_distinction_improved": true
+  },
+  "overall_collaborative_effectiveness": 0.65503036625,
+  "struggling_learner_benefits": {
+    "motivation_level_improvement": 4.040066241,
+    "pattern_recognition_improvement": 3.3324359232,
+    "comprehension_improvement": 2.953209599999999,
+    "conversion_to_genuine_interest_probability": 0.34640318999999997
+  },
+  "success_factors": [
+    "Improved distinction between checkbox and genuine motivation"
+  ],
+  "collaborative_system_validated": false,
+  "anonymity_preservation_confirmed": true,
+  "group_learning_enhancement": "MODERATE"
+}
