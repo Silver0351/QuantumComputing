@@ -676,12 +676,12 @@ class RaptorEggAmplifierTab:
         st.markdown("""
         ### Mathematical Risk Analysis: Why Nuclear Enhancement Is Forbidden
         
-        **Unacceptable Risk Probability**
-        While individual unit failure probability remains extremely low (1 in 10^8 hours), global deployment 
-        of nuclear-enhanced devices would create cumulative risk approaching certainty over operational lifespans. 
-        With 100,000 units deployed globally, the mathematical probability of at least one catastrophic failure 
-        approaches 100% within 50 years, making nuclear enhancement an unacceptable risk regardless of individual 
-        unit safety measures.
+        **Unacceptable Consequence Magnitude**
+        While individual unit failure probability remains extremely low (1 in 10^8 hours) for both standard and 
+        nuclear configurations, the consequences of nuclear-enhanced device failure are catastrophically different. 
+        Standard electromagnetic failures result in localized power outages and equipment damage. Nuclear-enhanced 
+        failures create weapons-grade energy release with regional devastation potential. The same low probability 
+        becomes completely unacceptable when consequences include planetary-scale destruction rather than equipment repair.
         
         **Energy Density Exceeds Safe Limits**
         Nuclear-enhanced configurations achieve energy densities 10,000-50,000× higher than conventional nuclear 
@@ -741,7 +741,7 @@ class RaptorEggAmplifierTab:
         col1, col2, col3 = st.columns(3)
         
         with col1:
-            st.metric("Global Deployment Risk", "100% failure certainty", "50 year timespan")
+            st.metric("Failure Probability", "1 in 10^8 hours", "Same as standard units")
             st.metric("Cascading Failure Potential", "Megaton-scale", "Regional devastation")
         
         with col2:
