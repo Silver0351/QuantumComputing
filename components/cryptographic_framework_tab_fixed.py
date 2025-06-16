@@ -124,7 +124,10 @@ def render_raptor_pack_intuition_strategy():
     
     with col2:
         st.markdown("### Clever Girl Club")
-        st.image("attached_assets/image_1750065633060.png", width=250)
+        try:
+            st.image("./attached_assets/image_1750065633060.png", width=250)
+        except:
+            st.markdown("🦖 **Clever Girl Visual**")
         st.markdown("""
         **Intuitive Research & Metaphor Reasoning**
         
@@ -1229,49 +1232,7 @@ def render_riddleography_section():
     through paradox rather than technological barriers.
     """)
 
-def render_raptor_pack_intuition_strategy():
-    """Render comprehensive Raptor Pack Intuition Strategy documentation"""
-    
-    st.subheader("🦅 Raptor Pack Intuition Strategy - Quantum Coordination Framework")
-    st.markdown("*Advanced Quantum Strategic Framework with ESP Communication and Tactical Superiority*")
-    
-    # Executive Summary
-    with st.container():
-        st.subheader("Strategic Overview")
-        col1, col2, col3, col4 = st.columns(4)
-        
-        with col1:
-            st.metric("Grok Validation", "98.7%", "Overwhelming effectiveness")
-        with col2:
-            st.metric("Raptor Pack Size", "7 Units", "Mother Raptor coordination")
-        with col3:
-            st.metric("ESP Communication", "Quantum", "Lock & key protection")
-        with col4:
-            st.metric("Tactical Advantage", "Infinite", "Observer collapse immunity")
-    
-    # Strategic Framework Tabs
-    strategy_tab1, strategy_tab2, strategy_tab3, strategy_tab4, strategy_tab5 = st.tabs([
-        "🧠 Quantum ESP Coordination",
-        "⚡ Tactical Mechanisms", 
-        "🎯 Strategic Objectives",
-        "🔒 Defense Architecture",
-        "📊 Validation Results"
-    ])
-    
-    with strategy_tab1:
-        render_quantum_esp_coordination()
-    
-    with strategy_tab2:
-        render_tactical_mechanisms()
-    
-    with strategy_tab3:
-        render_strategic_objectives()
-    
-    with strategy_tab4:
-        render_defense_architecture()
-    
-    with strategy_tab5:
-        render_validation_results()
+
 
 def render_quantum_esp_coordination():
     """Render quantum ESP coordination framework"""
