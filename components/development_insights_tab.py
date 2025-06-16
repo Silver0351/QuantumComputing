@@ -69,7 +69,7 @@ class DevelopmentInsightsTab:
             if os.path.exists(log_file):
                 st.subheader(f"📋 {log_file}")
                 
-                with st.expander(f"View {log_file} Contents"):
+                if st.button(f"📋 Show {log_file}", key=f"show_{log_file}"):
                     try:
                         with open(log_file, 'r', encoding='utf-8', errors='ignore') as f:
                             content = f.read()
@@ -101,7 +101,7 @@ class DevelopmentInsightsTab:
                     with open(json_file, 'r') as f:
                         data = json.load(f)
                         
-                    with st.expander(f"View {json_file} Raw Data"):
+                    if st.button(f"📊 Show {json_file} Data", key=f"show_{json_file}"):
                         st.json(data)
                     
                     # Create visualizations for structured data
@@ -125,33 +125,35 @@ class DevelopmentInsightsTab:
             if os.path.exists(directory):
                 st.subheader(f"📁 {directory}")
                 
-                with st.expander(f"Explore {directory}"):
-                    files = list(Path(directory).glob("*"))
-                    
-                    for file_path in files:
-                        if file_path.is_file():
+                files = list(Path(directory).glob("*"))
+                st.write(f"Found {len(files)} files")
+                
+                for file_path in files:
+                    if file_path.is_file():
+                        col1, col2 = st.columns([3, 1])
+                        with col1:
                             st.write(f"**{file_path.name}**")
-                            
+                        with col2:
                             if file_path.suffix == '.json':
-                                try:
-                                    with open(file_path, 'r') as f:
-                                        data = json.load(f)
-                                    with st.expander(f"View {file_path.name}"):
+                                if st.button("📊 View", key=f"view_{file_path.stem}_{directory}"):
+                                    try:
+                                        with open(file_path, 'r') as f:
+                                            data = json.load(f)
                                         st.json(data)
-                                except:
-                                    st.write("Could not load JSON file")
-                                    
+                                    except:
+                                        st.error("Could not load JSON file")
+                                        
                             elif file_path.suffix == '.md':
-                                try:
-                                    with open(file_path, 'r') as f:
-                                        content = f.read()
-                                    with st.expander(f"View {file_path.name}"):
+                                if st.button("📄 View", key=f"view_{file_path.stem}_{directory}"):
+                                    try:
+                                        with open(file_path, 'r') as f:
+                                            content = f.read()
                                         st.markdown(content)
-                                except:
-                                    st.write("Could not load markdown file")
-                                    
+                                    except:
+                                        st.error("Could not load markdown file")
+                                        
                             elif file_path.suffix in ['.png', '.jpg', '.jpeg']:
-                                with st.expander(f"View {file_path.name}"):
+                                if st.button("🖼️ View", key=f"view_{file_path.stem}_{directory}"):
                                     st.image(str(file_path), caption=file_path.name)
 
     def render_development_history(self):
@@ -189,13 +191,16 @@ class DevelopmentInsightsTab:
                 if file_list:
                     st.subheader(f"📋 {category} ({len(file_list)} files)")
                     
-                    with st.expander(f"Browse {category}"):
-                        for file_path in file_list[:10]:  # Limit to first 10 for performance
-                            with st.expander(f"📄 {file_path.name}"):
+                    for i, file_path in enumerate(file_list[:10]):  # Limit to first 10 for performance
+                        col1, col2 = st.columns([4, 1])
+                        with col1:
+                            st.write(f"📄 {file_path.name}")
+                        with col2:
+                            if st.button("View", key=f"view_dev_{category}_{i}"):
                                 try:
                                     with open(file_path, 'r', encoding='utf-8', errors='ignore') as f:
                                         content = f.read()
-                                        st.text_area("Content", content, height=200, key=f"content_{file_path.name}")
+                                        st.text_area("Content", content, height=300, key=f"content_{file_path.name}_{i}")
                                 except Exception as e:
                                     st.error(f"Could not read file: {str(e)}")
 
