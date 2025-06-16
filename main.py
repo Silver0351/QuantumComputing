@@ -1141,7 +1141,7 @@ def main():
             st.session_state.active_tab = "AI Expert Assistant"
             st.sidebar.success("AI Expert Assistant ready to answer your questions!")
             
-        if st.sidebar.button("⚡ Raptor Egg Amplifier Technology", key="nav_raptor_egg", use_container_width=True,
+        if st.sidebar.button("⚡ Raptor Egg Amplifier Technology 🥚", key="nav_raptor_egg", use_container_width=True,
                            help="Revolutionary 635 MW compact energy generation system with hybrid consciousness-coupling architecture"):
             st.session_state.active_tab = "Raptor Egg Amplifier Technology"
             
