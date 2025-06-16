@@ -1121,7 +1121,7 @@ def main():
                     print(f"Error during auto-training: {str(e)}")
         
         # Sidebar navigation
-        st.sidebar.title("🌌 Navigation")
+        st.sidebar.title("🌌 Navigation 🥚")
         
         # AI Expert Assistant - prominently displayed at top
         st.sidebar.markdown("### 🧠 AI Expert Assistant")
