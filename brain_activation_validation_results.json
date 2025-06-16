@@ -1,0 +1,29 @@
+{
+  "validation_timestamp": "2025-06-16T08:32:17.943895",
+  "overall_validation_passed": false,
+  "average_prediction_error_percent": 35.13307901991981,
+  "system_effectiveness_score": 57.666920980080185,
+  "population_results": {
+    "undergraduate_cs": {
+      "mean_success_rate": "43.1%",
+      "theoretical_prediction": "67.5%",
+      "prediction_error_percent": "36.2%",
+      "validation_passed": false,
+      "high_success_rate_percentage": "0.0%"
+    },
+    "graduate_research": {
+      "mean_success_rate": "57.4%",
+      "theoretical_prediction": "90.0%",
+      "prediction_error_percent": "36.2%",
+      "validation_passed": false,
+      "high_success_rate_percentage": "0.0%"
+    },
+    "interdisciplinary_mixed": {
+      "mean_success_rate": "63.0%",
+      "theoretical_prediction": "94.0%",
+      "prediction_error_percent": "33.0%",
+      "validation_passed": false,
+      "high_success_rate_percentage": "0.0%"
+    }
+  }
+}

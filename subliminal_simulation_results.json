@@ -1,0 +1,30 @@
+{
+  "summary": {
+    "simulation_timestamp": "2025-06-16T08:31:10.839088",
+    "population_results": {
+      "undergraduate_cs": {
+        "predicted_success_rate": "45.7%",
+        "tesla_node_recognition": "50.9%",
+        "consciousness_physics_interface": "48.3%",
+        "quantum_coherence_management": "36.6%"
+      },
+      "graduate_research": {
+        "predicted_success_rate": "64.6%",
+        "tesla_node_recognition": "71.1%",
+        "consciousness_physics_interface": "67.5%",
+        "quantum_coherence_management": "54.2%"
+      },
+      "interdisciplinary_mixed": {
+        "predicted_success_rate": "72.3%",
+        "tesla_node_recognition": "77.7%",
+        "consciousness_physics_interface": "75.2%",
+        "quantum_coherence_management": "62.1%"
+      }
+    },
+    "validation_results": {
+      "undergraduate_cs": {
+        "theoretical_prediction": 0.675,
+        "simulated_result": 0.454080748119177,
+        "absolute_error": 0.22091925188082306,
+        "relative_error_percent": 32.72877805641823,
+        "validation_success": 
