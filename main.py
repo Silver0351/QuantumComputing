@@ -27,6 +27,47 @@ st.markdown("""
 if "TRAINING_COMPLETED" not in st.session_state:
     st.session_state["TRAINING_COMPLETED"] = False  # Set to False to enable training functionality
 
+# Initialize puzzle box tracker session state early
+def initialize_puzzle_tracker_session_state():
+    """Initialize puzzle box tracking variables early in app startup"""
+    # Tab visit tracking
+    if 'puzzle_tabs_visited' not in st.session_state:
+        st.session_state.puzzle_tabs_visited = {
+            'allspark': False,
+            'development_insights': False,
+            'butterfly_effect': False,
+            'cognitive_slavery_gridlock': False,
+            'cymatic_visual_training': False,
+            'revolutionary_cryptographic': False,
+            'raptor_egg_amplifier': False
+        }
+    
+    # Video click tracking
+    if 'puzzle_videos_clicked' not in st.session_state:
+        st.session_state.puzzle_videos_clicked = {
+            'allspark_video': False,
+            'development_insights_video': False,
+            'cognitive_slavery_gridlock_video': False,
+            'cymatic_visual_training_video': False,
+            'raptor_pack_strategy_video': False  # In Revolutionary Cryptographic tab
+        }
+    
+    # Unlock status tracking
+    if 'puzzle_unlocks' not in st.session_state:
+        st.session_state.puzzle_unlocks = {
+            'cognitive_quantum_simulator_red_x': False,
+            'cognitive_slavery_new_video': False,
+            'pixie_stick_red_x': False,
+            'final_video_unlocked': False
+        }
+    
+    # Meta tracking
+    if 'puzzle_discovery_time' not in st.session_state:
+        st.session_state.puzzle_discovery_time = None
+
+# Initialize puzzle tracker session state immediately
+initialize_puzzle_tracker_session_state()
+
 # Apply training runner fixes for robust error handling across all specialized training methods
 try:
     from fix_training_integration import initialize_fixes
