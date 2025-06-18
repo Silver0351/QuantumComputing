@@ -82,9 +82,10 @@ def render_cognitive_slavery_gridlock_tab():
     
     # Track tab visit for puzzle box system (only once per session)
     puzzle_tracker = get_puzzle_tracker()
-    if 'cognitive_slavery_gridlock_visited' not in st.session_state:
+    
+    # Check if this specific tab hasn't been marked yet in this session
+    if not st.session_state.puzzle_tabs_visited.get('cognitive_slavery_gridlock', False):
         puzzle_tracker.mark_tab_visited('cognitive_slavery_gridlock')
-        st.session_state.cognitive_slavery_gridlock_visited = True
     
     # Focus gambling scene video at the top for cognitive priming and psychological validation
     col1, col2, col3 = st.columns([1, 4, 1])
@@ -106,28 +107,15 @@ def render_cognitive_slavery_gridlock_tab():
         </div>
         """, unsafe_allow_html=True)
         
-        # Single red button that handles both tracking and external link
+        # Single tracking button for video progress
         puzzle_tracker = get_puzzle_tracker()
         
-        # Create a unique button key for this video
-        button_key = "focus_gambling_video_button"
-        
-        # Check if the button was clicked
-        if st.button("🎬 Focus Gambling Scene", key=button_key, type="primary"):
-            # Mark video as clicked for tracking
+        if st.button("▶️ Mark Focus Gambling Scene as Watched", key="focus_mark_watched"):
             puzzle_tracker.mark_video_clicked('cognitive_slavery_gridlock_video')
-            st.success("✅ Video marked as watched! Opening video in new tab...")
-            
-            # JavaScript to open link in new tab
-            st.markdown("""
-            <script>
-            window.open('https://youtu.be/SKL20MFjoNQ?si=FmN_x5UKHH2kpGpK', '_blank');
-            </script>
-            """, unsafe_allow_html=True)
-            
+            st.success("✅ Video marked as watched! Progress updated.")
             st.rerun()
         
-        # Add the external link in a styled red button format
+        # Red external link button
         st.markdown("""
         <div style="text-align: center; margin: 10px 0;">
             <a href="https://youtu.be/SKL20MFjoNQ?si=FmN_x5UKHH2kpGpK" target="_blank" style="text-decoration: none;">
@@ -143,8 +131,6 @@ def render_cognitive_slavery_gridlock_tab():
             </div>
         </div>
         """, unsafe_allow_html=True)
-        
-        st.markdown("</div>")
     
     st.title("🧠 Cognitive Slavery Gridlock 🥕")
     
