@@ -107,15 +107,24 @@ def render_cognitive_slavery_gridlock_tab():
         </div>
         """, unsafe_allow_html=True)
         
-        # Single tracking button for video progress
+        # Combined tracking and external link functionality
         puzzle_tracker = get_puzzle_tracker()
         
-        if st.button("▶️ Mark Focus Gambling Scene as Watched", key="focus_mark_watched"):
+        # Check if video tracking button was clicked through JavaScript callback
+        if st.button("🎬 Track & Open Focus Gambling Scene", key="focus_combined_button", type="primary"):
             puzzle_tracker.mark_video_clicked('cognitive_slavery_gridlock_video')
-            st.success("✅ Video marked as watched! Progress updated.")
+            st.success("✅ Video marked as watched! Opening video...")
+            # Use JavaScript to open in new tab
+            st.markdown("""
+            <script>
+            setTimeout(function() {
+                window.open('https://youtu.be/SKL20MFjoNQ?si=FmN_x5UKHH2kpGpK', '_blank');
+            }, 100);
+            </script>
+            """, unsafe_allow_html=True)
             st.rerun()
         
-        # Red external link button
+        # Alternative direct link for backup
         st.markdown("""
         <div style="text-align: center; margin: 10px 0;">
             <a href="https://youtu.be/SKL20MFjoNQ?si=FmN_x5UKHH2kpGpK" target="_blank" style="text-decoration: none;">

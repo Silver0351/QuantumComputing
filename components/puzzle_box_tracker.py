@@ -56,7 +56,7 @@ class PuzzleBoxTracker:
     
     def mark_tab_visited(self, tab_name):
         """Mark a specific riddle tab as visited"""
-        if tab_name in st.session_state.puzzle_tabs_visited:
+        if tab_name in st.session_state.puzzle_tabs_visited and not st.session_state.puzzle_tabs_visited[tab_name]:
             st.session_state.puzzle_tabs_visited[tab_name] = True
             self.check_phase_one_completion()
     
