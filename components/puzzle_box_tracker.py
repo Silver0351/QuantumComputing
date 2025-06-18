@@ -150,4 +150,14 @@ class PuzzleBoxTracker:
             pass
 
 # Global puzzle box tracker instance
-puzzle_tracker = PuzzleBoxTracker()
+_tracker_instance = None
+
+def get_puzzle_tracker():
+    """Get the global puzzle tracker instance"""
+    global _tracker_instance
+    if _tracker_instance is None:
+        _tracker_instance = PuzzleBoxTracker()
+    return _tracker_instance
+
+# Create global instance
+puzzle_tracker = get_puzzle_tracker()
