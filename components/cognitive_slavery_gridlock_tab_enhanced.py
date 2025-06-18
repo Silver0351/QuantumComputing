@@ -80,9 +80,11 @@ def render_cognitive_slavery_gridlock_tab():
     # Import puzzle tracker for conditional content display
     from .puzzle_box_tracker import get_puzzle_tracker
     
-    # Track tab visit for puzzle box system
+    # Track tab visit for puzzle box system (only once per session)
     puzzle_tracker = get_puzzle_tracker()
-    puzzle_tracker.mark_tab_visited('cognitive_slavery_gridlock')
+    if 'cognitive_slavery_gridlock_visited' not in st.session_state:
+        puzzle_tracker.mark_tab_visited('cognitive_slavery_gridlock')
+        st.session_state.cognitive_slavery_gridlock_visited = True
     
     # Focus gambling scene video at the top for cognitive priming and psychological validation
     col1, col2, col3 = st.columns([1, 4, 1])
@@ -124,6 +126,23 @@ def render_cognitive_slavery_gridlock_tab():
             """, unsafe_allow_html=True)
             
             st.rerun()
+        
+        # Add the external link in a styled red button format
+        st.markdown("""
+        <div style="text-align: center; margin: 10px 0;">
+            <a href="https://youtu.be/SKL20MFjoNQ?si=FmN_x5UKHH2kpGpK" target="_blank" style="text-decoration: none;">
+                <div style="background: linear-gradient(135deg, #ff6b6b, #ee5a24); padding: 10px 20px; 
+                            border-radius: 6px; color: white; font-weight: bold; display: inline-block;
+                            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3); transition: all 0.3s ease;
+                            cursor: pointer; border: none;">
+                    🎬 Focus Gambling Scene
+                </div>
+            </a>
+            <div style="color: #a0a0a0; font-size: 12px; margin-top: 5px;">
+                Click to open video in new tab
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
         
         st.markdown("</div>")
     
