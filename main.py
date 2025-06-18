@@ -1182,6 +1182,7 @@ def main():
         if st.sidebar.button("⚡ Raptor Egg Amplifier Technology 🥚", key="nav_raptor_egg", use_container_width=True,
                            help="Revolutionary 635 MW compact energy generation system with hybrid consciousness-coupling architecture"):
             st.session_state.active_tab = "Raptor Egg Amplifier Technology"
+            puzzle_tracker.mark_tab_visited('raptor_egg_amplifier')
             
         if st.sidebar.button("🌍 Theory of Everything Implementation", key="nav_theory_everything", use_container_width=True,
                            help="Civilization-scale knowledge integration framework preserving cultural sovereignty while enabling universal human advancement"):
