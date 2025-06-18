@@ -52,7 +52,7 @@ class CognitiveQuantumSimulator:
         col1, col2 = st.columns([1, 2])
         
         with col1:
-            st.image("attached_assets/image_1750222569882.png", width=200, use_column_width=True)
+            st.image("attached_assets/image_1750222569882.png", width=200, use_container_width=True)
             # Hidden emoji placement below thumbnail
             st.markdown("""
             <div style="text-align: center; margin: 10px 0; font-size: 20px;">
