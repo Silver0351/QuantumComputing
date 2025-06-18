@@ -81,43 +81,43 @@ def create_simple_video_button(video_name, video_url, button_text):
     """Create a simple video button that tracks and opens link"""
     tracker = get_simple_tracker()
     
-    # Single button that handles everything
-    if st.button(f"🎬 {button_text}", key=f"simple_{video_name}", type="primary"):
+    # Check if this video was just clicked
+    button_clicked = st.button(f"🎬 {button_text}", key=f"simple_{video_name}", type="primary")
+    
+    if button_clicked:
         # Track the click
         is_new_click = tracker.click_video(video_name)
         
         if is_new_click:
             st.success(f"✅ {button_text} marked as watched! Progress updated.")
         
-        # More reliable method using HTML with immediate execution
+        # Show immediate clickable link since automatic opening doesn't work reliably
         st.markdown(f"""
-        <div style="display: none;">
-            <a id="video_link_{video_name}" href="{video_url}" target="_blank"></a>
+        <div style="background: linear-gradient(135deg, #1e40af, #3b82f6); padding: 15px; border-radius: 10px; margin: 15px 0; text-align: center; border: 2px solid #60a5fa;">
+            <h4 style="color: #ffffff; margin: 0 0 10px 0; font-size: 18px;">🎬 Video Ready!</h4>
+            <p style="color: #e0e7ff; margin: 5px 0 15px 0; font-size: 14px;">Click the link below to watch the video:</p>
+            <a href="{video_url}" target="_blank" style="
+                display: inline-block; 
+                background: linear-gradient(135deg, #dc2626, #ef4444); 
+                color: white; 
+                padding: 12px 24px; 
+                border-radius: 8px; 
+                text-decoration: none; 
+                font-weight: bold; 
+                font-size: 16px;
+                box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
+                transition: all 0.3s ease;
+            " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                🎯 Open {button_text} Video
+            </a>
+            <p style="color: #cbd5e1; margin: 15px 0 0 0; font-size: 12px;">Opens in new tab</p>
         </div>
-        <script>
-        document.getElementById('video_link_{video_name}').click();
-        </script>
         """, unsafe_allow_html=True)
-        
-        # Also show a message with clickable link as backup
-        st.markdown(f"""
-        <div style="background: #2d3748; padding: 10px; border-radius: 8px; margin: 10px 0; text-align: center;">
-            <p style="color: #e2e8f0; margin: 5px 0;">Opening video in new tab...</p>
-            <p style="color: #a0aec0; font-size: 12px; margin: 5px 0;">
-                If the video doesn't open automatically, 
-                <a href="{video_url}" target="_blank" style="color: #4299e1; text-decoration: underline;">
-                    click here
-                </a>
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
-        
-        st.rerun()
     
-    # Backup link
+    # Always show backup link
     st.markdown(f"""
-    <div style="text-align: center; margin: 5px 0;">
-        <a href="{video_url}" target="_blank" style="color: #888; font-size: 12px;">
+    <div style="text-align: center; margin: 8px 0;">
+        <a href="{video_url}" target="_blank" style="color: #6b7280; font-size: 12px; text-decoration: underline;">
             Direct link (if button doesn't work)
         </a>
     </div>
