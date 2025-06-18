@@ -326,5 +326,11 @@ class DevelopmentInsightsTab:
 
 def render_tab():
     """Render the Development Insights tab"""
+    
+    # Track tab visit for puzzle box system
+    from components.puzzle_box_tracker import get_puzzle_tracker
+    puzzle_tracker = get_puzzle_tracker()
+    puzzle_tracker.mark_tab_visited('development_insights')
+    
     tab = DevelopmentInsightsTab()
     tab.render()

@@ -80,6 +80,10 @@ def render_cognitive_slavery_gridlock_tab():
     # Import puzzle tracker for conditional content display
     from .puzzle_box_tracker import get_puzzle_tracker
     
+    # Track tab visit for puzzle box system
+    puzzle_tracker = get_puzzle_tracker()
+    puzzle_tracker.mark_tab_visited('cognitive_slavery_gridlock')
+    
     # Focus gambling scene video at the top for cognitive priming and psychological validation
     col1, col2, col3 = st.columns([1, 4, 1])
     with col2:
