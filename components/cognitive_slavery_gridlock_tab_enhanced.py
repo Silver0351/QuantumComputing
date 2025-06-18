@@ -168,7 +168,7 @@ def render_cognitive_slavery_gridlock_tab():
         
         # Video button for the new unlocked content
         if st.button("🎬 Watch: Advanced Cognitive Slavery Analysis", key="new_cognitive_video_click"):
-            puzzle_tracker.mark_cognitive_slavery_new_video_clicked()
+            get_puzzle_tracker().mark_cognitive_slavery_new_video_clicked()
             st.markdown('<meta http-equiv="refresh" content="0; url=https://youtu.be/dQw4w9WgXcQ">', unsafe_allow_html=True)
             st.info("Opening advanced cognitive analysis video...")
     
