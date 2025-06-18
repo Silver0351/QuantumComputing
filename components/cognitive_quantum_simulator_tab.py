@@ -65,7 +65,18 @@ class CognitiveQuantumSimulator:
             <div style="background: linear-gradient(135deg, #1e3c72, #2a5298); padding: 20px; border-radius: 10px; margin: 0; border: 2px solid #4a90e2; height: 100%;">
             <h4 style="color: #ffffff; margin: 0; font-family: 'Arial', sans-serif; font-size: 18px;">Tesla's Mind Simulation Framework</h4>
             <p style="color: #e0e0e0; margin: 10px 0; font-size: 16px;">Labyrinth of the Lost - Consciousness Navigation</p>
-            <a href="https://youtu.be/7FaiH8nvsyQ?si=qQoBMETPFZ4JVnkb" target="_blank" style="color: #4fc3f7; text-decoration: none; font-weight: bold; font-size: 16px;">🎬 Watch: Tesla Mind Simulation</a>
+            </div>
+            """, unsafe_allow_html=True)
+        
+        # Use Streamlit button for video click tracking
+        from .puzzle_box_tracker import puzzle_tracker
+        if st.button("🎬 Watch: Tesla Mind Simulation", key="tesla_video_click"):
+            puzzle_tracker.mark_video_clicked('tesla_mind_simulation')
+            st.markdown(f'<meta http-equiv="refresh" content="0; url=https://youtu.be/7FaiH8nvsyQ?si=qQoBMETPFZ4JVnkb">', unsafe_allow_html=True)
+            st.info("Opening Tesla Mind Simulation video...")
+        
+        st.markdown("""
+            </div>
             </div>
             """, unsafe_allow_html=True)
         

@@ -1250,6 +1250,7 @@ def main():
         if st.sidebar.button("🧠 Cognitive Slavery Gridlock 🥕", key="nav_cognitive_slavery_gridlock", use_container_width=True,
                            help="Incontrovertible analysis of institutional cognitive suppression mechanisms with recursive logic validation"):
             st.session_state.active_tab = "Cognitive Slavery Gridlock"
+            puzzle_tracker.mark_tab_visited('cognitive_slavery_gridlock')
             
         st.sidebar.markdown("---")
 

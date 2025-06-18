@@ -128,11 +128,19 @@ def render_raptor_pack_intuition_strategy():
             st.image("./attached_assets/image_1750065633060.png", width=250)
         except:
             st.markdown("🦖 **Clever Girl Visual**")
+        st.markdown("**Intuitive Research & Metaphor Reasoning**")
+        
+        # Import puzzle tracker
+        from .puzzle_box_tracker import puzzle_tracker
+        
+        # Create trackable video link
+        puzzle_tracker.create_video_click_tracker(
+            "clever_girl_video",
+            "https://youtu.be/WgQe68kF_8M?si=J0CNv217wb2nDsxq",
+            "🎬 Watch: Dr. Grant Explains Raptor Intelligence"
+        )
+        
         st.markdown("""
-        **Intuitive Research & Metaphor Reasoning**
-        
-        [Watch: Dr. Grant Explains Raptor Intelligence](https://youtu.be/WgQe68kF_8M?si=J0CNv217wb2nDsxq)
-        
         🥚
         
         Visual metaphor for raptor pack coordination dynamics and tactical superiority through 
