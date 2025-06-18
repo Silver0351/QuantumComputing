@@ -345,6 +345,9 @@ def initialize_session_state():
     # Default selection
     if 'active_tab' not in st.session_state:
         st.session_state.active_tab = "Home"
+    
+    # Initialize puzzle tracker session state
+    puzzle_tracker.initialize_session_state()
 
 def render_home():
     """Render enhanced home tab content"""
@@ -1220,8 +1223,12 @@ def main():
             
         # Check if red X should be displayed for Cognitive Quantum Simulator
         cognitive_quantum_button_text = "🧠 Cognitive Quantum Simulator"
-        if puzzle_tracker.should_show_cognitive_quantum_red_x():
-            cognitive_quantum_button_text += " ❌"
+        try:
+            if puzzle_tracker.should_show_cognitive_quantum_red_x():
+                cognitive_quantum_button_text += " ❌"
+        except:
+            # Initialize if needed
+            puzzle_tracker.initialize_session_state()
         
         if st.sidebar.button(cognitive_quantum_button_text, key="nav_cognitive_quantum", use_container_width=True,
                            help="Internal visual abstract quantum simulators for immediate problem-solving utilization - manifest quantum reasoning capabilities in cognitive structure"):

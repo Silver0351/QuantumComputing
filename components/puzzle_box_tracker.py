@@ -91,12 +91,14 @@ class PuzzleBoxTracker:
     
     def check_phase_two_completion(self):
         """Check if Cognitive Quantum Simulator video has been clicked"""
+        self.initialize_session_state()
         if (st.session_state.cognitive_quantum_video_clicked and 
             st.session_state.puzzle_unlocks['cognitive_quantum_simulator_red_x']):
             st.session_state.puzzle_unlocks['cognitive_slavery_new_video'] = True
     
     def check_phase_three_completion(self):
         """Check if new Cognitive Slavery video has been clicked"""
+        self.initialize_session_state()
         if (st.session_state.cognitive_slavery_new_video_clicked and 
             st.session_state.puzzle_unlocks['cognitive_slavery_new_video']):
             st.session_state.puzzle_unlocks['pixie_stick_red_x'] = True
@@ -167,6 +169,8 @@ class PuzzleBoxTracker:
             display_text: Text to display for the video link
             description: Description text for the video
         """
+        self.initialize_session_state()
+        
         # Extract video ID from YouTube URL
         video_id = video_url.split('/')[-1].split('?')[0]
         if 'v=' in video_url:
@@ -175,7 +179,7 @@ class PuzzleBoxTracker:
         # Create HTML for video display with tracking
         video_html = f"""
         <div style="text-align: center; margin-bottom: 20px; padding: 15px; background: linear-gradient(135deg, #1a1a1a, #2c3e50); border-radius: 10px; border: 1px solid #444;">
-            <a href="{video_url}" target="_blank" style="text-decoration: none;" onclick="trackVideoClick('{video_name}')">
+            <a href="{video_url}" target="_blank" style="text-decoration: none;">
                 <img src="https://i.ytimg.com/vi/{video_id}/maxresdefault.jpg" alt="{display_text}" style="width: 100%; max-width: 600px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.4);">
                 <div style="margin-top: 12px;">
                     <h3 style="color: #3498db; margin: 8px 0; font-size: 18px; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">
@@ -187,26 +191,14 @@ class PuzzleBoxTracker:
                 </div>
             </a>
         </div>
-        
-        <script>
-        function trackVideoClick(videoName) {{
-            // Mark video as clicked in session state
-            window.parent.postMessage({{type: 'video_clicked', video: videoName}}, '*');
-        }}
-        </script>
         """
         
         st.markdown(video_html, unsafe_allow_html=True)
-        
-        # Track the click when the link is accessed
-        self.mark_video_clicked(video_name)
         
         # Also provide a button alternative for better tracking
         if st.button(f"▶️ {display_text.replace('🎬 ', '')}", key=f"video_btn_{video_name}"):
             self.mark_video_clicked(video_name)
             st.markdown(f"**Opening video...** [Click here if video doesn't open automatically]({video_url})")
-            # Force page refresh to update state
-            pass
 
 # Global puzzle box tracker instance
 puzzle_tracker = PuzzleBoxTracker()
