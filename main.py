@@ -1866,6 +1866,7 @@ def main():
                 st.info("The Enhanced Musical Framework provides comprehensive publication-ready documentation with XAI validation and Tesla node optimization.")
         
         elif st.session_state.active_tab == "Revolutionary Cryptographic Framework":
+            track_riddle_tab_visit("Revolutionary Cryptographic Framework")
             try:
                 # Render the Revolutionary Cryptographic Framework tab
                 from components.cryptographic_framework_tab_fixed import display_tab
@@ -1875,6 +1876,7 @@ def main():
                 st.info("The Revolutionary Cryptographic Framework provides martingale superposition cipher with trilean recursion morphing for unprecedented security.")
         
         elif st.session_state.active_tab == "Cymatic Visual Training Framework":
+            track_riddle_tab_visit("Cymatic Visual Training Framework")
             try:
                 # Render the Cymatic Visual Training Framework tab
                 render_cymatic_visual_training_tab()
@@ -1915,6 +1917,7 @@ def main():
                 st.info("The E7-E11 Implementation Framework provides validated progressive consciousness enhancement with 100% mathematical safety, real-world cognitive acceleration, and exponential learning through iteration.")
         
         elif st.session_state.active_tab == "Cognitive Slavery Gridlock":
+            track_riddle_tab_visit("Cognitive Slavery Gridlock")
             try:
                 # Render the Cognitive Slavery Gridlock tab
                 render_cognitive_slavery_gridlock_tab()
@@ -2472,12 +2475,14 @@ def main():
                 st.warning(f"Multidimensional Boundary Crossing component is not available: {str(e)}")
             
         elif st.session_state.active_tab == "The Butterfly Effect":
+            track_riddle_tab_visit("The Butterfly Effect")
             try:
                 render_butterfly_effect_tab()
             except Exception as e:
                 st.warning(f"Butterfly Effect component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Development Insights":
+            track_riddle_tab_visit("Development Insights")
             try:
                 from components.development_insights_tab import render_tab
                 render_tab()
