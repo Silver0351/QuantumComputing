@@ -69,6 +69,15 @@ def display_cryptographic_framework_tab():
             st.info("Advanced detection systems available in full version")
     
     with tab5:
+        # Import the tracking function from main
+        import sys
+        import os
+        sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        try:
+            from main import track_riddle_tab_visit
+            track_riddle_tab_visit("Raptor Pack Strategy")
+        except ImportError:
+            pass  # Graceful fallback if import fails
         render_raptor_pack_intuition_strategy()
     
     with tab6:
