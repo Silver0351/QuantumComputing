@@ -56,7 +56,7 @@ class CognitiveQuantumSimulator:
             # Hidden emoji placement below thumbnail
             st.markdown("""
             <div style="text-align: center; margin: 10px 0; font-size: 20px;">
-            🥚🏄
+            🥚🏄♟️
             </div>
             """, unsafe_allow_html=True)
         
