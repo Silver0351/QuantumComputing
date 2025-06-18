@@ -1,0 +1,309 @@
+{
+  "results_without_riddle": {
+    "condition": "without_riddle",
+    "total_users": 1000,
+    "timestamp": "2025-06-18T03:07:06.900733",
+    "user_responses": {
+      "analytical_discoverers": {
+        "count": 250,
+        "average_scores": {
+          "pattern_recognition_activation": 0.4619888697488104,
+          "curiosity_engagement": 0.3578757354506297,
+          "cognitive_investment": 0.41073535032159647,
+          "framework_comprehension": 0.5636772836950498,
+          "biocomputer_installation_success": 0.25481819906999753,
+          "retention_and_application": 0.5112243941027116,
+          "collaborative_ai_effectiveness": 0.3602126058221813,
+          "discovery_satisfaction": 0.20478883275489865
+        },
+        "engagement_patterns": {
+          "high_engagement_rate": 0.0,
+          "successful_installation_rate": 0.0,
+          "high_satisfaction_rate": 0.0,
+          "average_session_depth": 0.48720631700832306
+        }
+      },
+      "guided_learners": {
+        "count": 350,
+        "average_scores": {
+          "pattern_recognition_activation": 0.25654542852541,
+          "curiosity_engagement": 0.408514938386159,
+          "cognitive_investment": 0.3566711065743314,
+          "framework_comprehension": 0.45894827021257323,
+          "biocomputer_installation_success": 0.20472524673899864,
+          "retention_and_application": 0.40870577119181395,
+          "collaborative_ai_effectiveness": 0.45958069549776026,
+          "discovery_satisfaction": 0.1536385692261128
+        },
+        "engagement_patterns": {
+          "high_engagement_rate": 0.0,
+          "successful_installation_rate": 0.0,
+          "high_satisfaction_rate": 0.0,
+          "average_session_depth": 0.4078096883934523
+        }
+      },
+      "entertainment_focused": {
+        "count": 200,
+        "average_scores": {
+          "pattern_recognition_activation": 0.15421477675588327,
+          "curiosity_engagement": 0.2571143076532963,
+          "cognitive_investment": 0.2046445279191355,
+          "framework_comprehension": 0.25514677977109335,
+          "biocomputer_installation_success": 0.10279513386344542,
+          "retention_and_application": 0.20533133918248822,
+          "collaborative_ai_effectiveness": 0.25739437572387636,
+          "discovery_satisfaction": 0.10317277394705437
+        },
+        "engagement_patterns": {
+          "high_engagement_rate": 0.0,
+          "successful_installation_rate": 0.0,
+          "high_satisfaction_rate": 0.0,
+          "average_session_depth": 0.22989565384511443
+        }
+      },
+      "skeptical_technical": {
+        "count": 150,
+        "average_scores": {
+          "pattern_recognition_activation": 0.3609275947248664,
+          "curiosity_engagement": 0.20583810031947142,
+          "cognitive_investment": 0.307182566738634,
+          "framework_comprehension": 0.6180571458846071,
+          "biocomputer_installation_success": 0.15367709863850765,
+          "retention_and_application": 0.45897487723030045,
+          "collaborative_ai_effectiveness": 0.2562417312970846,
+          "discovery_satisfaction": 0.10207186644738707
+        },
+        "engagement_patterns": {
+          "high_engagement_rate": 0.0,
+          "successful_installation_rate": 0.0,
+          "high_satisfaction_rate": 0.0,
+          "average_session_depth": 0.46261985631162056
+        }
+      },
+      "casual_browsers": {
+        "count": 50,
+        "average_scores": {
+          "pattern_recognition_activation": 0.05081402711365149,
+          "curiosity_engagement": 0.15305920905970136,
+          "cognitive_investment": 0.10338590703616495,
+          "framework_comprehension": 0.15347716228471675,
+          "biocomputer_installation_success": 0.02030563213354232,
+          "retention_and_application": 0.10370771872060029,
+          "collaborative_ai_effectiveness": 0.15330525776127601,
+          "discovery_satisfaction": 0.05081908911656145
+        },
+        "engagement_patterns": {
+          "high_engagement_rate": 0.0,
+          "successful_installation_rate": 0.0,
+          "high_satisfaction_rate": 0.0,
+          "average_session_depth": 0.12843153466044085
+        }
+      }
+    },
+    "overall_metrics": {
+      "pattern_recognition_activation": 0.2928109133366853,
+      "curiosity_engagement": 0.3224006993293781,
+      "cognitive_investment": 0.31969431082784555,
+      "framework_comprehension": 0.4529630014493086,
+      "biocomputer_installation_success": 0.17998425930129125,
+      "retention_and_application": 0.3859510037998855,
+      "collaborative_ai_effectiveness": 0.3484867926071632,
+      "discovery_satisfaction": 0.14345699663021114,
+      "overall_biocomputer_installation_rate": 0.17998425930129125,
+      "cognitive_activation_index": 0.26811124073139536,
+      "framework_mastery_index": 0.401516539501838,
+      "user_experience_quality": 0.28999190888569043
+    }
+  },
+  "results_with_riddle": {
+    "condition": "with_riddle",
+    "total_users": 1000,
+    "timestamp": "2025-06-18T03:07:07.004762",
+    "user_responses": {
+      "analytical_discoverers": {
+        "count": 250,
+        "average_scores": {
+          "pattern_recognition_activation": 0.8716919014319858,
+          "curiosity_engagement": 0.9188863063177674,
+          "cognitive_investment": 0.9633844151545301,
+          "framework_comprehension": 0.9034266219219028,
+          "biocomputer_installation_success": 0.9413658151065422,
+          "retention_and_application": 0.9252964828704485,
+          "collaborative_ai_effectiveness": 0.8716259150784843,
+          "discovery_satisfaction": 0.9850197035305491
+        },
+        "engagement_patterns": {
+          "high_engagement_rate": 1.0,
+          "successful_installation_rate": 1.0,
+          "high_satisfaction_rate": 1.0,
+          "average_session_depth": 0.9334055185382165
+        }
+      },
+      "guided_learners": {
+        "count": 350,
+        "average_scores": {
+          "pattern_recognition_activation": 0.6642569237810021,
+          "curiosity_engagement": 0.7661629505003164,
+          "cognitive_investment": 0.717845724251849,
+          "framework_comprehension": 0.8198918001967717,
+          "biocomputer_installation_success": 0.7691697490626432,
+          "retention_and_application": 0.7658968948237702,
+          "collaborative_ai_effectiveness": 0.8409159595846446,
+          "discovery_satisfaction": 0.6152911547798577
+        },
+        "engagement_patterns": {
+          "high_engagement_rate": 1.0,
+          "successful_installation_rate": 1.0,
+          "high_satisfaction_rate": 0.0,
+          "average_session_depth": 0.7688687622243102
+        }
+      },
+      "entertainment_focused": {
+        "count": 200,
+        "average_scores": {
+          "pattern_recognition_activation": 0.5655358073194736,
+          "curiosity_engagement": 0.8742665850155792,
+          "cognitive_investment": 0.6139797582762534,
+          "framework_comprehension": 0.670297643867835,
+          "biocomputer_installation_success": 0.5640513511287568,
+          "retention_and_application": 0.510907159331072,
+          "collaborative_ai_effectiveness": 0.6157172729015751,
+          "discovery_satisfaction": 0.7182545265469358
+        },
+        "engagement_patterns": {
+          "high_engagement_rate": 1.0,
+          "successful_installation_rate": 0.075,
+          "high_satisfaction_rate": 0.685,
+          "average_session_depth": 0.6421387010720443
+        }
+      },
+      "skeptical_technical": {
+        "count": 150,
+        "average_scores": {
+          "pattern_recognition_activation": 0.7146517602931199,
+          "curiosity_engagement": 0.5131031587189496,
+          "cognitive_investment": 0.6674011974901727,
+          "framework_comprehension": 0.8719425477136231,
+          "biocomputer_installation_success": 0.6124454660784141,
+          "retention_and_application": 0.8176144366553402,
+          "collaborative_ai_effectiveness": 0.5658055854976328,
+          "discovery_satisfaction": 0.4603772883484644
+        },
+        "engagement_patterns": {
+          "high_engagement_rate": 0.0,
+          "successful_installation_rate": 0.6133333333333333,
+          "high_satisfaction_rate": 0.0,
+          "average_session_depth": 0.7696718726018981
+        }
+      },
+      "casual_browsers": {
+        "count": 50,
+        "average_scores": {
+          "pattern_recognition_activation": 0.25971055709970453,
+          "curiosity_engagement": 0.46193267285899586,
+          "cognitive_investment": 0.307005539759713,
+          "framework_comprehension": 0.3604515792176237,
+          "biocomputer_installation_success": 0.15459217286167795,
+          "retention_and_application": 0.2562676795083319,
+          "collaborative_ai_effectiveness": 0.3628630888288176,
+          "discovery_satisfaction": 0.20752505388633835
+        },
+        "engagement_patterns": {
+          "high_engagement_rate": 0.0,
+          "successful_installation_rate": 0.0,
+          "high_satisfaction_rate": 0.0,
+          "average_session_depth": 0.3337285594886684
+        }
+      }
+    },
+    "overall_metrics": {
+      "pattern_recognition_activation": 0.6837033520441951,
+      "curiosity_engagement": 0.7727940337084606,
+      "cognitive_investment": 0.7303485155435419,
+      "framework_comprehension": 0.7956922754408374,
+      "biocomputer_installation_success": 0.7169575647291582,
+      "retention_and_application": 0.7370250152458637,
+      "collaborative_ai_effectiveness": 0.7383845114706475,
+      "discovery_satisfaction": 0.6846905813115612,
+      "overall_biocomputer_installation_rate": 0.7169575647291582,
+      "cognitive_activation_index": 0.7134295865687265,
+      "framework_mastery_index": 0.7608997681912884,
+      "user_experience_quality": 0.7444221252694139
+    }
+  },
+  "improvements": {
+    "pattern_recognition_activation": {
+      "without_riddle": 0.2928109133366853,
+      "with_riddle": 0.6837033520441951,
+      "improvement_percent": 133.49654022561876,
+      "absolute_improvement": 0.3908924387075098
+    },
+    "curiosity_engagement": {
+      "without_riddle": 0.3224006993293781,
+      "with_riddle": 0.7727940337084606,
+      "improvement_percent": 139.69986272236392,
+      "absolute_improvement": 0.45039333437908247
+    },
+    "cognitive_investment": {
+      "without_riddle": 0.31969431082784555,
+      "with_riddle": 0.7303485155435419,
+      "improvement_percent": 128.45214656848628,
+      "absolute_improvement": 0.4106542047156963
+    },
+    "framework_comprehension": {
+      "without_riddle": 0.4529630014493086,
+      "with_riddle": 0.7956922754408374,
+      "improvement_percent": 75.663856185809,
+      "absolute_improvement": 0.3427292739915288
+    },
+    "biocomputer_installation_success": {
+      "without_riddle": 0.17998425930129125,
+      "with_riddle": 0.7169575647291582,
+      "improvement_percent": 298.34459275073647,
+      "absolute_improvement": 0.5369733054278669
+    },
+    "retention_and_application": {
+      "without_riddle": 0.3859510037998855,
+      "with_riddle": 0.7370250152458637,
+      "improvement_percent": 90.9633627039377,
+      "absolute_improvement": 0.3510740114459782
+    },
+    "collaborative_ai_effectiveness": {
+      "without_riddle": 0.3484867926071632,
+      "with_riddle": 0.7383845114706475,
+      "improvement_percent": 111.8830690674129,
+      "absolute_improvement": 0.38989771886348434
+    },
+    "discovery_satisfaction": {
+      "without_riddle": 0.14345699663021114,
+      "with_riddle": 0.6846905813115612,
+      "improvement_percent": 377.2793223020603,
+      "absolute_improvement": 0.5412335846813501
+    },
+    "overall_biocomputer_installation_rate": {
+      "without_riddle": 0.17998425930129125,
+      "with_riddle": 0.7169575647291582,
+      "improvement_percent": 298.34459275073647,
+      "absolute_improvement": 0.5369733054278669
+    },
+    "cognitive_activation_index": {
+      "without_riddle": 0.26811124073139536,
+      "with_riddle": 0.7134295865687265,
+      "improvement_percent": 166.09461976399155,
+      "absolute_improvement": 0.4453183458373311
+    },
+    "framework_mastery_index": {
+      "without_riddle": 0.401516539501838,
+      "with_riddle": 0.7608997681912884,
+      "improvement_percent": 89.50645697817018,
+      "absolute_improvement": 0.35938322868945033
+    },
+    "user_experience_quality": {
+      "without_riddle": 0.28999190888569043,
+      "with_riddle": 0.7444221252694139,
+      "improvement_percent": 156.70444673090918,
+      "absolute_improvement": 0.45443021638372344
+    }
+  },
+  "analysis_timestamp": "2025-06-18T03:07:07.039483"
+}
