@@ -12,6 +12,7 @@ import numpy as np
 import json
 import os
 from datetime import datetime
+from components.puzzle_box_tracker import puzzle_tracker
 
 def display_cryptographic_framework_tab():
     """Display comprehensive cryptographic framework documentation"""

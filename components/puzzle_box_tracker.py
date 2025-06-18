@@ -148,6 +148,57 @@ class PuzzleBoxTracker:
             st.markdown(f"**Opening video...** [Click here if video doesn't open automatically]({video_url})")
             # Force page refresh to update state
             pass
+    
+    def display_video_link(self, video_name, video_url, display_text, description):
+        """
+        Display a video link with tracking capabilities
+        
+        Args:
+            video_name: Unique identifier for the video
+            video_url: URL of the video
+            display_text: Text to display for the video link
+            description: Description text for the video
+        """
+        # Extract video ID from YouTube URL
+        video_id = video_url.split('/')[-1].split('?')[0]
+        if 'v=' in video_url:
+            video_id = video_url.split('v=')[1].split('&')[0]
+        
+        # Create HTML for video display with tracking
+        video_html = f"""
+        <div style="text-align: center; margin-bottom: 20px; padding: 15px; background: linear-gradient(135deg, #1a1a1a, #2c3e50); border-radius: 10px; border: 1px solid #444;">
+            <a href="{video_url}" target="_blank" style="text-decoration: none;" onclick="trackVideoClick('{video_name}')">
+                <img src="https://i.ytimg.com/vi/{video_id}/maxresdefault.jpg" alt="{display_text}" style="width: 100%; max-width: 600px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.4);">
+                <div style="margin-top: 12px;">
+                    <h3 style="color: #3498db; margin: 8px 0; font-size: 18px; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">
+                        {display_text}
+                    </h3>
+                    <p style="color: #e74c3c; font-size: 13px; margin-top: 10px; font-weight: bold;">
+                        🔥 {description}
+                    </p>
+                </div>
+            </a>
+        </div>
+        
+        <script>
+        function trackVideoClick(videoName) {{
+            // Mark video as clicked in session state
+            window.parent.postMessage({{type: 'video_clicked', video: videoName}}, '*');
+        }}
+        </script>
+        """
+        
+        st.markdown(video_html, unsafe_allow_html=True)
+        
+        # Track the click when the link is accessed
+        self.mark_video_clicked(video_name)
+        
+        # Also provide a button alternative for better tracking
+        if st.button(f"▶️ {display_text.replace('🎬 ', '')}", key=f"video_btn_{video_name}"):
+            self.mark_video_clicked(video_name)
+            st.markdown(f"**Opening video...** [Click here if video doesn't open automatically]({video_url})")
+            # Force page refresh to update state
+            pass
 
 # Global puzzle box tracker instance
 puzzle_tracker = PuzzleBoxTracker()
