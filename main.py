@@ -1211,10 +1211,12 @@ def main():
         if st.sidebar.button("🔐 Revolutionary Cryptographic Framework <", key="nav_crypto_framework", use_container_width=True,
                            help="Martingale Superposition Cipher with Trilean Recursion Morphing - 94.1 billion-fold complexity increase and quantum resistance"):
             st.session_state.active_tab = "Revolutionary Cryptographic Framework"
+            puzzle_tracker.mark_tab_visited('revolutionary_cryptographic_framework')
             
         if st.sidebar.button("🌊 Cymatic Visual Training Framework 🏄", key="nav_cymatic_training", use_container_width=True,
                            help="Revolutionary superhuman cognitive enhancement through 3D depth perception training using cymatic patterns for advanced spatial intelligence"):
             st.session_state.active_tab = "Cymatic Visual Training Framework"
+            puzzle_tracker.mark_tab_visited('cymatic_visual_training')
             
         # Check if red X should be displayed for Cognitive Quantum Simulator
         cognitive_quantum_button_text = "🧠 Cognitive Quantum Simulator"
@@ -1249,6 +1251,7 @@ def main():
         if st.sidebar.button("🧠 Cognitive Slavery Gridlock 🥕", key="nav_cognitive_slavery_gridlock", use_container_width=True,
                            help="Incontrovertible analysis of institutional cognitive suppression mechanisms with recursive logic validation"):
             st.session_state.active_tab = "Cognitive Slavery Gridlock"
+            puzzle_tracker.mark_tab_visited('cognitive_slavery_gridlock')
             
         st.sidebar.markdown("---")
 
@@ -1318,10 +1321,12 @@ def main():
         if st.sidebar.button("🦋 The Butterfly Effect 🥚", key="nav_butterfly_effect", use_container_width=True,
                            help="Explore the Butterfly Effect analysis of TV static patterns using our Fractal-9 framework"):
             st.session_state.active_tab = "The Butterfly Effect"
+            puzzle_tracker.mark_tab_visited('butterfly_effect')
             
         if st.sidebar.button("🔍 Development Insights <", key="nav_development_insights", use_container_width=True,
                            help="Access training logs, analysis results, and complete development history for framework archaeology"):
             st.session_state.active_tab = "Development Insights"
+            puzzle_tracker.mark_tab_visited('development_insights')
             
         if st.sidebar.button("🔬 Universal Solution Engine", key="nav_universal_solution_engine", use_container_width=True,
                            help="Revolutionary convergence tensor framework that can deterministically solve problems across any domain by working backwards from desired outcomes"):
