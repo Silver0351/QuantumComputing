@@ -67,6 +67,11 @@ class RaptorEggAmplifierTab:
     def render_raptor_egg_tab(self):
         """Render the comprehensive Raptor Egg Amplifier tab"""
         
+        # Track tab visit for puzzle box system
+        from components.puzzle_box_tracker import get_puzzle_tracker
+        puzzle_tracker = get_puzzle_tracker()
+        puzzle_tracker.mark_tab_visited('raptor_egg_amplifier')
+        
         st.header("⚡ Raptor Egg Amplifier Technology 🥚🦋")
         st.markdown("""
         **Revolutionary Compact Energy Generation System**
