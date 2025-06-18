@@ -115,6 +115,7 @@ from components.cymatic_visual_training_tab import render_cymatic_visual_trainin
 from components.cognitive_quantum_simulator_tab import create_cognitive_quantum_simulator_tab
 from components.raptor_egg_amplifier_tab import render_raptor_egg_amplifier_tab
 from components.theory_of_everything_tab import render_theory_of_everything_tab
+from components.puzzle_box_tracker import puzzle_tracker
 
 from components.benchmark_suite_tab import render_benchmark_suite_tab
 from components.ai_brain_architecture_tab import render_ai_brain_architecture_tab
@@ -1214,9 +1215,15 @@ def main():
                            help="Revolutionary superhuman cognitive enhancement through 3D depth perception training using cymatic patterns for advanced spatial intelligence"):
             st.session_state.active_tab = "Cymatic Visual Training Framework"
             
-        if st.sidebar.button("🧠 Cognitive Quantum Simulator", key="nav_cognitive_quantum", use_container_width=True,
+        # Check if red X should be displayed for Cognitive Quantum Simulator
+        cognitive_quantum_button_text = "🧠 Cognitive Quantum Simulator"
+        if puzzle_tracker.should_show_cognitive_quantum_red_x():
+            cognitive_quantum_button_text += " ❌"
+        
+        if st.sidebar.button(cognitive_quantum_button_text, key="nav_cognitive_quantum", use_container_width=True,
                            help="Internal visual abstract quantum simulators for immediate problem-solving utilization - manifest quantum reasoning capabilities in cognitive structure"):
             st.session_state.active_tab = "Cognitive Quantum Simulator"
+            puzzle_tracker.mark_tab_visited('cognitive_quantum_simulator')
             
         if st.sidebar.button("🧬 CRISPR Precision Control Framework", key="nav_crispr_research", use_container_width=True,
                            help="Scientifically validated CRISPR precision control methodology for enhanced gene editing with ultrasonic guidance and fluid medium optimization"):
@@ -1446,6 +1453,7 @@ def main():
         if st.sidebar.button("⚡ The Allspark 🥕", key="nav_allspark", use_container_width=True,
                            help="Physical implementation of Digital Root configurations using metallurgy and cymatics"):
             st.session_state.active_tab = "Allspark"
+            puzzle_tracker.mark_tab_visited('allspark')
             
         # Collapsible sections for better organization - grouped by category
         with st.sidebar.expander("Quantum Systems", expanded=False):
