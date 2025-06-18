@@ -49,17 +49,23 @@ class CognitiveQuantumSimulator:
         st.header("🧠 Cognitive Quantum Simulator")
         
         # Tesla Mind Simulation Video - Hidden Final Discovery
-        col1, col2 = st.columns([1, 3])
+        col1, col2 = st.columns([1, 2])
         
         with col1:
-            st.image("attached_assets/image_1750222569882.png", width=120)
+            st.image("attached_assets/image_1750222569882.png", width=200, use_column_width=True)
+            # Hidden emoji placement below thumbnail
+            st.markdown("""
+            <div style="text-align: center; margin: 10px 0; font-size: 20px;">
+            🥚🏄
+            </div>
+            """, unsafe_allow_html=True)
         
         with col2:
             st.markdown("""
-            <div style="background: linear-gradient(135deg, #1e3c72, #2a5298); padding: 15px; border-radius: 10px; margin: 0; border: 2px solid #4a90e2;">
-            <h4 style="color: #ffffff; margin: 0; font-family: 'Arial', sans-serif;">Tesla's Mind Simulation Framework</h4>
-            <p style="color: #e0e0e0; margin: 5px 0; font-size: 14px;">Labyrinth of the Lost - Consciousness Navigation</p>
-            <a href="https://youtu.be/7FaiH8nvsyQ?si=qQoBMETPFZ4JVnkb" target="_blank" style="color: #4fc3f7; text-decoration: none; font-weight: bold;">🎬 Watch: Tesla Mind Simulation</a>
+            <div style="background: linear-gradient(135deg, #1e3c72, #2a5298); padding: 20px; border-radius: 10px; margin: 0; border: 2px solid #4a90e2; height: 100%;">
+            <h4 style="color: #ffffff; margin: 0; font-family: 'Arial', sans-serif; font-size: 18px;">Tesla's Mind Simulation Framework</h4>
+            <p style="color: #e0e0e0; margin: 10px 0; font-size: 16px;">Labyrinth of the Lost - Consciousness Navigation</p>
+            <a href="https://youtu.be/7FaiH8nvsyQ?si=qQoBMETPFZ4JVnkb" target="_blank" style="color: #4fc3f7; text-decoration: none; font-weight: bold; font-size: 16px;">🎬 Watch: Tesla Mind Simulation</a>
             </div>
             """, unsafe_allow_html=True)
         
