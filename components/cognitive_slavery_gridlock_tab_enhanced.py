@@ -77,15 +77,12 @@ def render_cognitive_slavery_gridlock_tab():
     Designed to create "WTF/AHA" moments through predetermined chaos recognition.
     """
     
-    # Import puzzle tracker for conditional content display
-    from .puzzle_box_tracker import get_puzzle_tracker
+    # Import rebuilt puzzle tracker system
+    from .puzzle_box_tracker_rebuilt import get_simple_tracker
     
-    # Track tab visit for puzzle box system (only once per session)
-    puzzle_tracker = get_puzzle_tracker()
-    
-    # Check if this specific tab hasn't been marked yet in this session
-    if not st.session_state.puzzle_tabs_visited.get('cognitive_slavery_gridlock', False):
-        puzzle_tracker.mark_tab_visited('cognitive_slavery_gridlock')
+    # Track tab visit using rebuilt system
+    tracker = get_simple_tracker()
+    tracker.visit_tab('cognitive_slavery_gridlock')
     
     # Focus gambling scene video at the top for cognitive priming and psychological validation
     col1, col2, col3 = st.columns([1, 4, 1])
@@ -107,39 +104,14 @@ def render_cognitive_slavery_gridlock_tab():
         </div>
         """, unsafe_allow_html=True)
         
-        # Combined tracking and external link functionality
-        puzzle_tracker = get_puzzle_tracker()
+        # Use rebuilt video tracking system
+        from .puzzle_box_tracker_rebuilt import create_simple_video_button
         
-        # Check if video tracking button was clicked through JavaScript callback
-        if st.button("🎬 Track & Open Focus Gambling Scene", key="focus_combined_button", type="primary"):
-            puzzle_tracker.mark_video_clicked('cognitive_slavery_gridlock_video')
-            st.success("✅ Video marked as watched! Opening video...")
-            # Use JavaScript to open in new tab
-            st.markdown("""
-            <script>
-            setTimeout(function() {
-                window.open('https://youtu.be/SKL20MFjoNQ?si=FmN_x5UKHH2kpGpK', '_blank');
-            }, 100);
-            </script>
-            """, unsafe_allow_html=True)
-            st.rerun()
-        
-        # Alternative direct link for backup
-        st.markdown("""
-        <div style="text-align: center; margin: 10px 0;">
-            <a href="https://youtu.be/SKL20MFjoNQ?si=FmN_x5UKHH2kpGpK" target="_blank" style="text-decoration: none;">
-                <div style="background: linear-gradient(135deg, #ff6b6b, #ee5a24); padding: 10px 20px; 
-                            border-radius: 6px; color: white; font-weight: bold; display: inline-block;
-                            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3); transition: all 0.3s ease;
-                            cursor: pointer; border: none;">
-                    🎬 Focus Gambling Scene
-                </div>
-            </a>
-            <div style="color: #a0a0a0; font-size: 12px; margin-top: 5px;">
-                Click to open video in new tab
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
+        create_simple_video_button(
+            'cognitive_slavery_gridlock_video',
+            'https://youtu.be/SKL20MFjoNQ?si=FmN_x5UKHH2kpGpK',
+            'Focus Gambling Scene'
+        )
     
     st.title("🧠 Cognitive Slavery Gridlock 🥕")
     
@@ -179,7 +151,8 @@ def render_cognitive_slavery_gridlock_tab():
                     st.error("Failed to generate PDF documentation.")
     
     # Conditional new video display - only shows after Tesla Mind Simulation video is clicked
-    if get_puzzle_tracker().should_show_cognitive_slavery_new_video():
+    tracker = get_simple_tracker()
+    if tracker.get_video_count() >= 3:  # Show after 3 videos clicked
         st.markdown("---")
         
         # New video section that unlocks after Tesla Mind Simulation is clicked
@@ -199,26 +172,14 @@ def render_cognitive_slavery_gridlock_tab():
             </div>
             """, unsafe_allow_html=True)
         
-        # Single red button that handles both tracking and external link for unlocked video
-        puzzle_tracker = get_puzzle_tracker()
+        # Use rebuilt video tracking system for unlocked content
+        from .puzzle_box_tracker_rebuilt import create_simple_video_button
         
-        # Create a unique button key for the unlocked video
-        advanced_button_key = "advanced_analysis_video_button"
-        
-        # Check if the button was clicked
-        if st.button("🎬 Advanced Cognitive Slavery Analysis", key=advanced_button_key, type="primary"):
-            # Mark video as clicked for tracking
-            puzzle_tracker.mark_video_clicked('cognitive_slavery_new_video')
-            st.success("✅ Advanced video marked as watched! Opening video in new tab...")
-            
-            # JavaScript to open link in new tab
-            st.markdown("""
-            <script>
-            window.open('https://youtu.be/dQw4w9WgXcQ', '_blank');
-            </script>
-            """, unsafe_allow_html=True)
-            
-            st.rerun()
+        create_simple_video_button(
+            'cognitive_slavery_new_video',
+            'https://youtu.be/dQw4w9WgXcQ',
+            'Advanced Cognitive Slavery Analysis'
+        )
     
     st.markdown("---")
     
