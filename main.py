@@ -64,6 +64,13 @@ def initialize_puzzle_tracker_session_state():
     # Meta tracking
     if 'puzzle_discovery_time' not in st.session_state:
         st.session_state.puzzle_discovery_time = None
+    
+    # Additional video tracking for specific unlocks
+    if 'cognitive_quantum_video_clicked' not in st.session_state:
+        st.session_state.cognitive_quantum_video_clicked = False
+    
+    if 'cognitive_slavery_new_video_clicked' not in st.session_state:
+        st.session_state.cognitive_slavery_new_video_clicked = False
 
 # Initialize puzzle tracker session state immediately
 initialize_puzzle_tracker_session_state()

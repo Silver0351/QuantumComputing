@@ -124,27 +124,25 @@ class PuzzleBoxTracker:
         }
     
     def create_video_click_tracker(self, video_name, video_url, display_text="🎬 Watch Video"):
-        """Create a trackable video link that registers clicks"""
+        """Create a trackable video button that registers clicks and opens in new tab"""
         
-        # Create the link with JavaScript to track clicks
-        video_html = f"""
-        <div style="margin: 10px 0;">
-            <a href="{video_url}" target="_blank" 
-               onclick="window.parent.postMessage({{type: 'video_click', video: '{video_name}'}}, '*')"
-               style="color: #4fc3f7; text-decoration: none; font-weight: bold;">
-               {display_text}
-            </a>
-        </div>
-        """
-        
-        st.markdown(video_html, unsafe_allow_html=True)
-        
-        # Also provide a button alternative for better tracking
+        # Use button-based tracking for reliable state management
         if st.button(f"▶️ {display_text.replace('🎬 ', '')}", key=f"video_btn_{video_name}"):
             self.mark_video_clicked(video_name)
-            st.markdown(f"**Opening video...** [Click here if video doesn't open automatically]({video_url})")
-            # Force page refresh to update state
-            pass
+            st.markdown(f"""
+            **Video opening in new tab...** 
+            
+            If the video doesn't open automatically, [click here to open manually]({video_url})
+            
+            *Note: Some browsers may block automatic popups. Use the manual link if needed.*
+            """)
+            
+            # JavaScript to open in new tab
+            st.markdown(f"""
+            <script>
+                window.open('{video_url}', '_blank');
+            </script>
+            """, unsafe_allow_html=True)
 
 # Global puzzle box tracker instance
 _global_tracker = None
