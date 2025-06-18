@@ -16,6 +16,11 @@ from datetime import datetime
 def display_cryptographic_framework_tab():
     """Display comprehensive cryptographic framework documentation"""
     
+    # Track tab visit for puzzle box system
+    from components.puzzle_box_tracker import get_puzzle_tracker
+    puzzle_tracker = get_puzzle_tracker()
+    puzzle_tracker.mark_tab_visited('revolutionary_cryptographic')
+    
     st.header("🔐 Revolutionary Cryptographic Framework - Publication Ready")
     st.markdown("*Martingale Superposition Cipher with Trilean Recursion Morphing*")
     
