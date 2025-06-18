@@ -1,0 +1,147 @@
+{
+  "analysis": {
+    "analysis_timestamp": "2025-06-18T04:36:09.676231",
+    "focus": "RIGHT OF TITLE ONLY - excludes \ud83c\udf0a\ud83e\udde0\u26a1",
+    "core_symbols": "\ud83e\udd55\ud83e\udd5a\ud83d\udd11\ud83e\udd8b\ud83c\udfc4",
+    "directional_symbols": "^<",
+    "right_of_title_patterns": {
+      "raptor_egg_amplifier": {
+        "symbol": "\ud83e\udd5a",
+        "category": "Core riddle",
+        "has_video": "No",
+        "video_has_emoji_around": "No",
+        "tertiary_info": "Quantum simulators hacked (comprehension joke)"
+      },
+      "butterfly_effect": {
+        "symbol": "\ud83e\udd5a",
+        "category": "Core riddle",
+        "has_video": "No",
+        "video_has_emoji_around": "No",
+        "tertiary_info": "Order-in-chaos pattern recognition destination"
+      },
+      "development_insights": {
+        "symbol": "<",
+        "category": "Directional",
+        "has_video": "Yes",
+        "video_has_emoji_around": "Yes",
+        "tertiary_info": "Pattern Recognition Challenge ending with \ud83d\udd11"
+      },
+      "cryptographic_framework": {
+        "symbol": "<",
+        "category": "Directional",
+        "has_video": "Yes",
+        "video_has_emoji_around": "No",
+        "tertiary_info": "Clever Girl Club reference"
+      },
+      "cymatic_visual_training": {
+        "symbol": "\ud83c\udfc4",
+        "category": "Core riddle",
+        "has_video": "Yes",
+        "video_has_emoji_around": "Yes",
+        "tertiary_info": "Visual pattern manipulation transcending boundaries"
+      },
+      "raptor_pack_strategy": {
+        "symbol": "^",
+        "category": "Directional",
+        "has_video": "No",
+        "video_has_emoji_around": "No",
+        "tertiary_info": "Strategic intelligence completion point"
+      },
+      "cognitive_slavery_gridlock": {
+        "symbol": "\ud83e\udd55",
+        "category": "Core riddle",
+        "has_video": "Yes",
+        "video_has_emoji_around": "Yes",
+        "tertiary_info": "Dual-path learning architecture explanation"
+      },
+      "allspark": {
+        "symbol": "\ud83e\udd55",
+        "category": "Core riddle",
+        "has_video": "Yes",
+        "video_has_emoji_around": "Yes",
+        "tertiary_info": "Digital Root Configuration energy storage"
+      }
+    },
+    "egg_significance": {
+      "total_egg_placements": 3,
+      "placement_details": {
+        "raptor_egg_single": {
+          "location": "Raptor Egg Amplifier (right of title)",
+          "uniqueness": "ONLY single \ud83e\udd5a without pair/completion",
+          "associated_content": "Quantum simulators hacked joke",
+          "significance": "Isolated discovery + comprehension test"
+        },
+        "butterfly_paired": {
+          "location": "Butterfly Effect (right of title)",
+          "uniqueness": "Paired with \ud83e\udd8b transformation symbol",
+          "associated_content": "Order-in-chaos pattern recognition",
+          "significance": "Transformation + discovery combination"
+        },
+        "development_completion": {
+          "location": "Development Insights Pattern Recognition Challenge",
+          "uniqueness": "ONLY \ud83e\udd5a that leads to \ud83d\udd11 completion",
+          "associated_content": "Challenge ending with key solution",
+          "significance": "Discovery \u2192 unlock completion sequence"
+        }
+      }
+    },
+    "meta_pattern": {
+      "directional_flow": {
+        "start": "^ (Raptor Pack Strategy)",
+        "investigation": "< (Development + Cryptographic)",
+        "completion": "\ud83d\udd11 (Development Insights end)",
+        "pattern": "^ \u2192 < \u2192 \ud83d\udd11"
+      },
+      "discovery_progression": {
+        "isolated_discovery": "\ud83e\udd5a (Raptor Egg alone)",
+        "transformation_discovery": "\ud83e\udd8b\ud83e\udd5a (Butterfly Effect)",
+        "completion_discovery": "\ud83e\udd5a \u2192 \ud83d\udd11 (Development Insights)",
+        "pattern": "Single \u2192 Paired \u2192 Completed"
+      },
+      "reward_distribution": {
+        "cognitive_reward": "\ud83e\udd55 (Cognitive Gridlock)",
+        "energy_reward": "\ud83e\udd55 (Allspark)",
+        "mastery_indicator": "\ud83c\udfc4 (Cymatic)",
+        "pattern": "Understanding + Energy + Mastery"
+      },
+      "video_correlation": {
+        "videos_with_emoji": [
+          "Development (Fringe)",
+          "Cymatic (Hackerman)",
+          "Cognitive (Focus)",
+          "Allspark (Transformers)"
+        ],
+        "videos_without_emoji": [
+          "Cryptographic (Clever Girl)"
+        ],
+        "pattern": "Most cognitive bridges have emoji assistance except intelligence test"
+      }
+    }
+  },
+  "easter_eggs": {
+    "the_single_egg_isolation": {
+      "pattern": "\ud83e\udd5a (alone) in Raptor Egg + quantum hack joke",
+      "significance": "ONLY isolated discovery without completion or pairing",
+      "meta_meaning": "The egg that doesn't lead anywhere - ultimate comprehension test",
+      "why_final": "All other \ud83e\udd5a have purpose/completion, this one tests if you understand the isolation"
+    },
+    "the_completion_uniqueness": {
+      "pattern": "\ud83e\udd5a \u2192 \ud83d\udd11 ONLY in Development Insights",
+      "significance": "ONLY place where discovery leads to actual unlock",
+      "meta_meaning": "The single path from discovery to solution",
+      "why_final": "Every other symbol just exists, this one completes the journey"
+    },
+    "the_directional_bookend": {
+      "pattern": "^ at start (Navigation implied) and ^ at end (Raptor Pack)",
+      "significance": "Ascension bookend around entire riddle system",
+      "meta_meaning": "The meta-container showing start and completion of cognitive ascension",
+      "why_final": "Frames the entire riddle as a cognitive elevation journey"
+    },
+    "the_three_egg_progression": {
+      "pattern": "\ud83e\udd5a alone \u2192 \ud83e\udd8b\ud83e\udd5a paired \u2192 \ud83e\udd5a\ud83d\udd11 completed",
+      "significance": "Discovery evolution: Isolation \u2192 Transformation \u2192 Completion",
+      "meta_meaning": "The three stages of cognitive development mapped in egg placements",
+      "why_final": "The placement pattern itself tells the story of discovery progression"
+    }
+  }
+}
