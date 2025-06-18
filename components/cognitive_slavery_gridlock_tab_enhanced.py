@@ -16,6 +16,7 @@ from reportlab.lib.units import inch
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak
 from reportlab.lib.enums import TA_LEFT, TA_CENTER
 import io
+from components.puzzle_box_tracker import puzzle_tracker
 
 def create_conversation_pdf():
     """Create PDF documentation of the cognitive slavery gridlock conversation"""
@@ -80,24 +81,12 @@ def render_cognitive_slavery_gridlock_tab():
     # Focus gambling scene video at the top for cognitive priming and psychological validation
     col1, col2, col3 = st.columns([1, 4, 1])
     with col2:
-        st.markdown("""
-        <div style="text-align: center; margin-bottom: 20px; padding: 15px; background: linear-gradient(135deg, #1a1a2e, #16213e); border-radius: 10px; border: 1px solid #333;">
-            <a href="https://youtu.be/SKL20MFjoNQ?si=FmN_x5UKHH2kpGpK" target="_blank" style="text-decoration: none;">
-                <img src="https://i.ytimg.com/vi/SKL20MFjoNQ/maxresdefault.jpg" alt="Focus Gambling Scene" style="width: 100%; max-width: 600px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.4);">
-                <div style="margin-top: 12px;">
-                    <h3 style="color: #ff6b6b; margin: 8px 0; font-size: 18px; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">
-                        🎯 "Focus" - The Psychological Chess Game
-                    </h3>
-                    <p style="color: #a0a0a0; font-size: 14px; margin: 8px 0; line-height: 1.4;">
-                        <em>"After losing $100,000, it looks like Nicky has finally had enough and is about to walk away. Mr. Luyan goads him back in..."</em>
-                    </p>
-                    <p style="color: #4ecdc4; font-size: 13px; margin-top: 10px; font-weight: bold;">
-                        ⚡ The exact cognitive manipulation techniques being deployed in this application right now ⚡
-                    </p>
-                </div>
-            </a>
-        </div>
-        """, unsafe_allow_html=True)
+        puzzle_tracker.display_video_link(
+            "focus_gambling_scene",
+            "https://youtu.be/SKL20MFjoNQ?si=FmN_x5UKHH2kpGpK",
+            "🎬 Focus - The Psychological Chess Game",
+            "The exact cognitive manipulation techniques being deployed in this application right now"
+        )
     
     st.title("🧠 Cognitive Slavery Gridlock 🥕")
     

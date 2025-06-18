@@ -35,7 +35,8 @@ class PuzzleBoxTracker:
                 'fringe_genius_killer': False,
                 'hackerman_hack_time': False,
                 'clever_girl_club': False,
-                'tesla_mind_simulation': False
+                'tesla_mind_simulation': False,
+                'focus_gambling_scene': False
             }
         
         # Unlock status tracking

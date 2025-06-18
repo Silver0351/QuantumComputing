@@ -135,7 +135,7 @@ def render_raptor_pack_intuition_strategy():
         
         puzzle_tracker.display_video_link(
             "clever_girl_club",
-            "https://youtu.be/m4a1vv9uvdU",
+            "https://youtu.be/WgQe68kF_8M?si=SAs2M7s8dnSjZ7Wp",
             "🎬 Clever Girl Club",
             "Intuitive research and metaphor reasoning validation mechanism"
         )
