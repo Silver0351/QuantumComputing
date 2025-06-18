@@ -46,7 +46,13 @@ class CognitiveQuantumSimulator:
     def render_cognitive_simulator_tab(self):
         """Render the cognitive quantum simulator demonstration tab"""
         
-        st.header("🧠 Cognitive Quantum Simulator")
+        # Check if puzzle box is complete and show red X
+        puzzle_complete = st.session_state.get('puzzle_box_complete', False)
+        
+        if puzzle_complete:
+            st.header("🧠 Cognitive Quantum Simulator ❌")
+        else:
+            st.header("🧠 Cognitive Quantum Simulator")
         
         # Tesla Mind Simulation Video - Hidden Final Discovery
         col1, col2 = st.columns([1, 2])

@@ -429,124 +429,23 @@ def render_home():
         </div>
         """, unsafe_allow_html=True)
     
-    # Real-time Puzzle Box Progress Tracker positioned below main titles
-    st.markdown("<div style='margin: 20px 0;'></div>", unsafe_allow_html=True)  # Add spacing
+    # Hidden completion logic (no display)
+    # Use rebuilt puzzle tracker system for background completion tracking
+    simple_tracker = get_simple_tracker()
     
-    # Create centered container for the tracker
-    tracker_container = st.container()
-    with tracker_container:
-        col_spacer_left, tracker_col, col_spacer_right = st.columns([1, 2, 1])
-        
-        with tracker_col:
-            # Use rebuilt puzzle tracker system
-            simple_tracker = get_simple_tracker()
-            
-            # Calculate completion percentages with rebuilt system
-            tabs_visited = simple_tracker.get_tab_count()
-            total_tabs = 7  # Fixed number of riddle tabs
-            videos_clicked = simple_tracker.get_video_count()
-            total_videos = 5  # Fixed number of videos
-            
-            # Phase completion status based on simplified logic
-            phase_one_complete = tabs_visited >= 2
-            phase_two_complete = tabs_visited >= 4 and videos_clicked >= 2
-            phase_three_complete = tabs_visited >= 6 and videos_clicked >= 4
-            
-            # Progress tracker with refresh button
-            st.markdown("""
-            <div style="background: linear-gradient(135deg, #0f1419, #1a2b3d); padding: 15px; border-radius: 12px; 
-                        border: 1px solid #4a90e2; box-shadow: 0 6px 20px rgba(74, 144, 226, 0.3); margin: 10px 0;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                    <h5 style="color: #4fc3f7; margin: 0; font-size: 16px; text-shadow: 0 1px 2px rgba(0,0,0,0.8);">
-                        🧩 Puzzle Box Tracker
-                    </h5>
-                </div>
-            """, unsafe_allow_html=True)
-            
-            if st.button("🔄 Refresh Progress", key="refresh_tracker", help="Update progress display"):
-                st.rerun()
-            
-            # Riddle tabs progress
-            tab_progress = (tabs_visited / total_tabs) * 100 if total_tabs > 0 else 0
-            st.markdown(f"""
-            <div style="margin-bottom: 10px;">
-                <div style="color: #e0e0e0; font-size: 13px; margin-bottom: 4px;">
-                    Riddle Tabs: {tabs_visited}/{total_tabs}
-                </div>
-                <div style="background: #2c3e50; border-radius: 8px; height: 10px; overflow: hidden;">
-                    <div style="background: linear-gradient(90deg, #4fc3f7, #29b6f6); width: {tab_progress}%; height: 100%; transition: width 0.3s ease;"></div>
-                </div>
-            </div>
-            """, unsafe_allow_html=True)
-            
-            # Video clicks progress
-            video_progress = (videos_clicked / total_videos) * 100 if total_videos > 0 else 0
-            st.markdown(f"""
-            <div style="margin-bottom: 10px;">
-                <div style="color: #e0e0e0; font-size: 13px; margin-bottom: 4px;">
-                    Videos: {videos_clicked}/{total_videos}
-                </div>
-                <div style="background: #2c3e50; border-radius: 8px; height: 10px; overflow: hidden;">
-                    <div style="background: linear-gradient(90deg, #ff6b6b, #ee5a52); width: {video_progress}%; height: 100%; transition: width 0.3s ease;"></div>
-                </div>
-            </div>
-            """, unsafe_allow_html=True)
-            
-            # Phase indicators
-            phase_indicators = []
-            if phase_one_complete:
-                phase_indicators.append("✓ Phase I")
-            else:
-                phase_indicators.append("⏳ Phase I")
-                
-            if phase_two_complete:
-                phase_indicators.append("✓ Phase II")
-            else:
-                phase_indicators.append("⏳ Phase II")
-                
-            if phase_three_complete:
-                phase_indicators.append("✓ Phase III")
-            else:
-                phase_indicators.append("⏳ Phase III")
-            
-            st.markdown(f"""
-            <div style="margin-bottom: 10px;">
-                <div style="color: #e0e0e0; font-size: 13px; margin-bottom: 4px;">
-                    Unlock Phases:
-                </div>
-                <div style="color: #4fc3f7; font-size: 12px; text-align: center;">
-                    {' | '.join(phase_indicators)}
-                </div>
-            </div>
-            """, unsafe_allow_html=True)
-            
-            # Discovery hint
-            if not phase_one_complete:
-                st.markdown("""
-                <div style="color: #ff9800; font-size: 12px; text-align: center; margin-top: 8px; font-style: italic;">
-                    🔍 Explore riddle tabs to progress...
-                </div>
-                """, unsafe_allow_html=True)
-            elif not phase_two_complete:
-                st.markdown("""
-                <div style="color: #4caf50; font-size: 12px; text-align: center; margin-top: 8px; font-style: italic;">
-                    🎬 Check for unlocked content...
-                </div>
-                """, unsafe_allow_html=True)
-            elif not phase_three_complete:
-                st.markdown("""
-                <div style="color: #9c27b0; font-size: 12px; text-align: center; margin-top: 8px; font-style: italic;">
-                    🎭 Advanced content available...
-                </div>
-                """, unsafe_allow_html=True)
-            else:
-                st.markdown("""
-                <div style="color: #ffd700; font-size: 12px; text-align: center; margin-top: 8px; font-style: italic;">
-                    🏆 Puzzle Box Complete!
-                </div>
-                """, unsafe_allow_html=True)
-            
-            st.markdown("</div>", unsafe_allow_html=True)
+    # Calculate completion status silently
+    tabs_visited = simple_tracker.get_tab_count()
+    videos_clicked = simple_tracker.get_video_count()
+    
+    # Check if all requirements are met (7 tabs + 5 videos)
+    puzzle_complete = tabs_visited >= 7 and videos_clicked >= 5
+    
+    # Store completion status for use in other tabs (like Cognitive Quantum Simulator)
+    if 'puzzle_box_complete' not in st.session_state:
+        st.session_state.puzzle_box_complete = False
+    
+    if puzzle_complete:
+        st.session_state.puzzle_box_complete = True
     
     # Main introduction section
     st.markdown("""
