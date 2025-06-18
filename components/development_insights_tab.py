@@ -35,11 +35,6 @@ class DevelopmentInsightsTab:
         }
 
     def render(self):
-        # Track tab visit for puzzle box system
-        from components.puzzle_box_tracker_rebuilt import get_simple_tracker
-        tracker = get_simple_tracker()
-        tracker.visit_tab('development_insights')
-        
         st.title("🔍 Development Insights & Framework Archaeology")
         st.markdown("""
         **Discover the complete development journey of our quantum frameworks through original logs, 
@@ -331,11 +326,5 @@ class DevelopmentInsightsTab:
 
 def render_tab():
     """Render the Development Insights tab"""
-    
-    # Track tab visit for puzzle box system
-    from components.puzzle_box_tracker import get_puzzle_tracker
-    puzzle_tracker = get_puzzle_tracker()
-    puzzle_tracker.mark_tab_visited('development_insights')
-    
     tab = DevelopmentInsightsTab()
     tab.render()

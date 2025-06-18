@@ -56,7 +56,7 @@ class PuzzleBoxTracker:
     
     def mark_tab_visited(self, tab_name):
         """Mark a specific riddle tab as visited"""
-        if tab_name in st.session_state.puzzle_tabs_visited and not st.session_state.puzzle_tabs_visited[tab_name]:
+        if tab_name in st.session_state.puzzle_tabs_visited:
             st.session_state.puzzle_tabs_visited[tab_name] = True
             self.check_phase_one_completion()
     
@@ -115,55 +115,39 @@ class PuzzleBoxTracker:
     
     def get_progress_summary(self):
         """Get a summary of current puzzle progress for debugging"""
+        tabs_completed = sum(st.session_state.puzzle_tabs_visited.values())
+        videos_completed = sum(st.session_state.puzzle_videos_clicked.values())
+        
         return {
-            'tabs_visited': st.session_state.puzzle_tabs_visited,
-            'videos_clicked': st.session_state.puzzle_videos_clicked,
+            'tabs_visited': f"{tabs_completed}/7",
+            'videos_clicked': f"{videos_completed}/5",
             'phase_1_complete': self.should_show_cognitive_quantum_red_x(),
             'phase_2_complete': self.should_show_cognitive_slavery_new_video(),
             'phase_3_complete': self.should_show_pixie_stick_red_x()
         }
     
     def create_video_click_tracker(self, video_name, video_url, display_text="🎬 Watch Video"):
-        """Create a trackable video button that registers clicks and provides external link"""
+        """Create a trackable video link that registers clicks"""
         
-        # Create a container for the video link
-        video_container = st.container()
+        # Create the link with JavaScript to track clicks
+        video_html = f"""
+        <div style="margin: 10px 0;">
+            <a href="{video_url}" target="_blank" 
+               onclick="window.parent.postMessage({{type: 'video_click', video: '{video_name}'}}, '*')"
+               style="color: #4fc3f7; text-decoration: none; font-weight: bold;">
+               {display_text}
+            </a>
+        </div>
+        """
         
-        with video_container:
-            # Show tracking button first
-            if st.button(f"▶️ Mark {display_text.replace('🎬 ', '')} as Watched", key=f"video_btn_{video_name}"):
-                self.mark_video_clicked(video_name)
-                st.success(f"✅ Video marked as watched! Progress updated.")
-                st.rerun()
-            
-            # Always show the external link
-            st.markdown(f"""
-            <div style="background: linear-gradient(135deg, #1a1a2e, #16213e); padding: 12px; border-radius: 8px; 
-                        border: 1px solid #4a90e2; margin: 8px 0;">
-                <div style="text-align: center;">
-                    <a href="{video_url}" target="_blank" style="text-decoration: none;">
-                        <div style="background: linear-gradient(135deg, #ff6b6b, #ee5a24); padding: 10px 20px; 
-                                    border-radius: 6px; color: white; font-weight: bold; display: inline-block;
-                                    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3); transition: all 0.3s ease;">
-                            🎬 {display_text.replace('🎬 ', '')}
-                        </div>
-                    </a>
-                </div>
-                <div style="text-align: center; margin-top: 8px; color: #a0a0a0; font-size: 12px;">
-                    Click to open video in new tab
-                </div>
-            </div>
-            """, unsafe_allow_html=True)
+        st.markdown(video_html, unsafe_allow_html=True)
+        
+        # Also provide a button alternative for better tracking
+        if st.button(f"▶️ {display_text.replace('🎬 ', '')}", key=f"video_btn_{video_name}"):
+            self.mark_video_clicked(video_name)
+            st.markdown(f"**Opening video...** [Click here if video doesn't open automatically]({video_url})")
+            # Force page refresh to update state
+            pass
 
 # Global puzzle box tracker instance
-_global_tracker = None
-
-def get_puzzle_tracker():
-    """Get the global puzzle tracker instance"""
-    global _global_tracker
-    if _global_tracker is None:
-        _global_tracker = PuzzleBoxTracker()
-    return _global_tracker
-
-# Create global instance for easy import
-puzzle_tracker = None
+puzzle_tracker = PuzzleBoxTracker()
