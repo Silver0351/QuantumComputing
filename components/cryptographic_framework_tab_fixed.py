@@ -12,10 +12,14 @@ import numpy as np
 import json
 import os
 from datetime import datetime
-from components.puzzle_box_tracker import puzzle_tracker
 
 def display_cryptographic_framework_tab():
     """Display comprehensive cryptographic framework documentation"""
+    
+    # Track tab visit for puzzle box system
+    from components.puzzle_box_tracker_rebuilt import get_simple_tracker
+    tracker = get_simple_tracker()
+    tracker.visit_tab('revolutionary_cryptographic')
     
     st.header("🔐 Revolutionary Cryptographic Framework - Publication Ready")
     st.markdown("*Martingale Superposition Cipher with Trilean Recursion Morphing*")
@@ -129,16 +133,16 @@ def render_raptor_pack_intuition_strategy():
             st.image("./attached_assets/image_1750065633060.png", width=250)
         except:
             st.markdown("🦖 **Clever Girl Visual**")
-        st.markdown("""
-        **Intuitive Research & Metaphor Reasoning**
-        """)
+        st.markdown("**Intuitive Research & Metaphor Reasoning**")
         
-        puzzle_tracker.display_video_link(
-            "clever_girl_club",
-            "https://youtu.be/WgQe68kF_8M?si=SAs2M7s8dnSjZ7Wp",
-            "🎬 Clever Girl Club",
-            "Intuitive research and metaphor reasoning validation mechanism"
-        )
+        # Import puzzle tracker
+        from .puzzle_box_tracker import get_puzzle_tracker
+        
+        # Create trackable video link
+        if st.button("🎬 Watch: Dr. Grant Explains Raptor Intelligence", key="clever_girl_video_click"):
+            get_puzzle_tracker().mark_video_clicked('clever_girl_video')
+            st.markdown('<meta http-equiv="refresh" content="0; url=https://youtu.be/WgQe68kF_8M?si=J0CNv217wb2nDsxq">', unsafe_allow_html=True)
+            st.info("Opening Clever Girl video...")
         
         st.markdown("""
         🥚

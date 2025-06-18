@@ -12,7 +12,6 @@ import plotly.graph_objects as go
 import plotly.express as px
 from plotly.subplots import make_subplots
 import pandas as pd
-from components.puzzle_box_tracker import puzzle_tracker
 
 def digital_root(n):
     """Calculate digital root of a number."""
@@ -23,17 +22,34 @@ def digital_root(n):
 def render_allspark_tab():
     """Render the Allspark tab interface"""
     
+    # Track tab visit for puzzle box system
+    from components.puzzle_box_tracker_rebuilt import get_simple_tracker
+    tracker = get_simple_tracker()
+    tracker.visit_tab('allspark')
+    
     st.title("The Allspark: Physical Manifestation of Digital Root Configurations")
     
     # Transformers Dam Scene movie reference for cognitive priming
     col1, col2, col3 = st.columns([1, 4, 1])
     with col2:
-        puzzle_tracker.display_video_link(
-            "transformers_dam_scene",
-            "https://youtu.be/wUwqDQCax-I?si=MUsP-ykpROn823Qi",
-            "🎬 Transformers - Dam Scene | N.B.E. One",
-            "Physical manifestation of infinite energy contained within crystalline matrix structures"
-        )
+        st.markdown("""
+        <div style="text-align: center; margin-bottom: 20px; padding: 15px; background: linear-gradient(135deg, #1a1a1a, #2c3e50); border-radius: 10px; border: 1px solid #444;">
+            <a href="https://youtu.be/wUwqDQCax-I?si=MUsP-ykpROn823Qi" target="_blank" style="text-decoration: none;">
+                <img src="https://i.ytimg.com/vi/wUwqDQCax-I/maxresdefault.jpg" alt="Transformers Dam Scene" style="width: 100%; max-width: 600px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.4);">
+                <div style="margin-top: 12px;">
+                    <h3 style="color: #3498db; margin: 8px 0; font-size: 18px; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">
+                        ⚡ "Transformers" - Dam Scene | N.B.E. One
+                    </h3>
+                    <p style="color: #a0a0a0; font-size: 14px; margin: 8px 0; line-height: 1.4;">
+                        <em>"After arriving at Hoover Dam, Agent Simmons, in a new, clean uniform, introduces them to N.B.E. One..."</em>
+                    </p>
+                    <p style="color: #e74c3c; font-size: 13px; margin-top: 10px; font-weight: bold;">
+                        🔥 Physical manifestation of infinite energy contained within crystalline matrix structures
+                    </p>
+                </div>
+            </a>
+        </div>
+        """, unsafe_allow_html=True)
     
     st.markdown("""
     ### Introduction to the Allspark Concept

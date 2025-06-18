@@ -11,7 +11,6 @@ import pandas as pd
 from pathlib import Path
 import plotly.express as px
 import plotly.graph_objects as go
-from components.puzzle_box_tracker import puzzle_tracker
 
 class DevelopmentInsightsTab:
     def __init__(self):
@@ -36,6 +35,11 @@ class DevelopmentInsightsTab:
         }
 
     def render(self):
+        # Track tab visit for puzzle box system
+        from components.puzzle_box_tracker_rebuilt import get_simple_tracker
+        tracker = get_simple_tracker()
+        tracker.visit_tab('development_insights')
+        
         st.title("🔍 Development Insights & Framework Archaeology")
         st.markdown("""
         **Discover the complete development journey of our quantum frameworks through original logs, 
@@ -46,12 +50,24 @@ class DevelopmentInsightsTab:
         # Fringe genius killer movie reference for cognitive priming
         col1, col2, col3 = st.columns([1, 4, 1])
         with col2:
-            puzzle_tracker.display_video_link(
-                "fringe_genius_killer",
-                "https://youtu.be/KXYVhfBJXOw?si=flue8U9Cy9Utymni",
-                "🎬 Fringe - Genius Killer Uses Only Pencil & Math",
-                "Mathematical pattern recognition eliminating targets through pure calculation"
-            )
+            st.markdown("""
+            <div style="text-align: center; margin-bottom: 20px; padding: 15px; background: linear-gradient(135deg, #2c1810, #1a1a2e); border-radius: 10px; border: 1px solid #444;">
+                <a href="https://youtu.be/KXYVhfBJXOw?si=flue8U9Cy9Utymni" target="_blank" style="text-decoration: none;">
+                    <img src="https://i.ytimg.com/vi/KXYVhfBJXOw/maxresdefault.jpg" alt="Fringe Genius Killer Scene" style="width: 100%; max-width: 600px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.4);">
+                    <div style="margin-top: 12px;">
+                        <h3 style="color: #e74c3c; margin: 8px 0; font-size: 18px; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">
+                            🧮 "Fringe" - Genius Killer Uses Only Pencil & Math
+                        </h3>
+                        <p style="color: #a0a0a0; font-size: 14px; margin: 8px 0; line-height: 1.4;">
+                            <em>"In the alternate universe, Olivia and the Fringe Division investigate weird accidents with casualties apparently with no connection..."</em>
+                        </p>
+                        <p style="color: #f39c12; font-size: 13px; margin-top: 10px; font-weight: bold;">
+                            🔍 Mathematical pattern recognition eliminating targets through pure calculation
+                        </p>
+                    </div>
+                </a>
+            </div>
+            """, unsafe_allow_html=True)
 
         # Murphy's Law quote
         st.markdown("""
@@ -315,5 +331,11 @@ class DevelopmentInsightsTab:
 
 def render_tab():
     """Render the Development Insights tab"""
+    
+    # Track tab visit for puzzle box system
+    from components.puzzle_box_tracker import get_puzzle_tracker
+    puzzle_tracker = get_puzzle_tracker()
+    puzzle_tracker.mark_tab_visited('development_insights')
+    
     tab = DevelopmentInsightsTab()
     tab.render()
