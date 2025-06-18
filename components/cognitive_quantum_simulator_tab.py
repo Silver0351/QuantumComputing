@@ -69,9 +69,9 @@ class CognitiveQuantumSimulator:
             """, unsafe_allow_html=True)
         
         # Use Streamlit button for video click tracking
-        from .puzzle_box_tracker import puzzle_tracker
+        from .puzzle_box_tracker import get_puzzle_tracker
         if st.button("🎬 Watch: Tesla Mind Simulation", key="tesla_video_click"):
-            puzzle_tracker.mark_video_clicked('tesla_mind_simulation')
+            get_puzzle_tracker().mark_video_clicked('tesla_mind_simulation')
             st.markdown(f'<meta http-equiv="refresh" content="0; url=https://youtu.be/7FaiH8nvsyQ?si=qQoBMETPFZ4JVnkb">', unsafe_allow_html=True)
             st.info("Opening Tesla Mind Simulation video...")
         

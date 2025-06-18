@@ -1216,7 +1216,7 @@ def main():
         if st.sidebar.button("🌊 Cymatic Visual Training Framework 🏄", key="nav_cymatic_training", use_container_width=True,
                            help="Revolutionary superhuman cognitive enhancement through 3D depth perception training using cymatic patterns for advanced spatial intelligence"):
             st.session_state.active_tab = "Cymatic Visual Training Framework"
-            puzzle_tracker.mark_tab_visited('cymatic_training')
+            get_puzzle_tracker().mark_tab_visited('cymatic_training')
             
         # Check if red X should be displayed for Cognitive Quantum Simulator
         puzzle_tracker = get_puzzle_tracker()
@@ -1227,7 +1227,7 @@ def main():
         if st.sidebar.button(cognitive_quantum_button_text, key="nav_cognitive_quantum", use_container_width=True,
                            help="Internal visual abstract quantum simulators for immediate problem-solving utilization - manifest quantum reasoning capabilities in cognitive structure"):
             st.session_state.active_tab = "Cognitive Quantum Simulator"
-            puzzle_tracker.mark_tab_visited('cognitive_quantum_simulator')
+            get_puzzle_tracker().mark_tab_visited('cognitive_quantum_simulator')
             
         if st.sidebar.button("🧬 CRISPR Precision Control Framework", key="nav_crispr_research", use_container_width=True,
                            help="Scientifically validated CRISPR precision control methodology for enhanced gene editing with ultrasonic guidance and fluid medium optimization"):
@@ -1252,7 +1252,7 @@ def main():
         if st.sidebar.button("🧠 Cognitive Slavery Gridlock 🥕", key="nav_cognitive_slavery_gridlock", use_container_width=True,
                            help="Incontrovertible analysis of institutional cognitive suppression mechanisms with recursive logic validation"):
             st.session_state.active_tab = "Cognitive Slavery Gridlock"
-            puzzle_tracker.mark_tab_visited('cognitive_slavery_gridlock')
+            get_puzzle_tracker().mark_tab_visited('cognitive_slavery_gridlock')
             
         st.sidebar.markdown("---")
 
@@ -1656,7 +1656,7 @@ def main():
                 
             # Check if red X should be displayed for Pixie Stick Analysis
             pixie_stick_button_text = "📡 Pixie Stick Analysis"
-            if puzzle_tracker.should_show_pixie_stick_red_x():
+            if get_puzzle_tracker().should_show_pixie_stick_red_x():
                 pixie_stick_button_text += " ❌"
             
             if st.sidebar.button(pixie_stick_button_text, key="nav_pixie", use_container_width=True):

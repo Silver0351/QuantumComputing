@@ -131,14 +131,13 @@ def render_raptor_pack_intuition_strategy():
         st.markdown("**Intuitive Research & Metaphor Reasoning**")
         
         # Import puzzle tracker
-        from .puzzle_box_tracker import puzzle_tracker
+        from .puzzle_box_tracker import get_puzzle_tracker
         
         # Create trackable video link
-        puzzle_tracker.create_video_click_tracker(
-            "clever_girl_video",
-            "https://youtu.be/WgQe68kF_8M?si=J0CNv217wb2nDsxq",
-            "🎬 Watch: Dr. Grant Explains Raptor Intelligence"
-        )
+        if st.button("🎬 Watch: Dr. Grant Explains Raptor Intelligence", key="clever_girl_video_click"):
+            get_puzzle_tracker().mark_video_clicked('clever_girl_video')
+            st.markdown('<meta http-equiv="refresh" content="0; url=https://youtu.be/WgQe68kF_8M?si=J0CNv217wb2nDsxq">', unsafe_allow_html=True)
+            st.info("Opening Clever Girl video...")
         
         st.markdown("""
         🥚

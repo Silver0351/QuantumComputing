@@ -78,7 +78,7 @@ def render_cognitive_slavery_gridlock_tab():
     """
     
     # Import puzzle tracker for conditional content display
-    from .puzzle_box_tracker import puzzle_tracker
+    from .puzzle_box_tracker import get_puzzle_tracker
     
     # Focus gambling scene video at the top for cognitive priming and psychological validation
     col1, col2, col3 = st.columns([1, 4, 1])
@@ -102,7 +102,7 @@ def render_cognitive_slavery_gridlock_tab():
         
         # Video button for tracking
         if st.button("🎬 Watch: Focus Gambling Scene", key="focus_video_click"):
-            puzzle_tracker.mark_video_clicked('focus_gambling_scene')
+            get_puzzle_tracker().mark_video_clicked('focus_gambling_scene')
             st.markdown('<meta http-equiv="refresh" content="0; url=https://youtu.be/SKL20MFjoNQ?si=FmN_x5UKHH2kpGpK">', unsafe_allow_html=True)
             st.info("Opening Focus gambling scene video...")
         
@@ -146,7 +146,7 @@ def render_cognitive_slavery_gridlock_tab():
                     st.error("Failed to generate PDF documentation.")
     
     # Conditional new video display - only shows after Tesla Mind Simulation video is clicked
-    if puzzle_tracker.should_show_cognitive_slavery_new_video():
+    if get_puzzle_tracker().should_show_cognitive_slavery_new_video():
         st.markdown("---")
         
         # New video section that unlocks after Tesla Mind Simulation is clicked
