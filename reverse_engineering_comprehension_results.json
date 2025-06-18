@@ -1,0 +1,317 @@
+{
+  "analysis_timestamp": "2025-06-18T03:36:48.410859",
+  "total_population_analysis": {
+    "percentage_ready_for_reverse_engineering": 0.5267083204289758,
+    "estimated_users_per_1000_ready": 526,
+    "high_confidence_comprehension_rate": 0.4539122439681163,
+    "framework_traversal_capability": 0.7692579999999999
+  },
+  "user_profile_breakdown": {
+    "pattern_recognition_specialists": {
+      "user_profile": "pattern_recognition_specialists",
+      "base_population_percentage": 0.12,
+      "riddle_completion_rate": 0.98,
+      "component_comprehension": {
+        "materials_availability_recognition": {
+          "mean_comprehension_rate": 0.8795223559249388,
+          "standard_deviation": 0.07043249406343609,
+          "confidence_interval_95": [
+            0.7376764708368554,
+            1.0
+          ],
+          "high_comprehension_rate": 0.992
+        },
+        "ai_collaboration_methodology": {
+          "mean_comprehension_rate": 0.8947983900774317,
+          "standard_deviation": 0.07301747020588288,
+          "confidence_interval_95": [
+            0.7487961233416499,
+            1.0
+          ],
+          "high_comprehension_rate": 0.995
+        },
+        "reverse_engineering_capability": {
+          "mean_comprehension_rate": 0.86268736429352,
+          "standard_deviation": 0.0763381672780735,
+          "confidence_interval_95": [
+            0.7006348540806668,
+            1.0
+          ],
+          "high_comprehension_rate": 0.978
+        },
+        "cognitive_priming_effectiveness": {
+          "mean_comprehension_rate": 0.8288588376317061,
+          "standard_deviation": 0.08125783494457516,
+          "confidence_interval_95": [
+            0.6565273654200534,
+            0.9806098904178011
+          ],
+          "high_comprehension_rate": 0.937
+        }
+      },
+      "overall_metrics": {
+        "reverse_engineering_readiness": 0.871455140937276,
+        "framework_traversal_confidence": 1.1646,
+        "comprehensive_understanding_rate": 0.7459729538685355,
+        "partial_understanding_rate": 0.8664667369818991,
+        "actionable_comprehension_rate": 0.7407368697966846
+      }
+    },
+    "analytical_discoverers": {
+      "user_profile": "analytical_discoverers",
+      "base_population_percentage": 0.25,
+      "riddle_completion_rate": 0.94,
+      "component_comprehension": {
+        "materials_availability_recognition": {
+          "mean_comprehension_rate": 0.8768758529811814,
+          "standard_deviation": 0.07484129708144677,
+          "confidence_interval_95": [
+            0.7246746577975427,
+            1.0
+          ],
+          "high_comprehension_rate": 0.983
+        },
+        "ai_collaboration_methodology": {
+          "mean_comprehension_rate": 0.703840473574933,
+          "standard_deviation": 0.0823040753814412,
+          "confidence_interval_95": [
+            0.5343361146463697,
+            0.8627598740965672
+          ],
+          "high_comprehension_rate": 0.527
+        },
+        "reverse_engineering_capability": {
+          "mean_comprehension_rate": 0.66630718112939,
+          "standard_deviation": 0.07981187314965009,
+          "confidence_interval_95": [
+            0.5041607368818181,
+            0.8152171299710687
+          ],
+          "high_comprehension_rate": 0.342
+        },
+        "cognitive_priming_effectiveness": {
+          "mean_comprehension_rate": 0.836186462609902,
+          "standard_deviation": 0.07756175404572842,
+          "confidence_interval_95": [
+            0.6883560542165951,
+            0.9805303403145367
+          ],
+          "high_comprehension_rate": 0.953
+        }
+      },
+      "overall_metrics": {
+        "reverse_engineering_readiness": 0.7556912290480775,
+        "framework_traversal_confidence": 0.9615,
+        "comprehensive_understanding_rate": 0.5996764630164511,
+        "partial_understanding_rate": 0.7708024925738516,
+        "actionable_comprehension_rate": 0.6423375446908659
+      }
+    },
+    "guided_technical_learners": {
+      "user_profile": "guided_technical_learners",
+      "base_population_percentage": 0.23,
+      "riddle_completion_rate": 0.77,
+      "component_comprehension": {
+        "materials_availability_recognition": {
+          "mean_comprehension_rate": 0.801178937324166,
+          "standard_deviation": 0.07801632009118446,
+          "confidence_interval_95": [
+            0.652927843187512,
+            0.9603640301233758
+          ],
+          "high_comprehension_rate": 0.899
+        },
+        "ai_collaboration_methodology": {
+          "mean_comprehension_rate": 0.5733543873912685,
+          "standard_deviation": 0.08213936341304566,
+          "confidence_interval_95": [
+            0.41753599446002954,
+            0.7291491279482111
+          ],
+          "high_comprehension_rate": 0.066
+        },
+        "reverse_engineering_capability": {
+          "mean_comprehension_rate": 0.4571816326004499,
+          "standard_deviation": 0.07902656090447185,
+          "confidence_interval_95": [
+            0.30554843592660946,
+            0.6174458262525871
+          ],
+          "high_comprehension_rate": 0.0
+        },
+        "cognitive_priming_effectiveness": {
+          "mean_comprehension_rate": 0.7517375057359648,
+          "standard_deviation": 0.07867637087541349,
+          "confidence_interval_95": [
+            0.5936064371500333,
+            0.9047960730099893
+          ],
+          "high_comprehension_rate": 0.74
+        }
+      },
+      "overall_metrics": {
+        "reverse_engineering_readiness": 0.6222161661889517,
+        "framework_traversal_confidence": 0.7385999999999999,
+        "comprehensive_understanding_rate": 0.41146346934040495,
+        "partial_understanding_rate": 0.6458631157629623,
+        "actionable_comprehension_rate": 0.5288837412606089
+      }
+    },
+    "entertainment_bridge_users": {
+      "user_profile": "entertainment_bridge_users",
+      "base_population_percentage": 0.2,
+      "riddle_completion_rate": 0.56,
+      "component_comprehension": {
+        "materials_availability_recognition": {
+          "mean_comprehension_rate": 0.5180464987055088,
+          "standard_deviation": 0.07670951688908116,
+          "confidence_interval_95": [
+            0.3674410807478328,
+            0.6682012843505446
+          ],
+          "high_comprehension_rate": 0.008
+        },
+        "ai_collaboration_methodology": {
+          "mean_comprehension_rate": 0.23576581379559922,
+          "standard_deviation": 0.0812333418090218,
+          "confidence_interval_95": [
+            0.08195017694896799,
+            0.3917584419162378
+          ],
+          "high_comprehension_rate": 0.0
+        },
+        "reverse_engineering_capability": {
+          "mean_comprehension_rate": 0.163653984027711,
+          "standard_deviation": 0.07919377371661718,
+          "confidence_interval_95": [
+            0.012061882341214325,
+            0.3225630295659921
+          ],
+          "high_comprehension_rate": 0.0
+        },
+        "cognitive_priming_effectiveness": {
+          "mean_comprehension_rate": 0.4903045175131178,
+          "standard_deviation": 0.07852651600201178,
+          "confidence_interval_95": [
+            0.33699419458539953,
+            0.637731577927999
+          ],
+          "high_comprehension_rate": 0.006
+        }
+      },
+      "overall_metrics": {
+        "reverse_engineering_readiness": 0.3228832416503379,
+        "framework_traversal_confidence": 0.44383999999999996,
+        "comprehensive_understanding_rate": 0.1472885856249399,
+        "partial_understanding_rate": 0.35194270351048423,
+        "actionable_comprehension_rate": 0.2744507554027872
+      }
+    },
+    "skeptical_validators": {
+      "user_profile": "skeptical_validators",
+      "base_population_percentage": 0.15,
+      "riddle_completion_rate": 0.61,
+      "component_comprehension": {
+        "materials_availability_recognition": {
+          "mean_comprehension_rate": 0.8692383004023125,
+          "standard_deviation": 0.07768241386804164,
+          "confidence_interval_95": [
+            0.7136252085110473,
+            1.0
+          ],
+          "high_comprehension_rate": 0.983
+        },
+        "ai_collaboration_methodology": {
+          "mean_comprehension_rate": 0.6558156665234335,
+          "standard_deviation": 0.07930957716338384,
+          "confidence_interval_95": [
+            0.48799270578867227,
+            0.8057994587076582
+          ],
+          "high_comprehension_rate": 0.289
+        },
+        "reverse_engineering_capability": {
+          "mean_comprehension_rate": 0.7271581823138519,
+          "standard_deviation": 0.0786730444401849,
+          "confidence_interval_95": [
+            0.5671320547515852,
+            0.8787520352570698
+          ],
+          "high_comprehension_rate": 0.65
+        },
+        "cognitive_priming_effectiveness": {
+          "mean_comprehension_rate": 0.8196383572145556,
+          "standard_deviation": 0.07922931558828605,
+          "confidence_interval_95": [
+            0.6622052539421096,
+            0.9764609597375971
+          ],
+          "high_comprehension_rate": 0.933
+        }
+      },
+      "overall_metrics": {
+        "reverse_engineering_readiness": 0.755147483333947,
+        "framework_traversal_confidence": 0.8281,
+        "comprehensive_understanding_rate": 0.5902340998710901,
+        "partial_understanding_rate": 0.7679626266135383,
+        "actionable_comprehension_rate": 0.6418753608338549
+      }
+    },
+    "casual_browsers": {
+      "user_profile": "casual_browsers",
+      "base_population_percentage": 0.05,
+      "riddle_completion_rate": 0.15,
+      "component_comprehension": {
+        "materials_availability_recognition": {
+          "mean_comprehension_rate": 0.19272241948117072,
+          "standard_deviation": 0.07777169066474825,
+          "confidence_interval_95": [
+            0.04473367988942763,
+            0.34701236638767885
+          ],
+          "high_comprehension_rate": 0.0
+        },
+        "ai_collaboration_methodology": {
+          "mean_comprehension_rate": 0.05446391651496901,
+          "standard_deviation": 0.05982466497033779,
+          "confidence_interval_95": [
+            0.0,
+            0.19732385800688954
+          ],
+          "high_comprehension_rate": 0.0
+        },
+        "reverse_engineering_capability": {
+          "mean_comprehension_rate": 0.04104319324076971,
+          "standard_deviation": 0.050518262088970964,
+          "confidence_interval_95": [
+            0.0,
+            0.16197466565603758
+          ],
+          "high_comprehension_rate": 0.0
+        },
+        "cognitive_priming_effectiveness": {
+          "mean_comprehension_rate": 0.1812396594052236,
+          "standard_deviation": 0.07757961466804049,
+          "confidence_interval_95": [
+            0.0383999328187695,
+            0.33573933346054224
+          ],
+          "high_comprehension_rate": 0.0
+        }
+      },
+      "overall_metrics": {
+        "reverse_engineering_readiness": 0.10401868670779782,
+        "framework_traversal_confidence": 0.12539999999999998,
+        "comprehensive_understanding_rate": 0.03693887391669274,
+        "partial_understanding_rate": 0.11736729716053326,
+        "actionable_comprehension_rate": 0.08841588370162815
+      }
+    }
+  },
+  "weighted_population_metrics": {
+    "reverse_engineering_readiness": 0.6196568475635009,
+    "framework_traversal_confidence": 0.7692579999999999,
+    "comprehensive_understanding_rate": 0.4539122439681163,
+    "actionable_comprehension_rate": 0.5267083204289758
+  }
+}
