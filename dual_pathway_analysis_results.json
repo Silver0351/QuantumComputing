@@ -1,0 +1,201 @@
+{
+  "analysis_timestamp": "2025-06-18T03:47:12.037371",
+  "riddle_system_active": true,
+  "pathway_analysis": {
+    "technical_reverse_engineering": {
+      "description": "Direct analysis of code, logs, simulations for framework reconstruction",
+      "user_type_effectiveness": {
+        "technical_reverse_engineers": {
+          "base_effectiveness": 0.8680000000000001,
+          "enhanced_effectiveness": 0.95,
+          "improvement_from_riddle": 0.08199999999999985,
+          "population_percentage": 0.15
+        },
+        "semi_technical_analysts": {
+          "base_effectiveness": 0.56,
+          "enhanced_effectiveness": 0.784,
+          "improvement_from_riddle": 0.22399999999999998,
+          "population_percentage": 0.25
+        },
+        "conceptual_understanders": {
+          "base_effectiveness": 0.22500000000000003,
+          "enhanced_effectiveness": 0.315,
+          "improvement_from_riddle": 0.08999999999999997,
+          "population_percentage": 0.35
+        },
+        "interface_only_users": {
+          "base_effectiveness": 0.07600000000000001,
+          "enhanced_effectiveness": 0.10640000000000001,
+          "improvement_from_riddle": 0.030399999999999996,
+          "population_percentage": 0.25
+        }
+      },
+      "overall_effectiveness": 0.47535,
+      "total_users_served": 0.4
+    },
+    "ai_assisted_cognitive_enhancement": {
+      "description": "Using AI + app content for understanding without technical reverse engineering",
+      "user_type_effectiveness": {
+        "technical_reverse_engineers": {
+          "base_effectiveness": 0.898,
+          "enhanced_effectiveness": 0.95,
+          "improvement_from_riddle": 0.051999999999999935,
+          "population_percentage": 0.15
+        },
+        "semi_technical_analysts": {
+          "base_effectiveness": 0.735,
+          "enhanced_effectiveness": 0.95,
+          "improvement_from_riddle": 0.21499999999999997,
+          "population_percentage": 0.25
+        },
+        "conceptual_understanders": {
+          "base_effectiveness": 0.515,
+          "enhanced_effectiveness": 0.927,
+          "improvement_from_riddle": 0.41200000000000003,
+          "population_percentage": 0.35
+        },
+        "interface_only_users": {
+          "base_effectiveness": 0.32900000000000007,
+          "enhanced_effectiveness": 0.5922000000000002,
+          "improvement_from_riddle": 0.2632000000000001,
+          "population_percentage": 0.25
+        }
+      },
+      "overall_effectiveness": 0.8525,
+      "total_users_served": 1.0
+    },
+    "guided_simulation_interaction": {
+      "description": "Manual viewing and AI-assisted interpretation of simulations/data",
+      "user_type_effectiveness": {
+        "technical_reverse_engineers": {
+          "base_effectiveness": 0.9080000000000001,
+          "enhanced_effectiveness": 0.95,
+          "improvement_from_riddle": 0.041999999999999815,
+          "population_percentage": 0.15
+        },
+        "semi_technical_analysts": {
+          "base_effectiveness": 0.768,
+          "enhanced_effectiveness": 0.95,
+          "improvement_from_riddle": 0.18199999999999994,
+          "population_percentage": 0.25
+        },
+        "conceptual_understanders": {
+          "base_effectiveness": 0.5920000000000001,
+          "enhanced_effectiveness": 0.95,
+          "improvement_from_riddle": 0.3579999999999999,
+          "population_percentage": 0.35
+        },
+        "interface_only_users": {
+          "base_effectiveness": 0.39,
+          "enhanced_effectiveness": 0.8190000000000001,
+          "improvement_from_riddle": 0.42900000000000005,
+          "population_percentage": 0.25
+        }
+      },
+      "overall_effectiveness": 0.9172499999999999,
+      "total_users_served": 1.0
+    },
+    "cognitive_software_installation": {
+      "description": "Biocomputer enhancement through riddle system regardless of technical ability",
+      "user_type_effectiveness": {
+        "technical_reverse_engineers": {
+          "base_effectiveness": 0.875,
+          "enhanced_effectiveness": 0.95,
+          "improvement_from_riddle": 0.07499999999999996,
+          "population_percentage": 0.15
+        },
+        "semi_technical_analysts": {
+          "base_effectiveness": 0.845,
+          "enhanced_effectiveness": 0.95,
+          "improvement_from_riddle": 0.10499999999999998,
+          "population_percentage": 0.25
+        },
+        "conceptual_understanders": {
+          "base_effectiveness": 0.8300000000000001,
+          "enhanced_effectiveness": 0.95,
+          "improvement_from_riddle": 0.11999999999999988,
+          "population_percentage": 0.35
+        },
+        "interface_only_users": {
+          "base_effectiveness": 0.7875000000000001,
+          "enhanced_effectiveness": 0.95,
+          "improvement_from_riddle": 0.16249999999999987,
+          "population_percentage": 0.25
+        }
+      },
+      "overall_effectiveness": 0.95,
+      "total_users_served": 1.0
+    }
+  },
+  "user_profile_outcomes": {
+    "technical_reverse_engineers": {
+      "population_percentage": 0.15,
+      "pathway_access": {
+        "technical_reverse_engineering": 0.95,
+        "ai_assisted_cognitive_enhancement": 0.95,
+        "guided_simulation_interaction": 0.95,
+        "cognitive_software_installation": 0.95
+      },
+      "optimal_pathways": [
+        "technical_reverse_engineering",
+        "ai_assisted_cognitive_enhancement",
+        "guided_simulation_interaction",
+        "cognitive_software_installation"
+      ],
+      "overall_comprehension_rate": 0.95
+    },
+    "semi_technical_analysts": {
+      "population_percentage": 0.25,
+      "pathway_access": {
+        "technical_reverse_engineering": 0.784,
+        "ai_assisted_cognitive_enhancement": 0.95,
+        "guided_simulation_interaction": 0.95,
+        "cognitive_software_installation": 0.95
+      },
+      "optimal_pathways": [
+        "technical_reverse_engineering",
+        "ai_assisted_cognitive_enhancement",
+        "guided_simulation_interaction",
+        "cognitive_software_installation"
+      ],
+      "overall_comprehension_rate": 0.95
+    },
+    "conceptual_understanders": {
+      "population_percentage": 0.35,
+      "pathway_access": {
+        "technical_reverse_engineering": 0.315,
+        "ai_assisted_cognitive_enhancement": 0.927,
+        "guided_simulation_interaction": 0.95,
+        "cognitive_software_installation": 0.95
+      },
+      "optimal_pathways": [
+        "ai_assisted_cognitive_enhancement",
+        "guided_simulation_interaction",
+        "cognitive_software_installation"
+      ],
+      "overall_comprehension_rate": 0.95
+    },
+    "interface_only_users": {
+      "population_percentage": 0.25,
+      "pathway_access": {
+        "technical_reverse_engineering": 0.10640000000000001,
+        "ai_assisted_cognitive_enhancement": 0.5922000000000002,
+        "guided_simulation_interaction": 0.8190000000000001,
+        "cognitive_software_installation": 0.95
+      },
+      "optimal_pathways": [
+        "guided_simulation_interaction",
+        "cognitive_software_installation"
+      ],
+      "overall_comprehension_rate": 0.95
+    }
+  },
+  "population_effectiveness": {
+    "total_population_served": 1.0,
+    "high_comprehension_rate": 1.0,
+    "cognitive_software_installation_rate": 0.95,
+    "technical_reverse_engineering_capable": 0.4,
+    "ai_assisted_learning_capable": 1.0,
+    "guided_interaction_capable": 1.0
+  }
+}
