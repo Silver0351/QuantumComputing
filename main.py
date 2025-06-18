@@ -390,7 +390,7 @@ def render_home():
         </div>
         """, unsafe_allow_html=True)
         
-        # Real-time Puzzle Box Progress Tracker
+        # Real-time Puzzle Box Progress Tracker with auto-refresh
         puzzle_tracker = get_puzzle_tracker()
         progress = puzzle_tracker.get_progress_summary()
         
@@ -405,96 +405,105 @@ def render_home():
         phase_two_complete = puzzle_tracker.check_phase_two_completion()
         phase_three_complete = puzzle_tracker.check_phase_three_completion()
         
-        # Progress tracker display
-        st.markdown("""
-        <div style="background: linear-gradient(135deg, #0f1419, #1a2b3d); padding: 15px; border-radius: 10px; 
-                    border: 1px solid #4a90e2; box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3); margin-top: 10px;">
-            <h5 style="color: #4fc3f7; margin: 0 0 12px 0; text-align: center; font-size: 14px; text-shadow: 0 1px 2px rgba(0,0,0,0.8);">
-                🧩 Puzzle Box Tracker
-            </h5>
-        """, unsafe_allow_html=True)
+        # Progress tracker display with refresh functionality
+        col_tracker, col_refresh = st.columns([4, 1])
         
-        # Riddle tabs progress
-        tab_progress = (tabs_visited / total_tabs) * 100 if total_tabs > 0 else 0
-        st.markdown(f"""
-        <div style="margin-bottom: 8px;">
-            <div style="color: #e0e0e0; font-size: 12px; margin-bottom: 3px;">
-                Riddle Tabs: {tabs_visited}/{total_tabs}
-            </div>
-            <div style="background: #2c3e50; border-radius: 8px; height: 8px; overflow: hidden;">
-                <div style="background: linear-gradient(90deg, #4fc3f7, #29b6f6); width: {tab_progress}%; height: 100%; transition: width 0.3s ease;"></div>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
+        with col_tracker:
+            st.markdown("""
+            <div style="background: linear-gradient(135deg, #0f1419, #1a2b3d); padding: 15px; border-radius: 10px; 
+                        border: 1px solid #4a90e2; box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3); margin-top: 10px;">
+                <h5 style="color: #4fc3f7; margin: 0 0 12px 0; text-align: center; font-size: 14px; text-shadow: 0 1px 2px rgba(0,0,0,0.8);">
+                    🧩 Puzzle Box Tracker
+                </h5>
+            """, unsafe_allow_html=True)
         
-        # Video clicks progress
-        video_progress = (videos_clicked / total_videos) * 100 if total_videos > 0 else 0
-        st.markdown(f"""
-        <div style="margin-bottom: 8px;">
-            <div style="color: #e0e0e0; font-size: 12px; margin-bottom: 3px;">
-                Videos: {videos_clicked}/{total_videos}
-            </div>
-            <div style="background: #2c3e50; border-radius: 8px; height: 8px; overflow: hidden;">
-                <div style="background: linear-gradient(90deg, #ff6b6b, #ee5a52); width: {video_progress}%; height: 100%; transition: width 0.3s ease;"></div>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
+        with col_refresh:
+            st.markdown("<div style='margin-top: 10px;'></div>", unsafe_allow_html=True)
+            if st.button("🔄", key="refresh_tracker", help="Refresh progress"):
+                st.rerun()
         
-        # Phase indicators
-        phase_indicators = []
-        if phase_one_complete:
-            phase_indicators.append("✓ Phase I")
-        else:
-            phase_indicators.append("⏳ Phase I")
+        with col_tracker:
+            # Riddle tabs progress
+            tab_progress = (tabs_visited / total_tabs) * 100 if total_tabs > 0 else 0
+            st.markdown(f"""
+            <div style="margin-bottom: 8px;">
+                <div style="color: #e0e0e0; font-size: 12px; margin-bottom: 3px;">
+                    Riddle Tabs: {tabs_visited}/{total_tabs}
+                </div>
+                <div style="background: #2c3e50; border-radius: 8px; height: 8px; overflow: hidden;">
+                    <div style="background: linear-gradient(90deg, #4fc3f7, #29b6f6); width: {tab_progress}%; height: 100%; transition: width 0.3s ease;"></div>
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
             
-        if phase_two_complete:
-            phase_indicators.append("✓ Phase II")
-        else:
-            phase_indicators.append("⏳ Phase II")
+            # Video clicks progress
+            video_progress = (videos_clicked / total_videos) * 100 if total_videos > 0 else 0
+            st.markdown(f"""
+            <div style="margin-bottom: 8px;">
+                <div style="color: #e0e0e0; font-size: 12px; margin-bottom: 3px;">
+                    Videos: {videos_clicked}/{total_videos}
+                </div>
+                <div style="background: #2c3e50; border-radius: 8px; height: 8px; overflow: hidden;">
+                    <div style="background: linear-gradient(90deg, #ff6b6b, #ee5a52); width: {video_progress}%; height: 100%; transition: width 0.3s ease;"></div>
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
             
-        if phase_three_complete:
-            phase_indicators.append("✓ Phase III")
-        else:
-            phase_indicators.append("⏳ Phase III")
-        
-        st.markdown(f"""
-        <div style="margin-bottom: 8px;">
-            <div style="color: #e0e0e0; font-size: 12px; margin-bottom: 3px;">
-                Unlock Phases:
-            </div>
-            <div style="color: #4fc3f7; font-size: 11px; text-align: center;">
-                {' | '.join(phase_indicators)}
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
-        
-        # Discovery hint
-        if not phase_one_complete:
-            st.markdown("""
-            <div style="color: #ff9800; font-size: 11px; text-align: center; margin-top: 8px; font-style: italic;">
-                🔍 Explore riddle tabs to progress...
-            </div>
-            """, unsafe_allow_html=True)
-        elif not phase_two_complete:
-            st.markdown("""
-            <div style="color: #4caf50; font-size: 11px; text-align: center; margin-top: 8px; font-style: italic;">
-                🎬 Check for unlocked content...
+            # Phase indicators
+            phase_indicators = []
+            if phase_one_complete:
+                phase_indicators.append("✓ Phase I")
+            else:
+                phase_indicators.append("⏳ Phase I")
+                
+            if phase_two_complete:
+                phase_indicators.append("✓ Phase II")
+            else:
+                phase_indicators.append("⏳ Phase II")
+                
+            if phase_three_complete:
+                phase_indicators.append("✓ Phase III")
+            else:
+                phase_indicators.append("⏳ Phase III")
+            
+            st.markdown(f"""
+            <div style="margin-bottom: 8px;">
+                <div style="color: #e0e0e0; font-size: 12px; margin-bottom: 3px;">
+                    Unlock Phases:
+                </div>
+                <div style="color: #4fc3f7; font-size: 11px; text-align: center;">
+                    {' | '.join(phase_indicators)}
+                </div>
             </div>
             """, unsafe_allow_html=True)
-        elif not phase_three_complete:
-            st.markdown("""
-            <div style="color: #9c27b0; font-size: 11px; text-align: center; margin-top: 8px; font-style: italic;">
-                🎭 Advanced content available...
-            </div>
-            """, unsafe_allow_html=True)
-        else:
-            st.markdown("""
-            <div style="color: #ffd700; font-size: 11px; text-align: center; margin-top: 8px; font-style: italic;">
-                🏆 Puzzle Box Complete!
-            </div>
-            """, unsafe_allow_html=True)
-        
-        st.markdown("</div>", unsafe_allow_html=True)
+            
+            # Discovery hint
+            if not phase_one_complete:
+                st.markdown("""
+                <div style="color: #ff9800; font-size: 11px; text-align: center; margin-top: 8px; font-style: italic;">
+                    🔍 Explore riddle tabs to progress...
+                </div>
+                """, unsafe_allow_html=True)
+            elif not phase_two_complete:
+                st.markdown("""
+                <div style="color: #4caf50; font-size: 11px; text-align: center; margin-top: 8px; font-style: italic;">
+                    🎬 Check for unlocked content...
+                </div>
+                """, unsafe_allow_html=True)
+            elif not phase_three_complete:
+                st.markdown("""
+                <div style="color: #9c27b0; font-size: 11px; text-align: center; margin-top: 8px; font-style: italic;">
+                    🎭 Advanced content available...
+                </div>
+                """, unsafe_allow_html=True)
+            else:
+                st.markdown("""
+                <div style="color: #ffd700; font-size: 11px; text-align: center; margin-top: 8px; font-style: italic;">
+                    🏆 Puzzle Box Complete!
+                </div>
+                """, unsafe_allow_html=True)
+            
+            st.markdown("</div>", unsafe_allow_html=True)
     
     # Main introduction section
     st.markdown("""
