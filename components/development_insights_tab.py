@@ -82,7 +82,7 @@ class DevelopmentInsightsTab:
         """, unsafe_allow_html=True)
 
         # Easter egg hint
-        st.info("🥚 **Pattern Recognition Challenge**: The same principles that guided our framework discovery can accelerate your understanding exponentially when applied systematically.")
+        st.info("🥚 **Pattern Recognition Challenge**: The same principles that guided our framework discovery can accelerate your understanding exponentially when applied systematically. 🔑")
 
         tab1, tab2, tab3, tab4 = st.tabs(["Training Evolution", "Analysis Results", "Simulation Archives", "Development History"])
 
