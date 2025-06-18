@@ -124,24 +124,35 @@ class PuzzleBoxTracker:
         }
     
     def create_video_click_tracker(self, video_name, video_url, display_text="🎬 Watch Video"):
-        """Create a trackable video button that registers clicks and opens in new tab"""
+        """Create a trackable video button that registers clicks and provides external link"""
         
-        # Use button-based tracking for reliable state management
-        if st.button(f"▶️ {display_text.replace('🎬 ', '')}", key=f"video_btn_{video_name}"):
-            self.mark_video_clicked(video_name)
+        # Create a container for the video link
+        video_container = st.container()
+        
+        with video_container:
+            # Show tracking button first
+            if st.button(f"▶️ Mark {display_text.replace('🎬 ', '')} as Watched", key=f"video_btn_{video_name}"):
+                self.mark_video_clicked(video_name)
+                st.success(f"✅ Video marked as watched! Progress updated.")
+                st.rerun()
+            
+            # Always show the external link
             st.markdown(f"""
-            **Video opening in new tab...** 
-            
-            If the video doesn't open automatically, [click here to open manually]({video_url})
-            
-            *Note: Some browsers may block automatic popups. Use the manual link if needed.*
-            """)
-            
-            # JavaScript to open in new tab
-            st.markdown(f"""
-            <script>
-                window.open('{video_url}', '_blank');
-            </script>
+            <div style="background: linear-gradient(135deg, #1a1a2e, #16213e); padding: 12px; border-radius: 8px; 
+                        border: 1px solid #4a90e2; margin: 8px 0;">
+                <div style="text-align: center;">
+                    <a href="{video_url}" target="_blank" style="text-decoration: none;">
+                        <div style="background: linear-gradient(135deg, #ff6b6b, #ee5a24); padding: 10px 20px; 
+                                    border-radius: 6px; color: white; font-weight: bold; display: inline-block;
+                                    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3); transition: all 0.3s ease;">
+                            🎬 {display_text.replace('🎬 ', '')}
+                        </div>
+                    </a>
+                </div>
+                <div style="text-align: center; margin-top: 8px; color: #a0a0a0; font-size: 12px;">
+                    Click to open video in new tab
+                </div>
+            </div>
             """, unsafe_allow_html=True)
 
 # Global puzzle box tracker instance
