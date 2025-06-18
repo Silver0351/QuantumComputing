@@ -4,8 +4,8 @@ import plotly.graph_objects as go
 import plotly.express as px
 from plotly.subplots import make_subplots
 import time
-import time
 import json
+from components.puzzle_box_tracker import puzzle_tracker
 
 class CognitiveQuantumSimulator:
     """
@@ -61,13 +61,12 @@ class CognitiveQuantumSimulator:
             """, unsafe_allow_html=True)
         
         with col2:
-            st.markdown("""
-            <div style="background: linear-gradient(135deg, #1e3c72, #2a5298); padding: 20px; border-radius: 10px; margin: 0; border: 2px solid #4a90e2; height: 100%;">
-            <h4 style="color: #ffffff; margin: 0; font-family: 'Arial', sans-serif; font-size: 18px;">Tesla's Mind Simulation Framework</h4>
-            <p style="color: #e0e0e0; margin: 10px 0; font-size: 16px;">Labyrinth of the Lost - Consciousness Navigation</p>
-            <a href="https://youtu.be/7FaiH8nvsyQ?si=qQoBMETPFZ4JVnkb" target="_blank" style="color: #4fc3f7; text-decoration: none; font-weight: bold; font-size: 16px;">🎬 Watch: Tesla Mind Simulation</a>
-            </div>
-            """, unsafe_allow_html=True)
+            puzzle_tracker.display_video_link(
+                "tesla_mind_simulation",
+                "https://youtu.be/7FaiH8nvsyQ?si=qQoBMETPFZ4JVnkb",
+                "🎬 Tesla Mind Simulation - Labyrinth of the Lost",
+                "Consciousness navigation and quantum reasoning capabilities"
+            )
         
         st.subheader("Consciousness Enhancement Implementation & Symbiotic Integration Framework")
         

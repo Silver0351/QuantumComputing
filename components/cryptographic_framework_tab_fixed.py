@@ -131,9 +131,16 @@ def render_raptor_pack_intuition_strategy():
             st.markdown("🦖 **Clever Girl Visual**")
         st.markdown("""
         **Intuitive Research & Metaphor Reasoning**
+        """)
         
-        [Watch: Dr. Grant Explains Raptor Intelligence](https://youtu.be/WgQe68kF_8M?si=J0CNv217wb2nDsxq)
+        puzzle_tracker.display_video_link(
+            "clever_girl_club",
+            "https://youtu.be/m4a1vv9uvdU",
+            "🎬 Clever Girl Club",
+            "Intuitive research and metaphor reasoning validation mechanism"
+        )
         
+        st.markdown("""
         🥚
         
         Visual metaphor for raptor pack coordination dynamics and tactical superiority through 
