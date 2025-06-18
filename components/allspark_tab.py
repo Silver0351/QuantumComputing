@@ -22,11 +22,6 @@ def digital_root(n):
 def render_allspark_tab():
     """Render the Allspark tab interface"""
     
-    # Track tab visit for puzzle box system
-    from components.puzzle_box_tracker_rebuilt import get_simple_tracker
-    tracker = get_simple_tracker()
-    tracker.visit_tab('allspark')
-    
     st.title("The Allspark: Physical Manifestation of Digital Root Configurations")
     
     # Transformers Dam Scene movie reference for cognitive priming

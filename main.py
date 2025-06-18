@@ -27,55 +27,6 @@ st.markdown("""
 if "TRAINING_COMPLETED" not in st.session_state:
     st.session_state["TRAINING_COMPLETED"] = False  # Set to False to enable training functionality
 
-# Initialize puzzle box tracker session state early
-def initialize_puzzle_tracker_session_state():
-    """Initialize puzzle box tracking variables early in app startup"""
-    # Tab visit tracking
-    if 'puzzle_tabs_visited' not in st.session_state:
-        st.session_state.puzzle_tabs_visited = {
-            'allspark': False,
-            'development_insights': False,
-            'butterfly_effect': False,
-            'cognitive_slavery_gridlock': False,
-            'cymatic_visual_training': False,
-            'revolutionary_cryptographic': False,
-            'raptor_egg_amplifier': False
-        }
-    
-    # Video click tracking
-    if 'puzzle_videos_clicked' not in st.session_state:
-        st.session_state.puzzle_videos_clicked = {
-            'allspark_video': False,
-            'development_insights_video': False,
-            'cognitive_slavery_gridlock_video': False,
-            'cymatic_visual_training_video': False,
-            'raptor_pack_strategy_video': False  # In Revolutionary Cryptographic tab
-        }
-    
-    # Unlock status tracking
-    if 'puzzle_unlocks' not in st.session_state:
-        st.session_state.puzzle_unlocks = {
-            'cognitive_quantum_simulator_red_x': False,
-            'cognitive_slavery_new_video': False,
-            'pixie_stick_red_x': False,
-            'final_video_unlocked': False
-        }
-    
-    # Meta tracking
-    if 'puzzle_discovery_time' not in st.session_state:
-        st.session_state.puzzle_discovery_time = None
-    
-    # Additional video tracking for specific unlocks
-    if 'cognitive_quantum_video_clicked' not in st.session_state:
-        st.session_state.cognitive_quantum_video_clicked = False
-    
-    if 'cognitive_slavery_new_video_clicked' not in st.session_state:
-        st.session_state.cognitive_slavery_new_video_clicked = False
-
-# Initialize rebuilt puzzle tracker system
-from components.puzzle_box_tracker_rebuilt import get_simple_tracker
-tracker = get_simple_tracker()
-
 # Apply training runner fixes for robust error handling across all specialized training methods
 try:
     from fix_training_integration import initialize_fixes
@@ -164,8 +115,6 @@ from components.cymatic_visual_training_tab import render_cymatic_visual_trainin
 from components.cognitive_quantum_simulator_tab import create_cognitive_quantum_simulator_tab
 from components.raptor_egg_amplifier_tab import render_raptor_egg_amplifier_tab
 from components.theory_of_everything_tab import render_theory_of_everything_tab
-# Import puzzle tracker function instead of instance
-from components.puzzle_box_tracker import get_puzzle_tracker
 
 from components.benchmark_suite_tab import render_benchmark_suite_tab
 from components.ai_brain_architecture_tab import render_ai_brain_architecture_tab
@@ -397,9 +346,7 @@ def initialize_session_state():
         st.session_state.active_tab = "Home"
 
 def render_home():
-    """Render enhanced home tab content with puzzle box progress tracker"""
-    
-    # Create layout with main content and Inception icon + progress tracker
+    """Render enhanced home tab content"""
     col1, col2 = st.columns([5, 1])
     
     with col1:
@@ -428,24 +375,6 @@ def render_home():
             </div>
         </div>
         """, unsafe_allow_html=True)
-    
-    # Hidden completion logic (no display)
-    # Use rebuilt puzzle tracker system for background completion tracking
-    simple_tracker = get_simple_tracker()
-    
-    # Calculate completion status silently
-    tabs_visited = simple_tracker.get_tab_count()
-    videos_clicked = simple_tracker.get_video_count()
-    
-    # Check if all requirements are met (7 tabs + 5 videos)
-    puzzle_complete = tabs_visited >= 7 and videos_clicked >= 5
-    
-    # Store completion status for use in other tabs (like Cognitive Quantum Simulator)
-    if 'puzzle_box_complete' not in st.session_state:
-        st.session_state.puzzle_box_complete = False
-    
-    if puzzle_complete:
-        st.session_state.puzzle_box_complete = True
     
     # Main introduction section
     st.markdown("""
@@ -1280,23 +1209,14 @@ def main():
         if st.sidebar.button("🔐 Revolutionary Cryptographic Framework <", key="nav_crypto_framework", use_container_width=True,
                            help="Martingale Superposition Cipher with Trilean Recursion Morphing - 94.1 billion-fold complexity increase and quantum resistance"):
             st.session_state.active_tab = "Revolutionary Cryptographic Framework"
-            get_puzzle_tracker().mark_tab_visited('cryptographic_framework')
             
         if st.sidebar.button("🌊 Cymatic Visual Training Framework 🏄", key="nav_cymatic_training", use_container_width=True,
                            help="Revolutionary superhuman cognitive enhancement through 3D depth perception training using cymatic patterns for advanced spatial intelligence"):
             st.session_state.active_tab = "Cymatic Visual Training Framework"
-            get_puzzle_tracker().mark_tab_visited('cymatic_training')
             
-        # Check if red X should be displayed for Cognitive Quantum Simulator
-        puzzle_tracker = get_puzzle_tracker()
-        cognitive_quantum_button_text = "🧠 Cognitive Quantum Simulator"
-        if puzzle_tracker.should_show_cognitive_quantum_red_x():
-            cognitive_quantum_button_text += " ❌"
-        
-        if st.sidebar.button(cognitive_quantum_button_text, key="nav_cognitive_quantum", use_container_width=True,
+        if st.sidebar.button("🧠 Cognitive Quantum Simulator", key="nav_cognitive_quantum", use_container_width=True,
                            help="Internal visual abstract quantum simulators for immediate problem-solving utilization - manifest quantum reasoning capabilities in cognitive structure"):
             st.session_state.active_tab = "Cognitive Quantum Simulator"
-            get_puzzle_tracker().mark_tab_visited('cognitive_quantum_simulator')
             
         if st.sidebar.button("🧬 CRISPR Precision Control Framework", key="nav_crispr_research", use_container_width=True,
                            help="Scientifically validated CRISPR precision control methodology for enhanced gene editing with ultrasonic guidance and fluid medium optimization"):
@@ -1321,7 +1241,6 @@ def main():
         if st.sidebar.button("🧠 Cognitive Slavery Gridlock 🥕", key="nav_cognitive_slavery_gridlock", use_container_width=True,
                            help="Incontrovertible analysis of institutional cognitive suppression mechanisms with recursive logic validation"):
             st.session_state.active_tab = "Cognitive Slavery Gridlock"
-            get_puzzle_tracker().mark_tab_visited('cognitive_slavery_gridlock')
             
         st.sidebar.markdown("---")
 
@@ -1391,12 +1310,10 @@ def main():
         if st.sidebar.button("🦋 The Butterfly Effect 🥚", key="nav_butterfly_effect", use_container_width=True,
                            help="Explore the Butterfly Effect analysis of TV static patterns using our Fractal-9 framework"):
             st.session_state.active_tab = "The Butterfly Effect"
-            get_puzzle_tracker().mark_tab_visited('butterfly_effect')
             
         if st.sidebar.button("🔍 Development Insights <", key="nav_development_insights", use_container_width=True,
                            help="Access training logs, analysis results, and complete development history for framework archaeology"):
             st.session_state.active_tab = "Development Insights"
-            get_puzzle_tracker().mark_tab_visited('development_insights')
             
         if st.sidebar.button("🔬 Universal Solution Engine", key="nav_universal_solution_engine", use_container_width=True,
                            help="Revolutionary convergence tensor framework that can deterministically solve problems across any domain by working backwards from desired outcomes"):
@@ -1529,7 +1446,6 @@ def main():
         if st.sidebar.button("⚡ The Allspark 🥕", key="nav_allspark", use_container_width=True,
                            help="Physical implementation of Digital Root configurations using metallurgy and cymatics"):
             st.session_state.active_tab = "Allspark"
-            get_puzzle_tracker().mark_tab_visited('allspark')
             
         # Collapsible sections for better organization - grouped by category
         with st.sidebar.expander("Quantum Systems", expanded=False):
@@ -1723,12 +1639,7 @@ def main():
             if st.sidebar.button("🧬 Static Tensor Network", key="nav_static_tensor", use_container_width=True):
                 st.session_state.active_tab = "Static Tensor Network"
                 
-            # Check if red X should be displayed for Pixie Stick Analysis
-            pixie_stick_button_text = "📡 Pixie Stick Analysis"
-            if get_puzzle_tracker().should_show_pixie_stick_red_x():
-                pixie_stick_button_text += " ❌"
-            
-            if st.sidebar.button(pixie_stick_button_text, key="nav_pixie", use_container_width=True):
+            if st.sidebar.button("📡 Pixie Stick Analysis", key="nav_pixie", use_container_width=True):
                 st.session_state.active_tab = "Pixie Stick Analysis"
                 
             if st.sidebar.button("🌐 Multilingual Translation", key="nav_multilingual", use_container_width=True):

@@ -25,12 +25,6 @@ from plotly.subplots import make_subplots
 
 def render_butterfly_effect_tab():
     """Render the Butterfly Effect tab content."""
-    
-    # Track tab visit for puzzle box system
-    from components.puzzle_box_tracker_rebuilt import get_simple_tracker
-    tracker = get_simple_tracker()
-    tracker.visit_tab('butterfly_effect')
-    
     st.title("🦋 The Butterfly Effect: Static Pattern Analysis")
     
     st.markdown("""
