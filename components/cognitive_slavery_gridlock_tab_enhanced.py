@@ -109,7 +109,7 @@ def render_cognitive_slavery_gridlock_tab():
         
         create_simple_video_button(
             'cognitive_slavery_gridlock_video',
-            'https://youtu.be/SKL20MFjoNQ?si=FmN_x5UKHH2kpGpK',
+            'https://youtu.be/SKL20MFjoNQ',
             'Focus Gambling Scene'
         )
     
