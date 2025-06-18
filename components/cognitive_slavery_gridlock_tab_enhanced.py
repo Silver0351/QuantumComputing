@@ -104,13 +104,33 @@ def render_cognitive_slavery_gridlock_tab():
         </div>
         """, unsafe_allow_html=True)
         
-        # Video tracking using new system
+        # Custom video tracking with single red button
         puzzle_tracker = get_puzzle_tracker()
-        puzzle_tracker.create_video_click_tracker(
-            'cognitive_slavery_gridlock_video', 
-            'https://youtu.be/SKL20MFjoNQ?si=FmN_x5UKHH2kpGpK',
-            'Focus Gambling Scene'
-        )
+        
+        # Check if video was already clicked
+        if st.button("▶️ Mark Focus Gambling Scene as Watched", key="focus_mark_watched"):
+            puzzle_tracker.mark_video_clicked('cognitive_slavery_gridlock_video')
+            st.success("✅ Video marked as watched! Progress updated.")
+            st.rerun()
+        
+        # Red external link button
+        st.markdown("""
+        <div style="background: linear-gradient(135deg, #1a1a2e, #16213e); padding: 12px; border-radius: 8px; 
+                    border: 1px solid #4a90e2; margin: 8px 0;">
+            <div style="text-align: center;">
+                <a href="https://youtu.be/SKL20MFjoNQ?si=FmN_x5UKHH2kpGpK" target="_blank" style="text-decoration: none;">
+                    <div style="background: linear-gradient(135deg, #ff6b6b, #ee5a24); padding: 10px 20px; 
+                                border-radius: 6px; color: white; font-weight: bold; display: inline-block;
+                                box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3); transition: all 0.3s ease;">
+                        🎬 Focus Gambling Scene
+                    </div>
+                </a>
+            </div>
+            <div style="text-align: center; margin-top: 8px; color: #a0a0a0; font-size: 12px;">
+                Click to open video in new tab
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
         
         st.markdown("</div>")
     
@@ -172,13 +192,33 @@ def render_cognitive_slavery_gridlock_tab():
             </div>
             """, unsafe_allow_html=True)
         
-        # Video tracking for unlocked content using new system
+        # Custom video tracking for unlocked content
         puzzle_tracker = get_puzzle_tracker()
-        puzzle_tracker.create_video_click_tracker(
-            'cognitive_slavery_new_video', 
-            'https://youtu.be/dQw4w9WgXcQ',
-            'Advanced Cognitive Slavery Analysis'
-        )
+        
+        # Tracking button for unlocked video
+        if st.button("▶️ Mark Advanced Analysis as Watched", key="advanced_mark_watched"):
+            puzzle_tracker.mark_video_clicked('cognitive_slavery_new_video')
+            st.success("✅ Advanced video marked as watched! Progress updated.")
+            st.rerun()
+        
+        # Red external link button for unlocked video
+        st.markdown("""
+        <div style="background: linear-gradient(135deg, #1a1a2e, #16213e); padding: 12px; border-radius: 8px; 
+                    border: 1px solid #4a90e2; margin: 8px 0;">
+            <div style="text-align: center;">
+                <a href="https://youtu.be/dQw4w9WgXcQ" target="_blank" style="text-decoration: none;">
+                    <div style="background: linear-gradient(135deg, #ff6b6b, #ee5a24); padding: 10px 20px; 
+                                border-radius: 6px; color: white; font-weight: bold; display: inline-block;
+                                box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3); transition: all 0.3s ease;">
+                        🎬 Advanced Cognitive Slavery Analysis
+                    </div>
+                </a>
+            </div>
+            <div style="text-align: center; margin-top: 8px; color: #a0a0a0; font-size: 12px;">
+                Click to open video in new tab
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
     
     st.markdown("---")
     
