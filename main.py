@@ -72,8 +72,9 @@ def initialize_puzzle_tracker_session_state():
     if 'cognitive_slavery_new_video_clicked' not in st.session_state:
         st.session_state.cognitive_slavery_new_video_clicked = False
 
-# Initialize puzzle tracker session state immediately
-initialize_puzzle_tracker_session_state()
+# Initialize rebuilt puzzle tracker system
+from components.puzzle_box_tracker_rebuilt import get_simple_tracker
+tracker = get_simple_tracker()
 
 # Apply training runner fixes for robust error handling across all specialized training methods
 try:
@@ -437,19 +438,19 @@ def render_home():
         col_spacer_left, tracker_col, col_spacer_right = st.columns([1, 2, 1])
         
         with tracker_col:
-            puzzle_tracker = get_puzzle_tracker()
-            progress = puzzle_tracker.get_progress_summary()
+            # Use rebuilt puzzle tracker system
+            simple_tracker = get_simple_tracker()
             
-            # Calculate completion percentages
-            tabs_visited = len([tab for tab, visited in progress['tabs_visited'].items() if visited])
-            total_tabs = len(progress['tabs_visited'])
-            videos_clicked = len([video for video, clicked in progress['videos_clicked'].items() if clicked])
-            total_videos = len(progress['videos_clicked'])
+            # Calculate completion percentages with rebuilt system
+            tabs_visited = simple_tracker.get_tab_count()
+            total_tabs = 7  # Fixed number of riddle tabs
+            videos_clicked = simple_tracker.get_video_count()
+            total_videos = 5  # Fixed number of videos
             
-            # Phase completion status
-            phase_one_complete = puzzle_tracker.check_phase_one_completion()
-            phase_two_complete = puzzle_tracker.check_phase_two_completion()
-            phase_three_complete = puzzle_tracker.check_phase_three_completion()
+            # Phase completion status based on simplified logic
+            phase_one_complete = tabs_visited >= 2
+            phase_two_complete = tabs_visited >= 4 and videos_clicked >= 2
+            phase_three_complete = tabs_visited >= 6 and videos_clicked >= 4
             
             # Progress tracker with refresh button
             st.markdown("""
