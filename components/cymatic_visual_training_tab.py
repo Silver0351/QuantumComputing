@@ -13,9 +13,9 @@ def render_cymatic_visual_training_tab():
     """Render comprehensive Cymatic Visual Training framework documentation"""
     
     # Track tab visit for puzzle box system
-    from components.puzzle_box_tracker import get_puzzle_tracker
-    puzzle_tracker = get_puzzle_tracker()
-    puzzle_tracker.mark_tab_visited('cymatic_visual_training')
+    from components.puzzle_box_tracker_rebuilt import get_simple_tracker
+    tracker = get_simple_tracker()
+    tracker.visit_tab('cymatic_visual_training')
     
     st.title("🌊 Cymatic Visual Training Framework")
     st.markdown("*Revolutionary Superhuman Cognitive Enhancement through 3D Pattern Recognition*")

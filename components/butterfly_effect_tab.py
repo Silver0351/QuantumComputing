@@ -27,9 +27,9 @@ def render_butterfly_effect_tab():
     """Render the Butterfly Effect tab content."""
     
     # Track tab visit for puzzle box system
-    from components.puzzle_box_tracker import get_puzzle_tracker
-    puzzle_tracker = get_puzzle_tracker()
-    puzzle_tracker.mark_tab_visited('butterfly_effect')
+    from components.puzzle_box_tracker_rebuilt import get_simple_tracker
+    tracker = get_simple_tracker()
+    tracker.visit_tab('butterfly_effect')
     
     st.title("🦋 The Butterfly Effect: Static Pattern Analysis")
     
