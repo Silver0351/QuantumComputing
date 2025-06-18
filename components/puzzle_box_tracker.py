@@ -115,12 +115,9 @@ class PuzzleBoxTracker:
     
     def get_progress_summary(self):
         """Get a summary of current puzzle progress for debugging"""
-        tabs_completed = sum(st.session_state.puzzle_tabs_visited.values())
-        videos_completed = sum(st.session_state.puzzle_videos_clicked.values())
-        
         return {
-            'tabs_visited': f"{tabs_completed}/7",
-            'videos_clicked': f"{videos_completed}/5",
+            'tabs_visited': st.session_state.puzzle_tabs_visited,
+            'videos_clicked': st.session_state.puzzle_videos_clicked,
             'phase_1_complete': self.should_show_cognitive_quantum_red_x(),
             'phase_2_complete': self.should_show_cognitive_slavery_new_video(),
             'phase_3_complete': self.should_show_pixie_stick_red_x()
