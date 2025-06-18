@@ -104,11 +104,13 @@ def render_cognitive_slavery_gridlock_tab():
         </div>
         """, unsafe_allow_html=True)
         
-        # Video button for tracking
-        if st.button("🎬 Watch: Focus Gambling Scene", key="focus_video_click"):
-            get_puzzle_tracker().mark_video_clicked('focus_gambling_scene')
-            st.markdown('<meta http-equiv="refresh" content="0; url=https://youtu.be/SKL20MFjoNQ?si=FmN_x5UKHH2kpGpK">', unsafe_allow_html=True)
-            st.info("Opening Focus gambling scene video...")
+        # Video tracking using new system
+        puzzle_tracker = get_puzzle_tracker()
+        puzzle_tracker.create_video_click_tracker(
+            'cognitive_slavery_gridlock_video', 
+            'https://youtu.be/SKL20MFjoNQ?si=FmN_x5UKHH2kpGpK',
+            'Focus Gambling Scene'
+        )
         
         st.markdown("</div>")
     
@@ -170,11 +172,13 @@ def render_cognitive_slavery_gridlock_tab():
             </div>
             """, unsafe_allow_html=True)
         
-        # Video button for the new unlocked content
-        if st.button("🎬 Watch: Advanced Cognitive Slavery Analysis", key="new_cognitive_video_click"):
-            get_puzzle_tracker().mark_cognitive_slavery_new_video_clicked()
-            st.markdown('<meta http-equiv="refresh" content="0; url=https://youtu.be/dQw4w9WgXcQ">', unsafe_allow_html=True)
-            st.info("Opening advanced cognitive analysis video...")
+        # Video tracking for unlocked content using new system
+        puzzle_tracker = get_puzzle_tracker()
+        puzzle_tracker.create_video_click_tracker(
+            'cognitive_slavery_new_video', 
+            'https://youtu.be/dQw4w9WgXcQ',
+            'Advanced Cognitive Slavery Analysis'
+        )
     
     st.markdown("---")
     
