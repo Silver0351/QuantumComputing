@@ -115,7 +115,8 @@ from components.cymatic_visual_training_tab import render_cymatic_visual_trainin
 from components.cognitive_quantum_simulator_tab import create_cognitive_quantum_simulator_tab
 from components.raptor_egg_amplifier_tab import render_raptor_egg_amplifier_tab
 from components.theory_of_everything_tab import render_theory_of_everything_tab
-from components.puzzle_box_tracker import puzzle_tracker
+# Import puzzle tracker function instead of instance
+from components.puzzle_box_tracker import get_puzzle_tracker
 
 from components.benchmark_suite_tab import render_benchmark_suite_tab
 from components.ai_brain_architecture_tab import render_ai_brain_architecture_tab
@@ -1210,7 +1211,7 @@ def main():
         if st.sidebar.button("🔐 Revolutionary Cryptographic Framework <", key="nav_crypto_framework", use_container_width=True,
                            help="Martingale Superposition Cipher with Trilean Recursion Morphing - 94.1 billion-fold complexity increase and quantum resistance"):
             st.session_state.active_tab = "Revolutionary Cryptographic Framework"
-            puzzle_tracker.mark_tab_visited('cryptographic_framework')
+            get_puzzle_tracker().mark_tab_visited('cryptographic_framework')
             
         if st.sidebar.button("🌊 Cymatic Visual Training Framework 🏄", key="nav_cymatic_training", use_container_width=True,
                            help="Revolutionary superhuman cognitive enhancement through 3D depth perception training using cymatic patterns for advanced spatial intelligence"):
@@ -1218,6 +1219,7 @@ def main():
             puzzle_tracker.mark_tab_visited('cymatic_training')
             
         # Check if red X should be displayed for Cognitive Quantum Simulator
+        puzzle_tracker = get_puzzle_tracker()
         cognitive_quantum_button_text = "🧠 Cognitive Quantum Simulator"
         if puzzle_tracker.should_show_cognitive_quantum_red_x():
             cognitive_quantum_button_text += " ❌"
@@ -1320,12 +1322,12 @@ def main():
         if st.sidebar.button("🦋 The Butterfly Effect 🥚", key="nav_butterfly_effect", use_container_width=True,
                            help="Explore the Butterfly Effect analysis of TV static patterns using our Fractal-9 framework"):
             st.session_state.active_tab = "The Butterfly Effect"
-            puzzle_tracker.mark_tab_visited('butterfly_effect')
+            get_puzzle_tracker().mark_tab_visited('butterfly_effect')
             
         if st.sidebar.button("🔍 Development Insights <", key="nav_development_insights", use_container_width=True,
                            help="Access training logs, analysis results, and complete development history for framework archaeology"):
             st.session_state.active_tab = "Development Insights"
-            puzzle_tracker.mark_tab_visited('development_insights')
+            get_puzzle_tracker().mark_tab_visited('development_insights')
             
         if st.sidebar.button("🔬 Universal Solution Engine", key="nav_universal_solution_engine", use_container_width=True,
                            help="Revolutionary convergence tensor framework that can deterministically solve problems across any domain by working backwards from desired outcomes"):
@@ -1458,7 +1460,7 @@ def main():
         if st.sidebar.button("⚡ The Allspark 🥕", key="nav_allspark", use_container_width=True,
                            help="Physical implementation of Digital Root configurations using metallurgy and cymatics"):
             st.session_state.active_tab = "Allspark"
-            puzzle_tracker.mark_tab_visited('allspark')
+            get_puzzle_tracker().mark_tab_visited('allspark')
             
         # Collapsible sections for better organization - grouped by category
         with st.sidebar.expander("Quantum Systems", expanded=False):
