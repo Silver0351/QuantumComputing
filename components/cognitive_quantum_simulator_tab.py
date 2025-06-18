@@ -75,10 +75,7 @@ class CognitiveQuantumSimulator:
             st.markdown(f'<meta http-equiv="refresh" content="0; url=https://youtu.be/7FaiH8nvsyQ?si=qQoBMETPFZ4JVnkb">', unsafe_allow_html=True)
             st.info("Opening Tesla Mind Simulation video...")
         
-        st.markdown("""
-            </div>
-            </div>
-            """, unsafe_allow_html=True)
+        st.markdown("")
         
         st.subheader("Consciousness Enhancement Implementation & Symbiotic Integration Framework")
         

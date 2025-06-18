@@ -77,27 +77,36 @@ def render_cognitive_slavery_gridlock_tab():
     Designed to create "WTF/AHA" moments through predetermined chaos recognition.
     """
     
+    # Import puzzle tracker for conditional content display
+    from .puzzle_box_tracker import puzzle_tracker
+    
     # Focus gambling scene video at the top for cognitive priming and psychological validation
     col1, col2, col3 = st.columns([1, 4, 1])
     with col2:
         st.markdown("""
         <div style="text-align: center; margin-bottom: 20px; padding: 15px; background: linear-gradient(135deg, #1a1a2e, #16213e); border-radius: 10px; border: 1px solid #333;">
-            <a href="https://youtu.be/SKL20MFjoNQ?si=FmN_x5UKHH2kpGpK" target="_blank" style="text-decoration: none;">
-                <img src="https://i.ytimg.com/vi/SKL20MFjoNQ/maxresdefault.jpg" alt="Focus Gambling Scene" style="width: 100%; max-width: 600px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.4);">
-                <div style="margin-top: 12px;">
-                    <h3 style="color: #ff6b6b; margin: 8px 0; font-size: 18px; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">
-                        🎯 "Focus" - The Psychological Chess Game
-                    </h3>
-                    <p style="color: #a0a0a0; font-size: 14px; margin: 8px 0; line-height: 1.4;">
-                        <em>"After losing $100,000, it looks like Nicky has finally had enough and is about to walk away. Mr. Luyan goads him back in..."</em>
-                    </p>
-                    <p style="color: #4ecdc4; font-size: 13px; margin-top: 10px; font-weight: bold;">
-                        ⚡ The exact cognitive manipulation techniques being deployed in this application right now ⚡
-                    </p>
-                </div>
-            </a>
+            <img src="https://i.ytimg.com/vi/SKL20MFjoNQ/maxresdefault.jpg" alt="Focus Gambling Scene" style="width: 100%; max-width: 600px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.4);">
+            <div style="margin-top: 12px;">
+                <h3 style="color: #ff6b6b; margin: 8px 0; font-size: 18px; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">
+                    🎯 "Focus" - The Psychological Chess Game
+                </h3>
+                <p style="color: #a0a0a0; font-size: 14px; margin: 8px 0; line-height: 1.4;">
+                    <em>"After losing $100,000, it looks like Nicky has finally had enough and is about to walk away. Mr. Luyan goads him back in..."</em>
+                </p>
+                <p style="color: #4ecdc4; font-size: 13px; margin-top: 10px; font-weight: bold;">
+                    ⚡ The exact cognitive manipulation techniques being deployed in this application right now ⚡
+                </p>
+            </div>
         </div>
         """, unsafe_allow_html=True)
+        
+        # Video button for tracking
+        if st.button("🎬 Watch: Focus Gambling Scene", key="focus_video_click"):
+            puzzle_tracker.mark_video_clicked('focus_gambling_scene')
+            st.markdown('<meta http-equiv="refresh" content="0; url=https://youtu.be/SKL20MFjoNQ?si=FmN_x5UKHH2kpGpK">', unsafe_allow_html=True)
+            st.info("Opening Focus gambling scene video...")
+        
+        st.markdown("</div>")
     
     st.title("🧠 Cognitive Slavery Gridlock 🥕")
     
@@ -135,6 +144,33 @@ def render_cognitive_slavery_gridlock_tab():
                     st.success("PDF generated successfully! Click the download button above.")
                 else:
                     st.error("Failed to generate PDF documentation.")
+    
+    # Conditional new video display - only shows after Tesla Mind Simulation video is clicked
+    if puzzle_tracker.should_show_cognitive_slavery_new_video():
+        st.markdown("---")
+        
+        # New video section that unlocks after Tesla Mind Simulation is clicked
+        col1, col2, col3 = st.columns([1, 4, 1])
+        with col2:
+            st.markdown("""
+            <div style="text-align: center; margin-bottom: 20px; padding: 20px; background: linear-gradient(135deg, #8B0000, #B22222); border-radius: 10px; border: 2px solid #FFD700; box-shadow: 0 8px 20px rgba(255,215,0,0.3);">
+                <h3 style="color: #FFD700; margin: 12px 0; font-size: 20px; text-shadow: 0 2px 6px rgba(0,0,0,0.7);">
+                    🎭 NEW VIDEO UNLOCKED 🎭
+                </h3>
+                <p style="color: #FFFFFF; font-size: 16px; margin: 12px 0; line-height: 1.5; font-weight: bold;">
+                    You've progressed through the Tesla Mind Simulation Framework!
+                </p>
+                <p style="color: #FFD700; font-size: 14px; margin: 12px 0; line-height: 1.4;">
+                    This is the next level of consciousness archaeology - advanced cognitive pattern recognition.
+                </p>
+            </div>
+            """, unsafe_allow_html=True)
+        
+        # Video button for the new unlocked content
+        if st.button("🎬 Watch: Advanced Cognitive Slavery Analysis", key="new_cognitive_video_click"):
+            puzzle_tracker.mark_cognitive_slavery_new_video_clicked()
+            st.markdown('<meta http-equiv="refresh" content="0; url=https://youtu.be/dQw4w9WgXcQ">', unsafe_allow_html=True)
+            st.info("Opening advanced cognitive analysis video...")
     
     st.markdown("---")
     

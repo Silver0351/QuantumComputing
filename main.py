@@ -1652,7 +1652,12 @@ def main():
             if st.sidebar.button("🧬 Static Tensor Network", key="nav_static_tensor", use_container_width=True):
                 st.session_state.active_tab = "Static Tensor Network"
                 
-            if st.sidebar.button("📡 Pixie Stick Analysis", key="nav_pixie", use_container_width=True):
+            # Check if red X should be displayed for Pixie Stick Analysis
+            pixie_stick_button_text = "📡 Pixie Stick Analysis"
+            if puzzle_tracker.should_show_pixie_stick_red_x():
+                pixie_stick_button_text += " ❌"
+            
+            if st.sidebar.button(pixie_stick_button_text, key="nav_pixie", use_container_width=True):
                 st.session_state.active_tab = "Pixie Stick Analysis"
                 
             if st.sidebar.button("🌐 Multilingual Translation", key="nav_multilingual", use_container_width=True):
