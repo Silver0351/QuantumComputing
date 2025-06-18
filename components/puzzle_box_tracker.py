@@ -24,18 +24,18 @@ class PuzzleBoxTracker:
                 'butterfly_effect': False,
                 'cognitive_slavery_gridlock': False,
                 'cymatic_visual_training': False,
-                'revolutionary_cryptographic': False,
+                'revolutionary_cryptographic_framework': False,
                 'raptor_egg_amplifier': False
             }
         
         # Video click tracking
         if 'puzzle_videos_clicked' not in st.session_state:
             st.session_state.puzzle_videos_clicked = {
-                'allspark_video': False,
-                'development_insights_video': False,
-                'cognitive_slavery_gridlock_video': False,
-                'cymatic_visual_training_video': False,
-                'raptor_pack_strategy_video': False  # In Revolutionary Cryptographic tab
+                'transformers_dam_scene': False,
+                'fringe_genius_killer': False,
+                'hackerman_hack_time': False,
+                'clever_girl_club': False,
+                'tesla_mind_simulation': False
             }
         
         # Unlock status tracking
@@ -56,28 +56,33 @@ class PuzzleBoxTracker:
     
     def mark_tab_visited(self, tab_name):
         """Mark a specific riddle tab as visited"""
+        self.initialize_session_state()
         if tab_name in st.session_state.puzzle_tabs_visited:
             st.session_state.puzzle_tabs_visited[tab_name] = True
             self.check_phase_one_completion()
     
     def mark_video_clicked(self, video_name):
         """Mark a specific video as clicked"""
+        self.initialize_session_state()
         if video_name in st.session_state.puzzle_videos_clicked:
             st.session_state.puzzle_videos_clicked[video_name] = True
             self.check_phase_one_completion()
     
     def mark_cognitive_quantum_video_clicked(self):
         """Mark the Tesla Mind Simulation video as clicked"""
+        self.initialize_session_state()
         st.session_state.cognitive_quantum_video_clicked = True
         self.check_phase_two_completion()
     
     def mark_cognitive_slavery_new_video_clicked(self):
         """Mark the new Cognitive Slavery Gridlock video as clicked"""
+        self.initialize_session_state()
         st.session_state.cognitive_slavery_new_video_clicked = True
         self.check_phase_three_completion()
     
     def check_phase_one_completion(self):
         """Check if all riddle tabs and videos have been accessed"""
+        self.initialize_session_state()
         all_tabs_visited = all(st.session_state.puzzle_tabs_visited.values())
         all_videos_clicked = all(st.session_state.puzzle_videos_clicked.values())
         
@@ -99,14 +104,17 @@ class PuzzleBoxTracker:
     
     def should_show_cognitive_quantum_red_x(self):
         """Check if red X should appear on Cognitive Quantum Simulator tab"""
+        self.initialize_session_state()  # Ensure session state is initialized
         return st.session_state.puzzle_unlocks['cognitive_quantum_simulator_red_x']
     
     def should_show_cognitive_slavery_new_video(self):
         """Check if new video should appear in Cognitive Slavery Gridlock tab"""
+        self.initialize_session_state()
         return st.session_state.puzzle_unlocks['cognitive_slavery_new_video']
     
     def should_show_pixie_stick_red_x(self):
         """Check if red X should appear on Pixie Stick Analysis tab"""
+        self.initialize_session_state()
         return st.session_state.puzzle_unlocks['pixie_stick_red_x']
     
     def should_show_final_video(self):
