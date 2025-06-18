@@ -114,11 +114,3 @@ def create_simple_video_button(video_name, video_url, button_text):
         </div>
         """, unsafe_allow_html=True)
     
-    # Always show backup link
-    st.markdown(f"""
-    <div style="text-align: center; margin: 8px 0;">
-        <a href="{video_url}" target="_blank" style="color: #6b7280; font-size: 12px; text-decoration: underline;">
-            Direct link (if button doesn't work)
-        </a>
-    </div>
-    """, unsafe_allow_html=True)
