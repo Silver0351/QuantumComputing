@@ -89,13 +89,27 @@ def create_simple_video_button(video_name, video_url, button_text):
         if is_new_click:
             st.success(f"✅ {button_text} marked as watched! Progress updated.")
         
-        # Open video in new tab using JavaScript
+        # More reliable method using HTML with immediate execution
         st.markdown(f"""
+        <div style="display: none;">
+            <a id="video_link_{video_name}" href="{video_url}" target="_blank"></a>
+        </div>
         <script>
-        setTimeout(function() {{
-            window.open('{video_url}', '_blank');
-        }}, 500);
+        document.getElementById('video_link_{video_name}').click();
         </script>
+        """, unsafe_allow_html=True)
+        
+        # Also show a message with clickable link as backup
+        st.markdown(f"""
+        <div style="background: #2d3748; padding: 10px; border-radius: 8px; margin: 10px 0; text-align: center;">
+            <p style="color: #e2e8f0; margin: 5px 0;">Opening video in new tab...</p>
+            <p style="color: #a0aec0; font-size: 12px; margin: 5px 0;">
+                If the video doesn't open automatically, 
+                <a href="{video_url}" target="_blank" style="color: #4299e1; text-decoration: underline;">
+                    click here
+                </a>
+            </p>
+        </div>
         """, unsafe_allow_html=True)
         
         st.rerun()
