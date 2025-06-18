@@ -27,6 +27,30 @@ st.markdown("""
 if "TRAINING_COMPLETED" not in st.session_state:
     st.session_state["TRAINING_COMPLETED"] = False  # Set to False to enable training functionality
 
+# Initialize riddle completion tracking
+if "riddle_tabs_visited" not in st.session_state:
+    st.session_state["riddle_tabs_visited"] = set()
+
+# Define the 7 riddle tabs that need to be visited
+RIDDLE_TABS = {
+    "Raptor Egg Amplifier Technology",
+    "The Butterfly Effect", 
+    "Development Insights",
+    "Revolutionary Cryptographic Framework",
+    "Cymatic Visual Training Framework",
+    "Raptor Pack Strategy",
+    "Cognitive Slavery Gridlock"
+}
+
+def track_riddle_tab_visit(tab_name):
+    """Track when a riddle tab is visited"""
+    if tab_name in RIDDLE_TABS:
+        st.session_state["riddle_tabs_visited"].add(tab_name)
+
+def is_riddle_completed():
+    """Check if all riddle tabs have been visited"""
+    return len(st.session_state["riddle_tabs_visited"]) >= len(RIDDLE_TABS)
+
 # Apply training runner fixes for robust error handling across all specialized training methods
 try:
     from fix_training_integration import initialize_fixes
@@ -1214,7 +1238,9 @@ def main():
                            help="Revolutionary superhuman cognitive enhancement through 3D depth perception training using cymatic patterns for advanced spatial intelligence"):
             st.session_state.active_tab = "Cymatic Visual Training Framework"
             
-        if st.sidebar.button("🧠 Cognitive Quantum Simulator", key="nav_cognitive_quantum", use_container_width=True,
+        # Check if riddle is completed to show red X
+        riddle_complete_indicator = " ❌" if is_riddle_completed() else ""
+        if st.sidebar.button(f"🧠 Cognitive Quantum Simulator{riddle_complete_indicator}", key="nav_cognitive_quantum", use_container_width=True,
                            help="Internal visual abstract quantum simulators for immediate problem-solving utilization - manifest quantum reasoning capabilities in cognitive structure"):
             st.session_state.active_tab = "Cognitive Quantum Simulator"
             
@@ -1764,6 +1790,7 @@ def main():
             render_logarithmic_fractal_gradient()
             
         elif st.session_state.active_tab == "Raptor Egg Amplifier Technology":
+            track_riddle_tab_visit("Raptor Egg Amplifier Technology")
             render_raptor_egg_amplifier_tab()
             
         elif st.session_state.active_tab == "Theory of Everything Implementation":
