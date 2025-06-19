@@ -50,15 +50,15 @@ except Exception as e:
     print(f"Warning: Could not initialize background training: {e}")
 
 # Import our new consolidated components
-from components.musical_calculus_systems import render_musical_calculus_systems
-from components.logarithmic_fractal_gradient import render_logarithmic_fractal_gradient
-from components.xai_pattern_analysis import render_xai_pattern_analysis
-from components.xai_integration import show_xai_analysis_tab
+# from components.musical_calculus_systems import render_musical_calculus_systems  # Temporarily disabled due to numpy issue
+# from components.logarithmic_fractal_gradient import render_logarithmic_fractal_gradient  # Temporarily disabled due to numpy issue
+# from components.xai_pattern_analysis import render_xai_pattern_analysis  # Temporarily disabled due to numpy issue
+# from components.xai_integration import show_xai_analysis_tab  # Temporarily disabled due to numpy issue
 # Import AI components
 from components.ai_expert_assistant import render_ai_expert_assistant 
 from components.ai_core import get_ai_expert, example_responses
 from components.learning_insights import render_learning_insights
-from components.ai_training_tab_new import render_ai_training_tab
+# from components.ai_training_tab_new import render_ai_training_tab  # Temporarily disabled due to numpy issue
 from components.binary_standing_wave_tab import render_binary_standing_wave_tab
 from components.vortex_logic_training import run_vortex_logic_training
 from components.convergent_multidimensional_tab import render_convergent_multidimensional_tab
@@ -1758,10 +1758,12 @@ def main():
             render_home()
             
         elif st.session_state.active_tab == "Musical Calculus Systems":
-            render_musical_calculus_systems()
+            # render_musical_calculus_systems()  # Temporarily disabled due to numpy issue
+            st.error("Musical Calculus Systems temporarily unavailable in editor environment. Please use deployed version.")
             
         elif st.session_state.active_tab == "Logarithmic Fractal Gradient":
-            render_logarithmic_fractal_gradient()
+            # render_logarithmic_fractal_gradient()  # Temporarily disabled due to numpy issue
+            st.error("Logarithmic Fractal Gradient temporarily unavailable in editor environment. Please use deployed version.")
             
         elif st.session_state.active_tab == "Raptor Egg Amplifier Technology":
             render_raptor_egg_amplifier_tab()
@@ -2643,7 +2645,8 @@ def main():
                 
         elif st.session_state.active_tab == "Grok Analysis":
             try:
-                show_xai_analysis_tab()
+                # show_xai_analysis_tab()  # Temporarily disabled due to numpy issue
+                st.error("XAI Analysis Tab temporarily unavailable in editor environment. Please use deployed version.")
             except Exception as e:
                 st.warning(f"Grok Analysis component error: {str(e)}")
                 # Fallback information if there's an error
@@ -2717,10 +2720,8 @@ def main():
                 st.warning(f"Polyphonic Calculus Bridge component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "XAI Pattern Analysis":
-            try:
-                render_xai_pattern_analysis()
-            except Exception as e:
-                st.warning(f"XAI Pattern Analysis component is not available: {str(e)}")
+            # render_xai_pattern_analysis()  # Temporarily disabled due to numpy issue
+            st.error("XAI Pattern Analysis temporarily unavailable in editor environment. Please use deployed version.")
                 
         elif st.session_state.active_tab == "Framework Optimization":
             try:
