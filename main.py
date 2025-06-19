@@ -59,8 +59,8 @@ from components.ai_expert_assistant import render_ai_expert_assistant
 from components.ai_core import get_ai_expert, example_responses
 from components.learning_insights import render_learning_insights
 # from components.ai_training_tab_new import render_ai_training_tab  # Temporarily disabled due to numpy issue
-from components.binary_standing_wave_tab import render_binary_standing_wave_tab
-from components.vortex_logic_training import run_vortex_logic_training
+# from components.binary_standing_wave_tab import render_binary_standing_wave_tab  # Temporarily disabled due to numpy issue
+# from components.vortex_logic_training import run_vortex_logic_training  # Temporarily disabled due to numpy issue
 from components.convergent_multidimensional_tab import render_convergent_multidimensional_tab
 from components.fractal_string_convergence_tab import render_fractal_string_convergence_tab
 from components.allspark_tab import render_allspark_tab
@@ -2733,7 +2733,8 @@ def main():
         elif st.session_state.active_tab == "AI Training":
             try:
                 # Call the render function from ai_training_tab with full API functionality
-                render_ai_training_tab()
+                # render_ai_training_tab()  # Temporarily disabled due to numpy issue
+                st.error("AI Training Tab temporarily unavailable in editor environment. Please use deployed version.")
             except Exception as e:
                 st.warning(f"AI Training component error: {str(e)}")
                 # Fallback information if there's an error
@@ -2745,7 +2746,8 @@ def main():
         elif st.session_state.active_tab == "Binary Standing Wave Optimization":
             try:
                 # Call the render function from binary_standing_wave_tab
-                render_binary_standing_wave_tab()
+                # render_binary_standing_wave_tab()  # Temporarily disabled due to numpy issue
+                st.error("Binary Standing Wave Tab temporarily unavailable in editor environment. Please use deployed version.")
             except Exception as e:
                 st.warning(f"Binary Standing Wave Optimization component error: {str(e)}")
                 # Fallback information if there's an error
