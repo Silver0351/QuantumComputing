@@ -7,7 +7,7 @@ the polyphonic calculus bridge, and related visualization tools.
 """
 
 import streamlit as st
-# import numpy as np  # Temporarily commented out due to editor environment issue
+import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import plotly.express as px

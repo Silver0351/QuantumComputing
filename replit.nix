@@ -1,7 +1,5 @@
 {pkgs}: {
   deps = [
-    pkgs.libstdcxx5
-    pkgs.gcc
     pkgs.zip
     pkgs.bottom
     pkgs.arrow-cpp
