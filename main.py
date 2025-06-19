@@ -27,30 +27,6 @@ st.markdown("""
 if "TRAINING_COMPLETED" not in st.session_state:
     st.session_state["TRAINING_COMPLETED"] = False  # Set to False to enable training functionality
 
-# Initialize riddle completion tracking
-if "riddle_tabs_visited" not in st.session_state:
-    st.session_state["riddle_tabs_visited"] = set()
-
-# Define the 7 riddle tabs that need to be visited
-RIDDLE_TABS = {
-    "Raptor Egg Amplifier Technology",
-    "The Butterfly Effect", 
-    "Development Insights",
-    "Revolutionary Cryptographic Framework",
-    "Cymatic Visual Training Framework",
-    "Raptor Pack Strategy",
-    "Cognitive Slavery Gridlock"
-}
-
-def track_riddle_tab_visit(tab_name):
-    """Track when a riddle tab is visited"""
-    if tab_name in RIDDLE_TABS:
-        st.session_state["riddle_tabs_visited"].add(tab_name)
-
-def is_riddle_completed():
-    """Check if all riddle tabs have been visited"""
-    return len(st.session_state["riddle_tabs_visited"]) >= len(RIDDLE_TABS)
-
 # Apply training runner fixes for robust error handling across all specialized training methods
 try:
     from fix_training_integration import initialize_fixes
@@ -1238,9 +1214,7 @@ def main():
                            help="Revolutionary superhuman cognitive enhancement through 3D depth perception training using cymatic patterns for advanced spatial intelligence"):
             st.session_state.active_tab = "Cymatic Visual Training Framework"
             
-        # Check if riddle is completed to show red X
-        riddle_complete_indicator = " ❌" if is_riddle_completed() else ""
-        if st.sidebar.button(f"🧠 Cognitive Quantum Simulator{riddle_complete_indicator}", key="nav_cognitive_quantum", use_container_width=True,
+        if st.sidebar.button("🧠 Cognitive Quantum Simulator", key="nav_cognitive_quantum", use_container_width=True,
                            help="Internal visual abstract quantum simulators for immediate problem-solving utilization - manifest quantum reasoning capabilities in cognitive structure"):
             st.session_state.active_tab = "Cognitive Quantum Simulator"
             
@@ -1790,7 +1764,6 @@ def main():
             render_logarithmic_fractal_gradient()
             
         elif st.session_state.active_tab == "Raptor Egg Amplifier Technology":
-            track_riddle_tab_visit("Raptor Egg Amplifier Technology")
             render_raptor_egg_amplifier_tab()
             
         elif st.session_state.active_tab == "Theory of Everything Implementation":
@@ -1866,7 +1839,6 @@ def main():
                 st.info("The Enhanced Musical Framework provides comprehensive publication-ready documentation with XAI validation and Tesla node optimization.")
         
         elif st.session_state.active_tab == "Revolutionary Cryptographic Framework":
-            track_riddle_tab_visit("Revolutionary Cryptographic Framework")
             try:
                 # Render the Revolutionary Cryptographic Framework tab
                 from components.cryptographic_framework_tab_fixed import display_tab
@@ -1876,7 +1848,6 @@ def main():
                 st.info("The Revolutionary Cryptographic Framework provides martingale superposition cipher with trilean recursion morphing for unprecedented security.")
         
         elif st.session_state.active_tab == "Cymatic Visual Training Framework":
-            track_riddle_tab_visit("Cymatic Visual Training Framework")
             try:
                 # Render the Cymatic Visual Training Framework tab
                 render_cymatic_visual_training_tab()
@@ -1917,7 +1888,6 @@ def main():
                 st.info("The E7-E11 Implementation Framework provides validated progressive consciousness enhancement with 100% mathematical safety, real-world cognitive acceleration, and exponential learning through iteration.")
         
         elif st.session_state.active_tab == "Cognitive Slavery Gridlock":
-            track_riddle_tab_visit("Cognitive Slavery Gridlock")
             try:
                 # Render the Cognitive Slavery Gridlock tab
                 render_cognitive_slavery_gridlock_tab()
@@ -2475,14 +2445,12 @@ def main():
                 st.warning(f"Multidimensional Boundary Crossing component is not available: {str(e)}")
             
         elif st.session_state.active_tab == "The Butterfly Effect":
-            track_riddle_tab_visit("The Butterfly Effect")
             try:
                 render_butterfly_effect_tab()
             except Exception as e:
                 st.warning(f"Butterfly Effect component is not available: {str(e)}")
                 
         elif st.session_state.active_tab == "Development Insights":
-            track_riddle_tab_visit("Development Insights")
             try:
                 from components.development_insights_tab import render_tab
                 render_tab()
