@@ -82,7 +82,7 @@ def render_cognitive_slavery_gridlock_tab():
     with col2:
         st.markdown("""
         <div style="text-align: center; margin-bottom: 20px; padding: 15px; background: linear-gradient(135deg, #1a1a2e, #16213e); border-radius: 10px; border: 1px solid #333;">
-            <a href="https://youtu.be/SKL20MFjoNQ?si=FmN_x5UKHH2kpGpK" target="_blank" style="text-decoration: none;">
+            <a href="https://youtu.be/cvMeKFI4-3E?si=ABIJNl8gpLWLdsuZ" target="_blank" style="text-decoration: none;">
                 <img src="https://i.ytimg.com/vi/SKL20MFjoNQ/maxresdefault.jpg" alt="Focus Gambling Scene" style="width: 100%; max-width: 600px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.4);">
                 <div style="margin-top: 12px;">
                     <h3 style="color: #ff6b6b; margin: 8px 0; font-size: 18px; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">
