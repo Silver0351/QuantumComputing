@@ -1,0 +1,96 @@
+{
+  "configuration_name": "Palindromic Bookend Configuration",
+  "ending_pattern": "1/181/8/151/20/540/12321/696/969/369/181/8/1/5/1/3/6/8/1/8/1/18",
+  "basic_metrics": {
+    "length": 163,
+    "dr_sum": 783,
+    "overall_dr": 9,
+    "final_dr": 9
+  },
+  "palindromic_analysis": {
+    "palindromic_count": 4,
+    "palindromic_density": 0.19047619047619047,
+    "has_flutterbeat": true,
+    "has_palindromic_core": true,
+    "tesla_sequence_present": true,
+    "palindromic_sections": [
+      [
+        9,
+        12,
+        [
+          1,
+          8,
+          1
+        ]
+      ],
+      [
+        11,
+        14,
+        [
+          1,
+          5,
+          1
+        ]
+      ],
+      [
+        16,
+        19,
+        [
+          8,
+          1,
+          8
+        ]
+      ],
+      [
+        17,
+        20,
+        [
+          1,
+          8,
+          1
+        ]
+      ]
+    ]
+  },
+  "oscillation_dynamics": {
+    "oscillation_type": "FLUTTERBEAT_AMPLIFICATION",
+    "base_frequency": 8.5,
+    "amplitude_mod": 1.25,
+    "phase_coherence": 0.88,
+    "forward_pressure": 1.716666666666667,
+    "back_pressure": 0.7228148148148148,
+    "avg_transition": 4.888888888888889,
+    "transition_variance": 4.987654320987654
+  },
+  "oam_multiplexing": {
+    "total_modes": 12,
+    "switching_rate": 8.5,
+    "bandwidth_per_mode": 425,
+    "total_bandwidth": 5100,
+    "momentum_transfer": 1.510666666666667,
+    "vortex_stability": 0.6380246913580248
+  },
+  "standing_wave_coupling": {
+    "wave_type": "RAPID_AMPLITUDE_MODULATION",
+    "amplitude_enhancement": 1.25,
+    "node_stability": 0.88,
+    "antinode_intensity": 2.145833333333334,
+    "triple_coupling_factor": 1.16295012603529,
+    "phase_lock_strength": 0.5873909465020576
+  },
+  "performance_metrics": {
+    "base_performance": 102.0,
+    "palindromic_bonus": 1.9047619047619047,
+    "oscillation_bonus": 1.25,
+    "coherence_bonus": 1.76,
+    "oam_bonus": 4.800000000000001,
+    "bandwidth_bonus": 5.1,
+    "coupling_bonus": 1.629501260352899,
+    "stability_bonus": 1.32,
+    "flutterbeat_bonus": 3.0,
+    "perfect_dr_bonus": 2.0,
+    "total_performance": 124.76426316511478,
+    "rating": "TRANSCENDENT+"
+  },
+  "timestamp": "2025-07-06T10:58:29.526694"
+}
