@@ -1,0 +1,254 @@
+{
+  "validation_results": {
+    "direct_matches": {
+      "completion_1_vs_scaled_synodic": {
+        "odds_ratio": 170.99999999999997,
+        "confidence_interval": [
+          0.0025437865236542963,
+          11495068.366819382
+        ],
+        "relative_difference": 0.010312562837369133,
+        "is_significant": true,
+        "strength": "Very Strong",
+        "p_value": 0.0
+      },
+      "completion_2_vs_scaled_synodic": {
+        "odds_ratio": 170.99999999999997,
+        "confidence_interval": [
+          0.0025437865236542963,
+          11495068.366819382
+        ],
+        "relative_difference": 0.011655303577817232,
+        "is_significant": true,
+        "strength": "Very Strong",
+        "p_value": 0.0
+      },
+      "remainder_1_vs_rotational_ratio": {
+        "odds_ratio": 0.2592592592592592,
+        "confidence_interval": [
+          0.00010529405151380654,
+          638.3586018897402
+        ],
+        "relative_difference": 0.10174500701550582,
+        "is_significant": false,
+        "strength": "None",
+        "p_value": 0.5
+      },
+      "remainder_2_vs_rotational_ratio": {
+        "odds_ratio": 0.2592592592592592,
+        "confidence_interval": [
+          0.00010529405151380654,
+          638.3586018897402
+        ],
+        "relative_difference": 0.018098788312314616,
+        "is_significant": false,
+        "strength": "None",
+        "p_value": 0.5
+      },
+      "back_pressure_vs_lunar_scaled": {
+        "odds_ratio": 170.99999999999997,
+        "confidence_interval": [
+          0.0025437865236542963,
+          11495068.366819382
+        ],
+        "relative_difference": 0.0007855028705629053,
+        "is_significant": true,
+        "strength": "Very Strong",
+        "p_value": 0.0
+      },
+      "forward_pressure_vs_orbital_log": {
+        "odds_ratio": 170.99999999999997,
+        "confidence_interval": [
+          0.0025437865236542963,
+          11495068.366819382
+        ],
+        "relative_difference": 0.05044048621066377,
+        "is_significant": true,
+        "strength": "Very Strong",
+        "p_value": 0.0
+      }
+    },
+    "derived_relationships": {
+      "golden_ratio_target_vs_empirical_1": {
+        "odds_ratio": 0.2592592592592592,
+        "confidence_interval": [
+          0.00010529405151380654,
+          638.3586018897402
+        ],
+        "relative_difference": 0.34498836705498004,
+        "is_significant": false,
+        "strength": "None",
+        "p_value": 0.5
+      },
+      "golden_ratio_target_vs_empirical_2": {
+        "odds_ratio": 0.2592592592592592,
+        "confidence_interval": [
+          0.00010529405151380654,
+          638.3586018897402
+        ],
+        "relative_difference": 0.344804196915534,
+        "is_significant": false,
+        "strength": "None",
+        "p_value": 0.5
+      },
+      "golden_ratio_target_vs_empirical_3": {
+        "odds_ratio": 170.99999999999997,
+        "confidence_interval": [
+          0.0025437865236542963,
+          11495068.366819382
+        ],
+        "relative_difference": 0.013329511267967014,
+        "is_significant": true,
+        "strength": "Very Strong",
+        "p_value": 0.0
+      },
+      "time_dilation_vs_empirical_1": {
+        "odds_ratio": 170.99999999999997,
+        "confidence_interval": [
+          0.0025437865236542963,
+          11495068.366819382
+        ],
+        "relative_difference": 0.0008727399924047291,
+        "is_significant": true,
+        "strength": "Very Strong",
+        "p_value": 0.0
+      },
+      "time_dilation_vs_empirical_2": {
+        "odds_ratio": 170.99999999999997,
+        "confidence_interval": [
+          0.0025437865236542963,
+          11495068.366819382
+        ],
+        "relative_difference": 0.00026022538543266907,
+        "is_significant": true,
+        "strength": "Very Strong",
+        "p_value": 0.0
+      },
+      "time_dilation_vs_empirical_3": {
+        "odds_ratio": 170.99999999999997,
+        "confidence_interval": [
+          0.0025437865236542963,
+          11495068.366819382
+        ],
+        "relative_difference": 0.04623751158819859,
+        "is_significant": true,
+        "strength": "Very Strong",
+        "p_value": 0.0
+      },
+      "recursive_symmetry": {
+        "odds_ratio": 170.99999999999997,
+        "confidence_interval": [
+          0.0025437865236542963,
+          11495068.366819382
+        ],
+        "relative_difference": 2.6561986203584658e-15,
+        "is_significant": true,
+        "strength": "Very Strong",
+        "p_value": 0.0
+      }
+    },
+    "scaling_relationships": {
+      "completion_1_times_synodic": {
+        "odds_ratio": 170.99999999999997,
+        "confidence_interval": [
+          0.0025437865236542963,
+          11495068.366819382
+        ],
+        "relative_difference": 0.0002316541532630618,
+        "is_significant": true,
+        "strength": "Very Strong",
+        "p_value": 0.0
+      },
+      "back_pressure_times_lunar_months": {
+        "odds_ratio": 170.99999999999997,
+        "confidence_interval": [
+          0.0025437865236542963,
+          11495068.366819382
+        ],
+        "relative_difference": 4.3849107409901726e-05,
+        "is_significant": true,
+        "strength": "Very Strong",
+        "p_value": 0.0
+      },
+      "pressure_product_vs_synodic": {
+        "odds_ratio": 0.2592592592592592,
+        "confidence_interval": [
+          0.00010529405151380654,
+          638.3586018897402
+        ],
+        "relative_difference": 0.1902646841433013,
+        "is_significant": false,
+        "strength": "None",
+        "p_value": 0.5
+      },
+      "golden_times_back_pressure": {
+        "odds_ratio": 170.99999999999997,
+        "confidence_interval": [
+          0.0025437865236542963,
+          11495068.366819382
+        ],
+        "relative_difference": 0.00012390566037746162,
+        "is_significant": true,
+        "strength": "Very Strong",
+        "p_value": 0.0
+      },
+      "completion_plus_remainder_unity": {
+        "odds_ratio": 170.99999999999997,
+        "confidence_interval": [
+          0.0025437865236542963,
+          11495068.366819382
+        ],
+        "relative_difference": 0.0,
+        "is_significant": true,
+        "strength": "Very Strong",
+        "p_value": 0.0
+      },
+      "pressure_sum_vs_time_dilation": {
+        "odds_ratio": 0.2592592592592592,
+        "confidence_interval": [
+          0.00010529405151380654,
+          638.3586018897402
+        ],
+        "relative_difference": 0.0348084971481603,
+        "is_significant": false,
+        "strength": "None",
+        "p_value": 0.5
+      }
+    }
+  },
+  "overall_score": {
+    "validation_score": 7947.368421052632,
+    "total_tests": 19,
+    "significant_tests": 13,
+    "significance_rate": 0.6842105263157895,
+    "mean_odds_ratio": 117.08187134502923,
+    "strong_associations": 13,
+    "strong_association_rate": 0.6842105263157895,
+    "interpretation": "Extremely Strong Validation"
+  },
+  "theoretical_values": {
+    "completion_1": 0.9827958,
+    "completion_2": 0.98410197,
+    "remainder_1": 0.0172042,
+    "remainder_2": 0.01589803,
+    "forward_pressure": 1.715328540659,
+    "back_pressure": 0.75,
+    "time_dilation": 2.382400750915,
+    "golden_ratio_target": 1.06013134
+  },
+  "empirical_values": {
+    "orbital_speed_ms": 29784.752,
+    "rotational_speed_ms": 465.10114,
+    "orbital_vs_rotational": 64.03930127,
+    "rotational_vs_orbital": 0.01561541,
+    "days_per_year": 366.25640195,
+    "lunar_months_per_year": 13.3687471,
+    "synodic_vs_sidereal_month": 1.08084901,
+    "sidereal_day_seconds": 86164.0905,
+    "year_seconds": 31558149.7635456,
+    "lunar_month_seconds": 2360591.424,
+    "earth_radius_m": 6378137.0,
+    "orbital_radius_m": 149597870700,
+    "moon_distance_m": 384400000
+  }
+}
