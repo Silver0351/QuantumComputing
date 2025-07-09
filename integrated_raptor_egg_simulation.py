@@ -851,8 +851,9 @@ class IntegratedRaptorEggSimulator:
                 'average_accuracy': config_summary['average_accuracy']
             }
             
-            if config_summary['system_performance_score'] > best_score:
-                best_score = config_summary['system_performance_score']
+            # Use peak power as primary comparison metric when performance scores are equal
+            if config_summary['peak_power_output'] > best_score:
+                best_score = config_summary['peak_power_output']
                 best_config = config_name
         
         summary['best_overall'] = best_config
