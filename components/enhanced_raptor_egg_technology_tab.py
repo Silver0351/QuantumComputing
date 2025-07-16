@@ -852,7 +852,7 @@ class EnhancedRaptorEggTechnologyTab:
                 
                 with col1:
                     st.markdown(f"**Navigate to:** `{concept_data['location']}`")
-                    if st.button(f"Go to {concept_name}", key=f"nav_{concept_name.lower().replace(' ', '_')}", 
+                    if st.button(f"Go to {concept_name}", key=f"nav_math_{concept_name.lower().replace(' ', '_')}", 
                                help=f"Navigate to the {concept_name} tab for detailed exploration"):
                         st.session_state.active_tab = concept_data['location']
                         st.success(f"Navigating to {concept_name}")
@@ -903,7 +903,7 @@ class EnhancedRaptorEggTechnologyTab:
                 
                 with col1:
                     st.markdown(f"**Navigate to:** `{concept_data['location']}`")
-                    if st.button(f"Go to {concept_name}", key=f"nav_{concept_name.lower().replace(' ', '_')}", 
+                    if st.button(f"Go to {concept_name}", key=f"nav_energy_{concept_name.lower().replace(' ', '_')}", 
                                help=f"Navigate to the {concept_name} tab for detailed exploration"):
                         st.session_state.active_tab = concept_data['location']
                         st.success(f"Navigating to {concept_name}")
@@ -954,7 +954,7 @@ class EnhancedRaptorEggTechnologyTab:
                 
                 with col1:
                     st.markdown(f"**Navigate to:** `{concept_data['location']}`")
-                    if st.button(f"Go to {concept_name}", key=f"nav_{concept_name.lower().replace(' ', '_')}", 
+                    if st.button(f"Go to {concept_name}", key=f"nav_quantum_{concept_name.lower().replace(' ', '_')}", 
                                help=f"Navigate to the {concept_name} tab for detailed exploration"):
                         st.session_state.active_tab = concept_data['location']
                         st.success(f"Navigating to {concept_name}")
@@ -1005,7 +1005,7 @@ class EnhancedRaptorEggTechnologyTab:
                 
                 with col1:
                     st.markdown(f"**Navigate to:** `{concept_data['location']}`")
-                    if st.button(f"Go to {concept_name}", key=f"nav_{concept_name.lower().replace(' ', '_')}", 
+                    if st.button(f"Go to {concept_name}", key=f"nav_circuit_{concept_name.lower().replace(' ', '_')}", 
                                help=f"Navigate to the {concept_name} tab for detailed exploration"):
                         st.session_state.active_tab = concept_data['location']
                         st.success(f"Navigating to {concept_name}")
@@ -1056,7 +1056,7 @@ class EnhancedRaptorEggTechnologyTab:
                 
                 with col1:
                     st.markdown(f"**Navigate to:** `{concept_data['location']}`")
-                    if st.button(f"Go to {concept_name}", key=f"nav_{concept_name.lower().replace(' ', '_')}", 
+                    if st.button(f"Go to {concept_name}", key=f"nav_opt_{concept_name.lower().replace(' ', '_')}", 
                                help=f"Navigate to the {concept_name} tab for detailed exploration"):
                         st.session_state.active_tab = concept_data['location']
                         st.success(f"Navigating to {concept_name}")

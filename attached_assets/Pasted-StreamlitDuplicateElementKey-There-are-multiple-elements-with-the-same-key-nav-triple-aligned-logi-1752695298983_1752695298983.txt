@@ -1,0 +1,25 @@
+StreamlitDuplicateElementKey: There are multiple elements with the same key='nav_triple_aligned_logic'. To fix this, please make sure that the key argument is unique for each element you create.
+Traceback:
+
+File "/home/runner/workspace/main.py", line 1779, in main
+    render_enhanced_raptor_egg_technology_tab()
+File "/home/runner/workspace/components/enhanced_raptor_egg_technology_tab.py", line 1155, in render_enhanced_raptor_egg_technology_tab
+    tab.render_enhanced_raptor_egg_tab()
+File "/home/runner/workspace/components/enhanced_raptor_egg_technology_tab.py", line 177, in render_enhanced_raptor_egg_tab
+    self._render_concept_implementation_reference()
+File "/home/runner/workspace/components/enhanced_raptor_egg_technology_tab.py", line 906, in _render_concept_implementation_reference
+    if st.button(f"Go to {concept_name}", key=f"nav_{concept_name.lower().replace(' ', '_')}",
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/streamlit/runtime/metrics_util.py", line 410, in wrapped_func
+    result = non_optional_func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/streamlit/elements/widgets/button.py", line 243, in button
+    return self.dg._button(
+           ^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/streamlit/elements/widgets/button.py", line 925, in _button
+    element_id = compute_and_register_element_id(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/streamlit/elements/lib/utils.py", line 225, in compute_and_register_element_id
+    _register_element_id(ctx, element_type, element_id)
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/streamlit/elements/lib/utils.py", line 126, in _register_element_id
+    raise StreamlitDuplicateElementKey(user_key)
