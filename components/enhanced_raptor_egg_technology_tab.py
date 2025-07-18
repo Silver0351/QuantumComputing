@@ -1622,12 +1622,79 @@ class EnhancedRaptorEggTechnologyTab:
                         mime="text/x-python"
                     )
             
-        # Add note about additional files
+        # Add section for additional files
+        st.markdown("---")
+        st.markdown("### 📁 Additional Implementation Files")
+        
+        add_cols = st.columns(2)
+        
+        with add_cols[0]:
+            st.markdown("**classical_quantum_bridge.py**")
+            st.markdown("Quantum-classical coupling interface for bridging quantum and classical domains")
+            if os.path.exists("classical_quantum_bridge.py"):
+                with open("classical_quantum_bridge.py", "r") as f:
+                    st.download_button(
+                        label="📥 Download classical_quantum_bridge.py",
+                        data=f.read(),
+                        file_name="classical_quantum_bridge.py",
+                        mime="text/x-python"
+                    )
+            
+            st.markdown("**components/enhanced_raptor_egg_technology_tab.py**")
+            st.markdown("UI implementation for this Enhanced Raptor Egg Technology interface")
+            if os.path.exists("components/enhanced_raptor_egg_technology_tab.py"):
+                with open("components/enhanced_raptor_egg_technology_tab.py", "r") as f:
+                    st.download_button(
+                        label="📥 Download enhanced_raptor_egg_technology_tab.py",
+                        data=f.read(),
+                        file_name="enhanced_raptor_egg_technology_tab.py",
+                        mime="text/x-python"
+                    )
+        
+        with add_cols[1]:
+            st.markdown("**JSON Validation Results**")
+            st.markdown("Various result files containing validation data and optimization history")
+            
+            # Check for common JSON result files
+            json_files = [
+                "advanced_optimization_validation_report_20250716_175913.json",
+                "enhanced_raptor_egg_results.json",
+                "stress_energy_validation_results.json",
+                "tesla_optimization_results.json"
+            ]
+            
+            found_json = False
+            for json_file in json_files:
+                if os.path.exists(json_file):
+                    found_json = True
+                    with open(json_file, "r") as f:
+                        st.download_button(
+                            label=f"📥 Download {json_file}",
+                            data=f.read(),
+                            file_name=json_file,
+                            mime="application/json"
+                        )
+            
+            if not found_json:
+                # Try to find any JSON files in results directories
+                result_dirs = ["results", "validation_results", "tesla_analysis_results"]
+                for dir_path in result_dirs:
+                    if os.path.exists(dir_path):
+                        json_files_in_dir = [f for f in os.listdir(dir_path) if f.endswith('.json')]
+                        for json_file in json_files_in_dir[:3]:  # Limit to first 3 files
+                            file_path = os.path.join(dir_path, json_file)
+                            with open(file_path, "r") as f:
+                                st.download_button(
+                                    label=f"📥 Download {json_file}",
+                                    data=f.read(),
+                                    file_name=json_file,
+                                    mime="application/json"
+                                )
+        
         st.info("""
-        **📁 Additional Files**: The complete implementation also includes:
-        - classical_quantum_bridge.py - Quantum-classical coupling interface
-        - components/enhanced_raptor_egg_technology_tab.py - UI implementation
-        - Various result files in JSON format containing validation data
+        **💡 Note**: These files form a complete implementation ecosystem. The primary validation files contain 
+        the core algorithms, while additional files provide UI integration, quantum-classical bridging, and 
+        comprehensive validation data from multiple optimization runs.
         """)
         
         # Mathematical Concepts and Methods
