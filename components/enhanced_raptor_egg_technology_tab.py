@@ -144,6 +144,46 @@ class EnhancedRaptorEggTechnologyTab:
         excellent safety margins and operational stability.
         """)
         
+        # Add custom CSS to make tabs scrollable
+        st.markdown("""
+        <style>
+        /* Make the tab container scrollable */
+        div[data-testid="stTabs"] > div[role="tablist"] {
+            overflow-x: auto;
+            overflow-y: hidden;
+            display: flex;
+            white-space: nowrap;
+            max-width: 100%;
+            scrollbar-width: thin;
+            scrollbar-color: #888 #f1f1f1;
+        }
+        
+        /* Webkit scrollbar styling */
+        div[data-testid="stTabs"] > div[role="tablist"]::-webkit-scrollbar {
+            height: 8px;
+        }
+        
+        div[data-testid="stTabs"] > div[role="tablist"]::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+        
+        div[data-testid="stTabs"] > div[role="tablist"]::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        
+        div[data-testid="stTabs"] > div[role="tablist"]::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        
+        /* Ensure tabs don't wrap */
+        div[data-testid="stTabs"] button[role="tab"] {
+            flex-shrink: 0;
+        }
+        </style>
+        """, unsafe_allow_html=True)
+        
         # Create comprehensive sub-tabs
         tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs([
             "🔬 Mathematical Framework",
