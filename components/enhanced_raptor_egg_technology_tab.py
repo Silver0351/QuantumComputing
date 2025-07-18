@@ -10,6 +10,7 @@ import plotly.express as px
 from plotly.subplots import make_subplots
 import pandas as pd
 import json
+import os
 from datetime import datetime
 
 class EnhancedRaptorEggTechnologyTab:
@@ -1521,41 +1522,113 @@ class EnhancedRaptorEggTechnologyTab:
         
         with sim_files_col1:
             st.info("**Primary Validation Files**")
+            
+            # File 1: stress_energy_tensor_optimization.py
+            st.markdown("**1. stress_energy_tensor_optimization.py**")
             st.markdown("""
-            1. **stress_energy_tensor_optimization.py**
-               - Core stress-energy tensor mathematics
-               - Conservation law enforcement
-               - Optimization algorithms
-               
-            2. **triple_validation_stress_energy.py**
-               - XAI Grok validation framework
-               - Mathematical consistency checks
-               - Quantum-classical bridge validation
-               
-            3. **refined_tensor_optimization_validation.py**
-               - Parameter refinement algorithms
-               - Convergence validation
-               - Stability analysis
+            - Core stress-energy tensor mathematics
+            - Conservation law enforcement
+            - Optimization algorithms
             """)
+            if os.path.exists("stress_energy_tensor_optimization.py"):
+                with open("stress_energy_tensor_optimization.py", "r") as f:
+                    st.download_button(
+                        label="📥 Download stress_energy_tensor_optimization.py",
+                        data=f.read(),
+                        file_name="stress_energy_tensor_optimization.py",
+                        mime="text/x-python"
+                    )
+            
+            # File 2: triple_validation_stress_energy.py
+            st.markdown("**2. triple_validation_stress_energy.py**")
+            st.markdown("""
+            - XAI Grok validation framework
+            - Mathematical consistency checks
+            - Quantum-classical bridge validation
+            """)
+            if os.path.exists("triple_validation_stress_energy.py"):
+                with open("triple_validation_stress_energy.py", "r") as f:
+                    st.download_button(
+                        label="📥 Download triple_validation_stress_energy.py",
+                        data=f.read(),
+                        file_name="triple_validation_stress_energy.py",
+                        mime="text/x-python"
+                    )
+            
+            # File 3: refined_tensor_optimization_validation.py
+            st.markdown("**3. refined_tensor_optimization_validation.py**")
+            st.markdown("""
+            - Parameter refinement algorithms
+            - Convergence validation
+            - Stability analysis
+            """)
+            if os.path.exists("refined_tensor_optimization_validation.py"):
+                with open("refined_tensor_optimization_validation.py", "r") as f:
+                    st.download_button(
+                        label="📥 Download refined_tensor_optimization_validation.py",
+                        data=f.read(),
+                        file_name="refined_tensor_optimization_validation.py",
+                        mime="text/x-python"
+                    )
         
         with sim_files_col2:
             st.info("**Supporting Implementation Files**")
+            
+            # File 4: enhanced_raptor_egg_integrated_simulation.py
+            st.markdown("**4. enhanced_raptor_egg_integrated_simulation.py**")
             st.markdown("""
-            4. **enhanced_raptor_egg_integrated_simulation.py**
-               - Integrated system simulation
-               - Multi-component coupling
-               - Real-time optimization
-               
-            5. **parameter_audit_analysis.py**
-               - Parameter tracking and auditing
-               - Historical optimization paths
-               - Sensitivity analysis
-               
-            6. **tensor_decomposition_optimization.py**
-               - CP decomposition implementation
-               - Tensor Train compression
-               - EMD analysis framework
+            - Integrated system simulation
+            - Multi-component coupling
+            - Real-time optimization
             """)
+            if os.path.exists("enhanced_raptor_egg_integrated_simulation.py"):
+                with open("enhanced_raptor_egg_integrated_simulation.py", "r") as f:
+                    st.download_button(
+                        label="📥 Download enhanced_raptor_egg_integrated_simulation.py",
+                        data=f.read(),
+                        file_name="enhanced_raptor_egg_integrated_simulation.py",
+                        mime="text/x-python"
+                    )
+            
+            # File 5: parameter_audit_analysis.py
+            st.markdown("**5. parameter_audit_analysis.py**")
+            st.markdown("""
+            - Parameter tracking and auditing
+            - Historical optimization paths
+            - Sensitivity analysis
+            """)
+            if os.path.exists("parameter_audit_analysis.py"):
+                with open("parameter_audit_analysis.py", "r") as f:
+                    st.download_button(
+                        label="📥 Download parameter_audit_analysis.py",
+                        data=f.read(),
+                        file_name="parameter_audit_analysis.py",
+                        mime="text/x-python"
+                    )
+            
+            # File 6: tensor_decomposition_optimization.py
+            st.markdown("**6. tensor_decomposition_optimization.py**")
+            st.markdown("""
+            - CP decomposition implementation
+            - Tensor Train compression
+            - EMD analysis framework
+            """)
+            if os.path.exists("tensor_decomposition_optimization.py"):
+                with open("tensor_decomposition_optimization.py", "r") as f:
+                    st.download_button(
+                        label="📥 Download tensor_decomposition_optimization.py",
+                        data=f.read(),
+                        file_name="tensor_decomposition_optimization.py",
+                        mime="text/x-python"
+                    )
+            
+        # Add note about additional files
+        st.info("""
+        **📁 Additional Files**: The complete implementation also includes:
+        - classical_quantum_bridge.py - Quantum-classical coupling interface
+        - components/enhanced_raptor_egg_technology_tab.py - UI implementation
+        - Various result files in JSON format containing validation data
+        """)
         
         # Mathematical Concepts and Methods
         st.markdown("### 🧮 Mathematical Concepts & Methods")
