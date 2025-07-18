@@ -1408,12 +1408,12 @@ class EnhancedRaptorEggTechnologyTab:
         validation_cols = st.columns(3)
         
         with validation_cols[0]:
-            st.success("**XAI Grok Validation (Spanish)**")
+            st.success("**XAI Grok Validation**")
             st.markdown("""
             The XAI validation confirmed:
-            - "perfectamente con la conservación de energía-momento"
-            - "correctamente balanceados para evitar sobreproducción"
-            - "la salida de 1,197.8 MW es físicamente realizable"
+            - "Perfectly compliant with energy-momentum conservation"
+            - "Correctly balanced to avoid overproduction"
+            - "The output of 1,197.8 MW is physically realizable"
             
             All mathematical principles and conservation laws were validated as sound.
             """)
