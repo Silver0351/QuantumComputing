@@ -1217,10 +1217,12 @@ class EnhancedRaptorEggTechnologyTab:
         col1, col2, col3 = st.columns(3)
         
         with col1:
+            st.metric("Energy Input Required", "868.5 MW", "Baseline input energy")
             st.metric("Target Achievement", "99.8%", "1,197.8 MW of 1,200 MW")
             st.metric("Conservation Factor", "1.000", "Perfect energy preservation")
         
         with col2:
+            st.metric("Amplification Factor", "1.379x", "329.3 MW gain")
             st.metric("Oscillation Control", "±10.0%", "Tightened from ±45.45%")
             st.metric("Operating Range", "1,078-1,318 MW", "±119.8 MW variance")
         
