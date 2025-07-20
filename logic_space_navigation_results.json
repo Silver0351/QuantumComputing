@@ -1,0 +1,46 @@
+{
+  "timestamp": 1752989653.8737814,
+  "simulations": {
+    "3SAT": {
+      "success": false,
+      "steps": 200,
+      "solution": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified": false
+    },
+    "factorization": {
+      "N": 323,
+      "factors": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "correct": false
+    },
+    "TSP": {
+      "n_cities": 5,
+      "quality": "suboptimal"
+    }
+  },
+  "analysis": {
+    "total_flux_events": 71,
+    "door_traversals": 467
+  },
+  "validation": {
+    "mathematical": 0.502104509032546,
+    "energy": 0.3916799893418599,
+    "pattern": 0.6187446128014149,
+    "overall": 0.5041763703919403
+  },
+  "improvements": {
+    "vs_3d_geometric": 130.5376360019346,
+    "vs_original": 9.842346490618798
+  }
+}
