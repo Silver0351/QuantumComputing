@@ -1,0 +1,42 @@
+{
+  "timestamp": "2025-07-20T04:56:35.670497",
+  "location": [
+    37.7749,
+    -122.4194,
+    10
+  ],
+  "simulations": {
+    "3SAT": {
+      "solution": [
+        1,
+        0,
+        0
+      ],
+      "checks": 20,
+      "flips": 0
+    },
+    "factorization": {
+      "N": 323,
+      "factors": [
+        null,
+        null
+      ],
+      "success": false
+    },
+    "TSP": {
+      "route": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "distance": 4.414213562373095
+    }
+  },
+  "scores": {
+    "mathematical": 0.45,
+    "energy": -0.011549573268362132,
+    "overall": 0.21922521336581893
+  }
+}
