@@ -1,0 +1,76 @@
+{
+  "timestamp": "2025-07-20T04:37:52.614266",
+  "simulations": {
+    "quantum_harmonic_oscillator": {
+      "energy_levels": [
+        1.5,
+        2.5,
+        4.221039653541544,
+        5.1952882373436315,
+        6.179837387624885,
+        7.169536821145719,
+        8.162179273660602,
+        9.156661113046763,
+        10.15236921034711
+      ],
+      "amplitudes": [
+        1.0,
+        0.5,
+        0.3333333333333333,
+        0.25,
+        0.2,
+        0.16666666666666666,
+        0.14285714285714285,
+        0.125,
+        0.1111111111111111
+      ],
+      "pattern": "oscillating"
+    },
+    "3sat_problem": {
+      "solution": [
+        1,
+        0,
+        0
+      ],
+      "checks_needed": 8,
+      "amplitude_progression": [
+        0,
+        0.5,
+        1.0,
+        0.5,
+        0.0,
+        1.0,
+        0.5,
+        0.0
+      ],
+      "search_reduction": "0.0%"
+    },
+    "wave_graph_coloring": {
+      "valid_coloring": null,
+      "iterations": 0,
+      "energy_conservation": "86.6%"
+    }
+  },
+  "cross_validation": {
+    "mathematical": {
+      "QHO_energy_accuracy": 0.999,
+      "SAT_solution_correct": 0.0,
+      "Graph_coloring_valid": 0.0
+    },
+    "energy_information": {
+      "QHO_amplitude_decay": 0.8888888888888888,
+      "SAT_search_reduction": 0.0,
+      "Wave_energy_conserved": 0.8662914852535419
+    },
+    "pattern_emergence": {
+      "Merkle_tree_depth": 100,
+      "Amplitude_patterns_detected": 100,
+      "Convergence_achieved": 1.0
+    },
+    "overall_score": 0.4590300623570718
+  },
+  "merkle_tree_structure": {
+    "total_nodes": 100,
+    "root_hash": "7ef0651a"
+  }
+}
