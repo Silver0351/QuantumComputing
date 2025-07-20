@@ -1,0 +1,54 @@
+{
+  "3-SAT": {
+    "success": true,
+    "steps": 8,
+    "solution": [
+      0,
+      1,
+      1
+    ],
+    "analysis": {
+      "flux_inversions": 3,
+      "breathing_cycles": 0.875,
+      "avg_gradient": 0.0
+    }
+  },
+  "FACTORIZATION": {
+    "success": true,
+    "steps": 1,
+    "factors": [
+      17,
+      19
+    ],
+    "product": 323,
+    "analysis": {
+      "flux_inversions": 1,
+      "breathing_cycles": 0.0,
+      "avg_gradient": 0.0
+    }
+  },
+  "TSP": {
+    "success": false,
+    "steps": 2000,
+    "tour": [
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "distance": 8,
+    "valid": true,
+    "analysis": {
+      "flux_inversions": 750,
+      "breathing_cycles": 249.875,
+      "avg_gradient": 1.3225440000000004,
+      "operation_stats": {
+        "2-opt": 750,
+        "Or-opt": 750,
+        "3-opt": 500,
+        "accepted": 1027
+      }
+    }
+  }
+}
