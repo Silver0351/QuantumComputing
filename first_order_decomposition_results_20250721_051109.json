@@ -1,0 +1,38 @@
+{
+  "3-SAT": {
+    "success": true,
+    "steps": 3,
+    "solution": [
+      1,
+      0,
+      0
+    ],
+    "final_energy": 4.0,
+    "flux_inversions": 2
+  },
+  "FACTORIZATION": {
+    "success": true,
+    "steps": 9,
+    "factors": [
+      19,
+      17
+    ],
+    "product": 323,
+    "final_energy": 2.8000000000000003,
+    "flux_inversions": 3
+  },
+  "TSP": {
+    "success": true,
+    "steps": 2000,
+    "tour": [
+      0
+    ],
+    "distance": 0,
+    "final_energy": 0,
+    "flux_inversions": 750,
+    "operation_counts": {
+      "accepted": 83,
+      "rejected": 1917
+    }
+  }
+}
