@@ -1,0 +1,56 @@
+{
+  "simulation_parameters": {
+    "phi_k": 1.379398,
+    "breathing_rate": 0.125,
+    "cosmic_baseline": 300,
+    "duration": 100
+  },
+  "final_metrics": {
+    "success": 0.0,
+    "improvement": 0.0,
+    "unique_states": 100,
+    "convergence_rate": 0.0
+  },
+  "pattern_summary": {
+    "successful_sequences": 0,
+    "oscillations_detected": 0,
+    "symmetries_found": 10,
+    "breakthrough_moments": 0
+  },
+  "dimensional_insights": {
+    "matrix": {
+      "eigenvalue_range": [
+        0.0,
+        22.70330361908735
+      ]
+    },
+    "toroidal": {
+      "avg_energy_wells": 1.87
+    },
+    "bloch": {
+      "final_centroid": [
+        -0.3252143314918992,
+        0.0,
+        0.3236960306482966
+      ]
+    },
+    "kaleidoscope": {
+      "max_symmetries": 1
+    },
+    "tetryonic": {
+      "triangle_count": 84,
+      "max_area": 9.864304650505402e-08,
+      "mean_area": NaN,
+      "dominant_triangle": {
+        "vertices": [
+          0,
+          2,
+          3
+        ],
+        "area": NaN,
+        "perimeter": 4.792996689257131,
+        "aspect_ratio": 10.361004728695567
+      }
+    }
+  }
+}
