@@ -1,0 +1,66 @@
+{
+  "harmonic_optimization": {
+    "final_energy": 522.311522946647,
+    "target": 528,
+    "error": 5.68847705335304,
+    "success": 0.0,
+    "analysis": {
+      "total_steps": 500,
+      "rotations": 281,
+      "inversions": 219,
+      "rotation_inversion_ratio": 1.2772727272727273,
+      "resonances": 30,
+      "efficiency": 0.059880239520958084,
+      "phase_transitions": 463,
+      "phase_distribution": {
+        "warding": 0.43444444444444447,
+        "condensing": 0.28955555555555557,
+        "casting": 0.276
+      },
+      "final_gradient": 0.010773630782866467,
+      "gradient_convergence": 0.0007938551652400454
+    }
+  },
+  "wave_synthesis": {
+    "correlation": 0.2898611489434087,
+    "success": 0.0,
+    "analysis": {
+      "total_steps": 500,
+      "rotations": 158,
+      "inversions": 342,
+      "rotation_inversion_ratio": 0.4606413994169096,
+      "resonances": 4,
+      "efficiency": 0.007984031936127744,
+      "phase_transitions": 448,
+      "phase_distribution": {
+        "warding": 0.3864444444444444,
+        "condensing": 0.34955555555555556,
+        "casting": 0.264
+      },
+      "final_gradient": 0.8870256362191554,
+      "gradient_convergence": 0.7101388510565914
+    }
+  },
+  "resonance_matching": {
+    "matched_frequencies": 5,
+    "total_frequencies": 6,
+    "mean_error": 4.996707947964031,
+    "success": true,
+    "analysis": {
+      "total_steps": 115,
+      "rotations": 91,
+      "inversions": 24,
+      "rotation_inversion_ratio": 3.64,
+      "resonances": 19,
+      "efficiency": 0.16379310344827586,
+      "phase_transitions": 100,
+      "phase_distribution": {
+        "warding": 0.3323671497584541,
+        "condensing": 0.3342995169082126,
+        "casting": 0.3333333333333333
+      },
+      "final_gradient": 0.010901373130506991,
+      "gradient_convergence": 0.010901373130506991
+    }
+  }
+}
