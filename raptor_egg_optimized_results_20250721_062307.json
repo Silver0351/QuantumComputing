@@ -1,0 +1,98 @@
+{
+  "harmonic_optimization": {
+    "final_energy": 528.0518299296272,
+    "target": 528,
+    "error": 0.05182992962716071,
+    "success": 1.0,
+    "score": -0.05182992962716071,
+    "analysis": {
+      "problem_type": "HARMONIC_OPTIMIZATION",
+      "total_steps": 177,
+      "operations": {
+        "rotations": 106,
+        "inversions": 15,
+        "adjustments": 56,
+        "resonances": 72
+      },
+      "efficiency": 0.4044943820224719,
+      "phase_distribution": {
+        "warding": 0.42812303829252984,
+        "condensing": 0.3653483992467043,
+        "casting": 0.20652856246076584
+      },
+      "gradient_convergence": {
+        "initial": 1.0,
+        "final": 0.0012724280900805024,
+        "minimum": 0.0012724280900805024
+      },
+      "operation_distribution": {
+        "rotations": 0.5988700564971752,
+        "inversions": 0.0847457627118644,
+        "adjustments": 0.3163841807909605
+      }
+    }
+  },
+  "wave_synthesis": {
+    "correlation": 0.30324780196685136,
+    "success": 0.0,
+    "analysis": {
+      "problem_type": "WAVE_SYNTHESIS",
+      "total_steps": 500,
+      "operations": {
+        "rotations": 146,
+        "inversions": 184,
+        "adjustments": 170,
+        "resonances": 6
+      },
+      "efficiency": 0.011976047904191617,
+      "phase_distribution": {
+        "warding": 1.0,
+        "condensing": 0.0,
+        "casting": 0.0
+      },
+      "gradient_convergence": {
+        "initial": 0.7574664673693209,
+        "final": 0.9722077390874194,
+        "minimum": 0.6967521980331486
+      },
+      "operation_distribution": {
+        "rotations": 0.292,
+        "inversions": 0.368,
+        "adjustments": 0.34
+      }
+    }
+  },
+  "resonance_matching": {
+    "matched": 6,
+    "total": 6,
+    "mean_error": 2.386267399631317,
+    "success": true,
+    "score": -2.386267399631317,
+    "analysis": {
+      "problem_type": "RESONANCE_MATCHING",
+      "total_steps": 1,
+      "operations": {
+        "rotations": 0,
+        "inversions": 0,
+        "adjustments": 1,
+        "resonances": 1
+      },
+      "efficiency": 0.5,
+      "phase_distribution": {
+        "warding": 0.0,
+        "condensing": 0.0,
+        "casting": 1.0
+      },
+      "gradient_convergence": {
+        "initial": 0.009052414392338266,
+        "final": 0.009052414392338266,
+        "minimum": 0.009052414392338266
+      },
+      "operation_distribution": {
+        "rotations": 0.0,
+        "inversions": 0.0,
+        "adjustments": 1.0
+      }
+    }
+  }
+}
