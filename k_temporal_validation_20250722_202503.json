@@ -1,0 +1,291 @@
+{
+  "constants": {
+    "k_temporal": 1.173,
+    "phi": 1.618033988749895,
+    "phi_k_ratio": 1.3793981148762957,
+    "base_energy": 868.5
+  },
+  "validation_results": {
+    "stress_energy": [
+      {
+        "time": 0.0,
+        "evolution_factor": 1.0,
+        "T_00": 868.5,
+        "gradient": 0
+      },
+      {
+        "time": 0.033,
+        "evolution_factor": 1.1119815392293464,
+        "T_00": 965.7559668206874,
+        "gradient": 2945.76746583199
+      },
+      {
+        "time": 0.05,
+        "evolution_factor": 1.1744778051867544,
+        "T_00": 1020.0339738046962,
+        "gradient": 3027.4158458116303
+      },
+      {
+        "time": 0.066,
+        "evolution_factor": 1.2365029435868666,
+        "T_00": 1073.9028065051937,
+        "gradient": 3106.3275610271444
+      },
+      {
+        "time": 0.1,
+        "evolution_factor": 1.3793981148762957,
+        "T_00": 1198.0072627700629,
+        "gradient": 3280.9112807706592
+      },
+      {
+        "time": 0.133,
+        "evolution_factor": 1.5338652389902023,
+        "T_00": 1332.1619600629908,
+        "gradient": 3459.7385078609036
+      },
+      {
+        "time": 0.166,
+        "evolution_factor": 1.7056298294227143,
+        "T_00": 1481.3395068536274,
+        "gradient": 3648.312776066284
+      },
+      {
+        "time": 0.2,
+        "evolution_factor": 1.9027391593242784,
+        "T_00": 1652.5289598731358,
+        "gradient": 3853.3574800519873
+      }
+    ],
+    "klein_quartic": [
+      {
+        "time": 0.0,
+        "amplitude_factor": 1.0,
+        "H_value": 159.768,
+        "symmetry_preserved": false,
+        "mapped_energy": 825.9435,
+        "gradient_symmetry": 0,
+        "gradient_energy": 0
+      },
+      {
+        "time": 0.033,
+        "amplitude_factor": 1.1119815392293464,
+        "H_value": 177.6590665595942,
+        "symmetry_preserved": false,
+        "mapped_energy": 1021.281568986439,
+        "gradient_symmetry": 600.8785610277033,
+        "gradient_energy": 3106.327561027145
+      },
+      {
+        "time": 0.05,
+        "amplitude_factor": 1.1744778051867544,
+        "H_value": 187.64396997907738,
+        "symmetry_preserved": false,
+        "mapped_energy": 1139.3049068943299,
+        "gradient_symmetry": 634.649505088625,
+        "gradient_energy": 3280.9112807706597
+      },
+      {
+        "time": 0.066,
+        "amplitude_factor": 1.2365029435868666,
+        "H_value": 197.5536022909865,
+        "symmetry_preserved": false,
+        "mapped_energy": 1262.8176662827457,
+        "gradient_symmetry": 668.1658671815003,
+        "gradient_energy": 3454.1789026615056
+      },
+      {
+        "time": 0.1,
+        "amplitude_factor": 1.3793981148762957,
+        "H_value": 220.383678017556,
+        "symmetry_preserved": false,
+        "mapped_energy": 1571.5550408393522,
+        "gradient_symmetry": 745.3817577993482,
+        "gradient_energy": 3853.3574800519873
+      },
+      {
+        "time": 0.133,
+        "amplitude_factor": 1.5338652389902023,
+        "H_value": 245.06258150298666,
+        "symmetry_preserved": true,
+        "mapped_energy": 1943.232434006638,
+        "gradient_symmetry": 828.8507543511953,
+        "gradient_energy": 4284.862381869125
+      },
+      {
+        "time": 0.166,
+        "amplitude_factor": 1.7056298294227143,
+        "H_value": 272.5050665872082,
+        "symmetry_preserved": false,
+        "mapped_energy": 2402.8126247226783,
+        "gradient_symmetry": 921.6667376148469,
+        "gradient_energy": 4764.687866776753
+      },
+      {
+        "time": 0.2,
+        "amplitude_factor": 1.9027391593242784,
+        "H_value": 303.9968300069213,
+        "symmetry_preserved": true,
+        "mapped_energy": 2990.2593172385004,
+        "gradient_symmetry": 1028.1781915716006,
+        "gradient_energy": 5315.314043928185
+      }
+    ],
+    "tensor_decomposition": [
+      {
+        "time": 0.0,
+        "scaling_factor": 1.0,
+        "eigenvalues": [
+          1.0,
+          0.618,
+          0.382
+        ],
+        "eigenvalue_sum": 2.0,
+        "T_00_reconstructed": 868.8164813999999,
+        "gradient_\u03bb1": 0,
+        "gradient_energy": 0
+      },
+      {
+        "time": 0.033,
+        "scaling_factor": 1.1119815392293464,
+        "eigenvalues": [
+          1.1119815392293464,
+          0.6872045912437361,
+          0.42477694798561033
+        ],
+        "eigenvalue_sum": 2.223963078458693,
+        "T_00_reconstructed": 966.1078882949967,
+        "gradient_\u03bb1": 3.391787525425435,
+        "gradient_energy": 2945.76746583199
+      },
+      {
+        "time": 0.05,
+        "scaling_factor": 1.1744778051867544,
+        "eigenvalues": [
+          1.1744778051867544,
+          0.7258272836054142,
+          0.44865052158134017
+        ],
+        "eigenvalue_sum": 2.3489556103735088,
+        "T_00_reconstructed": 1020.4056741847504,
+        "gradient_\u03bb1": 3.485798325632275,
+        "gradient_energy": 3027.4158458116303
+      },
+      {
+        "time": 0.066,
+        "scaling_factor": 1.2365029435868666,
+        "eigenvalues": [
+          1.2365029435868666,
+          0.7641588191366836,
+          0.47234412445018303
+        ],
+        "eigenvalue_sum": 2.4730058871737333,
+        "T_00_reconstructed": 1074.2941366878842,
+        "gradient_\u03bb1": 3.5766581013553767,
+        "gradient_energy": 3106.3275610271444
+      },
+      {
+        "time": 0.1,
+        "scaling_factor": 1.3793981148762957,
+        "eigenvalues": [
+          1.3793981148762957,
+          0.8524680349935507,
+          0.526930079882745
+        ],
+        "eigenvalue_sum": 2.7587962297525914,
+        "T_00_reconstructed": 1198.443816616616,
+        "gradient_\u03bb1": 3.77767562552753,
+        "gradient_energy": 3280.9112807706592
+      },
+      {
+        "time": 0.133,
+        "scaling_factor": 1.5338652389902023,
+        "eigenvalues": [
+          1.5338652389902023,
+          0.947928717695945,
+          0.5859365212942573
+        ],
+        "eigenvalue_sum": 3.0677304779804047,
+        "T_00_reconstructed": 1332.6473998812376,
+        "gradient_\u03bb1": 3.9835791685214788,
+        "gradient_energy": 3459.7385078609036
+      },
+      {
+        "time": 0.166,
+        "scaling_factor": 1.7056298294227143,
+        "eigenvalues": [
+          1.7056298294227143,
+          1.0540792345832375,
+          0.6515505948394769
+        ],
+        "eigenvalue_sum": 3.4112596588454283,
+        "T_00_reconstructed": 1481.8793069699248,
+        "gradient_\u03bb1": 4.200705556783286,
+        "gradient_energy": 3648.312776066284
+      },
+      {
+        "time": 0.2,
+        "scaling_factor": 1.9027391593242784,
+        "eigenvalues": [
+          1.9027391593242784,
+          1.175892800462404,
+          0.7268463588618743
+        ],
+        "eigenvalue_sum": 3.8054783186485572,
+        "T_00_reconstructed": 1653.1311414261136,
+        "gradient_\u03bb1": 4.436796177377072,
+        "gradient_energy": 3853.3574800519873
+      }
+    ],
+    "cross_validation": {
+      "0.033": {
+        "energies": [
+          965.7559668206874,
+          970.9721320905552,
+          966.1078882949967
+        ],
+        "average": 967.6119957354131,
+        "max_deviation": 3.3601363551421173,
+        "deviation_percent": 0.34726071710058914,
+        "validated": true
+      },
+      "0.05": {
+        "energies": [
+          1020.0339738046962,
+          1083.1815124660377,
+          1020.4056741847504
+        ],
+        "average": 1041.2070534851614,
+        "max_deviation": 41.97445898087631,
+        "deviation_percent": 4.031326799062498,
+        "validated": false
+      },
+      "0.066": {
+        "energies": [
+          1073.9028065051937,
+          1200.6098994707877,
+          1074.2941366878842
+        ],
+        "average": 1116.268947554622,
+        "max_deviation": 84.34095191616575,
+        "deviation_percent": 7.55561212205437,
+        "validated": false
+      },
+      "0.1": {
+        "energies": [
+          1198.0072627700629,
+          1494.1385363645072,
+          1198.443816616616
+        ],
+        "average": 1296.8632052503954,
+        "max_deviation": 197.27533111411185,
+        "deviation_percent": 15.211730143583061,
+        "validated": false
+      }
+    }
+  },
+  "summary": {
+    "cross_validation_success": false,
+    "max_deviation_percent": 15.211730143583061,
+    "gradient_verified": 0.0
+  }
+}
