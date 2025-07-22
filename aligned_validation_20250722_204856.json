@@ -1,0 +1,159 @@
+{
+  "constants": {
+    "k_temporal": 1.173,
+    "phi": 1.618033988749895,
+    "phi_k_ratio": 1.3793981148762957,
+    "base_energy": 868.5,
+    "klein_sin_168": 0.951,
+    "klein_energy_base": 913.5
+  },
+  "validation_results": {
+    "stress_energy": [
+      {
+        "time": 0.0,
+        "evolution_factor": 1.0,
+        "T_00": 868.5,
+        "gradient": 0
+      },
+      {
+        "time": 0.033,
+        "evolution_factor": 1.1119815392293464,
+        "T_00": 965.7559668206874,
+        "gradient": 2945.76746583199
+      },
+      {
+        "time": 0.05,
+        "evolution_factor": 1.1744778051867544,
+        "T_00": 1020.0339738046962,
+        "gradient": 3027.4158458116303
+      },
+      {
+        "time": 0.066,
+        "evolution_factor": 1.2365029435868666,
+        "T_00": 1073.9028065051937,
+        "gradient": 3106.3275610271444
+      },
+      {
+        "time": 0.1,
+        "evolution_factor": 1.3793981148762957,
+        "T_00": 1198.0072627700629,
+        "gradient": 3280.9112807706592
+      }
+    ],
+    "klein_quartic": [
+      {
+        "time": 0.0,
+        "amplitude_factor": 1.0,
+        "H_value": 159.768,
+        "H_normalized": 0.951,
+        "mapped_energy": 868.7384999999999,
+        "gradient_energy": 0,
+        "symmetry_preserved": true
+      },
+      {
+        "time": 0.033,
+        "amplitude_factor": 1.1119815392293464,
+        "H_value": 177.6590665595942,
+        "H_normalized": 1.0574944438071083,
+        "mapped_energy": 966.0211744177934,
+        "gradient_energy": 327.23839285714286,
+        "symmetry_preserved": false
+      },
+      {
+        "time": 0.05,
+        "amplitude_factor": 1.1744778051867544,
+        "H_value": 187.64396997907738,
+        "H_normalized": 1.1169283927326035,
+        "mapped_energy": 1020.3140867612333,
+        "gradient_energy": 327.23839285714286,
+        "symmetry_preserved": true
+      },
+      {
+        "time": 0.066,
+        "amplitude_factor": 1.2365029435868666,
+        "H_value": 197.5536022909865,
+        "H_normalized": 1.1759142993511102,
+        "mapped_energy": 1074.1977124572393,
+        "gradient_energy": 327.23839285714286,
+        "symmetry_preserved": true
+      },
+      {
+        "time": 0.1,
+        "amplitude_factor": 1.3793981148762957,
+        "H_value": 220.383678017556,
+        "H_normalized": 1.3118076072473572,
+        "mapped_energy": 1198.3362492204608,
+        "gradient_energy": 327.23839285714286,
+        "symmetry_preserved": true
+      }
+    ],
+    "tensor_decomposition": [
+      {
+        "time": 0.0,
+        "scaling_factor": 1.0,
+        "eigenvalues": [
+          1.0,
+          0.618,
+          0.382
+        ],
+        "eigenvalue_sum": 2.0,
+        "energy_sum": 0.41944,
+        "T_00_reconstructed": 868.8164813999999,
+        "gradient_energy": 0
+      },
+      {
+        "time": 0.033,
+        "scaling_factor": 1.1119815392293464,
+        "eigenvalues": [
+          1.1119815392293464,
+          0.6872045912437361,
+          0.42477694798561033
+        ],
+        "eigenvalue_sum": 2.223963078458693,
+        "energy_sum": 0.46640953681435704,
+        "T_00_reconstructed": 966.1078882949967,
+        "gradient_energy": 294.57674658319905
+      },
+      {
+        "time": 0.05,
+        "scaling_factor": 1.1744778051867544,
+        "eigenvalues": [
+          1.1744778051867544,
+          0.7258272836054142,
+          0.44865052158134017
+        ],
+        "eigenvalue_sum": 2.3489556103735088,
+        "energy_sum": 0.49262297060753224,
+        "T_00_reconstructed": 1020.4056741847504,
+        "gradient_energy": 302.74158458116307
+      },
+      {
+        "time": 0.066,
+        "scaling_factor": 1.2365029435868666,
+        "eigenvalues": [
+          1.2365029435868666,
+          0.7641588191366836,
+          0.47234412445018303
+        ],
+        "eigenvalue_sum": 2.4730058871737333,
+        "energy_sum": 0.5186387946580754,
+        "T_00_reconstructed": 1074.2941366878842,
+        "gradient_energy": 310.6327561027145
+      },
+      {
+        "time": 0.1,
+        "scaling_factor": 1.3793981148762957,
+        "eigenvalues": [
+          1.3793981148762957,
+          0.8524680349935507,
+          0.526930079882745
+        ],
+        "eigenvalue_sum": 2.7587962297525914,
+        "energy_sum": 0.5785747453037134,
+        "T_00_reconstructed": 1198.9910552331974,
+        "gradient_energy": 328.091128077066
+      }
+    ]
+  },
+  "validation_passed": false
+}

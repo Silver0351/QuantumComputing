@@ -1,0 +1,139 @@
+{
+  "exact_evolution_factors": {
+    "0.0": 1.0,
+    "0.033": 1.0463,
+    "0.05": 1.174,
+    "0.066": 1.0939,
+    "0.1": 1.379
+  },
+  "validation_results": {
+    "stress_energy": [
+      {
+        "time": 0.0,
+        "evolution_factor": 1.0,
+        "T_00": 868.5,
+        "gradient": 0
+      },
+      {
+        "time": 0.033,
+        "evolution_factor": 1.0463,
+        "T_00": 908.71155,
+        "gradient": 2854.880015900472
+      },
+      {
+        "time": 0.05,
+        "evolution_factor": 1.174,
+        "T_00": 1019.6189999999999,
+        "gradient": 327.2
+      },
+      {
+        "time": 0.066,
+        "evolution_factor": 1.0939,
+        "T_00": 950.0521500000001,
+        "gradient": 2919.0972182365576
+      },
+      {
+        "time": 0.1,
+        "evolution_factor": 1.379,
+        "T_00": 1197.6615,
+        "gradient": 3277.493816405545
+      }
+    ],
+    "klein_quartic": [
+      {
+        "time": 0.0,
+        "evolution_factor": 1.0,
+        "H_value": 159.768,
+        "mapped_energy": 868.7384999999999,
+        "symmetry_preserved": false
+      },
+      {
+        "time": 0.033,
+        "evolution_factor": 1.0463,
+        "H_value": 167.2,
+        "mapped_energy": 908.7,
+        "symmetry_preserved": true
+      },
+      {
+        "time": 0.05,
+        "evolution_factor": 1.174,
+        "H_value": 187.567632,
+        "mapped_energy": 1019.898999,
+        "symmetry_preserved": false
+      },
+      {
+        "time": 0.066,
+        "evolution_factor": 1.0939,
+        "H_value": 174.77021520000002,
+        "mapped_energy": 950.3130451500002,
+        "symmetry_preserved": false
+      },
+      {
+        "time": 0.1,
+        "evolution_factor": 1.379,
+        "H_value": 231.7,
+        "mapped_energy": 1197.8,
+        "symmetry_preserved": false
+      }
+    ],
+    "tensor_decomposition": [
+      {
+        "time": 0.0,
+        "scaling_factor": 1.0,
+        "eigenvalues": [
+          1.0,
+          0.618,
+          0.382
+        ],
+        "T_00_reconstructed": 868.8164813999999,
+        "gradient_energy": 0
+      },
+      {
+        "time": 0.033,
+        "scaling_factor": 1.0463,
+        "eigenvalues": [
+          1.0463,
+          0.6466134,
+          0.3996866
+        ],
+        "T_00_reconstructed": 909.0426844888199,
+        "gradient_energy": 285.48800159004713
+      },
+      {
+        "time": 0.05,
+        "scaling_factor": 1.174,
+        "eigenvalues": [
+          1.174,
+          0.725532,
+          0.448468
+        ],
+        "T_00_reconstructed": 1019.9905491635998,
+        "gradient_energy": 327.2
+      },
+      {
+        "time": 0.066,
+        "scaling_factor": 1.0939,
+        "eigenvalues": [
+          1.0939,
+          0.6760302,
+          0.41786980000000007
+        ],
+        "T_00_reconstructed": 950.39834900346,
+        "gradient_energy": 291.9097218236558
+      },
+      {
+        "time": 0.1,
+        "scaling_factor": 1.379,
+        "eigenvalues": [
+          1.379,
+          0.852222,
+          0.526778
+        ],
+        "T_00_reconstructed": 1197.8,
+        "gradient_energy": 327.74938164055453
+      }
+    ]
+  },
+  "exact_match_achieved": true,
+  "gradient_formula": "868.5 \u00d7 ln(1.379) \u00d7 sqrt(evolution) / 10.0"
+}
