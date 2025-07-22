@@ -1,0 +1,349 @@
+{
+  "parameters": {
+    "k_temporal": 1.173,
+    "phi_k_ratio": 1.3793981148762957,
+    "base_energy": 868.5,
+    "calibrated_factors": {
+      "0.0": 1.0,
+      "0.033": 1.0463,
+      "0.05": 1.174,
+      "0.066": 1.0939,
+      "0.1": 1.379
+    }
+  },
+  "iterations": [
+    {
+      "iteration": 1,
+      "lie_group": "E9",
+      "results": [
+        {
+          "time": 0.0,
+          "lie_group": "E9",
+          "evolution_factor": 1.0,
+          "phase": "casting",
+          "total_energy": 561.1751954999999,
+          "merkle_root": "b7b5eec6",
+          "pi_centroid_angle": -161.9811657723198,
+          "temporal_coherence": 1.0,
+          "matrix_spectral_radius": 0.804590527914705,
+          "kaleidoscope_fractal_dim": 0.9999999999999997,
+          "toroidal_winding": {
+            "theta": 4.0,
+            "phi": 1.863
+          },
+          "bloch_entanglement": 0.0
+        },
+        {
+          "time": 0.033,
+          "lie_group": "E9",
+          "evolution_factor": 1.0463,
+          "phase": "casting",
+          "total_energy": 612.2611356373019,
+          "merkle_root": "572add63",
+          "pi_centroid_angle": -163.44594496034952,
+          "temporal_coherence": 0.9999999999999999,
+          "matrix_spectral_radius": 0.842629684691818,
+          "kaleidoscope_fractal_dim": 0.9999999999999997,
+          "toroidal_winding": {
+            "theta": 4.0,
+            "phi": 1.948757099364953
+          },
+          "bloch_entanglement": 0.0
+        },
+        {
+          "time": 0.05,
+          "lie_group": "E9",
+          "evolution_factor": 1.174,
+          "phase": "casting",
+          "total_energy": 767.4484845749168,
+          "merkle_root": "7da1a223",
+          "pi_centroid_angle": -168.8406012647259,
+          "temporal_coherence": 1.0,
+          "matrix_spectral_radius": 0.9466059300518294,
+          "kaleidoscope_fractal_dim": 1.0,
+          "toroidal_winding": {
+            "theta": 4.0,
+            "phi": 2.18587644395801
+          },
+          "bloch_entanglement": 0.0
+        },
+        {
+          "time": 0.066,
+          "lie_group": "E9",
+          "evolution_factor": 1.0939,
+          "phase": "casting",
+          "total_energy": 662.4490476086062,
+          "merkle_root": "49aa768b",
+          "pi_centroid_angle": -165.2913182786402,
+          "temporal_coherence": 1.0,
+          "matrix_spectral_radius": 0.8833955816849457,
+          "kaleidoscope_fractal_dim": 1.0000000000000007,
+          "toroidal_winding": {
+            "theta": 4.0,
+            "phi": 2.035852544720215
+          },
+          "bloch_entanglement": 0.0
+        },
+        {
+          "time": 0.1,
+          "lie_group": "E9",
+          "evolution_factor": 1.379,
+          "phase": "casting",
+          "total_energy": 1034.337874431169,
+          "merkle_root": "a6044fda",
+          "pi_centroid_angle": -179.10545017648877,
+          "temporal_coherence": 1.0,
+          "matrix_spectral_radius": 1.1187778529796373,
+          "kaleidoscope_fractal_dim": 0.9999999999999989,
+          "toroidal_winding": {
+            "theta": 4.0,
+            "phi": 2.563082984505971
+          },
+          "bloch_entanglement": 0.0
+        },
+        {
+          "time": 0.133,
+          "lie_group": "E9",
+          "evolution_factor": 1.5338652389902023,
+          "phase": "casting",
+          "total_energy": 1249.2143264763295,
+          "merkle_root": "f0362494",
+          "pi_centroid_angle": 175.28070355913044,
+          "temporal_coherence": 1.0,
+          "matrix_spectral_radius": 1.2519043865371218,
+          "kaleidoscope_fractal_dim": 1.0,
+          "toroidal_winding": {
+            "theta": 4.0,
+            "phi": 2.8458888653180385
+          },
+          "bloch_entanglement": 0.0
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "lie_group": "E10",
+      "results": [
+        {
+          "time": 0.0,
+          "lie_group": "E10",
+          "evolution_factor": 1.0,
+          "phase": "warding",
+          "total_energy": 561.1751954999999,
+          "merkle_root": "b7b5eec6",
+          "pi_centroid_angle": -161.9811657723198,
+          "temporal_coherence": 1.0,
+          "matrix_spectral_radius": 0.804590527914705,
+          "kaleidoscope_fractal_dim": 0.9999999999999997,
+          "toroidal_winding": {
+            "theta": 4.0,
+            "phi": 1.863
+          },
+          "bloch_entanglement": 0.0
+        },
+        {
+          "time": 0.033,
+          "lie_group": "E10",
+          "evolution_factor": 1.0463,
+          "phase": "warding",
+          "total_energy": 612.2611356373019,
+          "merkle_root": "572add63",
+          "pi_centroid_angle": -163.44594496034952,
+          "temporal_coherence": 0.9999999999999999,
+          "matrix_spectral_radius": 0.842629684691818,
+          "kaleidoscope_fractal_dim": 0.9999999999999997,
+          "toroidal_winding": {
+            "theta": 4.0,
+            "phi": 1.948757099364953
+          },
+          "bloch_entanglement": 0.0
+        },
+        {
+          "time": 0.05,
+          "lie_group": "E10",
+          "evolution_factor": 1.174,
+          "phase": "warding",
+          "total_energy": 767.4484845749168,
+          "merkle_root": "7da1a223",
+          "pi_centroid_angle": -168.8406012647259,
+          "temporal_coherence": 1.0,
+          "matrix_spectral_radius": 0.9466059300518294,
+          "kaleidoscope_fractal_dim": 1.0,
+          "toroidal_winding": {
+            "theta": 4.0,
+            "phi": 2.18587644395801
+          },
+          "bloch_entanglement": 0.0
+        },
+        {
+          "time": 0.066,
+          "lie_group": "E10",
+          "evolution_factor": 1.0939,
+          "phase": "warding",
+          "total_energy": 662.4490476086062,
+          "merkle_root": "49aa768b",
+          "pi_centroid_angle": -165.2913182786402,
+          "temporal_coherence": 1.0,
+          "matrix_spectral_radius": 0.8833955816849457,
+          "kaleidoscope_fractal_dim": 1.0000000000000007,
+          "toroidal_winding": {
+            "theta": 4.0,
+            "phi": 2.035852544720215
+          },
+          "bloch_entanglement": 0.0
+        },
+        {
+          "time": 0.1,
+          "lie_group": "E10",
+          "evolution_factor": 1.379,
+          "phase": "warding",
+          "total_energy": 1034.337874431169,
+          "merkle_root": "a6044fda",
+          "pi_centroid_angle": -179.10545017648877,
+          "temporal_coherence": 1.0,
+          "matrix_spectral_radius": 1.1187778529796373,
+          "kaleidoscope_fractal_dim": 0.9999999999999989,
+          "toroidal_winding": {
+            "theta": 4.0,
+            "phi": 2.563082984505971
+          },
+          "bloch_entanglement": 0.0
+        },
+        {
+          "time": 0.133,
+          "lie_group": "E10",
+          "evolution_factor": 1.5338652389902023,
+          "phase": "warding",
+          "total_energy": 1249.2143264763295,
+          "merkle_root": "f0362494",
+          "pi_centroid_angle": 175.28070355913044,
+          "temporal_coherence": 1.0,
+          "matrix_spectral_radius": 1.2519043865371218,
+          "kaleidoscope_fractal_dim": 1.0,
+          "toroidal_winding": {
+            "theta": 4.0,
+            "phi": 2.8458888653180385
+          },
+          "bloch_entanglement": 0.0
+        }
+      ]
+    },
+    {
+      "iteration": 3,
+      "lie_group": "E11",
+      "results": [
+        {
+          "time": 0.0,
+          "lie_group": "E11",
+          "evolution_factor": 1.0,
+          "phase": "warding",
+          "total_energy": 561.1751954999999,
+          "merkle_root": "b7b5eec6",
+          "pi_centroid_angle": -161.9811657723198,
+          "temporal_coherence": 1.0,
+          "matrix_spectral_radius": 0.804590527914705,
+          "kaleidoscope_fractal_dim": 0.9999999999999997,
+          "toroidal_winding": {
+            "theta": 4.0,
+            "phi": 1.863
+          },
+          "bloch_entanglement": 0.0
+        },
+        {
+          "time": 0.033,
+          "lie_group": "E11",
+          "evolution_factor": 1.0463,
+          "phase": "warding",
+          "total_energy": 612.2611356373019,
+          "merkle_root": "572add63",
+          "pi_centroid_angle": -163.44594496034952,
+          "temporal_coherence": 0.9999999999999999,
+          "matrix_spectral_radius": 0.842629684691818,
+          "kaleidoscope_fractal_dim": 0.9999999999999997,
+          "toroidal_winding": {
+            "theta": 4.0,
+            "phi": 1.948757099364953
+          },
+          "bloch_entanglement": 0.0
+        },
+        {
+          "time": 0.05,
+          "lie_group": "E11",
+          "evolution_factor": 1.174,
+          "phase": "warding",
+          "total_energy": 767.4484845749168,
+          "merkle_root": "7da1a223",
+          "pi_centroid_angle": -168.8406012647259,
+          "temporal_coherence": 1.0,
+          "matrix_spectral_radius": 0.9466059300518294,
+          "kaleidoscope_fractal_dim": 1.0,
+          "toroidal_winding": {
+            "theta": 4.0,
+            "phi": 2.18587644395801
+          },
+          "bloch_entanglement": 0.0
+        },
+        {
+          "time": 0.066,
+          "lie_group": "E11",
+          "evolution_factor": 1.0939,
+          "phase": "warding",
+          "total_energy": 662.4490476086062,
+          "merkle_root": "49aa768b",
+          "pi_centroid_angle": -165.2913182786402,
+          "temporal_coherence": 1.0,
+          "matrix_spectral_radius": 0.8833955816849457,
+          "kaleidoscope_fractal_dim": 1.0000000000000007,
+          "toroidal_winding": {
+            "theta": 4.0,
+            "phi": 2.035852544720215
+          },
+          "bloch_entanglement": 0.0
+        },
+        {
+          "time": 0.1,
+          "lie_group": "E11",
+          "evolution_factor": 1.379,
+          "phase": "warding",
+          "total_energy": 1034.337874431169,
+          "merkle_root": "a6044fda",
+          "pi_centroid_angle": -179.10545017648877,
+          "temporal_coherence": 1.0,
+          "matrix_spectral_radius": 1.1187778529796373,
+          "kaleidoscope_fractal_dim": 0.9999999999999989,
+          "toroidal_winding": {
+            "theta": 4.0,
+            "phi": 2.563082984505971
+          },
+          "bloch_entanglement": 0.0
+        },
+        {
+          "time": 0.133,
+          "lie_group": "E11",
+          "evolution_factor": 1.5338652389902023,
+          "phase": "warding",
+          "total_energy": 1249.2143264763295,
+          "merkle_root": "f0362494",
+          "pi_centroid_angle": 175.28070355913044,
+          "temporal_coherence": 1.0,
+          "matrix_spectral_radius": 1.2519043865371218,
+          "kaleidoscope_fractal_dim": 1.0,
+          "toroidal_winding": {
+            "theta": 4.0,
+            "phi": 2.8458888653180385
+          },
+          "bloch_entanglement": 0.0
+        }
+      ]
+    }
+  ],
+  "multi_dimensional_logs": {
+    "merkle_tree_count": 18,
+    "pi_mapping_count": 18,
+    "temporal_holographic_count": 18,
+    "matrix_format_count": 18,
+    "kaleidoscope_gradient_count": 18,
+    "toroidal_navigation_count": 18,
+    "bloch_sphere_count": 18
+  }
+}
