@@ -1,0 +1,292 @@
+{
+  "parameters": {
+    "k_temporal": 1.173,
+    "phi_k_ratio": 1.3793981148762957,
+    "base_energy": 868.5,
+    "calibrated_factors": {
+      "0.0": 1.0,
+      "0.033": 1.0463,
+      "0.05": 1.174,
+      "0.066": 1.0939,
+      "0.1": 1.379
+    }
+  },
+  "validation_logs": {
+    "stress-energy": [
+      {
+        "time": 0.0,
+        "energy": 868.5,
+        "gradient": 27.935064130470817,
+        "api_coherence": 0.9843923298269653,
+        "hash": "ee433f5c82c6be6b"
+      },
+      {
+        "time": 0.033,
+        "energy": 908.71155,
+        "gradient": 28.57444378256016,
+        "api_coherence": 0.9667088404606841,
+        "hash": "1007ef75eabc7416"
+      },
+      {
+        "time": 0.05,
+        "energy": 1019.6189999999999,
+        "gradient": 30.267999711921988,
+        "api_coherence": 0.9916019616708296,
+        "hash": "be3e4aa1c4378386"
+      },
+      {
+        "time": 0.066,
+        "energy": 950.0521500000001,
+        "gradient": 29.217192629378864,
+        "api_coherence": 0.9822157989585506,
+        "hash": "ed9814c406c30f00"
+      },
+      {
+        "time": 0.1,
+        "energy": 1197.6615,
+        "gradient": 32.804377866307426,
+        "api_coherence": 0.9867495494814535,
+        "hash": "870f3b71e64bf463"
+      },
+      {
+        "time": 0.133,
+        "energy": 1332.1619600629908,
+        "gradient": 34.59738507860904,
+        "api_coherence": 0.9732588159654348,
+        "hash": "f29c89d23cf0adbd"
+      },
+      {
+        "time": 0.166,
+        "energy": 1481.3395068536274,
+        "gradient": 36.48312776066284,
+        "api_coherence": 0.9911792470947803,
+        "hash": "314f302517a84459"
+      },
+      {
+        "time": 0.2,
+        "energy": 1652.5289598731358,
+        "gradient": 38.53357480051987,
+        "api_coherence": 0.9825666976037978,
+        "hash": "848e120de6916f00"
+      }
+    ],
+    "klein_quartic": [
+      {
+        "time": 0.0,
+        "energy": 911.9250000000001,
+        "gradient": 29.33181733699436,
+        "api_coherence": 0.9576398355258225,
+        "hash": "c1f7a841cf4eb19a"
+      },
+      {
+        "time": 0.033,
+        "energy": 934.2501328758622,
+        "gradient": 29.37750477663752,
+        "api_coherence": 0.9704474162004837,
+        "hash": "0f1e30ec4be57587"
+      },
+      {
+        "time": 0.05,
+        "energy": 1019.6189999999999,
+        "gradient": 30.267999711921988,
+        "api_coherence": 0.9611196386233095,
+        "hash": "a70325c323ce0484"
+      },
+      {
+        "time": 0.066,
+        "energy": 932.5652738627068,
+        "gradient": 28.67941433100926,
+        "api_coherence": 0.930362227274437,
+        "hash": "cb31b2adc799887c"
+      },
+      {
+        "time": 0.1,
+        "energy": 1137.778425,
+        "gradient": 31.164158972992052,
+        "api_coherence": 0.964511252066866,
+        "hash": "5e7c5eff3044150d"
+      },
+      {
+        "time": 0.133,
+        "energy": 1294.7226553450746,
+        "gradient": 33.62505432511726,
+        "api_coherence": 0.9682568909720973,
+        "hash": "043ed7c28e797593"
+      },
+      {
+        "time": 0.166,
+        "energy": 1508.6053790203594,
+        "gradient": 37.15464451503444,
+        "api_coherence": 0.9646496178771625,
+        "hash": "a356d3d52032af1f"
+      },
+      {
+        "time": 0.2,
+        "energy": 1735.1554078667928,
+        "gradient": 40.46025354054587,
+        "api_coherence": 0.9765345041449356,
+        "hash": "1411b5d2a668bdb2"
+      }
+    ],
+    "tensor_decomp": [
+      {
+        "time": 0.0,
+        "energy": 883.9634394584396,
+        "gradient": 27.935064130470817,
+        "api_coherence": 0.971257842852561,
+        "hash": "69bf3128a4611c2b"
+      },
+      {
+        "time": 0.033,
+        "energy": 925.6400527728238,
+        "gradient": 28.57444378256016,
+        "api_coherence": 0.980574344397996,
+        "hash": "f2e82bb179822407"
+      },
+      {
+        "time": 0.05,
+        "energy": 1040.93188748302,
+        "gradient": 30.267999711921988,
+        "api_coherence": 0.9700767129670945,
+        "hash": "b651004d3f8b7ac2"
+      },
+      {
+        "time": 0.066,
+        "energy": 968.5559677817619,
+        "gradient": 29.217192629378864,
+        "api_coherence": 0.971357302785032,
+        "hash": "ca12386bad6e78c1"
+      },
+      {
+        "time": 0.1,
+        "energy": 1227.0674104751863,
+        "gradient": 32.804377866307426,
+        "api_coherence": 0.9981005851266754,
+        "hash": "1a5b94b9d3c53ba4"
+      },
+      {
+        "time": 0.133,
+        "energy": 1368.543452376857,
+        "gradient": 34.59738507860904,
+        "api_coherence": 0.9717618381981593,
+        "hash": "17ba7f9f5a20bcc6"
+      },
+      {
+        "time": 0.166,
+        "energy": 1526.325329191806,
+        "gradient": 36.48312776066284,
+        "api_coherence": 0.9732657480614898,
+        "hash": "f85181edf445e54f"
+      },
+      {
+        "time": 0.2,
+        "energy": 1708.5130482728293,
+        "gradient": 38.53357480051987,
+        "api_coherence": 0.9770855781956729,
+        "hash": "09e10782159b4428"
+      }
+    ],
+    "cross_reference": [
+      {
+        "time": 0.0,
+        "metrics": {
+          "energy_consistency": 0.9797650388737087,
+          "gradient_consistency": 0.9768161711086377,
+          "flux_correlation": NaN,
+          "bloch_similarity": 1.0,
+          "api_agreement": 0.9890777453336748,
+          "hash_diversity": 1.0,
+          "overall_accuracy": NaN
+        }
+      },
+      {
+        "time": 0.033,
+        "metrics": {
+          "energy_consistency": 0.9885044814731437,
+          "gradient_consistency": 0.9868745278925847,
+          "flux_correlation": 0.9928412062223883,
+          "bloch_similarity": 0.4069350587922512,
+          "api_agreement": 0.9941425847308694,
+          "hash_diversity": 1.0,
+          "overall_accuracy": 0.8738595718222475
+        }
+      },
+      {
+        "time": 0.05,
+        "metrics": {
+          "energy_consistency": 0.9902145090586387,
+          "gradient_consistency": 1.0,
+          "flux_correlation": 0.9942889096616213,
+          "bloch_similarity": 0.641578312009544,
+          "api_agreement": 0.9872079124675919,
+          "hash_diversity": 1.0,
+          "overall_accuracy": 0.9226579286394792
+        }
+      },
+      {
+        "time": 0.066,
+        "metrics": {
+          "energy_consistency": 0.984537845746197,
+          "gradient_consistency": 0.9912696568547613,
+          "flux_correlation": 0.9950308288754871,
+          "bloch_similarity": 0.6061747195232634,
+          "api_agreement": 0.9776709057464154,
+          "hash_diversity": 1.0,
+          "overall_accuracy": 0.9109367913492248
+        }
+      },
+      {
+        "time": 0.1,
+        "metrics": {
+          "energy_consistency": 0.9687131960066873,
+          "gradient_consistency": 0.9760302786038458,
+          "flux_correlation": 0.9930818391051232,
+          "bloch_similarity": 0.3965570983668808,
+          "api_agreement": 0.986049168971302,
+          "hash_diversity": 1.0,
+          "overall_accuracy": 0.8640863162107678
+        }
+      },
+      {
+        "time": 0.133,
+        "metrics": {
+          "energy_consistency": 0.9773704506576124,
+          "gradient_consistency": 0.9866262819877041,
+          "flux_correlation": 0.9963079139609512,
+          "bloch_similarity": 0.7292340430612252,
+          "api_agreement": 0.9979038434342781,
+          "hash_diversity": 1.0,
+          "overall_accuracy": 0.9374885066203543
+        }
+      },
+      {
+        "time": 0.166,
+        "metrics": {
+          "energy_consistency": 0.9877093060120665,
+          "gradient_consistency": 0.9913761320414243,
+          "flux_correlation": 0.9940217351636768,
+          "bloch_similarity": 0.457913834906029,
+          "api_agreement": 0.9889498498079927,
+          "hash_diversity": 1.0,
+          "overall_accuracy": 0.8839941715862378
+        }
+      },
+      {
+        "time": 0.2,
+        "metrics": {
+          "energy_consistency": 0.9797297249645777,
+          "gradient_consistency": 0.9768161711086377,
+          "flux_correlation": 0.9957436279943059,
+          "bloch_similarity": 0.47581294014732634,
+          "api_agreement": 0.9972769765476046,
+          "hash_diversity": 1.0,
+          "overall_accuracy": 0.8850758881524905
+        }
+      }
+    ]
+  },
+  "api_statistics": {
+    "total_calls": 24,
+    "cache_size": 24
+  }
+}
