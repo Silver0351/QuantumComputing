@@ -1,0 +1,56 @@
+{
+  "step1_mapping": {
+    "total_coordinates": 1800,
+    "traces_mapped": 9,
+    "depth_range": [
+      1,
+      2
+    ],
+    "tesla_alignment_rate": 0.33944444444444444
+  },
+  "step2_generator": {
+    "dominant": "ternary_cascade",
+    "confidence": 1.0,
+    "patterns": {
+      "pure_9fold": 8,
+      "ternary_cascade": 9,
+      "tesla_resonance": 0,
+      "golden_spiral": 0,
+      "dragon_tessellation": 2
+    }
+  },
+  "step3_symmetries": {
+    "dominant": "3-fold",
+    "overall": {
+      "3-fold": 2,
+      "6-fold": 0,
+      "9-fold": 2,
+      "12-fold": 0,
+      "golden": 0
+    }
+  },
+  "step4_parallel": {
+    "input_states": 3,
+    "predictions_per_state": 729,
+    "total_predictions": 2187,
+    "prediction_matrix_shape": [
+      3,
+      729
+    ]
+  },
+  "step5_holographic": {
+    "affected_nodes": 500,
+    "coverage_percentage": 100.0,
+    "average_influence": 0.9360190271135216
+  },
+  "validation": {
+    "stress_energy_avg": 1.4952845701179982,
+    "klein_quartic_avg": 0.0033333333333333335,
+    "tensor_decomp_avg": 0.005,
+    "cross_validation_agreement": 0.7029200500335768
+  },
+  "api": {
+    "validation_score": 0.7852645508719701,
+    "confidence": "medium"
+  }
+}

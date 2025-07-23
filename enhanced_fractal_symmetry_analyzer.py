@@ -7,6 +7,7 @@ Implements the complete 5-step practical implementation path with improved algor
 import numpy as np
 import json
 import time
+import hashlib
 from datetime import datetime
 from typing import Dict, List, Tuple, Optional, Any
 from dataclasses import dataclass
