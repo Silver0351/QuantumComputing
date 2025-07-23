@@ -1,0 +1,52 @@
+{
+  "environment_1": {
+    "total_coordinates": 900,
+    "depth_distribution": {
+      "-1": 900
+    },
+    "branch_utilization": {
+      "4": 11.555555555555555,
+      "1": 11.222222222222221,
+      "7": 10.666666666666668,
+      "0": 9.333333333333334,
+      "6": 9.666666666666666,
+      "3": 13.222222222222221,
+      "2": 14.222222222222221,
+      "8": 10.0,
+      "5": 10.11111111111111
+    }
+  },
+  "environment_2": {
+    "best_generator": "dragon",
+    "confidence": 0.1111111111111111
+  },
+  "environment_3": {
+    "total_operations": 0,
+    "unique_symmetries": 0,
+    "operations_by_level": {}
+  },
+  "combined_analysis": {
+    "detected_symmetries": {
+      "symmetry_counts": {
+        "ternary": 0,
+        "hexagonal": 0,
+        "enneagonal": 0,
+        "dodecagonal": 0,
+        "icosahedral": 0,
+        "fibonacci": 0
+      },
+      "nine_fold_patterns": 1,
+      "dominant_symmetry": "ternary",
+      "total_detections": 0
+    },
+    "holographic_test": {
+      "affected_nodes": 100,
+      "average_change": 1.2401507324717311
+    }
+  },
+  "api_validation": {
+    "score": 0.6669857273055254,
+    "pattern_validated": false,
+    "confidence_level": "medium"
+  }
+}
