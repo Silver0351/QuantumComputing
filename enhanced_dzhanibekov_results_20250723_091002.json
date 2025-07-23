@@ -1,0 +1,12 @@
+{
+  "final_flip_count": 42,
+  "flip_rate_hz": 42.0,
+  "tesla_dominance_avg": 0.2849383933182542,
+  "validation_scores": {
+    "quantum": 1.0,
+    "fractal": 0.5,
+    "holographic": 0.5,
+    "overall": 0.6666666666666666
+  },
+  "api_score": 0.5362990023970337
+}
