@@ -1,0 +1,33 @@
+{
+  "simulation_parameters": {
+    "num_cores": 8,
+    "chunk_size": 100,
+    "hierarchy_levels": 6,
+    "cache_limit": 10000
+  },
+  "processing_results": {
+    "serial": {
+      "time": 0.20223140716552734,
+      "accuracy": 0.6697777777777778,
+      "coherence": 0.81058608463758
+    },
+    "parallel_simple": {
+      "time": 0.34885358810424805,
+      "accuracy": 0.6697777777777778,
+      "coherence": 0.81058608463758,
+      "speedup": 0.5797028153400975
+    },
+    "parallel_hierarchical": {
+      "time": 0.322812557220459,
+      "accuracy": 0.6697777777777778,
+      "coherence": 0.81058608463758,
+      "speedup": 0.6264669779478779
+    }
+  },
+  "cache_performance": {
+    "hits": 0,
+    "misses": 2250,
+    "hit_rate": 0.0,
+    "final_size": 2250
+  }
+}
