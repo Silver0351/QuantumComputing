@@ -115,6 +115,7 @@ from components.cymatic_visual_training_tab import render_cymatic_visual_trainin
 from components.cognitive_quantum_simulator_tab import create_cognitive_quantum_simulator_tab
 from components.raptor_egg_amplifier_tab import render_raptor_egg_amplifier_tab
 from components.enhanced_raptor_egg_technology_tab import render_enhanced_raptor_egg_technology_tab
+from components.fractal_probability_logging_tab import render_fractal_probability_logging_tab
 from components.theory_of_everything_tab import render_theory_of_everything_tab
 
 from components.benchmark_suite_tab import render_benchmark_suite_tab
@@ -1781,6 +1782,9 @@ def main():
             
         elif st.session_state.active_tab == "Enhanced Raptor Egg Technology":
             render_enhanced_raptor_egg_technology_tab()
+            
+        elif st.session_state.active_tab == "Fractal Probability Logging":
+            render_fractal_probability_logging_tab()
             
         elif st.session_state.active_tab == "Theory of Everything Implementation":
             render_theory_of_everything_tab()

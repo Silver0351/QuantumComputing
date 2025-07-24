@@ -1,0 +1,6 @@
+{
+  "analysis": {
+    "fractal_detection": {
+      "dps_fractal_dimension": 0.5679603077750858,
+      "expected_dimension": 1.46,
+      "dimension_match": 
