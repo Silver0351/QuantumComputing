@@ -1,0 +1,17 @@
+{
+  "tesla_alignment": {
+    "0": 0.0,
+    "1": 0.35897435897435903,
+    "2": 0.3283727536997887,
+    "3": 0.33538394456714404,
+    "4": 0.3332238400049024
+  },
+  "fractal_growth_summary": {
+    "scale_invariance": NaN,
+    "self_similarity": 0.31299972161085715,
+    "branching_ratio": 9.0
+  },
+  "pattern_evolution_summary": {
+    "average_preservation": NaN
+  }
+}
