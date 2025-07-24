@@ -1,0 +1,45 @@
+{
+  "overall_confidence": NaN,
+  "bloch_score": 453.0024932697445,
+  "fractal_score": NaN,
+  "holographic_score": 0.47464260863394486,
+  "api_validation": {
+    "score": 1,
+    "confidence": "high",
+    "pattern_verified": true,
+    "determinism_confirmed": true,
+    "recommendation": "approved"
+  },
+  "octave_summary": [
+    {
+      "octave": 0,
+      "nodes": 1,
+      "tesla_alignment": 0.0,
+      "fractal_dim": 1.0
+    },
+    {
+      "octave": 1,
+      "nodes": 9,
+      "tesla_alignment": 0.3333333333333333,
+      "fractal_dim": 1.23
+    },
+    {
+      "octave": 2,
+      "nodes": 81,
+      "tesla_alignment": 0.3333333333333333,
+      "fractal_dim": 1.46
+    },
+    {
+      "octave": 3,
+      "nodes": 729,
+      "tesla_alignment": 0.3333333333333333,
+      "fractal_dim": 1.69
+    },
+    {
+      "octave": 4,
+      "nodes": 6561,
+      "tesla_alignment": 0.3333333333333333,
+      "fractal_dim": 1.92
+    }
+  ]
+}
