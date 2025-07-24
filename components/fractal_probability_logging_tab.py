@@ -805,29 +805,86 @@ class FractalProbabilityLoggingTab:
         return fig
     
     def _create_merkle_tree_mini(self):
-        """Create mini merkle tree visualization"""
+        """Create mini merkle tree visualization with vortex patterns"""
         fig = go.Figure()
         
-        # Simple tree structure
-        levels = 3
+        # Create hierarchical tree with rotating vortex visualization
+        levels = 4
+        node_positions = {}
+        
+        # Generate node positions
         for level in range(levels):
-            y = level
-            x_positions = np.linspace(-1, 1, 2**level)
+            y = level * 0.7
+            x_positions = np.linspace(-1.5, 1.5, 2**level)
+            for i, x in enumerate(x_positions):
+                node_id = f"{level}-{i}"
+                node_positions[node_id] = (x, y)
+        
+        # Draw connections between levels (hash links)
+        for level in range(levels - 1):
+            parent_count = 2**level
+            for parent_idx in range(parent_count):
+                parent_id = f"{level}-{parent_idx}"
+                parent_x, parent_y = node_positions[parent_id]
+                
+                # Each parent connects to two children
+                for child_offset in [0, 1]:
+                    child_idx = parent_idx * 2 + child_offset
+                    child_id = f"{level+1}-{child_idx}"
+                    child_x, child_y = node_positions[child_id]
+                    
+                    # Draw connection line
+                    fig.add_trace(go.Scatter(
+                        x=[parent_x, child_x],
+                        y=[parent_y, child_y],
+                        mode='lines',
+                        line=dict(color='rgba(100, 200, 100, 0.3)', width=1),
+                        showlegend=False,
+                        hoverinfo='skip'
+                    ))
+        
+        # Draw nodes with vortex-like colors
+        for node_id, (x, y) in node_positions.items():
+            level = int(node_id.split('-')[0])
+            # Color based on hash depth (simulating cryptographic hashing)
+            color_intensity = (level + 1) / levels
+            color = f'rgba({int(50 + color_intensity * 100)}, {int(200 - color_intensity * 50)}, {int(100 + color_intensity * 155)}, 0.8)'
             
+            # Add rotating vortex effect with different sizes
             fig.add_trace(go.Scatter(
-                x=x_positions,
-                y=[y] * len(x_positions),
-                mode='markers',
-                marker=dict(size=15, color='green'),
-                showlegend=False
+                x=[x],
+                y=[y],
+                mode='markers+text',
+                marker=dict(
+                    size=20 - level * 2,
+                    color=color,
+                    line=dict(color='white', width=1),
+                    symbol='hexagon'
+                ),
+                text=f"H{level}",
+                textposition="middle center",
+                textfont=dict(size=8, color='white'),
+                showlegend=False,
+                hoverinfo='text',
+                hovertext=f"Hash Level {level}"
             ))
         
+        # Add title
+        fig.add_annotation(
+            text="Vortex Merkle Tree",
+            xref="paper", yref="paper",
+            x=0.5, y=0.95,
+            showarrow=False,
+            font=dict(size=10, color="white")
+        )
+        
         fig.update_layout(
-            height=150,
+            height=180,
             showlegend=False,
             template="plotly_dark",
-            xaxis=dict(visible=False),
-            yaxis=dict(visible=False)
+            xaxis=dict(visible=False, range=[-2, 2]),
+            yaxis=dict(visible=False, range=[-0.5, 3]),
+            margin=dict(l=10, r=10, t=30, b=10)
         )
         
         return fig
@@ -864,59 +921,270 @@ class FractalProbabilityLoggingTab:
         return fig
     
     def _create_nodvar_mini(self):
-        """Create mini NODVAR notation visualization"""
+        """Create mini NODVAR notation visualization with temporal sequence mapping"""
         fig = go.Figure()
         
-        # Musical staff lines
-        for y in range(5):
-            fig.add_hline(y=y, line_color="gray", line_width=1)
+        # Musical staff lines (5 lines standard)
+        staff_y = [0, 1, 2, 3, 4]
+        for y in staff_y:
+            fig.add_trace(go.Scatter(
+                x=[0, 10],
+                y=[y, y],
+                mode='lines',
+                line=dict(color='rgba(150, 150, 150, 0.5)', width=1),
+                showlegend=False,
+                hoverinfo='skip'
+            ))
         
-        # Add notes
-        x_pos = [1, 2, 3, 4, 5]
-        y_pos = [0, 2, 1, 4, 3]
-        colors = ['red', 'blue', 'green', 'yellow', 'purple']
+        # Add treble clef symbol placeholder
+        fig.add_annotation(
+            text="𝄞",
+            x=0.5, y=2,
+            font=dict(size=30, color="rgba(200, 200, 200, 0.7)"),
+            showarrow=False
+        )
         
-        fig.add_trace(go.Scatter(
-            x=x_pos,
-            y=y_pos,
-            mode='markers',
-            marker=dict(size=10, color=colors),
-            showlegend=False
-        ))
+        # Temporal sequence notes representing fractal evolution
+        # Each note represents a state in the temporal evolution
+        time_positions = np.linspace(1.5, 9, 12)
+        
+        # Generate fractal-based note positions (using digital root pattern)
+        note_sequence = []
+        for i, t in enumerate(time_positions):
+            # Digital root calculation for fractal pattern
+            digital_root = ((i * 3 + 1) % 9) + 1
+            # Map to staff position (0-7 range for notes on and between lines)
+            staff_position = (digital_root / 9) * 7 - 0.5
+            
+            # Color based on octave/energy level
+            color_map = {
+                1: 'rgba(255, 100, 100, 0.8)',  # Red - high energy
+                2: 'rgba(255, 150, 50, 0.8)',   # Orange
+                3: 'rgba(255, 200, 50, 0.8)',   # Yellow
+                4: 'rgba(100, 255, 100, 0.8)',  # Green
+                5: 'rgba(100, 200, 255, 0.8)',  # Light blue
+                6: 'rgba(100, 100, 255, 0.8)',  # Blue
+                7: 'rgba(150, 100, 255, 0.8)',  # Purple
+                8: 'rgba(200, 100, 200, 0.8)',  # Pink
+                9: 'rgba(255, 100, 200, 0.8)'   # Magenta
+            }
+            
+            color = color_map.get(digital_root, 'white')
+            
+            # Add note head
+            fig.add_trace(go.Scatter(
+                x=[t],
+                y=[staff_position],
+                mode='markers',
+                marker=dict(
+                    size=8,
+                    color=color,
+                    symbol='circle',
+                    line=dict(color='white', width=0.5)
+                ),
+                showlegend=False,
+                hoverinfo='text',
+                hovertext=f"T={i+1}, DR={digital_root}"
+            ))
+            
+            # Add stem
+            fig.add_trace(go.Scatter(
+                x=[t, t],
+                y=[staff_position, staff_position + 2.5],
+                mode='lines',
+                line=dict(color=color, width=1.5),
+                showlegend=False,
+                hoverinfo='skip'
+            ))
+            
+            # Add beam connections for grouped notes
+            if i % 4 < 3 and i < len(time_positions) - 1:
+                next_pos = (((i + 1) * 3 + 1) % 9) + 1
+                next_staff = (next_pos / 9) * 7 - 0.5
+                
+                fig.add_trace(go.Scatter(
+                    x=[t, time_positions[i + 1]],
+                    y=[staff_position + 2.5, next_staff + 2.5],
+                    mode='lines',
+                    line=dict(color='rgba(200, 200, 200, 0.3)', width=3),
+                    showlegend=False,
+                    hoverinfo='skip'
+                ))
+        
+        # Add title
+        fig.add_annotation(
+            text="NODVAR Temporal Evolution",
+            xref="paper", yref="paper",
+            x=0.5, y=0.95,
+            showarrow=False,
+            font=dict(size=10, color="white")
+        )
+        
+        # Add tempo/dynamics markings
+        fig.add_annotation(
+            text="pp → ff",
+            x=5, y=-1.5,
+            font=dict(size=8, color="rgba(200, 200, 200, 0.6)"),
+            showarrow=False
+        )
         
         fig.update_layout(
-            height=150,
+            height=180,
             showlegend=False,
             template="plotly_dark",
-            xaxis=dict(visible=False),
-            yaxis=dict(visible=False)
+            xaxis=dict(visible=False, range=[0, 10]),
+            yaxis=dict(visible=False, range=[-2, 6]),
+            margin=dict(l=10, r=10, t=30, b=10)
         )
         
         return fig
     
     def _create_bifurcation_mini(self):
-        """Create mini bifurcation diagram"""
+        """Create mini bifurcation diagram with sensitivity indicators"""
         fig = go.Figure()
         
-        # Simple bifurcation
-        x = np.linspace(0, 4, 100)
-        y1 = x * 0.5
-        y2_start = 2
-        y2 = np.where(x < 2, y1, np.concatenate([y1[:50], -y1[:50] + 4]))
+        # Generate bifurcation data
+        r = np.linspace(2.5, 4.0, 300)
         
-        fig.add_trace(go.Scatter(
-            x=x, y=y1,
-            mode='lines',
-            line=dict(color='orange', width=2),
-            showlegend=False
-        ))
+        # Calculate bifurcation points
+        stable_branch = []
+        upper_branch = []
+        lower_branch = []
+        chaos_points = []
+        
+        for r_val in r:
+            if r_val < 3.0:
+                # Single stable point
+                stable_branch.append((r_val, (r_val - 1) / r_val))
+            elif r_val < 3.449:
+                # Period-2 bifurcation
+                x_fixed = (r_val - 1) / r_val
+                discriminant = r_val**2 - 2*r_val - 3
+                if discriminant >= 0:
+                    x_plus = (r_val + 1 + np.sqrt(discriminant)) / (2 * r_val)
+                    x_minus = (r_val + 1 - np.sqrt(discriminant)) / (2 * r_val)
+                    upper_branch.append((r_val, x_plus))
+                    lower_branch.append((r_val, x_minus))
+            else:
+                # Chaos region - show scattered points
+                x = 0.5
+                for _ in range(50):  # Iterate to get into attractor
+                    x = r_val * x * (1 - x)
+                for _ in range(20):  # Collect points
+                    x = r_val * x * (1 - x)
+                    chaos_points.append((r_val, x))
+        
+        # Plot stable branch
+        if stable_branch:
+            r_stable, x_stable = zip(*stable_branch)
+            fig.add_trace(go.Scatter(
+                x=r_stable, y=x_stable,
+                mode='lines',
+                line=dict(color='rgba(100, 255, 100, 0.8)', width=2),
+                name='Stable',
+                showlegend=False,
+                hoverinfo='text',
+                hovertext='Stable Branch'
+            ))
+        
+        # Plot bifurcated branches
+        if upper_branch:
+            r_upper, x_upper = zip(*upper_branch)
+            fig.add_trace(go.Scatter(
+                x=r_upper, y=x_upper,
+                mode='lines',
+                line=dict(color='rgba(255, 200, 100, 0.8)', width=1.5),
+                name='Upper',
+                showlegend=False,
+                hoverinfo='text',
+                hovertext='Upper Branch'
+            ))
+        
+        if lower_branch:
+            r_lower, x_lower = zip(*lower_branch)
+            fig.add_trace(go.Scatter(
+                x=r_lower, y=x_lower,
+                mode='lines',
+                line=dict(color='rgba(255, 200, 100, 0.8)', width=1.5),
+                name='Lower',
+                showlegend=False,
+                hoverinfo='text',
+                hovertext='Lower Branch'
+            ))
+        
+        # Plot chaos region
+        if chaos_points:
+            r_chaos, x_chaos = zip(*chaos_points)
+            fig.add_trace(go.Scatter(
+                x=r_chaos, y=x_chaos,
+                mode='markers',
+                marker=dict(
+                    size=1,
+                    color='rgba(255, 100, 100, 0.5)',
+                ),
+                name='Chaos',
+                showlegend=False,
+                hoverinfo='skip'
+            ))
+        
+        # Add critical points with sensitivity indicators
+        critical_points = [
+            (3.0, 2/3, "First Bifurcation"),
+            (3.449, 0.84, "Period-4"),
+            (3.57, 0.5, "Chaos Onset")
+        ]
+        
+        for r_crit, x_crit, label in critical_points:
+            # Add critical point marker
+            fig.add_trace(go.Scatter(
+                x=[r_crit],
+                y=[x_crit],
+                mode='markers',
+                marker=dict(
+                    size=10,
+                    color='yellow',
+                    symbol='diamond',
+                    line=dict(color='red', width=2)
+                ),
+                showlegend=False,
+                hoverinfo='text',
+                hovertext=label
+            ))
+            
+            # Add sensitivity indicator (warning zone)
+            fig.add_shape(
+                type="rect",
+                x0=r_crit - 0.05, x1=r_crit + 0.05,
+                y0=0, y1=1,
+                fillcolor="rgba(255, 255, 0, 0.1)",
+                line=dict(width=0)
+            )
+        
+        # Add title
+        fig.add_annotation(
+            text="Bifurcation Detection",
+            xref="paper", yref="paper",
+            x=0.5, y=0.95,
+            showarrow=False,
+            font=dict(size=10, color="white")
+        )
+        
+        # Add axis labels
+        fig.add_annotation(
+            text="Control Parameter →",
+            x=0.5, y=-0.1,
+            xref="paper", yref="paper",
+            showarrow=False,
+            font=dict(size=8, color="gray")
+        )
         
         fig.update_layout(
-            height=150,
+            height=180,
             showlegend=False,
             template="plotly_dark",
-            xaxis=dict(visible=False),
-            yaxis=dict(visible=False)
+            xaxis=dict(visible=False, range=[2.4, 4.1]),
+            yaxis=dict(visible=False, range=[-0.1, 1.1]),
+            margin=dict(l=10, r=10, t=30, b=20)
         )
         
         return fig
