@@ -1191,6 +1191,10 @@ def main():
                            help="Advanced 868.5 MW energy generation system with comprehensive optimization and mathematical framework"):
             st.session_state.active_tab = "Enhanced Raptor Egg Technology"
             
+        if st.sidebar.button("🔮 Fractal Probability Logging", key="nav_fractal_logging", use_container_width=True,
+                           help="Comprehensive deterministic probability distribution mapping through fractal geometric growth patterns"):
+            st.session_state.active_tab = "Fractal Probability Logging"
+            
         if st.sidebar.button("🌍 Theory of Everything Implementation", key="nav_theory_everything", use_container_width=True,
                            help="Civilization-scale knowledge integration framework preserving cultural sovereignty while enabling universal human advancement"):
             st.session_state.active_tab = "Theory of Everything Implementation"
