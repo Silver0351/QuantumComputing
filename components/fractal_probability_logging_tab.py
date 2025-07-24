@@ -160,6 +160,21 @@ class FractalProbabilityLoggingTab:
             # Create visualization of fractal emergence
             fig = self._create_fractal_emergence_visualization()
             st.plotly_chart(fig, use_container_width=True)
+            
+            # Add research methodology diagram
+            st.markdown("### Fundamental Methodology")
+            st.image("attached_assets/bc33b75b0b8f02a479676f5997a4d42f_1753389076840.jpg",
+                    caption="Folding a Number - Core methodology showing binary state mapping",
+                    use_container_width=True)
+            st.markdown("""
+            This diagram illustrates the fundamental 3-step process:
+            1. Map each digit to binary states (odd→1, even→0)
+            2. Define energy as sum of neighbor interactions on 2D lattice
+            3. Find path with lowest energy E through exhaustive search
+            
+            This same approach used by hydrophobic polar (HP) protein folding models 
+            demonstrates the universality of our fractal probability framework.
+            """)
         
         with col2:
             st.markdown("""
@@ -298,6 +313,30 @@ class FractalProbabilityLoggingTab:
         st.markdown("### Pi Folding Pattern Visualization")
         fig = self._create_pi_folding_visualization()
         st.plotly_chart(fig, use_container_width=True)
+        
+        # Add actual screenshots from research
+        st.markdown("### Visual Evidence from Research")
+        
+        col1, col2 = st.columns(2)
+        with col1:
+            st.image("attached_assets/9667534598ab734bad65e3ac132afa19_1753388896551.jpg", 
+                    caption="Folding π - Lowest energy path from 2,300 x 2 hour simulations (192 CPU days)",
+                    use_container_width=True)
+            st.markdown("""
+            This visualization shows the actual results of extensive computational simulations 
+            mapping pi digits to fractal patterns. The colored nodes represent the optimal 
+            energy path discovered through exhaustive search.
+            """)
+        
+        with col2:
+            st.image("attached_assets/c527751e9b118871f1f8618c857c0e09_1753388860678.jpg",
+                    caption="64-digit π folding showing E=-23 optimal path",
+                    use_container_width=True)
+            st.markdown("""
+            Detailed view of the pi folding process showing how odd digits (red nodes) and 
+            even digits (black nodes) create deterministic patterns. The diamond structure 
+            emerges naturally from energy minimization.
+            """)
     
     def _render_logging_mechanisms(self):
         """Render logging mechanisms section"""
@@ -338,8 +377,19 @@ class FractalProbabilityLoggingTab:
         - **Historical Context**: Full path history through merkle trees creates an immutable record of how the system arrived at its current state. Each hash in the tree represents a complete system snapshot, allowing reconstruction of any previous state and verification that no tampering has occurred in the historical record.
         - **Future Prediction**: Deterministic evolution paths identified through pi mapping and bifurcation analysis enable accurate forecasting of system behavior. By knowing the current state and the next sequence of pi digits, we can calculate exactly how the system will evolve, limited only by computational resources.
         - **Real-time Monitoring**: Bifurcation points detected before occurrence through continuous gradient analysis allows preemptive adjustments to maintain system stability. The 50ms advance warning provides sufficient time to engage fine-grained control mechanisms, preventing chaotic divergence while maintaining optimal performance.
+        """)
         
-        **Visual Reference Note**: The logging framework visualization would show these four mechanisms as interconnected gears, with data flowing seamlessly between them. Each mechanism feeds information to the others, creating a self-reinforcing system that becomes more accurate over time as patterns emerge and solidify.
+        # Add network visualization showing merkle tree structure
+        st.markdown("### Vortex Merkle Tree Visualization")
+        st.image("attached_assets/image_1753388982075.png",
+                caption="Network structure showing vortex merkle tree connections",
+                use_container_width=True)
+        st.markdown("""
+        This network visualization demonstrates how the vortex merkle tree creates an 
+        interconnected web of cryptographic hashes. Each node contains state information 
+        that's linked to its neighbors, creating a tamper-proof historical record where 
+        any change would cascade through the entire structure, making it immediately detectable.
+        The colored nodes represent different state types and energy levels within the system.
         """)
     
     def _render_bifurcation_control(self):
