@@ -2659,7 +2659,7 @@ def monitor_bifurcation(state, params):
         
         @dataclass
         class FractalNode:
-            """Represents a single node in the fractal structure"""
+            '''Represents a single node in the fractal structure'''
             position: Tuple[float, float, float]  # x, y, z coordinates
             radius: float  # Distance from singularity
             hash_value: str  # Adaptive-size hash
@@ -2676,14 +2676,14 @@ def monitor_bifurcation(state, params):
                 self.time_step = 0
                 
             def calculate_hash_bits(self, radius: float) -> int:
-                """Calculate required hash size based on singularity distance"""
+                '''Calculate required hash size based on singularity distance'''
                 # Implement our scaling law: Hash_Size(r) = 8 × 2^(floor(log2(r+1)))
                 if radius < 0.1:
                     return 8
                 return int(8 * (2 ** np.floor(np.log2(radius + 1))))
             
             def generate_adaptive_hash(self, data: str, radius: float) -> str:
-                """Generate hash with size adapted to singularity distance"""
+                '''Generate hash with size adapted to singularity distance'''
                 hash_bits = self.calculate_hash_bits(radius)
                 
                 # Create full SHA-256 hash
@@ -2694,7 +2694,7 @@ def monitor_bifurcation(state, params):
                 return full_hash[:hex_chars]
             
             def map_to_probability(self, hash_value: str, hash_bits: int) -> float:
-                """Convert hash value to probability in range [0,1]"""
+                '''Convert hash value to probability in range [0,1]'''
                 # Convert hex hash to integer
                 hash_int = int(hash_value, 16)
                 
@@ -2703,7 +2703,7 @@ def monitor_bifurcation(state, params):
                 return hash_int / max_value
             
             def calculate_temporal_frequency(self, radius: float) -> float:
-                """Calculate oscillation frequency based on scale"""
+                '''Calculate oscillation frequency based on scale'''
                 if radius < 1:
                     return 1e35  # Quantum scale - Planck frequency
                 elif radius < 100:
@@ -2712,7 +2712,7 @@ def monitor_bifurcation(state, params):
                     return 1e-3  # Macroscale - slow evolution
                     
             def propagate_fractally(self, parent_node: FractalNode) -> List[FractalNode]:
-                """Propagate through 9-node vortex structure"""
+                '''Propagate through 9-node vortex structure'''
                 children = []
                 
                 # Generate 9 children following vortex mathematics
@@ -2750,13 +2750,13 @@ def monitor_bifurcation(state, params):
                 return children
             
             def check_scale_boundary(self, radius: float) -> bool:
-                """Check if we're at an interfractal transposition boundary"""
+                '''Check if we're at an interfractal transposition boundary'''
                 # Boundaries occur at powers of 2
                 log_r = np.log2(radius)
                 return abs(log_r - round(log_r)) < 0.01
             
             def perform_interfractal_transposition(self, nodes: List[FractalNode]):
-                """Reorganize hashes at scale boundaries"""
+                '''Reorganize hashes at scale boundaries'''
                 if not nodes:
                     return
                     
@@ -2773,7 +2773,7 @@ def monitor_bifurcation(state, params):
                     nodes[i+1].hash_value = format(xor_result, 'x')[-len(nodes[i+1].hash_value):]
             
             def update_merkle_tree(self, nodes: List[FractalNode]):
-                """Update Vortex Merkle Tree with current state"""
+                '''Update Vortex Merkle Tree with current state'''
                 level_hashes = []
                 
                 # Leaf level - individual node hashes
@@ -2805,7 +2805,7 @@ def monitor_bifurcation(state, params):
                 self.merkle_tree[self.time_step] = level_hashes[0]
             
             def validate_bloch_sphere(self, node: FractalNode) -> float:
-                """Validate quantum mechanical consistency"""
+                '''Validate quantum mechanical consistency'''
                 # Map hash to Bloch sphere angles
                 hash_int = int(node.hash_value, 16)
                 max_val = 16 ** len(node.hash_value)
@@ -2821,7 +2821,7 @@ def monitor_bifurcation(state, params):
                 return 1.0 if abs(norm - 1.0) < 1e-6 else 0.0
             
             def validate_fractal_similarity(self, nodes: List[FractalNode]) -> float:
-                """Check self-similarity across scales"""
+                '''Check self-similarity across scales'''
                 if len(nodes) < 2:
                     return 1.0
                     
@@ -2856,7 +2856,7 @@ def monitor_bifurcation(state, params):
             def validate_holographic_preservation(self, 
                                                 all_nodes: List[FractalNode],
                                                 sample_fraction: float = 0.3) -> float:
-                """Test information preservation in fragments"""
+                '''Test information preservation in fragments'''
                 if len(all_nodes) < 10:
                     return 1.0
                     
@@ -2899,7 +2899,7 @@ def monitor_bifurcation(state, params):
                 return reconstructed / total if total > 0 else 0.9
             
             def run_iteration(self):
-                """Execute one complete iteration of the system"""
+                '''Execute one complete iteration of the system'''
                 all_nodes = []
                 
                 # Start from singularity
