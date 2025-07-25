@@ -1,0 +1,37 @@
+{
+  "timestamp": "2025-07-25T02:25:17.894687",
+  "theory": "Binary mirror selection through Pi oscillation",
+  "methods": {
+    "bloch_sphere": {
+      "entanglement_preservation": 0.8112000901802341,
+      "phase_coherence": 0.9999999999999997,
+      "mirror_balance": 0.020000000000000018,
+      "bloch_trajectory_dimension": 1.7975516793157815
+    },
+    "fractal_pattern": {
+      "fractal_dimension": 0.10048600192484958,
+      "golden_ratio_convergence": 0.34,
+      "bifurcation_density": 0.66,
+      "mirror_symmetry_score": 0.7594703722058198
+    },
+    "holographic": {
+      "effective_rank": 2,
+      "information_concentration": 0.999999999999995,
+      "avg_reconstruction_accuracy": 0.9999999999999996,
+      "binary_entropy": 0.056001534354847345,
+      "phase_entropy": 0.09803911351173195,
+      "holographic_bound_ratio": 0.02
+    }
+  },
+  "xai_validation": {
+    "confidence": 0.0,
+    "analysis": "To analyze the provided validation results for the theoretical framework of binary mirror selection in fractal propagation driven by Pi's irrationality, we will address each question systematically, integrating principles from quantum mechanics, fractal mathematics, and information theory.\n\n### 1. Does this data support the theory that Pi's irrationality generates deterministic binary sequences for fractal navigation?\n\n**Analysis:**\n- **Bloch Sphere Analysis:** The high phase coherence (100.00%)..."
+  },
+  "overall_validation": {
+    "bloch_score": 0.6104000300600779,
+    "fractal_score": 0.3871918137935448,
+    "holographic_score": 0.6733333333333316,
+    "overall_score": 0.556975059062318,
+    "validation_status": "PARTIALLY VALIDATED"
+  }
+}
