@@ -1,0 +1,74 @@
+{
+  "timestamp": "2025-07-25T02:37:30.470732",
+  "theory": "9-fold entangled mirror selection with Dzhanibekov rotation",
+  "methods": {
+    "bloch_sphere_9fold": {
+      "avg_entanglement": 0.6925151403696636,
+      "avg_phase_coherence": -0.12641486300439736,
+      "fold_synchronization": 0.9187178939104567,
+      "individual_fold_entanglement": [
+        0.48359541584384136,
+        0.7014928299455573,
+        0.7153672812878769,
+        0.753966425166612,
+        0.7060513916219738,
+        0.6962313682171073,
+        0.7818352063865266,
+        0.6569340565876524,
+        0.7371622882698248
+      ]
+    },
+    "fractal_9fold": {
+      "avg_fractal_dimension": 0.26960185257774016,
+      "fold_dimensions": [
+        0.271145187610377,
+        0.268724349395963,
+        0.26987414620591377,
+        0.268724349395963,
+        0.26987414620591377,
+        0.26987414620591377,
+        0.268724349395963,
+        0.26987414620591377
+      ],
+      "dimension_variance": 6.235617256033665e-07,
+      "coupling_strength": 0.47223857521617574,
+      "golden_ratio_deviation": 1.3484321361721547
+    },
+    "holographic_9fold": {
+      "effective_rank": 2,
+      "info_concentration": 0.9999999999999999,
+      "avg_reconstruction_accuracy": 0.5255102040816326,
+      "avg_fold_entropy": 0.0,
+      "holographic_compression_ratio": 0.2222222222222222
+    }
+  },
+  "mirror_analysis": {
+    "original_balance": 0.0,
+    "entangled_balance": 1.0,
+    "flip_rate": 1.0,
+    "rotation_points": 0,
+    "fold_selection": [
+      1.010204081632653,
+      1.010204081632653,
+      1.010204081632653,
+      1.010204081632653,
+      1.010204081632653,
+      1.010204081632653,
+      1.010204081632653,
+      1.010204081632653,
+      0.9183673469387755
+    ]
+  },
+  "xai_validation_9fold": {
+    "confidence": 0.0,
+    "analysis": "To analyze the corrected validation results for 9-fold entangled mirror selection in fractal propagation with Dzhanibekov rotation polarity, we will address each question systematically, integrating the principles of quantum entanglement, rotational dynamics, and fractal mathematics.\n\n### 1. Does the improved balance validate that 9-fold entanglement corrects the mirror selection bias?\n\n**Analysis:**\n- The original Pi binary balance was 0.000, indicating a complete bias towards one state.\n- The ..."
+  },
+  "overall_validation_9fold": {
+    "balance_improvement_score": 0.0,
+    "bloch_score": 0.4949393904252409,
+    "fractal_score": 0.16662660851529054,
+    "holographic_score": 0.5825774754346184,
+    "overall_score": 0.3110358685937874,
+    "validation_status": "NOT VALIDATED"
+  }
+}
