@@ -1,0 +1,211 @@
+{
+  "timestamp": "2025-07-25T03:26:39.813912",
+  "polarity_analysis": {
+    "num_regions": 7,
+    "polarity_distribution": {
+      "positive": 0.52,
+      "negative": 0.48
+    },
+    "logical_operations": {
+      "0": {
+        "type": "IDENTITY",
+        "priority": "low",
+        "latency": 0.1
+      },
+      "2": {
+        "type": "HADAMARD",
+        "priority": "high",
+        "latency": 0.08
+      },
+      "4": {
+        "type": "IDENTITY",
+        "priority": "low",
+        "latency": 0.1
+      },
+      "1": {
+        "type": "NOT",
+        "priority": "high",
+        "latency": 0.05
+      },
+      "3": {
+        "type": "PHASE",
+        "priority": "medium",
+        "latency": 0.12
+      },
+      "5": {
+        "type": "NOT",
+        "priority": "high",
+        "latency": 0.05
+      },
+      "6": {
+        "type": "HADAMARD",
+        "priority": "high",
+        "latency": 0.08
+      }
+    },
+    "front_loaded_regions": [
+      2,
+      1,
+      5,
+      6
+    ],
+    "symmetry_factor": 0.04
+  },
+  "tensor_equations": {},
+  "gradient_validations": {
+    "test_points": [
+      {
+        "gradient": 0.0,
+        "name": "Origin",
+        "fidelity": 1.0,
+        "validation": {
+          "is_valid": true,
+          "error": 0.0,
+          "fidelity": 1.0
+        },
+        "quantum_latency": 0.05
+      },
+      {
+        "gradient": 0.25,
+        "name": "Quarter",
+        "fidelity": 0.8239241743056732,
+        "validation": {
+          "is_valid": false,
+          "error": 0.5031380431999974,
+          "fidelity": 0.8239241743056732
+        },
+        "quantum_latency": 0.15688603164942178
+      },
+      {
+        "gradient": 0.382,
+        "name": "Golden_complement",
+        "fidelity": 0.6247452359549136,
+        "validation": {
+          "is_valid": false,
+          "error": 0.8034103018810029,
+          "fidelity": 0.6247452359549136
+        },
+        "quantum_latency": 0.2433218563603165
+      },
+      {
+        "gradient": 0.5,
+        "name": "Half",
+        "fidelity": 0.4999999999999999,
+        "validation": {
+          "is_valid": false,
+          "error": 1.1537108712932915,
+          "fidelity": 0.4999999999999999
+        },
+        "quantum_latency": 0.3549376141205113
+      },
+      {
+        "gradient": 0.618,
+        "name": "Golden",
+        "fidelity": 0.4759546402467945,
+        "validation": {
+          "is_valid": false,
+          "error": 1.288700235372156,
+          "fidelity": 0.4759546402467945
+        },
+        "quantum_latency": 0.4598228910529519
+      },
+      {
+        "gradient": 0.75,
+        "name": "Three_quarter",
+        "fidelity": 0.40256827000052237,
+        "validation": {
+          "is_valid": false,
+          "error": 1.334653977880628,
+          "fidelity": 0.40256827000052237
+        },
+        "quantum_latency": 0.5324064211807669
+      },
+      {
+        "gradient": 1.0,
+        "name": "Full",
+        "fidelity": 2.6605891521778416e-32,
+        "validation": {
+          "is_valid": false,
+          "error": 1.4142135623730951,
+          "fidelity": 2.6605891521778416e-32
+        },
+        "quantum_latency": 0.6698752282410225
+      }
+    ],
+    "validation_score": 0.14285714285714285,
+    "average_fidelity": 0.5467417600725577,
+    "average_error": 0.9282609988571673
+  },
+  "quantum_latency": {
+    "mean_latency": 0.34360068487676526,
+    "latency_variance": 0.03960046103318112,
+    "max_latency": 0.6698752282410225,
+    "min_latency": 0.05,
+    "propagation_delay_mean": 0.00626136594182851,
+    "fractal_correlation": 0.765146049234013,
+    "front_loaded_percentage": 0.25,
+    "front_loaded_gradients": [
+      0.0,
+      0.010101010101010102,
+      0.020202020202020204,
+      0.030303030303030304,
+      0.04040404040404041
+    ]
+  },
+  "temporal_snapshots": {
+    "snapshots": [
+      {
+        "time": 0.1,
+        "gradient": 0.0618,
+        "tensor_fidelity": 0.9904120953237949,
+        "fractal_accuracy": -10.0032009859238,
+        "quantum_latency": 0.07642222702373708
+      },
+      {
+        "time": 0.25,
+        "gradient": 0.1545,
+        "tensor_fidelity": 0.935915747409644,
+        "fractal_accuracy": -2.4090429502890807,
+        "quantum_latency": 0.11605556755934267
+      },
+      {
+        "time": 0.5,
+        "gradient": 0.309,
+        "tensor_fidelity": 0.7346382036845328,
+        "fractal_accuracy": -0.4582086236389593,
+        "quantum_latency": 0.18211113511868532
+      },
+      {
+        "time": 0.75,
+        "gradient": 0.4635,
+        "tensor_fidelity": 0.529671425450902,
+        "fractal_accuracy": -0.2741201893614351,
+        "quantum_latency": 0.278166702678028
+      },
+      {
+        "time": 1.0,
+        "gradient": 0.618,
+        "tensor_fidelity": 0.4759546402467947,
+        "fractal_accuracy": -1.6858148181232284,
+        "quantum_latency": 0.4598228910529519
+      }
+    ],
+    "average_accuracy": -2.9660775134673005,
+    "average_fidelity": 0.7333184224231337,
+    "validation_passed": false
+  },
+  "xai_validation": {
+    "confidence": 0.0,
+    "analysis": "Let's analyze the toroidal polarity tensor framework validation based on the provided data and claims:\n\nKey Findings Analysis:\n1. **1:2 winding ratio creates 7 distinct polarity regions**: This suggests a complex internal structure within the toroidal framework. The number of distinct regions could be significant for understanding the system's behavior and potential applications.\n\n2. **Front-loaded calculations: 25.0% of operations**: This indicates that a significant portion of the computationa..."
+  },
+  "overall_validation": {
+    "score": -0.7588262035125334,
+    "status": "NEEDS REFINEMENT",
+    "key_findings": {
+      "polarity_regions": 7,
+      "front_loading_confirmed": true,
+      "gradient_method_valid": false,
+      "temporal_accuracy": -2.9660775134673005
+    }
+  }
+}
