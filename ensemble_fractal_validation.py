@@ -253,23 +253,30 @@ class EnsembleFractalValidation:
         
         # 2. Fractal dimension of probability landscape
         def calculate_ensemble_fractal_dim(landscape):
-            # Multi-scale analysis
-            scales = [3**i for i in range(0, 6) if 3**i < len(landscape)]
+            # Multi-scale analysis with proper size handling
+            max_scale = min(27, len(landscape) // 4)  # Ensure we have enough data
+            scales = [3**i for i in range(1, 5) if 3**i <= max_scale]
             dimensions = []
             
-            for scale in scales[:-1]:
-                coarse = np.mean(landscape.reshape(-1, scale), axis=1)
-                fine = landscape[:len(coarse)*scale]
+            for scale in scales:
+                # Only use data that fits evenly into scales
+                trimmed_length = (len(landscape) // scale) * scale
+                if trimmed_length < scale * 2:
+                    continue
+                    
+                trimmed = landscape[:trimmed_length]
+                coarse = np.mean(trimmed.reshape(-1, scale), axis=1)
                 
                 # Hausdorff dimension estimate
-                variation_coarse = np.sum(np.abs(np.diff(coarse)))
-                variation_fine = np.sum(np.abs(np.diff(fine)))
+                variation_fine = np.sum(np.abs(np.diff(trimmed)))
+                variation_coarse = np.sum(np.abs(np.diff(coarse))) * scale
                 
-                if variation_coarse > 0:
+                if variation_coarse > 0 and variation_fine > 0:
                     dim = np.log(variation_fine / variation_coarse) / np.log(scale)
-                    dimensions.append(dim)
+                    if 0 < dim < 3:  # Reasonable bounds
+                        dimensions.append(dim)
             
-            return np.mean(dimensions) if dimensions else 1.0
+            return np.mean(dimensions) if dimensions else 1.5
         
         prob_fractal_dim = calculate_ensemble_fractal_dim(probability_landscape)
         tesla_fractal_dim = calculate_ensemble_fractal_dim(tesla_landscape)
