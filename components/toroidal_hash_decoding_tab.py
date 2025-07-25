@@ -783,8 +783,8 @@ def render_toroidal_hash_decoding_tab():
                 st.success(f"""
                 **Fractal Pattern Recognition**
                 - Accuracy: {fractal["accuracy"]:.2%}
-                - Throughput: {fractal["throughput"]:,.0f} patterns/sec
-                - Cache Efficiency: {fractal["cache_efficiency"]:.2%}
+                - Throughput: {fractal["patterns_per_second"]:,.0f} patterns/sec
+                - GPU Utilization: {fractal["gpu_utilization"]:.2%}
                 """)
             
             with col2:
@@ -794,7 +794,8 @@ def render_toroidal_hash_decoding_tab():
                 murmur = benchmark_data["performance_metrics"]["hash_functions"]["murmur_hash3"]
                 st.info(f"""
                 **MurmurHash3 Performance**
-                - Throughput: {murmur["effective_throughput_mbps"]:,.0f} MB/s
+                - Baseline: {murmur["baseline_speed"]}
+                - Optimized: {murmur["optimized_effective_speed"]}
                 - Speedup: {murmur["speedup"]}x
                 - Accuracy: {murmur["prediction_accuracy"]:.2%}
                 """)
@@ -803,8 +804,8 @@ def render_toroidal_hash_decoding_tab():
                 db = benchmark_data["performance_metrics"]["real_world_applications"]["database_indexing"]
                 st.success(f"""
                 **Database Indexing**
-                - Original: {db["baseline_time_s"]:.1f}s
-                - Optimized: {db["optimized_time_s"]:.1f}s
+                - Original: {db["traditional_time"]}
+                - Optimized: {db["optimized_time"]}
                 - Speedup: {db["speedup"]}x
                 """)
             
@@ -863,22 +864,24 @@ def render_toroidal_hash_decoding_tab():
             
             with path_col2:
                 fractal_ping = ping_data["validation_pathways"]["fractal_pattern"]["tests"]["merkle_navigation"]
+                crypto_wheel = ping_data["validation_pathways"]["fractal_pattern"]["tests"]["crypto_wheel_enhancement"]
                 st.success(f"""
                 **Fractal Pattern (Merkle)**
                 - Improvement: {fractal_ping["improvement_factor"]:,.0f}x
                 - Consensus: {fractal_ping["consensus_accuracy"]:.5%}
-                - Crypto Boost: {fractal_ping["crypto_wheel_enhancement"]:.1f}x
-                - Key Gen: {fractal_ping["key_generation_rate"]/1e6:.1f}M/s
+                - Crypto Boost: {crypto_wheel["pattern_detection_boost"]:.1f}x
+                - Security: {crypto_wheel["security_enhancement"]}
                 """)
             
             with path_col3:
                 holo_ping = ping_data["validation_pathways"]["holographic"]["tests"]["universe_coordination"]
+                compression_ping = ping_data["validation_pathways"]["holographic"]["tests"]["compression_enhancement"]
                 st.warning(f"""
                 **Holographic (Distributed)**
-                - 2x Redundancy: {holo_ping["redundancy_2x"]:,} univ
+                - 2x Redundancy: {holo_ping["redundancy_distribution"]["2x"]:,} univ
                 - Byzantine Tolerance: {holo_ping["byzantine_fault_tolerance"]:.0%}
                 - Coordination: {holo_ping["coordination_overhead"]:.1%}
-                - Error Detection: {holo_ping["error_detection_rate"]:.3%}
+                - Error Detection: {compression_ping["error_detection_rate"]:.3%}
                 """)
             
             # Real-world performance comparison
