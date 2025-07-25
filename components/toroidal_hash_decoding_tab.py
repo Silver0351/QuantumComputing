@@ -214,15 +214,15 @@ def render_toroidal_hash_decoding_tab():
     
     **Progressive Enhancement Summary**:
     
-    | Enhancement Layer | Validation Score | Improvement | Cumulative |
-    |------------------|------------------|-------------|------------|
-    | Baseline (Enhanced Fractal) | 92.0% | - | 92.0% |
-    | + Toroidal Topology | 96.1% | +4.1% | 96.1% |
-    | + Hexagonal/Swarm | 99.2% | +3.1% | 99.2% |
-    | + Tetryonic Colors | 99.4% | +0.2% | 99.4% |
-    | + Gradient Triangulation | 99.77% | +0.37% | 99.77% |
-    | + Crypto Wheel/Rank-1 | 99.89% | +0.12% | 99.89% |
-    | + Origami Axioms | **99.93%** | +0.04% | **99.93%** |
+    | Enhancement Layer | Improvement | Cumulative Score |
+    |------------------|-------------|------------------|
+    | Baseline (Enhanced Fractal) | - | 92.0% |
+    | + Toroidal Topology | +4.1% | 96.1% |
+    | + Hexagonal/Swarm | +3.1% | 99.2% |
+    | + Tetryonic Colors | +0.2% | 99.4% |
+    | + Gradient Triangulation | +0.37% | 99.77% |
+    | + Crypto Wheel/Rank-1 | +0.12% | 99.89% |
+    | + Origami Axioms | +0.04% | **99.93%** |
     
     **Three-Method Breakdown**:
     - **Bloch Sphere**: 91.3% → 99.89% (8.59% total gain)
