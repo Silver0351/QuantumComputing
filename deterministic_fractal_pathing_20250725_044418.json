@@ -1,0 +1,101 @@
+{
+  "timestamp": "2025-07-25T04:44:09.128067",
+  "hash_propagation": {
+    "reverse_path": [
+      {
+        "depth": 8,
+        "mean": 0.42967388203017837,
+        "variance": 0.07162429095614155,
+        "reconstruction_fidelity": 0.7376206928802347,
+        "node_count": 6561
+      },
+      {
+        "depth": 7,
+        "mean": 0.4345604906264289,
+        "variance": 0.07026455921363811,
+        "reconstruction_fidelity": 0.7359730235077468,
+        "node_count": 2187
+      },
+      {
+        "depth": 6,
+        "mean": 0.4370235967078189,
+        "variance": 0.07130516972537095,
+        "reconstruction_fidelity": 0.7394466980781417,
+        "node_count": 729
+      },
+      {
+        "depth": 5,
+        "mean": 0.442829633744856,
+        "variance": 0.06456162879743375,
+        "reconstruction_fidelity": 0.7793106289132847,
+        "node_count": 243
+      },
+      {
+        "depth": 4,
+        "mean": 0.38656872839506173,
+        "variance": 0.06726768596382746,
+        "reconstruction_fidelity": 0.7781785275655043,
+        "node_count": 81
+      },
+      {
+        "depth": 3,
+        "mean": 0.32759600000000005,
+        "variance": 0.06334506771614815,
+        "reconstruction_fidelity": 0.7519625083970154,
+        "node_count": 27
+      },
+      {
+        "depth": 2,
+        "mean": 0.37250477777777774,
+        "variance": 0.05269618962995062,
+        "reconstruction_fidelity": 0.6261827577601948,
+        "node_count": 9
+      },
+      {
+        "depth": 1,
+        "mean": 0.4733796666666667,
+        "variance": 0.07903551595355555,
+        "reconstruction_fidelity": 0.5619130910935282,
+        "node_count": 3
+      },
+      {
+        "depth": 0,
+        "mean": 0.726206,
+        "variance": 0.0,
+        "reconstruction_fidelity": 1.0,
+        "node_count": 1
+      }
+    ],
+    "hash_stack_pattern": [
+      {
+        "depth": 1,
+        "golden_ratio_matches": 0,
+        "average_ratio": 0.0,
+        "exhibits_stacking": false
+      },
+      {
+        "depth": 2,
+        "golden_ratio_matches": 1,
+        "average_ratio": 1.5431571393498076,
+        "exhibits_stacking": true
+      },
+      {
+        "depth": 3,
+        "golden_ratio_matches": 2,
+        "average_ratio": 1.674358503095681,
+        "exhibits_stacking": false
+      },
+      {
+        "depth": 4,
+        "golden_ratio_matches": 5,
+        "average_ratio": 1.6602400281900098,
+        "exhibits_stacking": false
+      }
+    ],
+    "average_fidelity": 0.7456208809106278,
+    "reveals_structure": true
+  },
+  "three_pathway_validation": {
+    "bloch_sphere": {
+      "validation_score": 1.0,
+      "valid_states": 
