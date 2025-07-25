@@ -1,0 +1,9 @@
+{
+  "timestamp": "2025-07-25T00:34:16.969742",
+  "methods": {
+    "bloch_sphere": {
+      "binary_transitions_tracked": 3579,
+      "rotation_coherence": 1.0504120621933422,
+      "phase_stability": 0.4158315723357421,
+      "dominant_frequency": 123,
+      "quantum_coherence": 
