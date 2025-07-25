@@ -1,0 +1,255 @@
+{
+  "timestamp": "2025-07-25T02:45:05.393140",
+  "theory": "Fractal coherence invariance under binary weight variation",
+  "weight_distributions": {},
+  "methods": {
+    "fractal_coherence": {
+      "weight_results": {
+        "extreme_low": {
+          "weight": 0.1,
+          "original_dimension": -2.4700107255231855e-17,
+          "transformed_dimension": -2.4700107255231855e-17,
+          "pattern_dimension": 0.5764179765663323,
+          "dimension_stability": 0.0,
+          "self_similarity": 0.6324174553357796,
+          "scale_invariance": 0.12890605328863944,
+          "overall_coherence": 0.25377450287480635
+        },
+        "low": {
+          "weight": 0.2,
+          "original_dimension": -2.4700107255231855e-17,
+          "transformed_dimension": -2.4700107255231855e-17,
+          "pattern_dimension": 0.6163060839427003,
+          "dimension_stability": 0.0,
+          "self_similarity": 0.39430819601621286,
+          "scale_invariance": 0.22732390910356107,
+          "overall_coherence": 0.2072107017065913
+        },
+        "tesla_ratio": {
+          "weight": 0.33,
+          "original_dimension": -2.4700107255231855e-17,
+          "transformed_dimension": -2.4700107255231855e-17,
+          "pattern_dimension": 0.6268889173770334,
+          "dimension_stability": 0.0,
+          "self_similarity": 0.1564370897684458,
+          "scale_invariance": 0.4323692444029687,
+          "overall_coherence": 0.19626877805713816
+        },
+        "balanced": {
+          "weight": 0.5,
+          "original_dimension": -2.4700107255231855e-17,
+          "transformed_dimension": -2.4700107255231855e-17,
+          "pattern_dimension": 0.6279354621393067,
+          "dimension_stability": 0.0,
+          "self_similarity": 0.3111249923167445,
+          "scale_invariance": 0.3034571749204905,
+          "overall_coherence": 0.20486072241241168
+        },
+        "golden_ratio": {
+          "weight": 0.618,
+          "original_dimension": -2.4700107255231855e-17,
+          "transformed_dimension": -2.4700107255231855e-17,
+          "pattern_dimension": 0.6089620623436732,
+          "dimension_stability": 0.0,
+          "self_similarity": 0.5363075844506562,
+          "scale_invariance": 0.24017231588624055,
+          "overall_coherence": 0.2588266334456322
+        },
+        "high": {
+          "weight": 0.8,
+          "original_dimension": -2.4700107255231855e-17,
+          "transformed_dimension": -2.4700107255231855e-17,
+          "pattern_dimension": 0.5843172492518691,
+          "dimension_stability": 0.0,
+          "self_similarity": 0.5570786196354794,
+          "scale_invariance": 0.19572639599734531,
+          "overall_coherence": 0.2509350052109416
+        },
+        "extreme_high": {
+          "weight": 0.9,
+          "original_dimension": -2.4700107255231855e-17,
+          "transformed_dimension": -2.4700107255231855e-17,
+          "pattern_dimension": 0.5670722078488449,
+          "dimension_stability": 0.0,
+          "self_similarity": 0.46327829802591963,
+          "scale_invariance": 0.08607321044056464,
+          "overall_coherence": 0.18311716948882809
+        },
+        "near_unity": {
+          "weight": 0.99,
+          "original_dimension": -2.4700107255231855e-17,
+          "transformed_dimension": -2.4700107255231855e-17,
+          "pattern_dimension": 0.5695603636338522,
+          "dimension_stability": 0.0,
+          "self_similarity": 0.5428700480612993,
+          "scale_invariance": 0.10171578660775908,
+          "overall_coherence": 0.21486194488968613
+        }
+      },
+      "invariance_score": 0.972760930246593,
+      "mean_coherence": 0.22123193226075444,
+      "coherence_range": 0.07570946395680414
+    },
+    "holographic_preservation": {
+      "weight_results": {
+        "extreme_low": {
+          "weight": 0.1,
+          "info_concentration": 0.9106898478462759,
+          "effective_rank": 19,
+          "avg_reconstruction": 0.9533333333333333,
+          "entropy_preservation": 0.5849140738870584,
+          "overall_preservation": 0.8163124183555558
+        },
+        "low": {
+          "weight": 0.2,
+          "info_concentration": 0.9075036380740077,
+          "effective_rank": 19,
+          "avg_reconstruction": 0.9533333333333333,
+          "entropy_preservation": 0.7252800208763102,
+          "overall_preservation": 0.8620389974278838
+        },
+        "tesla_ratio": {
+          "weight": 0.33,
+          "info_concentration": 0.8882781524470159,
+          "effective_rank": 23,
+          "avg_reconstruction": 0.9666666666666667,
+          "entropy_preservation": 0.8877050529359364,
+          "overall_preservation": 0.9142166240165396
+        },
+        "balanced": {
+          "weight": 0.5,
+          "info_concentration": 0.889667077486253,
+          "effective_rank": 22,
+          "avg_reconstruction": 0.9366666666666666,
+          "entropy_preservation": 0.9767823273540915,
+          "overall_preservation": 0.9343720238356704
+        },
+        "golden_ratio": {
+          "weight": 0.618,
+          "info_concentration": 0.8925531592027777,
+          "effective_rank": 22,
+          "avg_reconstruction": 0.9466666666666667,
+          "entropy_preservation": 0.9509464961411639,
+          "overall_preservation": 0.9300554406702027
+        },
+        "high": {
+          "weight": 0.8,
+          "info_concentration": 0.9072681938402316,
+          "effective_rank": 20,
+          "avg_reconstruction": 0.9700000000000001,
+          "entropy_preservation": 0.7032989198374995,
+          "overall_preservation": 0.8601890378925772
+        },
+        "extreme_high": {
+          "weight": 0.9,
+          "info_concentration": 0.9247955238249446,
+          "effective_rank": 17,
+          "avg_reconstruction": 0.9766666666666666,
+          "entropy_preservation": 0.2867279742413865,
+          "overall_preservation": 0.7293967215776659
+        },
+        "near_unity": {
+          "weight": 0.99,
+          "info_concentration": 0.9254686447979467,
+          "effective_rank": 16,
+          "avg_reconstruction": 0.9733333333333333,
+          "entropy_preservation": 0.0807931358959112,
+          "overall_preservation": 0.6598650380090637
+        }
+      },
+      "preservation_invariance": 0.9073735245544602,
+      "mean_preservation": 0.8383057877231449,
+      "preservation_range": 0.2745069858266067
+    },
+    "quantum_coherence": {
+      "weight_results": {
+        "extreme_low": {
+          "weight": 0.1,
+          "avg_coherence": 0.008493700049111024,
+          "final_coherence": 0.027082734948925387,
+          "coherence_stability": 0.9889015294361485,
+          "decoherence_resistance": 1.0,
+          "entanglement_entropy": -69.96242909015761,
+          "overall_quantum_score": 0.6657984098284199
+        },
+        "low": {
+          "weight": 0.2,
+          "avg_coherence": 0.0017230163118796785,
+          "final_coherence": 0.00920864927391883,
+          "coherence_stability": 0.9970030730586971,
+          "decoherence_resistance": 1.0,
+          "entanglement_entropy": -39.97853090866151,
+          "overall_quantum_score": 0.6662420297901922
+        },
+        "tesla_ratio": {
+          "weight": 0.33,
+          "avg_coherence": 0.0010909884705716916,
+          "final_coherence": 0.003103458108974435,
+          "coherence_stability": 0.9987768453403405,
+          "decoherence_resistance": 1.0,
+          "entanglement_entropy": -22.21029494925639,
+          "overall_quantum_score": 0.6666226112703041
+        },
+        "balanced": {
+          "weight": 0.5,
+          "avg_coherence": 0.0021136565518387477,
+          "final_coherence": 0.00920864927391883,
+          "coherence_stability": 0.9970526617978698,
+          "decoherence_resistance": 1.0,
+          "entanglement_entropy": -39.9785309086615,
+          "overall_quantum_score": 0.6663887727832362
+        },
+        "golden_ratio": {
+          "weight": 0.618,
+          "avg_coherence": 0.0007412764794460413,
+          "final_coherence": 0.003103458108974435,
+          "coherence_stability": 0.9990272291516236,
+          "decoherence_resistance": 1.0,
+          "entanglement_entropy": -22.21029494925639,
+          "overall_quantum_score": 0.6665895018770231
+        },
+        "high": {
+          "weight": 0.8,
+          "avg_coherence": 0.0005719351526398247,
+          "final_coherence": 0.003103458108974435,
+          "coherence_stability": 0.9989883954317869,
+          "decoherence_resistance": 1.0,
+          "entanglement_entropy": -22.210294949256397,
+          "overall_quantum_score": 0.666520110194809
+        },
+        "extreme_high": {
+          "weight": 0.9,
+          "avg_coherence": 0.000224931137851439,
+          "final_coherence": 0.001027304623782383,
+          "coherence_stability": 0.9996693505668682,
+          "decoherence_resistance": 1.0,
+          "entanglement_entropy": -11.845490639603414,
+          "overall_quantum_score": 0.6666314272349066
+        },
+        "near_unity": {
+          "weight": 0.99,
+          "avg_coherence": 0.005111066156832616,
+          "final_coherence": 0.027082734948925387,
+          "coherence_stability": 0.991195925133934,
+          "decoherence_resistance": 1.0,
+          "entanglement_entropy": -69.96242909015766,
+          "overall_quantum_score": 0.6654356637635889
+        }
+      },
+      "quantum_invariance": 0.9995888404391639,
+      "mean_quantum_score": 0.6662785658428101,
+      "quantum_range": 0.001195763471317779
+    }
+  },
+  "xai_validation_invariance": {
+    "confidence": 28.0,
+    "analysis": "To rigorously analyze the validation results for binary weight invariance in fractal systems with mirror polarity mechanisms, let's address each question in detail, considering the theoretical framework and the provided data.\n\n### 1. Does this data support the hypothesis that fractal systems are invariant to binary weight distribution?\n\n**Analysis:**\nThe data shows a high invariance score of 97.28% for fractal coherence across a range of binary weights, including extreme values (0.1 and 0.99) an..."
+  },
+  "overall_invariance": {
+    "fractal_invariance": 0.972760930246593,
+    "holographic_invariance": 0.9073735245544602,
+    "quantum_invariance": 0.9995888404391639,
+    "overall_score": 0.9599077650800724,
+    "validation_status": "VALIDATED"
+  }
+}
