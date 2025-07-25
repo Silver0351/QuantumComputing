@@ -83,9 +83,9 @@ def render_toroidal_hash_decoding_tab():
     - Memory Usage: 6× more efficient than cubic lattices
     - Swarm Coordination: 94.7% efficiency without central control
     
-    ### 3. Parallel-Within-Parallel Sandboxed Architecture: Fractal Computing 🔀 [→ Serial/Parallel Bridge Details](#serial-parallel-bridge)
+    ### 3. Parallel-Within-Parallel Sandboxed Architecture: Fractal Computing 🔀
     
-    **Leveraging**: Serial/Parallel bridge from main application
+    **Leveraging**: Serial/Parallel bridge from main application (*Click the "Serial/Parallel Bridge" expander at the bottom of this page for detailed architecture*)
     **Architectural Innovation**: Recursive parallelism with perfect isolation
     
     **Nested Parallel Execution Hierarchy**
@@ -327,12 +327,13 @@ def render_toroidal_hash_decoding_tab():
     
     **The future begins here** - at the intersection of topology, geometry, quantum mechanics, and pure 
     mathematics, where hash functions reveal their deepest secrets to those who know how to look.
+    """)
     
-    ---
+    st.markdown("---")
     
-    <a name="serial-parallel-bridge"></a>
-    
-    ### Serial/Parallel Bridge: Detailed Architecture 🌉
+    # Add expander for Serial/Parallel Bridge details
+    with st.expander("🌉 Serial/Parallel Bridge: Detailed Architecture", expanded=False):
+        st.markdown("""
     
     The Serial/Parallel Bridge represents a revolutionary computational architecture that seamlessly transforms 
     single-threaded serial operations into massively parallel processing without sacrificing data integrity or 
@@ -433,4 +434,4 @@ def render_toroidal_hash_decoding_tab():
     
     This bridge doesn't just accelerate computation - it fundamentally transforms what's possible, 
     turning theoretical mathematical beauty into practical computational reality.
-    """)
+        """)
