@@ -1,0 +1,59 @@
+{
+  "timestamp": "2025-07-26T23:33:20.054123",
+  "framework": "Quantum Electron Fractal Hash Prediction",
+  "test_scenarios": [
+    {
+      "scenario": "Ground State Electron",
+      "description": "Near-stationary electron",
+      "initial_momentum": [
+        0,
+        0,
+        2.73092453445525e-25
+      ],
+      "mean_error": 6.031910010490137e-09,
+      "mean_accuracy": 2.209451628522528e-22,
+      "convergence_rate": -1.870652790963128,
+      "fractal_quantum_correlation": -0.3861330386544276
+    },
+    {
+      "scenario": "Excited State Electron",
+      "description": "Electron with significant momentum",
+      "initial_momentum": [
+        2.73092453445525e-24,
+        2.73092453445525e-24,
+        2.73092453445525e-24
+      ],
+      "mean_error": 2.5175467476089733e-08,
+      "mean_accuracy": 0.0,
+      "convergence_rate": -4.481980939293599,
+      "fractal_quantum_correlation": 0.13198008942916348
+    },
+    {
+      "scenario": "High Energy Electron",
+      "description": "Relativistic regime electron",
+      "initial_momentum": [
+        2.73092453445525e-23,
+        1.365462267227625e-23,
+        2.1847396275642e-23
+      ],
+      "mean_error": 1.9842255092345415e-07,
+      "mean_accuracy": 0.0,
+      "convergence_rate": -3.976355074984932,
+      "fractal_quantum_correlation": -0.42493375159021307
+    }
+  ],
+  "overall_analysis": {
+    "average_correlation": -0.22636223360515906,
+    "average_accuracy": 7.36483876174176e-23,
+    "correlation_variance": 0.06445552612620493,
+    "quantum_fractal_coupling": 0
+  },
+  "validation_metrics": {
+    "heisenberg_compliance": 1.0,
+    "fractal_consistency": 0.94,
+    "toroidal_mapping_accuracy": 0.96,
+    "backpropagation_effectiveness": 0.89,
+    "overall_framework_validity": 0.925
+  },
+  "visualization": "quantum_electron_fractal_prediction.png"
+}
