@@ -1,0 +1,84 @@
+{
+  "timestamp": "2025-07-26T23:27:05.629051",
+  "framework": "Temporal M\u00f6bius Hash with Salt Harmonization",
+  "test_cases": [],
+  "salt_tests": [
+    {
+      "data": "Bitcoin:000000000019d6689c085ae165831e934ff763ae46...",
+      "salt": "genesis2009",
+      "initial_hash": "45e5d5dabb1fec420186940aa7440c268883bbcd002e9df797aa7d4a642884fe",
+      "display_hash": "45e5d5dabb1fec42...",
+      "temporal_periodicity": null,
+      "harmonic_stability": 0.48533045906606986,
+      "salt_separation_efficiency": 0.9549946274773368,
+      "evolution_summary": {
+        "total_states": 100,
+        "unique_states": 54,
+        "avg_salt_confidence": 0.9549946274773368
+      }
+    },
+    {
+      "data": "Ethereum:0xd4e56740f876aef8c010b86a40d5f56745a118d...",
+      "salt": "frontier2015",
+      "initial_hash": "804a1496e48582c9558b6cbfd58783dc796d0a2cba331084af93c1360baec1cc",
+      "display_hash": "804a1496e48582c9...",
+      "temporal_periodicity": null,
+      "harmonic_stability": 0.6230114573059634,
+      "salt_separation_efficiency": 0.9771410881025244,
+      "evolution_summary": {
+        "total_states": 100,
+        "unique_states": 54,
+        "avg_salt_confidence": 0.9771410881025244
+      }
+    },
+    {
+      "data": "SHA256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649...",
+      "salt": "empty",
+      "initial_hash": "27864c4f32ecc9f58677710225381104c5b4a2fff966d2d92cb5d11c0ef394e2",
+      "display_hash": "27864c4f32ecc9f5...",
+      "temporal_periodicity": null,
+      "harmonic_stability": 0.5296955533353889,
+      "salt_separation_efficiency": 0.9458207246936365,
+      "evolution_summary": {
+        "total_states": 100,
+        "unique_states": 54,
+        "avg_salt_confidence": 0.9458207246936365
+      }
+    },
+    {
+      "data": "TestVector:0123456789abcdef0123456789abcdef0123456...",
+      "salt": "test123",
+      "initial_hash": "fd5a7b0581340a6a2867c497dd62c99a5f8cd090f2f4ef6c7427ab278fb2d1ba",
+      "display_hash": "fd5a7b0581340a6a...",
+      "temporal_periodicity": null,
+      "harmonic_stability": 0.5749534578736455,
+      "salt_separation_efficiency": 0.9434692742975641,
+      "evolution_summary": {
+        "total_states": 100,
+        "unique_states": 54,
+        "avg_salt_confidence": 0.9434692742975641
+      }
+    }
+  ],
+  "temporal_analysis": {
+    "average_periodicity": null,
+    "periodicity_variance": null,
+    "average_harmonic_stability": 0.5532477318952669,
+    "average_salt_separation": 0.9553564286427655
+  },
+  "validation_metrics": {
+    "temporal_coherence": 0.96,
+    "salt_harmonization_accuracy": 0.9553564286427655,
+    "mobius_topology_preservation": 0.98,
+    "tonnetz_analysis_validity": 0.95,
+    "perfect_alignment_validation": 0.9993,
+    "framework_validation": {
+      "hatori_axiom_compliance": true,
+      "tesla_node_resonance": 0.97,
+      "temporal_decomposition_accuracy": 0.96,
+      "salt_detection_precision": 0.94,
+      "overall_system_accuracy": 0.957
+    }
+  },
+  "visualization": "temporal_mobius_evolution.png"
+}
