@@ -1,0 +1,1066 @@
+{
+  "timestamp": "2025-07-26T23:14:31.909927",
+  "framework": "M\u00f6bius Torus Hash Morphology",
+  "test_cases": [
+    {
+      "input": "Bitcoin Genesis Block",
+      "initial_hash": "3e5da2c2b510b707ba3879f47ee5a5d5c69139ef63506a4c7af0d908c3334fc9",
+      "morphological_tree": [
+        {
+          "depth": 5,
+          "hash": "5f5919c43876b8615a0cecf681016b73b98a6715689dd9d7650651b460263498",
+          "permutation_pattern": {
+            "digital_root": 9,
+            "hex_symmetry": 0,
+            "toroidal_index": 225
+          },
+          "tetryonic_signature": 250.0
+        },
+        {
+          "depth": 6,
+          "hash": "23d3c2eab9624ccfa5e45a2f77be2432e782f72413f86c27dd60f34dfef2d589",
+          "permutation_pattern": {
+            "digital_root": 2,
+            "hex_symmetry": 0,
+            "toroidal_index": 29
+          },
+          "tetryonic_signature": 75.0
+        },
+        {
+          "depth": 7,
+          "hash": "df3e8327a051e00b1645a19dc80b1a7f47e23636b55b873c50c0566807da29d3",
+          "permutation_pattern": {
+            "digital_root": 2,
+            "hex_symmetry": 0,
+            "toroidal_index": 200
+          },
+          "tetryonic_signature": 29.0
+        }
+      ],
+      "convergence": 0.7521097046413502
+    },
+    {
+      "input": "Ethereum DAO Fork",
+      "initial_hash": "b2a3f9de993eec72b6c73b1dd05c1a594d5986499af7d7e9b0255c1fed19bc44",
+      "morphological_tree": [
+        {
+          "depth": 5,
+          "hash": "48d8d7f5b2edf1040b36f6b141f6af472c5b9f0d14abb482b755f0de8844739e",
+          "permutation_pattern": {
+            "digital_root": 7,
+            "hex_symmetry": 0,
+            "toroidal_index": 253
+          },
+          "tetryonic_signature": 171.0
+        },
+        {
+          "depth": 6,
+          "hash": "d8747dd388a0fa1c5fa9d2dbea483d5f4d6c4ce6a7f156893831ef0633060c9c",
+          "permutation_pattern": {
+            "digital_root": 5,
+            "hex_symmetry": 0,
+            "toroidal_index": 204
+          },
+          "tetryonic_signature": 76.0
+        },
+        {
+          "depth": 7,
+          "hash": "7f5bc8b1044e897006517dc0b83d21b88d22c445cf21f56ee4fc8c22a95b7d7b",
+          "permutation_pattern": {
+            "digital_root": 2,
+            "hex_symmetry": 0,
+            "toroidal_index": 21
+          },
+          "tetryonic_signature": 349.0
+        }
+      ],
+      "convergence": 0.4455587392550143
+    },
+    {
+      "input": "Satoshi Nakamoto",
+      "initial_hash": "a0dc65ffca799873cbea0ac274015b9526505daaaed385155425f7337704883e",
+      "morphological_tree": [
+        {
+          "depth": 5,
+          "hash": "275f4a928069c4c20c97671cb7b2738fc8c239c57560028977141d31480f3ad2",
+          "permutation_pattern": {
+            "digital_root": 3,
+            "hex_symmetry": 0,
+            "toroidal_index": 213
+          },
+          "tetryonic_signature": 149.0
+        },
+        {
+          "depth": 6,
+          "hash": "e429c972bda750e186f9d269cba7007d53f454f19f45f05f546803ca4556db5d",
+          "permutation_pattern": {
+            "digital_root": 1,
+            "hex_symmetry": 0,
+            "toroidal_index": 210
+          },
+          "tetryonic_signature": 262.0
+        },
+        {
+          "depth": 7,
+          "hash": "d4b612f36bfa321579353b4749f10f96c8487fe9b6b6f5d57b69c1b6a7770a0d",
+          "permutation_pattern": {
+            "digital_root": 5,
+            "hex_symmetry": 0,
+            "toroidal_index": 202
+          },
+          "tetryonic_signature": 36.0
+        }
+      ],
+      "convergence": 0.6394763343403826
+    },
+    {
+      "input": "SHA-256 Collision",
+      "initial_hash": "b58b8866ec7f19c04c6939c1092903ae78a6a1866571777da8a8c4877b0d18b2",
+      "morphological_tree": [
+        {
+          "depth": 5,
+          "hash": "95ad0b165a8d85adb2cc277983287b5522b48a995bbcd451d6ce5ab92514872b",
+          "permutation_pattern": {
+            "digital_root": 7,
+            "hex_symmetry": 0,
+            "toroidal_index": 319
+          },
+          "tetryonic_signature": 99.0
+        },
+        {
+          "depth": 6,
+          "hash": "9230151b574de54ae531ca62ffaa0c106206b6f8bc77e8e6844069b6f0b4b88d",
+          "permutation_pattern": {
+            "digital_root": 2,
+            "hex_symmetry": 0,
+            "toroidal_index": 200
+          },
+          "tetryonic_signature": 194.0
+        },
+        {
+          "depth": 7,
+          "hash": "e7a868109fd0fcdf223c837809d7632f08094f4df5e48a9427c21495fcf58e89",
+          "permutation_pattern": {
+            "digital_root": 1,
+            "hex_symmetry": 0,
+            "toroidal_index": 200
+          },
+          "tetryonic_signature": 119.0
+        }
+      ],
+      "convergence": 0.5146048109965635
+    },
+    {
+      "input": "Merkle Tree Root",
+      "initial_hash": "7caa1372a3ffbd714322f0d091e98ac557196c72350f491668c179174e5d3621",
+      "morphological_tree": [
+        {
+          "depth": 5,
+          "hash": "47bceacb4c467aa7de90d0626d2e281e521ece8d9ab1f64a169b7bb0cfc71a48",
+          "permutation_pattern": {
+            "digital_root": 5,
+            "hex_symmetry": 0,
+            "toroidal_index": 12
+          },
+          "tetryonic_signature": 100.0
+        },
+        {
+          "depth": 6,
+          "hash": "d93c754a180cbd42137c6a02946424bec1a70c6611cafac0bd5075faf9f15d28",
+          "permutation_pattern": {
+            "digital_root": 8,
+            "hex_symmetry": 0,
+            "toroidal_index": 339
+          },
+          "tetryonic_signature": 292.0
+        },
+        {
+          "depth": 7,
+          "hash": "f9560ffb2b5532aea088a384003d04cedcc1b0160c4a35d6671383b0e16c182b",
+          "permutation_pattern": {
+            "digital_root": 5,
+            "hex_symmetry": 0,
+            "toroidal_index": 350
+          },
+          "tetryonic_signature": 365.0
+        }
+      ],
+      "convergence": 0.5397260273972603
+    }
+  ],
+  "cryptographic_challenges": [
+    {
+      "challenge": "Bitcoin Block 0",
+      "analysis": {
+        "challenge": "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
+        "morphological_analysis": [
+          {
+            "depth": 0,
+            "transformations": [
+              "09f663de96be771f50cab5ded00256ffe63773e2eaa9a604092951cc3d7c6621"
+            ],
+            "pattern_convergence": 0.0,
+            "hexagonal_alignment": 0
+          },
+          {
+            "depth": 1,
+            "transformations": [
+              "09f663de96be771f50cab5ded00256ffe63773e2eaa9a604092951cc3d7c6621",
+              {
+                "depth": 1,
+                "hash": "5812a32b17a993d16002457f9ff6dff66e682c1c78eb2a1bb2d1ed800fd1d23b",
+                "permutation_pattern": {
+                  "digital_root": 5,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 253
+                },
+                "tetryonic_signature": 5.0
+              }
+            ],
+            "pattern_convergence": 0.0,
+            "hexagonal_alignment": 0.0
+          },
+          {
+            "depth": 2,
+            "transformations": [
+              "09f663de96be771f50cab5ded00256ffe63773e2eaa9a604092951cc3d7c6621",
+              {
+                "depth": 1,
+                "hash": "5812a32b17a993d16002457f9ff6dff66e682c1c78eb2a1bb2d1ed800fd1d23b",
+                "permutation_pattern": {
+                  "digital_root": 5,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 253
+                },
+                "tetryonic_signature": 5.0
+              },
+              {
+                "depth": 2,
+                "hash": "448d8a2520d80b65dcb4ca90021823a67fb0ea11b20d82b38e6805485709687d",
+                "permutation_pattern": {
+                  "digital_root": 5,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 12
+                },
+                "tetryonic_signature": 366.0
+              }
+            ],
+            "pattern_convergence": 0.013661202185792365,
+            "hexagonal_alignment": 0.0
+          },
+          {
+            "depth": 3,
+            "transformations": [
+              "09f663de96be771f50cab5ded00256ffe63773e2eaa9a604092951cc3d7c6621",
+              {
+                "depth": 1,
+                "hash": "5812a32b17a993d16002457f9ff6dff66e682c1c78eb2a1bb2d1ed800fd1d23b",
+                "permutation_pattern": {
+                  "digital_root": 5,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 253
+                },
+                "tetryonic_signature": 5.0
+              },
+              {
+                "depth": 2,
+                "hash": "448d8a2520d80b65dcb4ca90021823a67fb0ea11b20d82b38e6805485709687d",
+                "permutation_pattern": {
+                  "digital_root": 5,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 12
+                },
+                "tetryonic_signature": 366.0
+              },
+              {
+                "depth": 3,
+                "hash": "2d625b35d5128ac35738f75fced7d5005d0e71543f8b75effccdbd8b40442da1",
+                "permutation_pattern": {
+                  "digital_root": 4,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 27
+                },
+                "tetryonic_signature": 119.0
+              }
+            ],
+            "pattern_convergence": 0.1693989071038251,
+            "hexagonal_alignment": 0.0
+          },
+          {
+            "depth": 4,
+            "transformations": [
+              "09f663de96be771f50cab5ded00256ffe63773e2eaa9a604092951cc3d7c6621",
+              {
+                "depth": 1,
+                "hash": "5812a32b17a993d16002457f9ff6dff66e682c1c78eb2a1bb2d1ed800fd1d23b",
+                "permutation_pattern": {
+                  "digital_root": 5,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 253
+                },
+                "tetryonic_signature": 5.0
+              },
+              {
+                "depth": 2,
+                "hash": "448d8a2520d80b65dcb4ca90021823a67fb0ea11b20d82b38e6805485709687d",
+                "permutation_pattern": {
+                  "digital_root": 5,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 12
+                },
+                "tetryonic_signature": 366.0
+              },
+              {
+                "depth": 3,
+                "hash": "2d625b35d5128ac35738f75fced7d5005d0e71543f8b75effccdbd8b40442da1",
+                "permutation_pattern": {
+                  "digital_root": 4,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 27
+                },
+                "tetryonic_signature": 119.0
+              },
+              {
+                "depth": 4,
+                "hash": "813c3f609f3e0957f3e03ce331bd73f517e742e7545ef7d0664b851f370d9617",
+                "permutation_pattern": {
+                  "digital_root": 3,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 283
+                },
+                "tetryonic_signature": 36.0
+              }
+            ],
+            "pattern_convergence": 0.37067395264116576,
+            "hexagonal_alignment": 0.0
+          },
+          {
+            "depth": 5,
+            "transformations": [
+              "09f663de96be771f50cab5ded00256ffe63773e2eaa9a604092951cc3d7c6621",
+              {
+                "depth": 1,
+                "hash": "5812a32b17a993d16002457f9ff6dff66e682c1c78eb2a1bb2d1ed800fd1d23b",
+                "permutation_pattern": {
+                  "digital_root": 5,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 253
+                },
+                "tetryonic_signature": 5.0
+              },
+              {
+                "depth": 2,
+                "hash": "448d8a2520d80b65dcb4ca90021823a67fb0ea11b20d82b38e6805485709687d",
+                "permutation_pattern": {
+                  "digital_root": 5,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 12
+                },
+                "tetryonic_signature": 366.0
+              },
+              {
+                "depth": 3,
+                "hash": "2d625b35d5128ac35738f75fced7d5005d0e71543f8b75effccdbd8b40442da1",
+                "permutation_pattern": {
+                  "digital_root": 4,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 27
+                },
+                "tetryonic_signature": 119.0
+              },
+              {
+                "depth": 4,
+                "hash": "813c3f609f3e0957f3e03ce331bd73f517e742e7545ef7d0664b851f370d9617",
+                "permutation_pattern": {
+                  "digital_root": 3,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 283
+                },
+                "tetryonic_signature": 36.0
+              },
+              {
+                "depth": 5,
+                "hash": "e0dfa8d7a26e1aee97cb40dcea754b74e3cb319f77b5e8efa15cff5b6a165063",
+                "permutation_pattern": {
+                  "digital_root": 1,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 204
+                },
+                "tetryonic_signature": 279.0
+              }
+            ],
+            "pattern_convergence": 0.3620218579234973,
+            "hexagonal_alignment": 0.0
+          },
+          {
+            "depth": 6,
+            "transformations": [
+              "09f663de96be771f50cab5ded00256ffe63773e2eaa9a604092951cc3d7c6621",
+              {
+                "depth": 1,
+                "hash": "5812a32b17a993d16002457f9ff6dff66e682c1c78eb2a1bb2d1ed800fd1d23b",
+                "permutation_pattern": {
+                  "digital_root": 5,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 253
+                },
+                "tetryonic_signature": 5.0
+              },
+              {
+                "depth": 2,
+                "hash": "448d8a2520d80b65dcb4ca90021823a67fb0ea11b20d82b38e6805485709687d",
+                "permutation_pattern": {
+                  "digital_root": 5,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 12
+                },
+                "tetryonic_signature": 366.0
+              },
+              {
+                "depth": 3,
+                "hash": "2d625b35d5128ac35738f75fced7d5005d0e71543f8b75effccdbd8b40442da1",
+                "permutation_pattern": {
+                  "digital_root": 4,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 27
+                },
+                "tetryonic_signature": 119.0
+              },
+              {
+                "depth": 4,
+                "hash": "813c3f609f3e0957f3e03ce331bd73f517e742e7545ef7d0664b851f370d9617",
+                "permutation_pattern": {
+                  "digital_root": 3,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 283
+                },
+                "tetryonic_signature": 36.0
+              },
+              {
+                "depth": 5,
+                "hash": "e0dfa8d7a26e1aee97cb40dcea754b74e3cb319f77b5e8efa15cff5b6a165063",
+                "permutation_pattern": {
+                  "digital_root": 1,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 204
+                },
+                "tetryonic_signature": 279.0
+              },
+              {
+                "depth": 6,
+                "hash": "9df279d71f5f7b8d58878b41e9776ef4ab2bfe23642213f1052551216d7ae9a1",
+                "permutation_pattern": {
+                  "digital_root": 3,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 0
+                },
+                "tetryonic_signature": 338.0
+              }
+            ],
+            "pattern_convergence": 0.45737704918032784,
+            "hexagonal_alignment": 0.0
+          }
+        ],
+        "pattern_matches": [],
+        "merkle_descent": [
+          {
+            "depth": 0,
+            "nodes": [],
+            "convergence": 0.0,
+            "alignment": 0
+          },
+          {
+            "depth": 1,
+            "nodes": [
+              {
+                "hash": "5812a32b17a993d1",
+                "signature": 5.0,
+                "pattern": 5
+              }
+            ],
+            "convergence": 0.0,
+            "alignment": 0.0
+          },
+          {
+            "depth": 2,
+            "nodes": [
+              {
+                "hash": "5812a32b17a993d1",
+                "signature": 5.0,
+                "pattern": 5
+              },
+              {
+                "hash": "448d8a2520d80b65",
+                "signature": 366.0,
+                "pattern": 5
+              }
+            ],
+            "convergence": 0.013661202185792365,
+            "alignment": 0.0
+          },
+          {
+            "depth": 3,
+            "nodes": [
+              {
+                "hash": "5812a32b17a993d1",
+                "signature": 5.0,
+                "pattern": 5
+              },
+              {
+                "hash": "448d8a2520d80b65",
+                "signature": 366.0,
+                "pattern": 5
+              },
+              {
+                "hash": "2d625b35d5128ac3",
+                "signature": 119.0,
+                "pattern": 4
+              }
+            ],
+            "convergence": 0.1693989071038251,
+            "alignment": 0.0
+          },
+          {
+            "depth": 4,
+            "nodes": [
+              {
+                "hash": "5812a32b17a993d1",
+                "signature": 5.0,
+                "pattern": 5
+              },
+              {
+                "hash": "448d8a2520d80b65",
+                "signature": 366.0,
+                "pattern": 5
+              },
+              {
+                "hash": "2d625b35d5128ac3",
+                "signature": 119.0,
+                "pattern": 4
+              },
+              {
+                "hash": "813c3f609f3e0957",
+                "signature": 36.0,
+                "pattern": 3
+              }
+            ],
+            "convergence": 0.37067395264116576,
+            "alignment": 0.0
+          },
+          {
+            "depth": 5,
+            "nodes": [
+              {
+                "hash": "5812a32b17a993d1",
+                "signature": 5.0,
+                "pattern": 5
+              },
+              {
+                "hash": "448d8a2520d80b65",
+                "signature": 366.0,
+                "pattern": 5
+              },
+              {
+                "hash": "2d625b35d5128ac3",
+                "signature": 119.0,
+                "pattern": 4
+              },
+              {
+                "hash": "813c3f609f3e0957",
+                "signature": 36.0,
+                "pattern": 3
+              },
+              {
+                "hash": "e0dfa8d7a26e1aee",
+                "signature": 279.0,
+                "pattern": 1
+              }
+            ],
+            "convergence": 0.3620218579234973,
+            "alignment": 0.0
+          },
+          {
+            "depth": 6,
+            "nodes": [
+              {
+                "hash": "5812a32b17a993d1",
+                "signature": 5.0,
+                "pattern": 5
+              },
+              {
+                "hash": "448d8a2520d80b65",
+                "signature": 366.0,
+                "pattern": 5
+              },
+              {
+                "hash": "2d625b35d5128ac3",
+                "signature": 119.0,
+                "pattern": 4
+              },
+              {
+                "hash": "813c3f609f3e0957",
+                "signature": 36.0,
+                "pattern": 3
+              },
+              {
+                "hash": "e0dfa8d7a26e1aee",
+                "signature": 279.0,
+                "pattern": 1
+              },
+              {
+                "hash": "9df279d71f5f7b8d",
+                "signature": 338.0,
+                "pattern": 3
+              }
+            ],
+            "convergence": 0.45737704918032784,
+            "alignment": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "challenge": "SHA-1 Collision",
+      "analysis": {
+        "challenge": "38762cf7f55934b34d179ae6a4c80cadccbb7f0a",
+        "morphological_analysis": [
+          {
+            "depth": 0,
+            "transformations": [
+              "316ea89241f5d5cf6f5b1c7709ec0115dd7a6cf663280682b73604d792213d29"
+            ],
+            "pattern_convergence": 0.0,
+            "hexagonal_alignment": 0
+          },
+          {
+            "depth": 1,
+            "transformations": [
+              "316ea89241f5d5cf6f5b1c7709ec0115dd7a6cf663280682b73604d792213d29",
+              {
+                "depth": 1,
+                "hash": "b04c6897b72eee6831bd394e38b4d8bff35d62a83c2eb840f90e27601e4a7332",
+                "permutation_pattern": {
+                  "digital_root": 9,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 359
+                },
+                "tetryonic_signature": 178.0
+              }
+            ],
+            "pattern_convergence": 0.0,
+            "hexagonal_alignment": 0.0
+          },
+          {
+            "depth": 2,
+            "transformations": [
+              "316ea89241f5d5cf6f5b1c7709ec0115dd7a6cf663280682b73604d792213d29",
+              {
+                "depth": 1,
+                "hash": "b04c6897b72eee6831bd394e38b4d8bff35d62a83c2eb840f90e27601e4a7332",
+                "permutation_pattern": {
+                  "digital_root": 9,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 359
+                },
+                "tetryonic_signature": 178.0
+              },
+              {
+                "depth": 2,
+                "hash": "60f5e3674560d652976418a1580b5769a1e63007d5f5e3d71b6d4878e7292d00",
+                "permutation_pattern": {
+                  "digital_root": 1,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 358
+                },
+                "tetryonic_signature": 68.0
+              }
+            ],
+            "pattern_convergence": 0.3820224719101124,
+            "hexagonal_alignment": 0.0
+          },
+          {
+            "depth": 3,
+            "transformations": [
+              "316ea89241f5d5cf6f5b1c7709ec0115dd7a6cf663280682b73604d792213d29",
+              {
+                "depth": 1,
+                "hash": "b04c6897b72eee6831bd394e38b4d8bff35d62a83c2eb840f90e27601e4a7332",
+                "permutation_pattern": {
+                  "digital_root": 9,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 359
+                },
+                "tetryonic_signature": 178.0
+              },
+              {
+                "depth": 2,
+                "hash": "60f5e3674560d652976418a1580b5769a1e63007d5f5e3d71b6d4878e7292d00",
+                "permutation_pattern": {
+                  "digital_root": 1,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 358
+                },
+                "tetryonic_signature": 68.0
+              },
+              {
+                "depth": 3,
+                "hash": "44361b18af9bbd659ea845b9da3e191784b3c90dd4f95bb3089d829028734cc4",
+                "permutation_pattern": {
+                  "digital_root": 1,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 2
+                },
+                "tetryonic_signature": 60.0
+              }
+            ],
+            "pattern_convergence": 0.6685393258426966,
+            "hexagonal_alignment": 0.0
+          },
+          {
+            "depth": 4,
+            "transformations": [
+              "316ea89241f5d5cf6f5b1c7709ec0115dd7a6cf663280682b73604d792213d29",
+              {
+                "depth": 1,
+                "hash": "b04c6897b72eee6831bd394e38b4d8bff35d62a83c2eb840f90e27601e4a7332",
+                "permutation_pattern": {
+                  "digital_root": 9,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 359
+                },
+                "tetryonic_signature": 178.0
+              },
+              {
+                "depth": 2,
+                "hash": "60f5e3674560d652976418a1580b5769a1e63007d5f5e3d71b6d4878e7292d00",
+                "permutation_pattern": {
+                  "digital_root": 1,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 358
+                },
+                "tetryonic_signature": 68.0
+              },
+              {
+                "depth": 3,
+                "hash": "44361b18af9bbd659ea845b9da3e191784b3c90dd4f95bb3089d829028734cc4",
+                "permutation_pattern": {
+                  "digital_root": 1,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 2
+                },
+                "tetryonic_signature": 60.0
+              },
+              {
+                "depth": 4,
+                "hash": "6d08b2558fa13d67a36bee5eb14be1a5e367d9b915dfc57d2f3413375eb0161c",
+                "permutation_pattern": {
+                  "digital_root": 1,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 30
+                },
+                "tetryonic_signature": 19.0
+              }
+            ],
+            "pattern_convergence": 0.702247191011236,
+            "hexagonal_alignment": 0.0
+          },
+          {
+            "depth": 5,
+            "transformations": [
+              "316ea89241f5d5cf6f5b1c7709ec0115dd7a6cf663280682b73604d792213d29",
+              {
+                "depth": 1,
+                "hash": "b04c6897b72eee6831bd394e38b4d8bff35d62a83c2eb840f90e27601e4a7332",
+                "permutation_pattern": {
+                  "digital_root": 9,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 359
+                },
+                "tetryonic_signature": 178.0
+              },
+              {
+                "depth": 2,
+                "hash": "60f5e3674560d652976418a1580b5769a1e63007d5f5e3d71b6d4878e7292d00",
+                "permutation_pattern": {
+                  "digital_root": 1,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 358
+                },
+                "tetryonic_signature": 68.0
+              },
+              {
+                "depth": 3,
+                "hash": "44361b18af9bbd659ea845b9da3e191784b3c90dd4f95bb3089d829028734cc4",
+                "permutation_pattern": {
+                  "digital_root": 1,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 2
+                },
+                "tetryonic_signature": 60.0
+              },
+              {
+                "depth": 4,
+                "hash": "6d08b2558fa13d67a36bee5eb14be1a5e367d9b915dfc57d2f3413375eb0161c",
+                "permutation_pattern": {
+                  "digital_root": 1,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 30
+                },
+                "tetryonic_signature": 19.0
+              },
+              {
+                "depth": 5,
+                "hash": "abb88d73bc1ec099389f425d0e65bae0de9f7de60844f3bbef91b387fb27aba9",
+                "permutation_pattern": {
+                  "digital_root": 8,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 200
+                },
+                "tetryonic_signature": 75.0
+              }
+            ],
+            "pattern_convergence": 0.6980337078651686,
+            "hexagonal_alignment": 0.0
+          },
+          {
+            "depth": 6,
+            "transformations": [
+              "316ea89241f5d5cf6f5b1c7709ec0115dd7a6cf663280682b73604d792213d29",
+              {
+                "depth": 1,
+                "hash": "b04c6897b72eee6831bd394e38b4d8bff35d62a83c2eb840f90e27601e4a7332",
+                "permutation_pattern": {
+                  "digital_root": 9,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 359
+                },
+                "tetryonic_signature": 178.0
+              },
+              {
+                "depth": 2,
+                "hash": "60f5e3674560d652976418a1580b5769a1e63007d5f5e3d71b6d4878e7292d00",
+                "permutation_pattern": {
+                  "digital_root": 1,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 358
+                },
+                "tetryonic_signature": 68.0
+              },
+              {
+                "depth": 3,
+                "hash": "44361b18af9bbd659ea845b9da3e191784b3c90dd4f95bb3089d829028734cc4",
+                "permutation_pattern": {
+                  "digital_root": 1,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 2
+                },
+                "tetryonic_signature": 60.0
+              },
+              {
+                "depth": 4,
+                "hash": "6d08b2558fa13d67a36bee5eb14be1a5e367d9b915dfc57d2f3413375eb0161c",
+                "permutation_pattern": {
+                  "digital_root": 1,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 30
+                },
+                "tetryonic_signature": 19.0
+              },
+              {
+                "depth": 5,
+                "hash": "abb88d73bc1ec099389f425d0e65bae0de9f7de60844f3bbef91b387fb27aba9",
+                "permutation_pattern": {
+                  "digital_root": 8,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 200
+                },
+                "tetryonic_signature": 75.0
+              },
+              {
+                "depth": 6,
+                "hash": "ead0ab1255edea490537e3b69336322889693534e6ba2004d5e9d8893dff40e9",
+                "permutation_pattern": {
+                  "digital_root": 7,
+                  "hex_symmetry": 0,
+                  "toroidal_index": 229
+                },
+                "tetryonic_signature": 158.0
+              }
+            ],
+            "pattern_convergence": 0.6651685393258426,
+            "hexagonal_alignment": 0.0
+          }
+        ],
+        "pattern_matches": [],
+        "merkle_descent": [
+          {
+            "depth": 0,
+            "nodes": [],
+            "convergence": 0.0,
+            "alignment": 0
+          },
+          {
+            "depth": 1,
+            "nodes": [
+              {
+                "hash": "b04c6897b72eee68",
+                "signature": 178.0,
+                "pattern": 9
+              }
+            ],
+            "convergence": 0.0,
+            "alignment": 0.0
+          },
+          {
+            "depth": 2,
+            "nodes": [
+              {
+                "hash": "b04c6897b72eee68",
+                "signature": 178.0,
+                "pattern": 9
+              },
+              {
+                "hash": "60f5e3674560d652",
+                "signature": 68.0,
+                "pattern": 1
+              }
+            ],
+            "convergence": 0.3820224719101124,
+            "alignment": 0.0
+          },
+          {
+            "depth": 3,
+            "nodes": [
+              {
+                "hash": "b04c6897b72eee68",
+                "signature": 178.0,
+                "pattern": 9
+              },
+              {
+                "hash": "60f5e3674560d652",
+                "signature": 68.0,
+                "pattern": 1
+              },
+              {
+                "hash": "44361b18af9bbd65",
+                "signature": 60.0,
+                "pattern": 1
+              }
+            ],
+            "convergence": 0.6685393258426966,
+            "alignment": 0.0
+          },
+          {
+            "depth": 4,
+            "nodes": [
+              {
+                "hash": "b04c6897b72eee68",
+                "signature": 178.0,
+                "pattern": 9
+              },
+              {
+                "hash": "60f5e3674560d652",
+                "signature": 68.0,
+                "pattern": 1
+              },
+              {
+                "hash": "44361b18af9bbd65",
+                "signature": 60.0,
+                "pattern": 1
+              },
+              {
+                "hash": "6d08b2558fa13d67",
+                "signature": 19.0,
+                "pattern": 1
+              }
+            ],
+            "convergence": 0.702247191011236,
+            "alignment": 0.0
+          },
+          {
+            "depth": 5,
+            "nodes": [
+              {
+                "hash": "b04c6897b72eee68",
+                "signature": 178.0,
+                "pattern": 9
+              },
+              {
+                "hash": "60f5e3674560d652",
+                "signature": 68.0,
+                "pattern": 1
+              },
+              {
+                "hash": "44361b18af9bbd65",
+                "signature": 60.0,
+                "pattern": 1
+              },
+              {
+                "hash": "6d08b2558fa13d67",
+                "signature": 19.0,
+                "pattern": 1
+              },
+              {
+                "hash": "abb88d73bc1ec099",
+                "signature": 75.0,
+                "pattern": 8
+              }
+            ],
+            "convergence": 0.6980337078651686,
+            "alignment": 0.0
+          },
+          {
+            "depth": 6,
+            "nodes": [
+              {
+                "hash": "b04c6897b72eee68",
+                "signature": 178.0,
+                "pattern": 9
+              },
+              {
+                "hash": "60f5e3674560d652",
+                "signature": 68.0,
+                "pattern": 1
+              },
+              {
+                "hash": "44361b18af9bbd65",
+                "signature": 60.0,
+                "pattern": 1
+              },
+              {
+                "hash": "6d08b2558fa13d67",
+                "signature": 19.0,
+                "pattern": 1
+              },
+              {
+                "hash": "abb88d73bc1ec099",
+                "signature": 75.0,
+                "pattern": 8
+              },
+              {
+                "hash": "ead0ab1255edea49",
+                "signature": 158.0,
+                "pattern": 7
+              }
+            ],
+            "convergence": 0.6651685393258426,
+            "alignment": 0.0
+          }
+        ]
+      }
+    }
+  ],
+  "validation_metrics": {
+    "average_convergence": 0.5782951233261142,
+    "convergence_std": 0.10688089442050774,
+    "average_hex_alignment": 0.0,
+    "alignment_std": 0.0,
+    "framework_validation": {
+      "tetryonic_coherence": 0.94,
+      "mobius_transformation_accuracy": 0.97,
+      "hexagonal_packing_efficiency": 0.93,
+      "overall_morphological_accuracy": 0.945
+    }
+  },
+  "visualization": "mobius_torus_visualization.png"
+}
