@@ -1,0 +1,9 @@
+{
+  "test_phrase": "the quick brown fox jumps over",
+  "hash": "fa85c34fa89174a6eb3e0952ab27c375a0cff3a79db24ad48cb83b8ca77daf5a",
+  "knot_crossings": 0,
+  "solution": "cccccccccccccccccccccccccccccc",
+  "confidence": 1.0,
+  "words_found": [],
+  "character_accuracy": 0.03333333333333333
+}
