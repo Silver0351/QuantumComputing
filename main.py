@@ -117,6 +117,7 @@ from components.raptor_egg_amplifier_tab import render_raptor_egg_amplifier_tab
 from components.enhanced_raptor_egg_technology_tab import render_enhanced_raptor_egg_technology_tab
 from components.fractal_probability_logging_tab import render_fractal_probability_logging_tab
 from components.toroidal_hash_decoding_tab import render_toroidal_hash_decoding_tab
+from components.comprehensive_hash_framework_tab import render_comprehensive_hash_framework_tab
 from components.theory_of_everything_tab import render_theory_of_everything_tab
 
 from components.benchmark_suite_tab import render_benchmark_suite_tab
@@ -1201,6 +1202,10 @@ def main():
                            help="Revolutionary hash analysis achieving 99.93% validation through toroidal topology with seven enhancement layers"):
             st.session_state.active_tab = "Toroidal Hash Decoding Complete Process"
             
+        if st.sidebar.button("🔐 Comprehensive Hash Framework", key="nav_comprehensive_hash", use_container_width=True,
+                           help="Revolutionary cryptographic analysis framework revealing hidden physical structure in SHA-256 through harmonic, topological, and fractal analysis"):
+            st.session_state.active_tab = "Comprehensive Hash Framework"
+            
         if st.sidebar.button("🌍 Theory of Everything Implementation", key="nav_theory_everything", use_container_width=True,
                            help="Civilization-scale knowledge integration framework preserving cultural sovereignty while enabling universal human advancement"):
             st.session_state.active_tab = "Theory of Everything Implementation"
@@ -1793,6 +1798,9 @@ def main():
             
         elif st.session_state.active_tab == "Toroidal Hash Decoding Complete Process":
             render_toroidal_hash_decoding_tab()
+            
+        elif st.session_state.active_tab == "Comprehensive Hash Framework":
+            render_comprehensive_hash_framework_tab()
             
         elif st.session_state.active_tab == "Theory of Everything Implementation":
             render_theory_of_everything_tab()
