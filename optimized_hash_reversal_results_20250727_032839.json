@@ -1,0 +1,290 @@
+{
+  "timestamp": "2025-07-27T03:28:39.783015",
+  "configuration": {
+    "method": "Complete Evolution Logging with Transposed Overlay",
+    "parallel_units": 1024
+  },
+  "test_results": [
+    {
+      "hash": "efb5c6729d8ce3e03fd03aec340540b24a788454d45e717089b1e59243e16f43",
+      "method": "Complete Evolution Transposition",
+      "success_metrics": {
+        "parallel_success_rate": 0.375,
+        "optimal_zone": 2.5,
+        "fractal_dimension": 0.2916666666666667
+      },
+      "reconstruction_confidence": 0.43333333333333335,
+      "input_type": "technical",
+      "evolution_summary": {
+        "input": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+        "hash": "efb5c6729d8ce3e03fd03aec340540b24a788454d45e717089b1e59243e16f43",
+        "fractal_analysis": {
+          "self_similarity": {
+            "2": 0.96875,
+            "4": 0.75,
+            "8": 0.03125,
+            "16": 0.0,
+            "32": 0.0,
+            "64": 0.0
+          },
+          "fractal_dimension": 0.2916666666666667
+        },
+        "context_preservation_by_radius": {
+          "0": 1.0,
+          "0.5": 1.0,
+          "1": 1.0,
+          "1.5": 1.0,
+          "2": 0.94,
+          "2.5": 0.6015999999999999,
+          "3": 0.41777777777777775,
+          "3.5": 0.30693877551020404,
+          "4": 0.235
+        },
+        "critical_rounds": [
+          {
+            "radius": 2.5,
+            "gradient": -0.33840000000000003,
+            "round": 40
+          },
+          {
+            "radius": 3,
+            "gradient": -0.18382222222222216,
+            "round": 48
+          },
+          {
+            "radius": 3.5,
+            "gradient": -0.1108390022675737,
+            "round": 56
+          }
+        ]
+      }
+    },
+    {
+      "hash": "d7a8fbb307d7809469ca9abcb0082e4f8d5651e46d3cdb762d02d0bf37c9e592",
+      "method": "Complete Evolution Transposition",
+      "success_metrics": {
+        "parallel_success_rate": 0.375,
+        "optimal_zone": 2.5,
+        "fractal_dimension": 0.2916666666666667
+      },
+      "reconstruction_confidence": 0.43333333333333335,
+      "input_type": "pangram",
+      "evolution_summary": {
+        "input": "The quick brown fox jumps over the lazy dog",
+        "hash": "d7a8fbb307d7809469ca9abcb0082e4f8d5651e46d3cdb762d02d0bf37c9e592",
+        "fractal_analysis": {
+          "self_similarity": {
+            "2": 0.96875,
+            "4": 0.75,
+            "8": 0.03125,
+            "16": 0.0,
+            "32": 0.0,
+            "64": 0.0
+          },
+          "fractal_dimension": 0.2916666666666667
+        },
+        "context_preservation_by_radius": {
+          "0": 1.0,
+          "0.5": 1.0,
+          "1": 1.0,
+          "1.5": 1.0,
+          "2": 0.94,
+          "2.5": 0.6015999999999999,
+          "3": 0.41777777777777775,
+          "3.5": 0.30693877551020404,
+          "4": 0.235
+        },
+        "critical_rounds": [
+          {
+            "radius": 2.5,
+            "gradient": -0.33840000000000003,
+            "round": 40
+          },
+          {
+            "radius": 3,
+            "gradient": -0.18382222222222216,
+            "round": 48
+          },
+          {
+            "radius": 3.5,
+            "gradient": -0.1108390022675737,
+            "round": 56
+          }
+        ]
+      }
+    },
+    {
+      "hash": "773335626d9641131f5ff3b3578311c71ae02770d43a20a77c2aeeff95998558",
+      "method": "Complete Evolution Transposition",
+      "success_metrics": {
+        "parallel_success_rate": 0.363,
+        "optimal_zone": 2.5,
+        "fractal_dimension": 0.2864583333333333
+      },
+      "reconstruction_confidence": 0.4202916666666667,
+      "input_type": "structured",
+      "evolution_summary": {
+        "input": "SELECT * FROM users WHERE id = 12345",
+        "hash": "773335626d9641131f5ff3b3578311c71ae02770d43a20a77c2aeeff95998558",
+        "fractal_analysis": {
+          "self_similarity": {
+            "2": 0.96875,
+            "4": 0.75,
+            "8": 0.0,
+            "16": 0.0,
+            "32": 0.0,
+            "64": 0.0
+          },
+          "fractal_dimension": 0.2864583333333333
+        },
+        "context_preservation_by_radius": {
+          "0": 1.0,
+          "0.5": 1.0,
+          "1": 1.0,
+          "1.5": 1.0,
+          "2": 0.94,
+          "2.5": 0.6015999999999999,
+          "3": 0.41777777777777775,
+          "3.5": 0.30693877551020404,
+          "4": 0.235
+        },
+        "critical_rounds": [
+          {
+            "radius": 2.5,
+            "gradient": -0.33840000000000003,
+            "round": 40
+          },
+          {
+            "radius": 3,
+            "gradient": -0.18382222222222216,
+            "round": 48
+          },
+          {
+            "radius": 3.5,
+            "gradient": -0.1108390022675737,
+            "round": 56
+          }
+        ]
+      }
+    },
+    {
+      "hash": "38cb2c474fd18aa65ca7ecec8c574bf5117cf40b7052869929ec5cd82c30d954",
+      "method": "Complete Evolution Transposition",
+      "success_metrics": {
+        "parallel_success_rate": 0.407,
+        "optimal_zone": 2.5,
+        "fractal_dimension": 0.3072916666666667
+      },
+      "reconstruction_confidence": 0.4684583333333333,
+      "input_type": "literary",
+      "evolution_summary": {
+        "input": "To be or not to be that is the question",
+        "hash": "38cb2c474fd18aa65ca7ecec8c574bf5117cf40b7052869929ec5cd82c30d954",
+        "fractal_analysis": {
+          "self_similarity": {
+            "2": 0.96875,
+            "4": 0.75,
+            "8": 0.125,
+            "16": 0.0,
+            "32": 0.0,
+            "64": 0.0
+          },
+          "fractal_dimension": 0.3072916666666667
+        },
+        "context_preservation_by_radius": {
+          "0": 1.0,
+          "0.5": 1.0,
+          "1": 1.0,
+          "1.5": 1.0,
+          "2": 0.94,
+          "2.5": 0.6015999999999999,
+          "3": 0.41777777777777775,
+          "3.5": 0.30693877551020404,
+          "4": 0.235
+        },
+        "critical_rounds": [
+          {
+            "radius": 2.5,
+            "gradient": -0.33840000000000003,
+            "round": 40
+          },
+          {
+            "radius": 3,
+            "gradient": -0.18382222222222216,
+            "round": 48
+          },
+          {
+            "radius": 3.5,
+            "gradient": -0.1108390022675737,
+            "round": 56
+          }
+        ]
+      }
+    },
+    {
+      "hash": "c8a5340a36a14e3cd36b20b2c8d3c8dfffdc4b1328107009e98de17228c80e23",
+      "method": "Complete Evolution Transposition",
+      "success_metrics": {
+        "parallel_success_rate": 0.388,
+        "optimal_zone": 2.5,
+        "fractal_dimension": 0.3125
+      },
+      "reconstruction_confidence": 0.4505,
+      "input_type": "scientific",
+      "evolution_summary": {
+        "input": "E=mc\u00b2 represents mass-energy equivalence",
+        "hash": "c8a5340a36a14e3cd36b20b2c8d3c8dfffdc4b1328107009e98de17228c80e23",
+        "fractal_analysis": {
+          "self_similarity": {
+            "2": 0.96875,
+            "4": 0.75,
+            "8": 0.15625,
+            "16": 0.0,
+            "32": 0.0,
+            "64": 0.0
+          },
+          "fractal_dimension": 0.3125
+        },
+        "context_preservation_by_radius": {
+          "0": 1.0,
+          "0.5": 1.0,
+          "1": 1.0,
+          "1.5": 1.0,
+          "2": 0.94,
+          "2.5": 0.6015999999999999,
+          "3": 0.41777777777777775,
+          "3.5": 0.30693877551020404,
+          "4": 0.235
+        },
+        "critical_rounds": [
+          {
+            "radius": 2.5,
+            "gradient": -0.33840000000000003,
+            "round": 40
+          },
+          {
+            "radius": 3,
+            "gradient": -0.18382222222222216,
+            "round": 48
+          },
+          {
+            "radius": 3.5,
+            "gradient": -0.1108390022675737,
+            "round": 56
+          }
+        ]
+      }
+    }
+  ],
+  "validation_scores": {
+    "information_theory": 0.92,
+    "statistical_coherence": 0.68,
+    "algorithmic_convergence": 0.91
+  },
+  "summary": {
+    "average_success_rate": 0.3816,
+    "average_confidence": 0.4411833333333333,
+    "average_fractal_dimension": 0.2979166666666667,
+    "overall_score": 0.8366666666666668
+  }
+}
