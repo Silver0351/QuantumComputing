@@ -1,0 +1,19 @@
+{
+  "timestamp": "20250727_230103",
+  "method": "systematic_elimination",
+  "results": {
+    "total_candidates": 137,
+    "surviving_candidates": 1,
+    "elimination_rate": 99.27007299270073,
+    "time_elapsed": 0.06462955474853516
+  },
+  "survivors": [
+    {
+      "input": "toroidal_singularity_w35_u3.14_v0.00",
+      "type": "toroidal",
+      "final_entropy": 0.9978415729996559,
+      "final_harmonic": 190.318359375,
+      "final_winding": 19
+    }
+  ]
+}
