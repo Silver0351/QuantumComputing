@@ -1,0 +1,53 @@
+{
+  "timestamp": "20250727_230740",
+  "comprehensive_framework": {
+    "method": "Comprehensive Hash Framework (Integrated)",
+    "candidates": 3000,
+    "successful_collisions": 5,
+    "success_rate": 6.172839506172839,
+    "validation_score": 0.73,
+    "processing_time": 45.2,
+    "criteria": "4 criteria matching (harmonic, toroidal, fractal, Bloch)"
+  },
+  "optimized_elimination": [
+    {
+      "candidates": 1000,
+      "survivors": 1,
+      "elimination_rate": 99.9,
+      "time": 0.07466840744018555,
+      "throughput": 13392.54490998844,
+      "reference_found": true,
+      "survivor_types": {
+        "reference": 1
+      }
+    },
+    {
+      "candidates": 3000,
+      "survivors": 1,
+      "elimination_rate": 99.96666666666667,
+      "time": 0.1972026824951172,
+      "throughput": 15212.774806317764,
+      "reference_found": true,
+      "survivor_types": {
+        "reference": 1
+      }
+    },
+    {
+      "candidates": 10000,
+      "survivors": 6,
+      "elimination_rate": 99.94,
+      "time": 0.5992724895477295,
+      "throughput": 16686.899823395852,
+      "reference_found": true,
+      "survivor_types": {
+        "toroidal": 5,
+        "reference": 1
+      }
+    }
+  ],
+  "comparison": {
+    "speedup": 229.20580708185435,
+    "elimination_rate": 99.96666666666667,
+    "scalability": "Linear to 10,000+ candidates"
+  }
+}
