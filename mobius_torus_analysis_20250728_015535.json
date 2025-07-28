@@ -1,0 +1,22 @@
+{
+  "timestamp": "20250728_015535",
+  "results": {
+    "logic_flips": {
+      "mobius_orientation_flips": 265,
+      "avg_mobius_distance": 4.190529109558749,
+      "avg_regular_distance": 4.1135238979588555,
+      "distance_ratio": 1.0187200107523635
+    },
+    "evolution": {
+      "mobius_path_length": 314.99961449592104,
+      "regular_path_length": 316.24188633117194,
+      "orientation_flips": 42,
+      "mobius_cycle": {
+        "cycle_detected": false
+      },
+      "regular_cycle": {
+        "cycle_detected": false
+      }
+    },
+    "collisions": {
+      "mobius_collisions": 
