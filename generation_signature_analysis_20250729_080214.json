@@ -1,0 +1,15 @@
+{
+  "timestamp": "20250729_080214",
+  "best_discriminative_iteration": "iter_48",
+  "method_artifacts_detected": [
+    "permutation",
+    "precomputed"
+  ],
+  "discrimination_achieved": true,
+  "recommendations": [
+    "Use evolution path analysis at key iterations",
+    "Check for generation method artifacts",
+    "Monitor 16-cycle boundary behaviors",
+    "Combine with tonal pre-filtering for best results"
+  ]
+}
