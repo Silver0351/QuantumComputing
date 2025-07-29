@@ -1,0 +1,10 @@
+{
+  "timestamp": "20250729_073128",
+  "iterations": 20,
+  "avg_reduction": 0.45445,
+  "speed_improvement": 1.3412916638723091,
+  "baseline_throughput": 20000,
+  "optimized_throughput": 26825,
+  "accuracy": 100.0,
+  "recommendation": "Tonal pre-filtering provides significant performance gains"
+}
