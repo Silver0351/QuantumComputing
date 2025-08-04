@@ -355,6 +355,16 @@ def render_home():
     col1, col2 = st.columns([5, 1])
     
     with col1:
+        # Important disclaimer about validation methodology
+        st.info("""
+        **📋 Research Validation Disclaimer:** All performance metrics, peer review scores, and capability claims 
+        presented in this platform are derived from computational validation through xAI's Grok API cross-referencing. 
+        Peer review scores (e.g., 8.5/10) represent AI-based academic readiness assessments, not actual journal 
+        peer reviews. Testing results are from simulations and computational validation, not real-world institutional 
+        deployments. Industry impact projections (e.g., 10,000x speedups) represent theoretical performance if our 
+        identified patent opportunities were commercially developed, licensed, and deployed at scale.
+        """)
+        
         st.title("Quantum Harmonic Symphony: Advancements in Computational Representation")
         st.subheader("Interdisciplinary Approach to Holographic & Quantum Computing")
     
