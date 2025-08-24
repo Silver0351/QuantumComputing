@@ -19,16 +19,34 @@ from typing import Dict, List, Any, Tuple
 # Add parent directory to path
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-# Import the simulation module
-from convergent_multidimensional_simulation import run_simulation, analyze_voltage_level_impact
-from convergent_multidimensional_simulation import analyze_dimensional_impact, run_comprehensive_analysis
+# Import the simulation module with error handling
+try:
+    from convergent_multidimensional_simulation import run_simulation, analyze_voltage_level_impact
+    from convergent_multidimensional_simulation import analyze_dimensional_impact, run_comprehensive_analysis
+    SIMULATION_AVAILABLE = True
+except ImportError as e:
+    st.error(f"Could not import simulation module: {e}")
+    SIMULATION_AVAILABLE = False
+    # Define placeholder functions
+    def run_simulation(*args, **kwargs):
+        return {"performance": {"overall_score": 0, "is_valid_framework": False}}
+    def analyze_voltage_level_impact(*args, **kwargs):
+        return {}
+    def analyze_dimensional_impact(*args, **kwargs):
+        return {}
+    def run_comprehensive_analysis(*args, **kwargs):
+        return {}
 
 
 def render_convergent_multidimensional_tab():
     """
     Render the convergent multidimensional fractal calculus tab
     """
-    st.title("Convergent Multidimensional Fractal Calculus")
+    try:
+        st.title("Convergent Multidimensional Fractal Calculus")
+    except Exception as e:
+        st.error(f"Error initializing tab: {e}")
+        return
     
     with st.expander("About Convergent Multidimensional Fractal Calculus", expanded=True):
         st.markdown("""
@@ -144,7 +162,7 @@ def render_convergent_multidimensional_tab():
             st.session_state.convergent_sim_results = results
     
     # Display results section if we have results
-    if hasattr(st.session_state, 'convergent_sim_results'):
+    if 'convergent_sim_results' in st.session_state and st.session_state.convergent_sim_results is not None:
         results = st.session_state.convergent_sim_results
         
         st.header("Simulation Results")
@@ -196,43 +214,55 @@ def render_convergent_multidimensional_tab():
                 categories.append(categories[0])
                 values.append(values[0])
                 
-                # Create the radar chart
-                fig = go.Figure()
-                
-                fig.add_trace(go.Scatterpolar(
-                    r=values,
-                    theta=categories,
-                    fill='toself',
-                    name='Performance Metrics',
-                    line_color='purple',
-                    fillcolor='rgba(128, 0, 128, 0.3)'
-                ))
-                
-                fig.update_layout(
-                    polar=dict(
-                        radialaxis=dict(
-                            visible=True,
-                            range=[0, 1]
-                        )),
-                    showlegend=False,
-                    height=400
-                )
-                
-                st.plotly_chart(fig, use_container_width=True)
+                # Create the radar chart with error handling
+                try:
+                    fig = go.Figure()
+                    
+                    fig.add_trace(go.Scatterpolar(
+                        r=values,
+                        theta=categories,
+                        fill='toself',
+                        name='Performance Metrics',
+                        line_color='purple',
+                        fillcolor='rgba(128, 0, 128, 0.3)'
+                    ))
+                    
+                    fig.update_layout(
+                        polar=dict(
+                            radialaxis=dict(
+                                visible=True,
+                                range=[0, 1]
+                            )),
+                        showlegend=False,
+                        height=400,
+                        template='plotly_dark'
+                    )
+                    
+                    st.plotly_chart(fig, use_container_width=True, config={'displayModeBar': False})
+                except Exception as e:
+                    st.error(f"Error creating radar chart: {str(e)}")
+                    # Fallback to metrics display
+                    for key, value in metrics.items():
+                        st.metric(key, f"{value:.3f}")
         
         # Display the visualization
         st.subheader("Neural Convergence Network Visualization")
         
         if "figure" in results:
-            fig = results["figure"]
-            
-            # Make figure larger for better visibility
-            fig.update_layout(
-                height=900,
-                width=1000,
-            )
-            
-            st.plotly_chart(fig, use_container_width=True)
+            try:
+                fig = results["figure"]
+                
+                # Make figure larger for better visibility
+                fig.update_layout(
+                    height=900,
+                    width=1000,
+                    template='plotly_dark'
+                )
+                
+                st.plotly_chart(fig, use_container_width=True, config={'displayModeBar': False})
+            except Exception as e:
+                st.error(f"Error displaying visualization: {str(e)}")
+                st.info("The simulation completed successfully but the visualization couldn't be rendered.")
             
             with st.expander("Visualization Guide"):
                 st.markdown("""
