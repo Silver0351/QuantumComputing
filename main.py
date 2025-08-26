@@ -1666,7 +1666,7 @@ def main():
             if st.sidebar.button("📋 Camelot Harmonic Integration", key="nav_camelot", use_container_width=True):
                 st.session_state.active_tab = "Camelot Harmonic Integration"
                 
-        with st.sidebar.expander("Security & Defense", expanded=False):
+        with st.sidebar.expander("Security & Defense", expanded=True):
             if st.sidebar.button("🔐 Quantum Security Implications", key="nav_quantum_security", use_container_width=True):
                 st.session_state.active_tab = "Quantum Security Implications"
         
