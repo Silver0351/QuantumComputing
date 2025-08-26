@@ -120,6 +120,7 @@ from components.toroidal_hash_decoding_tab import render_toroidal_hash_decoding_
 from components.comprehensive_hash_framework_tab import render_comprehensive_hash_framework_tab
 from components.nodvar_entangled_framework_tab import render_nodvar_entangled_framework_tab
 from components.theory_of_everything_tab import render_theory_of_everything_tab
+from components.quantum_security_implications_tab import render_quantum_security_implications_tab
 
 from components.benchmark_suite_tab import render_benchmark_suite_tab
 from components.ai_brain_architecture_tab import render_ai_brain_architecture_tab
@@ -1665,6 +1666,10 @@ def main():
             if st.sidebar.button("📋 Camelot Harmonic Integration", key="nav_camelot", use_container_width=True):
                 st.session_state.active_tab = "Camelot Harmonic Integration"
                 
+        with st.sidebar.expander("Security & Defense", expanded=False):
+            if st.sidebar.button("🔐 Quantum Security Implications", key="nav_quantum_security", use_container_width=True):
+                st.session_state.active_tab = "Quantum Security Implications"
+        
         with st.sidebar.expander("Advanced Systems", expanded=False):
             if st.sidebar.button("🤖 Autonomous Systems", key="nav_autonomous", use_container_width=True):
                 st.session_state.active_tab = "Autonomous Systems"
@@ -1822,6 +1827,9 @@ def main():
             
         elif st.session_state.active_tab == "Theory of Everything Implementation":
             render_theory_of_everything_tab()
+            
+        elif st.session_state.active_tab == "Quantum Security Implications":
+            render_quantum_security_implications_tab()
             
         elif st.session_state.active_tab == "AI Expert Assistant":
             render_ai_expert_assistant()
