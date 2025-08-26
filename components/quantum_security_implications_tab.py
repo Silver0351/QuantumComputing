@@ -210,8 +210,8 @@ def render_attack_mechanisms():
                          annotation_text="Damage Threshold")
             fig.add_hline(y=focused, line_dash="dash", line_color="green",
                          annotation_text="Achieved Energy")
-            fig.update_yaxis(type="log", title="Energy (Joules)")
-            fig.update_xaxis(title="Focusing Stage")
+            fig.update_yaxes(type="log", title="Energy (Joules)")
+            fig.update_xaxes(title="Focusing Stage")
             fig.update_layout(height=300, title="Energy Concentration Profile")
             st.plotly_chart(fig, use_container_width=True)
     
