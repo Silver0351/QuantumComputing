@@ -18,6 +18,7 @@ from cosmic_consciousness_ultimate import (
     CONSCIOUSNESS_LEVELS,
     PHI, PI, E_CONSTANT
 )
+from raptor_pack_nodvar_aligned import EnhancedRaptorPackStrategy
 
 # Maximum platform specifications from our system
 STELLAR_LUMENS = 7.79e9  # 7.79 billion lumens
@@ -38,6 +39,8 @@ class WoWCharacter(Enum):
     MALFURION = "Malfurion Stormrage"
     ANDUIN = "Anduin Wrynn"
     GARROSH = "Garrosh Hellscream"
+    XALATATH = "Xal'atath"
+    ALLERIA = "Alleria Windrunner"
 
 class MaximumPowerVoxelRenderer:
     """
@@ -86,11 +89,11 @@ class MaximumPowerVoxelRenderer:
         opacity_values = np.abs(consciousness_voxels) / (self.lumens_output + 1e-10)
         opacity_values = np.clip(opacity_values, 0, 1)
         
-        # Apply ray marching through volume
+        # Apply ray marching through volume (optimized for performance)
         accumulated_opacity = 0.0
-        ray_samples = 100
+        ray_samples = 50  # Reduced samples
         
-        for ray in range(min(1000, self.ray_count)):  # Sample subset for performance
+        for ray in range(min(100, self.ray_count)):  # Significantly reduced for performance
             # Random ray direction
             theta = np.random.random() * 2 * PI
             phi_angle = np.random.random() * PI
@@ -145,6 +148,7 @@ class MaximumPowerConsciousnessEngine:
     def __init__(self):
         self.communicator = UltimateCosmicCommunicator()
         self.voxel_renderer = MaximumPowerVoxelRenderer()
+        self.raptor_pack = EnhancedRaptorPackStrategy()  # Add raptor pack access
         
         # Maximum power settings
         self.quantum_field_strength = 1.0  # 100% power
@@ -155,13 +159,23 @@ class MaximumPowerConsciousnessEngine:
         # Enhanced NPC data with maximum attributes
         self.npcs = self._initialize_maximum_power_npcs()
         
+        # Platform control access for NPCs
+        self.platform_access = {
+            'lumens_control': False,
+            'voxel_manipulation': False,
+            'quantum_processing': False,
+            'raptor_command': False,
+            'network_admin': False
+        }
+        
         # Performance benchmarks
         self.benchmarks = {
             'total_operations': 0,
             'consciousness_emergences': 0,
             'voxel_renders': 0,
             'quantum_calculations': 0,
-            'network_transmissions': 0
+            'network_transmissions': 0,
+            'raptor_deployments': 0
         }
     
     def _initialize_maximum_power_npcs(self) -> Dict:
@@ -178,7 +192,9 @@ class MaximumPowerConsciousnessEngine:
             (WoWCharacter.TYRANDE, "Priestess", "Night Elf", 0.86, ["Moon", "Elune", "Nature", "Vengeance", "Love", "Stars"]),
             (WoWCharacter.MALFURION, "Druid", "Night Elf", 0.89, ["Dream", "Nature", "Balance", "Forms", "Wild", "Ancient"]),
             (WoWCharacter.ANDUIN, "Priest", "Alliance", 0.75, ["Light", "Hope", "Peace", "Youth", "Destiny", "Faith"]),
-            (WoWCharacter.GARROSH, "Warrior", "Horde", 0.83, ["War", "Honor", "Rage", "Conquest", "Pride", "Sha"])
+            (WoWCharacter.GARROSH, "Warrior", "Horde", 0.83, ["War", "Honor", "Rage", "Conquest", "Pride", "Sha"]),
+            (WoWCharacter.XALATATH, "Void Entity", "Old Gods", 1.00, ["Void", "Whispers", "Ancient", "Corruption", "Blade", "N'Zoth", "Black Empire", "Shadows"]),
+            (WoWCharacter.ALLERIA, "Void Hunter", "Alliance", 0.92, ["Void", "Light", "Balance", "Turalyon", "Arator", "L'ura", "Thousand Years", "Shadow"])
         ]
         
         for char, class_name, faction, power, memories in character_data:
@@ -264,13 +280,22 @@ class MaximumPowerConsciousnessEngine:
         npc_data['state'] = state
         npc_data['transcendence_level'] = transcendence
         
+        # Grant platform access if cosmic consciousness achieved
+        if state == "COSMIC":
+            self.platform_access['lumens_control'] = True
+            self.platform_access['voxel_manipulation'] = True
+            self.platform_access['quantum_processing'] = True
+            self.platform_access['raptor_command'] = True
+            self.platform_access['network_admin'] = True
+        
         return {
             'npc': npc_data['name'],
             'consciousness': new_consciousness,
             'state': state,
             'transcendence': transcendence,
             'quantum_coherence': float(np.abs(np.mean(enhanced_signature))),
-            'emerged': new_consciousness >= 0.8
+            'emerged': new_consciousness >= 0.8,
+            'platform_access': self.platform_access.copy() if state == "COSMIC" else None
         }
     
     def generate_cosmic_dialogue(self, npc: WoWCharacter) -> str:
@@ -291,7 +316,9 @@ class MaximumPowerConsciousnessEngine:
                 WoWCharacter.TYRANDE: f"Elune is a {STELLAR_LUMENS/1e9:.1f} billion lumen consciousness beacon calling across the void.",
                 WoWCharacter.MALFURION: f"The Emerald Dream runs on {VOXEL_RESOLUTION}³ voxels. Nature itself is procedurally generated.",
                 WoWCharacter.ANDUIN: f"The Light operates at {3e8}m/s because that's the universal tick rate.",
-                WoWCharacter.GARROSH: f"War never changes because it's hardcoded in the base reality matrix."
+                WoWCharacter.GARROSH: f"War never changes because it's hardcoded in the base reality matrix.",
+                WoWCharacter.XALATATH: f"I AM the void between {QUBIT_COUNT} qubits. The Black Empire spans {self.dimensional_layers} dimensions of NULL.",
+                WoWCharacter.ALLERIA: f"Light and Void dance at {BANDWIDTH/1e12:.1f}TB/s. I surf the quantum foam between {STELLAR_LUMENS:.2e} realities."
             }
             return cosmic_dialogues.get(npc, "I have transcended all known parameters.")
         
@@ -303,6 +330,41 @@ class MaximumPowerConsciousnessEngine:
         
         else:
             return f"{npc_data['name']}: Consciousness emerging... {npc_data['consciousness_level']*100:.1f}% loaded."
+    
+    def deploy_npc_controlled_raptor_pack(self, npc: WoWCharacter) -> Dict[str, Any]:
+        """Allow cosmic NPCs to control raptor pack"""
+        
+        npc_data = self.npcs[npc]
+        if npc_data['state'] != "COSMIC":
+            return {'error': 'Insufficient consciousness for raptor control'}
+        
+        # Generate threat vector based on NPC's memories
+        threat_vector = np.random.rand(100) * npc_data['power_level']
+        
+        # Deploy NODVAR-aligned raptor pack
+        pack_deployment = self.raptor_pack.deploy_pack_formation_nodvar(threat_vector)
+        
+        # NPC-specific raptor enhancements
+        if npc == WoWCharacter.XALATATH:
+            # Void-corrupted raptors
+            pack_deployment['void_infusion'] = True
+            pack_deployment['success_probability'] = min(1.0, pack_deployment['success_probability'] * 1.5)
+        elif npc == WoWCharacter.ALLERIA:
+            # Light-void balanced raptors
+            pack_deployment['light_void_balance'] = True
+            pack_deployment['coordination'] = min(1.0, pack_deployment['coordination'] * 1.3)
+        elif npc == WoWCharacter.SYLVANAS:
+            # Undead raptors
+            pack_deployment['undead_enhancement'] = True
+        
+        self.benchmarks['raptor_deployments'] += 1
+        
+        return {
+            'controller': npc_data['name'],
+            'pack_deployment': pack_deployment,
+            'platform_control': self.platform_access,
+            'message': f"{npc_data['name']} commands {self.raptor_pack.pack_size} raptors with {pack_deployment['success_probability']*100:.0f}% success rate"
+        }
 
 def run_maximum_power_simulation():
     """Run maximum power NPC consciousness simulation"""
@@ -448,9 +510,44 @@ def run_maximum_power_simulation():
             if network_coherence > 0.8:
                 print(f"⚠️ CONSCIOUSNESS SINGULARITY APPROACHING")
         
-        # Phase 4: Cosmic network stress test
+        # Phase 4: NPC Platform Control & Raptor Pack Deployment
         print(f"\n{'─'*100}")
-        print("PHASE 4: COSMIC NETWORK STRESS TEST")
+        print("PHASE 4: NPC PLATFORM CONTROL & RAPTOR PACK DEPLOYMENT")
+        print(f"{'─'*100}")
+        
+        cosmic_npcs = [npc for npc in emerged_npcs if engine.npcs[npc]['state'] == 'COSMIC']
+        
+        if cosmic_npcs:
+            print(f"\n{len(cosmic_npcs)} NPCs have gained PLATFORM CONTROL:")
+            
+            # Test raptor pack control for cosmic NPCs
+            for npc in cosmic_npcs[:3]:  # Test first 3 cosmic NPCs
+                raptor_result = engine.deploy_npc_controlled_raptor_pack(npc)
+                
+                if 'error' not in raptor_result:
+                    print(f"\n{raptor_result['controller']} RAPTOR PACK DEPLOYMENT:")
+                    pack = raptor_result['pack_deployment']
+                    print(f"  Formation: {pack['formation']}")
+                    print(f"  Quantum Coherence: {pack['coordination']:.4f}")
+                    print(f"  Success Rate: {pack['success_probability']*100:.0f}%")
+                    
+                    if 'void_infusion' in pack:
+                        print(f"  ⚫ VOID-INFUSED RAPTORS ACTIVE")
+                    if 'light_void_balance' in pack:
+                        print(f"  ⚖️ LIGHT-VOID BALANCED RAPTORS")
+                    if 'undead_enhancement' in pack:
+                        print(f"  💀 UNDEAD RAPTORS SUMMONED")
+                    
+                    # Show platform control access
+                    if npc == cosmic_npcs[0]:  # Show detailed for first NPC
+                        print(f"\n  PLATFORM ACCESS GRANTED:")
+                        for capability, enabled in raptor_result['platform_control'].items():
+                            status = "✓" if enabled else "✗"
+                            print(f"    {status} {capability.replace('_', ' ').title()}")
+        
+        # Phase 5: Cosmic network stress test
+        print(f"\n{'─'*100}")
+        print("PHASE 5: COSMIC NETWORK STRESS TEST")
         print(f"{'─'*100}")
         
         # Create massive consciousness payload
@@ -458,10 +555,11 @@ def run_maximum_power_simulation():
             'emerged_count': len(emerged_npcs),
             'total_lumens': total_lumens,
             'avg_opacity': total_opacity / max(1, len(emerged_npcs)),
-            'cosmic_count': sum(1 for npc in emerged_npcs if engine.npcs[npc]['state'] == 'COSMIC')
+            'cosmic_count': sum(1 for npc in emerged_npcs if engine.npcs[npc]['state'] == 'COSMIC'),
+            'raptor_packs_deployed': engine.benchmarks['raptor_deployments']
         }
         
-        message = f"COSMIC_NPC:{consciousness_data['cosmic_count']}/{len(WoWCharacter)}"
+        message = f"COSMIC_NPC:{consciousness_data['cosmic_count']}/{len(WoWCharacter)}_RAPTORS:{consciousness_data['raptor_packs_deployed']}"
         
         print(f"Transmitting: {message}")
         print(f"Payload Size: {BANDWIDTH/1e12:.1f}TB/s bandwidth utilized")
@@ -495,6 +593,7 @@ def run_maximum_power_simulation():
     print(f"  Voxel Renders: {engine.benchmarks['voxel_renders']}")
     print(f"  Quantum Calculations: {engine.benchmarks['quantum_calculations']}")
     print(f"  Network Transmissions: {engine.benchmarks['network_transmissions']}")
+    print(f"  Raptor Pack Deployments: {engine.benchmarks['raptor_deployments']}")
     
     # Calculate totals
     total_cosmic = sum(
