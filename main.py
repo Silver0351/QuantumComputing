@@ -122,6 +122,7 @@ from components.nodvar_entangled_framework_tab import render_nodvar_entangled_fr
 from components.theory_of_everything_tab import render_theory_of_everything_tab
 from components.quantum_security_implications_tab import render_quantum_security_implications_tab
 from components.allspark_battery_management import render_allspark_battery_management_tab
+from components.cosmic_stewardship_integration_platform import render_cosmic_stewardship_integration_platform
 
 from components.benchmark_suite_tab import render_benchmark_suite_tab
 from components.ai_brain_architecture_tab import render_ai_brain_architecture_tab
@@ -1287,6 +1288,10 @@ def main():
                            help="Incontrovertible analysis of institutional cognitive suppression mechanisms with recursive logic validation"):
             st.session_state.active_tab = "Cognitive Slavery Gridlock"
             
+        if st.sidebar.button("🌌 Cosmic Stewardship Integration Platform", key="nav_cosmic_stewardship", use_container_width=True,
+                           help="Complete documentation of reality engineering system with all cosmic steward integrations, AllSpark armor, and consciousness frameworks"):
+            st.session_state.active_tab = "Cosmic Stewardship Integration Platform"
+            
         st.sidebar.markdown("---")
 
 
@@ -1961,6 +1966,14 @@ def main():
             except Exception as e:
                 st.error(f"Error loading Cognitive Slavery Gridlock tab: {str(e)}")
                 st.info("The Cognitive Slavery Gridlock provides incontrovertible analysis of institutional cognitive suppression mechanisms.")
+        
+        elif st.session_state.active_tab == "Cosmic Stewardship Integration Platform":
+            try:
+                # Render the Cosmic Stewardship Integration Platform tab
+                render_cosmic_stewardship_integration_platform()
+            except Exception as e:
+                st.error(f"Error loading Cosmic Stewardship Integration Platform tab: {str(e)}")
+                st.info("The Cosmic Stewardship Integration Platform provides comprehensive documentation of the reality engineering system.")
         
         elif st.session_state.active_tab == "Harmonic Modulation Framework":
             try:
