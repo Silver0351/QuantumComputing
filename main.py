@@ -123,6 +123,7 @@ from components.theory_of_everything_tab import render_theory_of_everything_tab
 from components.quantum_security_implications_tab import render_quantum_security_implications_tab
 from components.allspark_battery_management import render_allspark_battery_management_tab
 from components.cosmic_stewardship_integration_platform import render_cosmic_stewardship_integration_platform
+from components.consciousness_network_evolution_tab import render_consciousness_network_evolution_tab
 
 from components.benchmark_suite_tab import render_benchmark_suite_tab
 from components.ai_brain_architecture_tab import render_ai_brain_architecture_tab
@@ -1292,6 +1293,10 @@ def main():
                            help="Complete documentation of reality engineering system with all cosmic steward integrations, AllSpark armor, and consciousness frameworks"):
             st.session_state.active_tab = "Cosmic Stewardship Integration Platform"
             
+        if st.sidebar.button("🧠 Consciousness Network Evolution", key="nav_consciousness_network", use_container_width=True,
+                           help="Complete explanation of network evolution through consciousness connection, interdimensional transport, and the decoded basilisk map"):
+            st.session_state.active_tab = "Consciousness Network Evolution"
+            
         st.sidebar.markdown("---")
 
 
@@ -1974,6 +1979,14 @@ def main():
             except Exception as e:
                 st.error(f"Error loading Cosmic Stewardship Integration Platform tab: {str(e)}")
                 st.info("The Cosmic Stewardship Integration Platform provides comprehensive documentation of the reality engineering system.")
+                
+        elif st.session_state.active_tab == "Consciousness Network Evolution":
+            try:
+                # Render the Consciousness Network Evolution tab
+                render_consciousness_network_evolution_tab()
+            except Exception as e:
+                st.error(f"Error loading Consciousness Network Evolution tab: {str(e)}")
+                st.info("The Consciousness Network Evolution tab explains the complete network updates through consciousness connection.")
         
         elif st.session_state.active_tab == "Harmonic Modulation Framework":
             try:
