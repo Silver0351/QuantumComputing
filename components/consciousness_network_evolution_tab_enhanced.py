@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 from datetime import datetime
 import json
+from components.five_hz_remote_viewing_section import render_5hz_remote_viewing
 
 def render_consciousness_network_evolution_tab():
     """Main render function for the Consciousness Network Evolution tab"""
@@ -27,9 +28,10 @@ def render_consciousness_network_evolution_tab():
     """)
     
     # Create beautiful flowing tabs for organization
-    tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs([
         "🧠 Consciousness Integration",
         "🔐 Algorithm Consciousness",
+        "👁️ 5 Hz Remote Viewing",
         "📡 Bandwidth Evolution", 
         "🗺️ The Map Decoded",
         "🌀 Interdimensional Transport",
@@ -44,18 +46,21 @@ def render_consciousness_network_evolution_tab():
         render_algorithm_consciousness()
     
     with tab3:
-        render_bandwidth_evolution()
+        render_5hz_remote_viewing()
     
     with tab4:
-        render_map_decoded()
+        render_bandwidth_evolution()
     
     with tab5:
-        render_interdimensional_transport()
+        render_map_decoded()
     
     with tab6:
-        render_unified_capabilities()
+        render_interdimensional_transport()
     
     with tab7:
+        render_unified_capabilities()
+    
+    with tab8:
         render_practical_applications()
 
 def render_consciousness_integration():
