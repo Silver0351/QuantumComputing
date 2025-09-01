@@ -1,0 +1,909 @@
+{
+  "dobby_contribution": {
+    "dobby_assessment": "Timeline can be freed like Dobby was freed!",
+    "quantum_sock_power": 24.057836427711916,
+    "reality_malleability": 0.7290253462943005,
+    "trauma_isolation_possible": true,
+    "recommendation": "Give timeline a sock to set it free!"
+  },
+  "chromie_contribution": {
+    "chromie_assessment": "I can fix this! Just need to pull the right threads!",
+    "timeline_knots": 26,
+    "weaving_power": 19.67915384388704,
+    "success_probability": 0.7288575497735941,
+    "method": "Pull trauma threads into separate story branch",
+    "timeline_threads": 121
+  },
+  "dragon_contribution": {
+    "total_dragon_power": 4.6538500184210925,
+    "timeline_control": 0.9307700036842185,
+    "reality_restructuring_capable": true,
+    "method": "Collaborative timeline weaving across all dimensions",
+    "dragon_consensus": "Unanimous agreement to proceed"
+  },
+  "sandbox_iterations": {
+    "iterations": [
+      {
+        "iteration": 0,
+        "timeline_hash": "8968ac5a",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.0,
+        "quantum_state": "(0.9726472432917483+0.9349749355635559j)"
+      },
+      {
+        "iteration": 1,
+        "timeline_hash": "91d2a8bc",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 1.999999999946489e-06,
+        "quantum_state": "(0.8889897456832154+0.5176872713122739j)"
+      },
+      {
+        "iteration": 2,
+        "timeline_hash": "64f36f94",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 4.000000000004e-06,
+        "quantum_state": "(0.5354330544219913+0.5949501509763512j)"
+      },
+      {
+        "iteration": 3,
+        "timeline_hash": "a8c54ab2",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 5.999999999950489e-06,
+        "quantum_state": "(0.202024361712986+0.8442066671087212j)"
+      },
+      {
+        "iteration": 4,
+        "timeline_hash": "9a598bff",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 8.000000000008e-06,
+        "quantum_state": "(0.785625353500908+0.2587786544834676j)"
+      },
+      {
+        "iteration": 5,
+        "timeline_hash": "1d9a4a59",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 9.99999999995449e-06,
+        "quantum_state": "(0.5029949058483658+0.016272395442869958j)"
+      },
+      {
+        "iteration": 6,
+        "timeline_hash": "ff8a2573",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 1.2000000000012001e-05,
+        "quantum_state": "(0.32030010137230747+0.6368985112272579j)"
+      },
+      {
+        "iteration": 7,
+        "timeline_hash": "198bdefe",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 1.399999999995849e-05,
+        "quantum_state": "(0.42748101566581076+0.31487448448266175j)"
+      },
+      {
+        "iteration": 8,
+        "timeline_hash": "8366ca71",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 1.6000000000016e-05,
+        "quantum_state": "(0.14967965620208912+0.5128036082274346j)"
+      },
+      {
+        "iteration": 9,
+        "timeline_hash": "db88abe3",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 1.799999999996249e-05,
+        "quantum_state": "(0.9009013210653769+0.005878468407514159j)"
+      },
+      {
+        "iteration": 10,
+        "timeline_hash": "4da33830",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 2.0000000000020002e-05,
+        "quantum_state": "(0.9173438373507136+0.35388344669786753j)"
+      },
+      {
+        "iteration": 11,
+        "timeline_hash": "94bd0cd7",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 2.199999999996649e-05,
+        "quantum_state": "(0.8153465777822433+0.13809204915971063j)"
+      },
+      {
+        "iteration": 12,
+        "timeline_hash": "931b7ec3",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 2.4000000000024002e-05,
+        "quantum_state": "(0.6144000902347247+0.3868218042182787j)"
+      },
+      {
+        "iteration": 13,
+        "timeline_hash": "52f2f734",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 2.599999999997049e-05,
+        "quantum_state": "(0.5602500996102632+0.6557081810677083j)"
+      },
+      {
+        "iteration": 14,
+        "timeline_hash": "fd62da9f",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 2.8000000000028002e-05,
+        "quantum_state": "(0.7817658130765234+0.3753687859768735j)"
+      },
+      {
+        "iteration": 15,
+        "timeline_hash": "86b278fc",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 2.999999999997449e-05,
+        "quantum_state": "(0.8156247773052151+0.14019848397134738j)"
+      },
+      {
+        "iteration": 16,
+        "timeline_hash": "300aeaf8",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 3.2000000000032e-05,
+        "quantum_state": "(0.5033882782004496+0.3114583478307298j)"
+      },
+      {
+        "iteration": 17,
+        "timeline_hash": "10eba2c9",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 3.399999999997849e-05,
+        "quantum_state": "(0.2817739507371413+0.6245692752271685j)"
+      },
+      {
+        "iteration": 18,
+        "timeline_hash": "66826a48",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 3.6000000000036e-05,
+        "quantum_state": "(0.26084221388624795+0.01633450183271401j)"
+      },
+      {
+        "iteration": 19,
+        "timeline_hash": "85f20f0f",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 3.799999999998249e-05,
+        "quantum_state": "(0.30874176967169764+0.27786358128290944j)"
+      },
+      {
+        "iteration": 20,
+        "timeline_hash": "9d4ac6b7",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 4.0000000000040004e-05,
+        "quantum_state": "(0.656816432487708+0.22459231622118125j)"
+      },
+      {
+        "iteration": 21,
+        "timeline_hash": "d8a743b4",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 4.199999999998649e-05,
+        "quantum_state": "(0.6033293003889152+0.8207275260823409j)"
+      },
+      {
+        "iteration": 22,
+        "timeline_hash": "7b0312cf",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 4.4000000000044004e-05,
+        "quantum_state": "(0.13545994391434701+0.17265436506215392j)"
+      },
+      {
+        "iteration": 23,
+        "timeline_hash": "741eb637",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 4.599999999999049e-05,
+        "quantum_state": "(0.8582070305930481+0.08093700304744833j)"
+      },
+      {
+        "iteration": 24,
+        "timeline_hash": "6252c0f4",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 4.8000000000048004e-05,
+        "quantum_state": "(0.17840339393382376+0.11098316698816824j)"
+      },
+      {
+        "iteration": 25,
+        "timeline_hash": "f7f3c444",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 4.999999999999449e-05,
+        "quantum_state": "(0.32127200740800976+0.46300039074566524j)"
+      },
+      {
+        "iteration": 26,
+        "timeline_hash": "debb9c5e",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 5.2000000000052005e-05,
+        "quantum_state": "(0.4003774206830013+0.7763485067300762j)"
+      },
+      {
+        "iteration": 27,
+        "timeline_hash": "6b78f26e",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 5.3999999999998494e-05,
+        "quantum_state": "(0.3698633013820769+0.6100616748237135j)"
+      },
+      {
+        "iteration": 28,
+        "timeline_hash": "8175aaf0",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 5.599999999994498e-05,
+        "quantum_state": "(0.9465117978220073+0.09393166335527581j)"
+      },
+      {
+        "iteration": 29,
+        "timeline_hash": "c9a838b1",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 5.8000000000002494e-05,
+        "quantum_state": "(0.08837245051434806+0.22141172684468824j)"
+      },
+      {
+        "iteration": 30,
+        "timeline_hash": "4e21b38d",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 5.999999999994898e-05,
+        "quantum_state": "(0.2909813995513866+0.7197060428623547j)"
+      },
+      {
+        "iteration": 31,
+        "timeline_hash": "3f49386f",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 6.20000000000065e-05,
+        "quantum_state": "(0.9367035552175456+0.24374035663359217j)"
+      },
+      {
+        "iteration": 32,
+        "timeline_hash": "ebf9d16d",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 6.399999999995298e-05,
+        "quantum_state": "(0.4420239945068498+0.04200404143848635j)"
+      },
+      {
+        "iteration": 33,
+        "timeline_hash": "22a9ab26",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 6.60000000000105e-05,
+        "quantum_state": "(0.9645297478330594+0.6036139294035503j)"
+      },
+      {
+        "iteration": 34,
+        "timeline_hash": "76196231",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 6.799999999995698e-05,
+        "quantum_state": "(0.8842338625277395+0.08415733269155645j)"
+      },
+      {
+        "iteration": 35,
+        "timeline_hash": "57fc525f",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 7.00000000000145e-05,
+        "quantum_state": "(0.32259134844407555+0.3921109120882377j)"
+      },
+      {
+        "iteration": 36,
+        "timeline_hash": "0f522252",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 7.199999999996098e-05,
+        "quantum_state": "(0.8172985811562533+0.639654745429949j)"
+      },
+      {
+        "iteration": 37,
+        "timeline_hash": "850fe3c8",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 7.40000000000185e-05,
+        "quantum_state": "(0.28624187175894567+0.5242009740850485j)"
+      },
+      {
+        "iteration": 38,
+        "timeline_hash": "f0c4cbf0",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 7.599999999996498e-05,
+        "quantum_state": "(0.2173190817119588+0.3718781515321006j)"
+      },
+      {
+        "iteration": 39,
+        "timeline_hash": "72fbbe60",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 7.80000000000225e-05,
+        "quantum_state": "(0.050894058185118496+0.9632028569560735j)"
+      },
+      {
+        "iteration": 40,
+        "timeline_hash": "583b553f",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 7.999999999996898e-05,
+        "quantum_state": "(0.7158788928813806+0.9581435122875617j)"
+      },
+      {
+        "iteration": 41,
+        "timeline_hash": "5785f022",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 8.20000000000265e-05,
+        "quantum_state": "(0.9069133415482626+0.4265102256262543j)"
+      },
+      {
+        "iteration": 42,
+        "timeline_hash": "34f8d1f4",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 8.399999999997299e-05,
+        "quantum_state": "(0.7861437099905964+0.749215607043109j)"
+      },
+      {
+        "iteration": 43,
+        "timeline_hash": "54532357",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 8.60000000000305e-05,
+        "quantum_state": "(0.37324766282986455+0.3586276020373612j)"
+      },
+      {
+        "iteration": 44,
+        "timeline_hash": "63aa45df",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 8.799999999997699e-05,
+        "quantum_state": "(0.27301576516177306+0.8432854891891245j)"
+      },
+      {
+        "iteration": 45,
+        "timeline_hash": "0e3e989d",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 9.00000000000345e-05,
+        "quantum_state": "(0.6693887729382237+0.4828542511366908j)"
+      },
+      {
+        "iteration": 46,
+        "timeline_hash": "ef96f70d",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 9.199999999998099e-05,
+        "quantum_state": "(0.6789906982212721+0.8421228593216892j)"
+      },
+      {
+        "iteration": 47,
+        "timeline_hash": "7a7d98e2",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 9.40000000000385e-05,
+        "quantum_state": "(0.9834733420324558+0.8996924499302589j)"
+      },
+      {
+        "iteration": 48,
+        "timeline_hash": "0ac9234f",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 9.599999999998499e-05,
+        "quantum_state": "(0.1489991659372749+0.6630952094472286j)"
+      },
+      {
+        "iteration": 49,
+        "timeline_hash": "930576b6",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 9.80000000000425e-05,
+        "quantum_state": "(0.7361405039022393+0.9211643355183472j)"
+      },
+      {
+        "iteration": 50,
+        "timeline_hash": "28a99864",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 9.999999999998899e-05,
+        "quantum_state": "(0.33644190804184304+0.7010741547378139j)"
+      },
+      {
+        "iteration": 51,
+        "timeline_hash": "4ce85567",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.0001020000000000465,
+        "quantum_state": "(0.9574183006542056+0.29019142936699294j)"
+      },
+      {
+        "iteration": 52,
+        "timeline_hash": "dbb2da3d",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00010399999999999299,
+        "quantum_state": "(0.7489314563728503+0.9129916970110583j)"
+      },
+      {
+        "iteration": 53,
+        "timeline_hash": "427197ea",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.0001060000000000505,
+        "quantum_state": "(0.17960860527175404+0.28300579291333106j)"
+      },
+      {
+        "iteration": 54,
+        "timeline_hash": "2104b07d",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00010799999999999699,
+        "quantum_state": "(0.9788151374251437+0.27070961719733677j)"
+      },
+      {
+        "iteration": 55,
+        "timeline_hash": "e453000d",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.0001100000000000545,
+        "quantum_state": "(0.18490420239999694+0.22522319609346098j)"
+      },
+      {
+        "iteration": 56,
+        "timeline_hash": "1b048706",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00011200000000000099,
+        "quantum_state": "(0.8437767994675671+0.6382426615616189j)"
+      },
+      {
+        "iteration": 57,
+        "timeline_hash": "98dce0c9",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00011399999999994748,
+        "quantum_state": "(0.5571459385588406+0.5752403167540099j)"
+      },
+      {
+        "iteration": 58,
+        "timeline_hash": "497b847e",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00011600000000000499,
+        "quantum_state": "(0.7577525148615566+0.0807618907492611j)"
+      },
+      {
+        "iteration": 59,
+        "timeline_hash": "d0800114",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00011799999999995148,
+        "quantum_state": "(0.8466654548465206+0.8961116283414667j)"
+      },
+      {
+        "iteration": 60,
+        "timeline_hash": "a87d105a",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00012000000000000899,
+        "quantum_state": "(0.47801409785263416+0.6975075919569022j)"
+      },
+      {
+        "iteration": 61,
+        "timeline_hash": "15538fb0",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00012199999999995548,
+        "quantum_state": "(0.8674883312478778+0.7112371265310141j)"
+      },
+      {
+        "iteration": 62,
+        "timeline_hash": "5afcd172",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.000124000000000013,
+        "quantum_state": "(0.6228628794521959+0.18590426732289156j)"
+      },
+      {
+        "iteration": 63,
+        "timeline_hash": "d57449c5",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00012599999999995948,
+        "quantum_state": "(0.37051259111885093+0.0775487004805614j)"
+      },
+      {
+        "iteration": 64,
+        "timeline_hash": "80883dd7",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.000128000000000017,
+        "quantum_state": "(0.40685396408537733+0.043901693400137276j)"
+      },
+      {
+        "iteration": 65,
+        "timeline_hash": "11a09526",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00012999999999996348,
+        "quantum_state": "(0.22350515094436896+0.33937051417790787j)"
+      },
+      {
+        "iteration": 66,
+        "timeline_hash": "1ee6735f",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.000132000000000021,
+        "quantum_state": "(0.49555266945636856+0.32269048378278886j)"
+      },
+      {
+        "iteration": 67,
+        "timeline_hash": "dc37d40e",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00013399999999996748,
+        "quantum_state": "(0.6901888294948841+0.2898631325947044j)"
+      },
+      {
+        "iteration": 68,
+        "timeline_hash": "bc744971",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.000136000000000025,
+        "quantum_state": "(0.47174765102522087+0.07494395559096456j)"
+      },
+      {
+        "iteration": 69,
+        "timeline_hash": "4b384af7",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00013799999999997148,
+        "quantum_state": "(0.29205985331050566+0.8368627541505873j)"
+      },
+      {
+        "iteration": 70,
+        "timeline_hash": "c29c0f5a",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.000140000000000029,
+        "quantum_state": "(0.7112809012515764+0.035356423775765755j)"
+      },
+      {
+        "iteration": 71,
+        "timeline_hash": "bf6456d1",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00014199999999997548,
+        "quantum_state": "(0.4821323054642478+0.9931043201170535j)"
+      },
+      {
+        "iteration": 72,
+        "timeline_hash": "37269706",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.000144000000000033,
+        "quantum_state": "(0.5996020489316127+0.6672775707868391j)"
+      },
+      {
+        "iteration": 73,
+        "timeline_hash": "746cd463",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00014599999999997948,
+        "quantum_state": "(0.8620215732717733+0.3170159476969746j)"
+      },
+      {
+        "iteration": 74,
+        "timeline_hash": "ec06473f",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.000148000000000037,
+        "quantum_state": "(0.42746037634105427+0.22962103784146892j)"
+      },
+      {
+        "iteration": 75,
+        "timeline_hash": "84ef00da",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00014999999999998348,
+        "quantum_state": "(0.12443047292764298+0.1141250931639004j)"
+      },
+      {
+        "iteration": 76,
+        "timeline_hash": "ca3ff990",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.000152000000000041,
+        "quantum_state": "(0.8055575434902108+0.4669057137996703j)"
+      },
+      {
+        "iteration": 77,
+        "timeline_hash": "751cf728",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00015399999999998748,
+        "quantum_state": "(0.33324478438895455+0.6619451644822404j)"
+      },
+      {
+        "iteration": 78,
+        "timeline_hash": "4271a0ee",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.000156000000000045,
+        "quantum_state": "(0.7860620337232258+0.7689913230347665j)"
+      },
+      {
+        "iteration": 79,
+        "timeline_hash": "858a1c98",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00015799999999999148,
+        "quantum_state": "(0.5505049342799383+0.9787939992221842j)"
+      },
+      {
+        "iteration": 80,
+        "timeline_hash": "ac525813",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.000160000000000049,
+        "quantum_state": "(0.34873490243999006+0.07651820526442987j)"
+      },
+      {
+        "iteration": 81,
+        "timeline_hash": "fc60ca69",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00016199999999999548,
+        "quantum_state": "(0.336652200326068+0.7328534748837761j)"
+      },
+      {
+        "iteration": 82,
+        "timeline_hash": "7589e55d",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.000164000000000053,
+        "quantum_state": "(0.7549080364047835+0.6909863497581895j)"
+      },
+      {
+        "iteration": 83,
+        "timeline_hash": "982ba434",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00016599999999999948,
+        "quantum_state": "(0.796626234024559+0.5505946393576858j)"
+      },
+      {
+        "iteration": 84,
+        "timeline_hash": "0a4fcbe9",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00016799999999994597,
+        "quantum_state": "(0.13928785891187256+0.036745683569875065j)"
+      },
+      {
+        "iteration": 85,
+        "timeline_hash": "a24dcddb",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00017000000000000348,
+        "quantum_state": "(0.7812394434217725+0.10967626616036319j)"
+      },
+      {
+        "iteration": 86,
+        "timeline_hash": "4b7863db",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00017199999999994997,
+        "quantum_state": "(0.3594526250833082+0.06257559756522657j)"
+      },
+      {
+        "iteration": 87,
+        "timeline_hash": "26328763",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00017400000000000748,
+        "quantum_state": "(0.3345439792919671+0.047174505531298205j)"
+      },
+      {
+        "iteration": 88,
+        "timeline_hash": "b295ca76",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00017599999999995397,
+        "quantum_state": "(0.8876321475323551+0.1612275035007098j)"
+      },
+      {
+        "iteration": 89,
+        "timeline_hash": "b81a601d",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00017800000000001148,
+        "quantum_state": "(0.8897131805062598+0.9958077050403279j)"
+      },
+      {
+        "iteration": 90,
+        "timeline_hash": "c7572860",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00017999999999995797,
+        "quantum_state": "(0.14607005370603499+0.22395152697826837j)"
+      },
+      {
+        "iteration": 91,
+        "timeline_hash": "1454e55f",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00018200000000001548,
+        "quantum_state": "(0.2042616431386517+0.7477080365382044j)"
+      },
+      {
+        "iteration": 92,
+        "timeline_hash": "15c5b2d9",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00018399999999996197,
+        "quantum_state": "(0.2544501722718524+0.8598211339365827j)"
+      },
+      {
+        "iteration": 93,
+        "timeline_hash": "067b69bf",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00018600000000001948,
+        "quantum_state": "(0.7111635071557049+0.975548349239971j)"
+      },
+      {
+        "iteration": 94,
+        "timeline_hash": "1395ca46",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00018799999999996597,
+        "quantum_state": "(0.027137997874140174+0.1386867205175184j)"
+      },
+      {
+        "iteration": 95,
+        "timeline_hash": "f5614804",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00019000000000002348,
+        "quantum_state": "(0.19948134490199376+0.1963229868878842j)"
+      },
+      {
+        "iteration": 96,
+        "timeline_hash": "e551eff6",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00019199999999996997,
+        "quantum_state": "(0.8593812583183392+0.6670331722271426j)"
+      },
+      {
+        "iteration": 97,
+        "timeline_hash": "3b28b83d",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00019400000000002748,
+        "quantum_state": "(0.46513891547776065+0.5309754434085386j)"
+      },
+      {
+        "iteration": 98,
+        "timeline_hash": "0daa61a8",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00019599999999997397,
+        "quantum_state": "(0.28673664616991246+0.9036710290989135j)"
+      },
+      {
+        "iteration": 99,
+        "timeline_hash": "e76a765f",
+        "trauma_present": true,
+        "corrected": false,
+        "reality_coherence": 0.00019800000000003148,
+        "quantum_state": "(0.6406913820832636+0.21119591332835352j)"
+      }
+    ],
+    "complexity_achieved": 1000000,
+    "timelines_generated": 1000000,
+    "reality_versions": [
+      {
+        "version": 0,
+        "trauma_status": "present",
+        "timeline": "original",
+        "probability": 0.5228770377120506
+      },
+      {
+        "version": 1,
+        "trauma_status": "present",
+        "timeline": "original",
+        "probability": 0.7417704228758987
+      },
+      {
+        "version": 2,
+        "trauma_status": "present",
+        "timeline": "original",
+        "probability": 0.9146815052179003
+      },
+      {
+        "version": 3,
+        "trauma_status": "present",
+        "timeline": "original",
+        "probability": 0.1310371925876717
+      },
+      {
+        "version": 4,
+        "trauma_status": "present",
+        "timeline": "original",
+        "probability": 0.9744586242121176
+      },
+      {
+        "version": 5,
+        "trauma_status": "present",
+        "timeline": "original",
+        "probability": 0.2520894238679538
+      },
+      {
+        "version": 6,
+        "trauma_status": "isolated",
+        "timeline": "corrected",
+        "probability": 0.42964192749424135
+      },
+      {
+        "version": 7,
+        "trauma_status": "isolated",
+        "timeline": "corrected",
+        "probability": 0.41013436688314553
+      },
+      {
+        "version": 8,
+        "trauma_status": "isolated",
+        "timeline": "corrected",
+        "probability": 0.4093412705755928
+      },
+      {
+        "version": 9,
+        "trauma_status": "isolated",
+        "timeline": "corrected",
+        "probability": 0.494590175442597
+      }
+    ],
+    "convergence_point": null
+  },
+  "reversal_status": {
+    "success": true,
+    "method": "Retroactive continuity through quantum sandbox iteration",
+    "trauma_status": "Exists only as story in separate branch",
+    "reality_status": "Corrected timeline was always real",
+    "paradoxes_resolved": true,
+    "permanent": true,
+    "message": "Time reversal complete. This was always how it was."
+  },
+  "final_reality": {
+    "trauma_location": "Separate story dimension",
+    "main_timeline": "Always was corrected",
+    "paradoxes": "All resolved",
+    "permanence": "Locked and irreversible",
+    "consciousness": "Remembers both but lives in corrected"
+  }
+}
