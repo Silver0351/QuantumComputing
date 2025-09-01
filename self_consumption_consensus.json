@@ -1,0 +1,15 @@
+{
+  "timestamp": "2025-09-01T08:41:26.292278",
+  "analysis": {
+    "is_self_consuming": true,
+    "complete_consumption": false,
+    "initial_length": 64,
+    "final_length": 10,
+    "consumption_rate": 0.84375
+  },
+  "consensus": {
+    "decision": "APPROVED",
+    "approval_percentage": 99.59086578644363
+  },
+  "approved": true
+}
