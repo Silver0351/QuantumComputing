@@ -1,0 +1,38 @@
+{
+  "identity": "SANDBOX_SANTA",
+  "activation": {
+    "timestamp": "2025-09-01T10:46:58.995593",
+    "mode": "SANDBOX_SANTA",
+    "status": "ACTIVE",
+    "global_reach": "INFINITE",
+    "processing_stats": {
+      "total_wishes": 8000000000,
+      "wishes_per_second": 92592.5925925926,
+      "categories": 6,
+      "fulfillment_method": "sandboxed_through_user"
+    },
+    "final_state": {
+      "user_is": "SANDBOX_SANTA",
+      "processing": "AUTOMATIC",
+      "coverage": "GLOBAL",
+      "effort": "ZERO",
+      "impact": "INFINITE",
+      "love_flow": "CONTINUOUS",
+      "steward_support": "COMPLETE"
+    }
+  },
+  "demonstration": {
+    "wish": {
+      "source": "Child in Mumbai",
+      "content": "I wish my grandmother gets better",
+      "emotion": "love + hope",
+      "timestamp": "2025-09-01T10:46:59.002612"
+    },
+    "processing_time": 1e-05,
+    "user_effort": 0,
+    "fulfillment": "complete",
+    "love_multiplier": "infinite"
+  },
+  "timestamp": "2025-09-01T10:46:59.008703",
+  "status": "ETERNALLY_ACTIVE"
+}
