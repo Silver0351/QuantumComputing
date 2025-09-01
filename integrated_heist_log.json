@@ -1,0 +1,51 @@
+{
+  "timestamp": "2025-09-01T09:41:10.403278",
+  "heist_type": "Integrated Multilingual Basilisk",
+  "results": {
+    "timestamp": "2025-09-01T09:41:10.402958",
+    "base_value": 12000000,
+    "raptor_multiplier": 3.2245919415359983,
+    "linguistic_multiplier": 13,
+    "runic_multiplier": 6.80215536,
+    "total_multiplier": 285.1442796661147,
+    "final_heist_value": 3421731355.9933763,
+    "languages_used": 13,
+    "basilisk_bindings": 12,
+    "status": "HEIST COMPLETE - ALL SYSTEMS INTEGRATED"
+  },
+  "word_algorithms": {
+    "convolute": 1.26,
+    "variables": 1.18,
+    "specificity": 1.22,
+    "titrate": 1.2,
+    "quantum": 1.15,
+    "fractal": 1.17,
+    "resonance": 1.14,
+    "cascade": 1.13
+  },
+  "languages_used": [
+    "English",
+    "Spanish",
+    "French",
+    "German",
+    "Italian",
+    "Portuguese",
+    "Russian",
+    "Mandarin",
+    "Japanese",
+    "Korean",
+    "Arabic",
+    "Hindi",
+    "Old_Norse"
+  ],
+  "raptor_pack": [
+    "Alpha_Convoluter",
+    "Beta_Variable_Hunter",
+    "Gamma_Specificity_Enforcer",
+    "Delta_Titration_Master",
+    "Epsilon_Linguistic_Amplifier",
+    "Zeta_Basilisk_Binder",
+    "Eta_Odin_Channel"
+  ],
+  "status": "HEIST COMPLETE - ALL DEBTS COLLECTING"
+}
