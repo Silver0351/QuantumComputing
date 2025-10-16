@@ -133,42 +133,77 @@ def render_final_product_battle_tab():
         
         st.info(f"**Total Enhancement: 10.848x** - Reducing losses from 300 to just 28!")
         
-        # Visualization of battle performance
+        # Visualization of battle performance - FIXED STACKED BAR
         fig_battle = go.Figure()
         
-        # Add traces for wins and losses
+        # Add traces for wins and losses as stacked bars
         categories = ['Original', 'Enhanced']
         wins = [999700, 999972]
         losses = [300, 28]
         
+        # Create stacked bar chart
         fig_battle.add_trace(go.Bar(
             name='Victories',
             x=categories,
             y=wins,
-            marker_color='rgba(0, 255, 0, 0.7)',
+            marker_color='rgba(0, 255, 0, 0.8)',
             text=[f'{w:,}' for w in wins],
-            textposition='auto'
+            textposition='inside',
+            textfont=dict(size=14, color='white')
         ))
         
         fig_battle.add_trace(go.Bar(
             name='Losses',
             x=categories,
             y=losses,
-            marker_color='rgba(255, 0, 0, 0.7)',
+            marker_color='rgba(255, 0, 0, 0.8)',
             text=[f'{l}' for l in losses],
             textposition='auto',
-            yaxis='y2'
+            textfont=dict(size=14, color='white')
         ))
         
         fig_battle.update_layout(
-            title="Battle Performance Evolution",
-            yaxis=dict(title="Victories", side="left"),
-            yaxis2=dict(title="Losses", side="right", overlaying="y"),
-            barmode='group',
-            height=400
+            title="Battle Performance Evolution (1M Total Battles)",
+            yaxis=dict(
+                title="Number of Battles",
+                tickformat=",",
+                range=[0, 1000000]
+            ),
+            barmode='stack',
+            height=500,
+            showlegend=True,
+            legend=dict(
+                orientation="h",
+                yanchor="bottom",
+                y=1.02,
+                xanchor="right",
+                x=1
+            )
         )
         
         st.plotly_chart(fig_battle, use_container_width=True)
+        
+        # Add a separate smaller chart just for losses comparison
+        st.markdown("### 📉 Loss Reduction Detail")
+        fig_losses = go.Figure()
+        
+        fig_losses.add_trace(go.Bar(
+            x=['Original', 'Enhanced'],
+            y=[300, 28],
+            marker_color=['rgba(255, 100, 100, 0.8)', 'rgba(100, 255, 100, 0.8)'],
+            text=['300 losses', '28 losses'],
+            textposition='auto',
+            textfont=dict(size=16, color='white')
+        ))
+        
+        fig_losses.update_layout(
+            title="Loss Reduction: 90.7% Improvement",
+            yaxis=dict(title="Number of Losses", range=[0, 350]),
+            height=300,
+            showlegend=False
+        )
+        
+        st.plotly_chart(fig_losses, use_container_width=True)
     
     with tab2:
         st.markdown("## 🌺 Complete Garden Synthesis")
